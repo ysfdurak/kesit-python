@@ -156,7 +156,7 @@ arac = {"name": "yorum_etiketle",
         "description": "Müşteri yorumunun konu ve duygu etiketini kaydeder.",
         "input_schema": YorumEtiketi.model_json_schema()}
 yanit = client.messages.create(
-    model=MODEL_ADI, max_tokens=300, temperature=0,
+    model=MODEL_ADI, max_tokens=300,          # Claude'da temperature gönderilmez (400 hatası verir)
     system=SISTEM,
     tools=[arac],
     tool_choice={"type": "tool", "name": "yorum_etiketle"},   # modeli bu aracı çağırmaya zorla
@@ -216,6 +216,7 @@ for ad, kume in [("tüm yorumlar", yorumlar), ("tekil yorumlar", sorted(set(yoru
 
 <h2>6. Sıcaklık ve örnekleme</h2>
 <p>Model her adımda olası her token için bir skor (logit) üretir; skorlar softmax ile olasılığa çevrilip bir token <b>örneklenir</b>. <b>Sıcaklık</b> (temperature) skorları bölerek dağılımı keskinleştirir ya da yayar. <b>top-p</b> (nucleus) yalnız toplam olasılığı p'ye ulaşan en olası tokenlar arasından seçer.</p>
+<div class="note"><b>Her sağlayıcıda ayarlanmaz</b>Anthropic, <code>2026-10-21</code> API sürümünde <code>temperature</code>, <code>top_p</code> ve <code>top_k</code> parametrelerini kaldırdı; Claude 4.7 ve sonraki modeller eski sürümlerde de varsayılan dışı değeri 400 hatasıyla reddeder. Claude'da tutarlılığı istem, örnekler ve yapılandırılmış çıktı sağlar. Aşağıdaki tablo, sıcaklığın hâlâ ayarlandığı OpenAI ve yerel modeller (Ollama) içindir; mekanizmayı bilmek sonuçları yorumlarken her sağlayıcıda işe yarar.</div>
 <pre class="py">import numpy as np
 
 etiketler = ["olumlu", "notr", "olumsuz"]
