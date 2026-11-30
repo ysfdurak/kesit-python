@@ -374,7 +374,7 @@ temiz["sehir"] = temiz["sehir"].fillna("Bilinmiyor")
 temiz["skor"] = temiz["skor"].fillna(0)
 print(temiz)
 </pre>
-<div class="warn"><b>inplace kullanma</b><code>df.fillna(0, inplace=True)</code> hâlâ çalışır ama Copy-on-Write ile beklenmedik davranır ve pandas ekibi kaldırmayı planlıyor. Her zaman sonucu ata: <code>df["x"] = df["x"].fillna(0)</code>.</div>
+<div class="warn"><b>inplace kullanma</b><code>df.fillna(0, inplace=True)</code> Copy-on-Write ile beklenmedik davranır; pandas 3.1'de <code>drop</code>, <code>rename</code>, <code>sort_values</code>, <code>reset_index</code> gibi yöntemlerde <code>inplace</code> kullanımdan kaldırıldı (her çağrıda <code>Pandas4Warning</code> verir, pandas 4.0'da silinecek). Her zaman sonucu ata: <code>df["x"] = df["x"].fillna(0)</code>.</div>
 
 <h2>Tür dönüşümü</h2>
 <p>CSV\'den gelen "12.500,00 TL" metni toplanamaz. Önce metni temizle, sonra <code>pd.to_numeric</code> ile sayıya çevir. <code>errors="coerce"</code> çevrilemeyeni NaN yapar; hata fırlatmak yerine sonradan <code>isna</code> ile yakalarsın. Tarih için <code>pd.to_datetime(..., format=...)</code>; biçimi açıkça yazmak hem hız hem güvenlik sağlar. Tam sayı/kategori gibi dönüşümler <code>astype</code>.</p>
@@ -507,7 +507,7 @@ print(gelir.clip(lower=alt, upper=ust).astype(int).tolist())
       { q: 'astype(int) "cannot convert NaN" hatası veriyor.', a: 'Eksik değer varken int olamaz. Önce fillna, ya da eksik destekleyen astype("Int64") kullan.' }
     ],
     mistakes: [
-      { bad: 'df["gelir"].fillna(0, inplace=True)', good: 'df["gelir"] = df["gelir"].fillna(0)', why: 'inplace Copy-on-Write ile ara kopya üzerinde çalışabilir ve etkisiz kalır; atama her sürümde güvenlidir.' },
+      { bad: 'df["gelir"].fillna(0, inplace=True)', good: 'df["gelir"] = df["gelir"].fillna(0)', why: 'inplace Copy-on-Write ile ara kopya üzerinde çalışabilir ve etkisiz kalır; pandas 3.1\'de kullanımdan kaldırıldı. Atama her sürümde güvenlidir.' },
       { bad: 'df[df["skor"] == None]', good: 'df[df["skor"].isna()]', why: '== None eleman eleman çalışmaz ve hep False verir; eksik kontrolü isna/notna ile yapılır.' },
       { bad: 'pd.to_datetime(df["tarih"])  # "05.03.2024" için', good: 'pd.to_datetime(df["tarih"], format="%d.%m.%Y")', why: 'Biçim belirtilmezse gün/ay karışabilir ve uyarı alırsın; açık format hem doğru hem hızlıdır.' },
       { bad: 'df["tutar"].str.replace(".", "")', good: 'df["tutar"].str.replace(".", "", regex=False)', why: 'Nokta regex\'te "her karakter" demektir; regex=False vermezsen düz metin olarak değil kalıp olarak yorumlanır.' }
@@ -3944,7 +3944,7 @@ if __name__ == "__main__":
   mistakes: [
     { bad: 'df["ay"] = df["tarih"].dt.to_period("M")\ndf[df["ay"] == "2024-01"]', good: 'df["ay"] = df["tarih"].dt.to_period("M").astype(str)\ndf[df["ay"] == "2024-01"]', why: 'Period ile metin karşılaştırması sürüme göre farklı davranır; astype(str) ile karşılaştırma ve test her yerde aynı sonucu verir.' },
     { bad: 'pd.qcut(rfm["frequency"], 4, labels=[1, 2, 3, 4])', good: 'pd.qcut(rfm["frequency"].rank(method="first"), 4, labels=[1, 2, 3, 4])', why: 'Çok sayıda eşit frequency değeri kutu sınırlarını çakıştırır ve ValueError üretir; rank ile benzersiz sıra verilir.' },
-    { bad: 'rfm.sort_values("skor", inplace=True)\nreturn rfm', good: 'return rfm.sort_values("skor")', why: 'inplace girdiyi değiştirir, test ve çağıran kodu şaşırtır; pandas 3.x Copy-on-Write ile de kafa karıştırıcıdır. Yeni DataFrame döndür.' },
+    { bad: 'rfm.sort_values("skor", inplace=True)\nreturn rfm', good: 'return rfm.sort_values("skor")', why: 'inplace girdiyi değiştirir, test ve çağıran kodu şaşırtır; pandas 3.1\'de kullanımdan kaldırıldı (Pandas4Warning). Yeni DataFrame döndür.' },
     { bad: 'def main():\n    args = parser.parse_args()\n    ...', good: 'def main(argv=None):\n    args = parser.parse_args(argv)\n    ...', why: 'sys.argv\'ye bağlı main test edilemez; argv parametresi testte liste vermeye, üretimde None ile gerçek argümanları okumaya izin verir.' }
   ]
 }

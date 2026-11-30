@@ -9,7 +9,7 @@
     "Chromium ilk görev / ilk ekran axe kontrolü"
   ],
   "files": {
-    ".github/workflows/progress-quality.yml": "d88491fc9701f725f4ca06c0eb6fc63fd3a11e1b85900583e8bc840910af53dc",
+    ".github/workflows/progress-quality.yml": "f01d483b3123464266a27544a870a990672b33a8d80b620a90151ba06d0a9f71",
     "kaynak/recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "tests/artifact.cjs": "1ab82740817f37d2934e90f25997c4a6e7d07d50138d538c70de82f27fa0ddfc",
     "tests/recovery.cjs": "9990ef25ded436773fef0d4659d287bdbb3a3caa94817eb768a0b4ac129a31f8",
@@ -46,6 +46,19 @@
         "kaynak/app.js"
       ],
       "note": "Ders gövdeleri yayın paketinde modül modül yüklenir (tools/govde.cjs); kaynak sürümünde davranış aynı."
+    },
+    {
+      "date": "2026-11-30",
+      "files": [
+        "kaynak/v2/i1/pandas-3.js",
+        "kaynak/v2/i3/llm-api.js",
+        "kaynak/v2/n7/prompt-muhendisligi.js",
+        "kaynak/c_ileri.js",
+        "kaynak/levels.js",
+        "kaynak/paths.js",
+        "belgeler/PYODIDE-314-GECIS.md"
+      ],
+      "note": "Güncellik Radarı 30.11: Claude örneklerinden temperature kaldırıldı (API 2026-10-21), 400 hata avı sorusu; pandas 3.1 inplace uyarıları; yeni pandas-3 dersi; Pyodide 314 geçiş planı."
     }
   ]
 }
