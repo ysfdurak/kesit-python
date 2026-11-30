@@ -9,7 +9,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version: '26'
       - run: node tests/recovery.cjs kaynak/recovery.js
       - run: node tests/artifact.cjs
       - uses: actions/setup-python@v5
