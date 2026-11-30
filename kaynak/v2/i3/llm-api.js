@@ -28,7 +28,7 @@ L.push(
 <tr><th>Kavram</th><th>Anlamı</th><th>Pratik not</th></tr>
 <tr><td>Mesaj rolleri (roles)</td><td><code>user</code> (kullanıcı), <code>assistant</code> (model); sırayla dizilen bir liste</td><td>Model hafızasızdır: her istekte tüm konuşma geçmişini yeniden gönderirsin</td></tr>
 <tr><td>Sistem talimatı (system prompt)</td><td>Modelin rolünü, tonunu, kurallarını belirleyen üst talimat</td><td>"Yalnızca verilen belgelere dayanarak cevap ver" gibi kurallar buraya</td></tr>
-<tr><td>Sıcaklık (temperature)</td><td>Cevabın rastgeleliği; düşük = tutarlı, yüksek = yaratıcı</td><td>Veri çıkarma, sınıflandırma için düşük (0-0.3)</td></tr>
+<tr><td>Sıcaklık (temperature)</td><td>Cevabın rastgeleliği; düşük = tutarlı, yüksek = yaratıcı</td><td>Sağlayıcıya göre değişir: OpenAI'da ayarlanır; Claude'da artık gönderilmez (aşağıdaki uyarıya bak)</td></tr>
 <tr><td>Token</td><td>Modelin metni böldüğü parçalar (kelime parçaları)</td><td>Ücret ve sınırlar token ile ölçülür; Türkçe metin İngilizceye göre daha çok token tutabilir</td></tr>
 <tr><td>Bağlam penceresi (context window)</td><td>Bir istekte modele sığan toplam token (girdi + çıktı)</td><td>Uzun belgeleri parçalayıp yalnızca ilgili kısmı gönder (RAG)</td></tr>
 <tr><td><code>max_tokens</code></td><td>Cevabın en fazla uzunluğu</td><td>Cevap kesilirse durma nedeni (stop reason) bunu söyler</td></tr>
@@ -43,7 +43,6 @@ client = anthropic.Anthropic()   # API anahtarını ANTHROPIC_API_KEY ortam değ
 yanit = client.messages.create(
     model="GUNCEL_MODEL_ADI",     # güncel model adını sağlayıcının belgesinden kontrol et
     max_tokens=512,
-    temperature=0.2,
     system="Sen Anadolu Market'in müşteri asistanısın. Kısa ve kibar cevap ver.",
     messages=[{"role": "user", "content": "İade süresi kaç gün?"}],
 )
@@ -63,6 +62,7 @@ yanit = client.chat.completions.create(
     ],
 )
 print(yanit.choices[0].message.content)</pre>
+<div class="warn"><b>Claude'da sıcaklık artık ayarlanmaz</b>Anthropic, Ekim 2026'daki API sürümünde (<code>2026-10-21</code>) <code>temperature</code>, <code>top_p</code> ve <code>top_k</code> parametrelerini kaldırdı: bu sürümde üçünden birini göndermek, varsayılan değeriyle bile olsa <b>400 hatası</b> verir. Daha eski API sürümlerinde de Claude 4.7 ve sonraki modeller varsayılan dışı bir değer görünce 400 döndürür. Bu yüzden Anthropic örneğinde <code>temperature</code> satırı yok. Tutarlı çıktı için sıcaklığa değil, net bir sistem talimatına, örneklere ve yapılandırılmış çıktıya (<code>tool_choice</code> ile zorunlu araç) güvenirsin. Sıcaklık kavramını bilmek yine işe yarar: OpenAI ve yerel modellerde (Ollama) hâlâ ayarlanır.</div>
 <div class="warn"><b>Model adlarını ezberleme</b>Model adları ve SDK ayrıntıları sık değişir. Kodda model adını bir ayar (ortam değişkeni ya da yapılandırma dosyası) olarak tut, güncel adı ve parametreleri sağlayıcının belgesinden kontrol et (Anthropic için docs.claude.com).</div>
 
 <h2>API anahtarı: koda değil ortama</h2>
@@ -314,7 +314,7 @@ print(f"isabet: {basarili}/{len(TEST_SETI)}")</pre>
         q: 'Şikayet metinlerinden kategori çıkaran bir sistemde sıcaklık (temperature) için en uygun seçim hangisi?',
         o: ['Yüksek (ör. 1.5); model daha çok kategori bulsun', 'Düşük (ör. 0-0.2); aynı girdiye tutarlı çıktı gelsin', 'Sıcaklık yalnızca maliyeti etkiler, seçim fark etmez', 'Her istekte rastgele bir sıcaklık seçilmelidir'],
         a: 1,
-        why: 'Sıcaklık rastgeleliği belirler. Veri çıkarma ve sınıflandırmada tutarlılık istenir; yaratıcı metin üretiminde daha yüksek değerler kullanılır. Sıcaklık maliyeti doğrudan etkilemez.' },
+        why: 'Sıcaklık rastgeleliği belirler. Veri çıkarma ve sınıflandırmada tutarlılık istenir; yaratıcı metin üretiminde daha yüksek değerler kullanılır. Sıcaklık maliyeti doğrudan etkilemez. Bu seçim sıcaklığın ayarlandığı sağlayıcılar (OpenAI, yerel modeller) içindir; Claude\'da sıcaklık artık gönderilmez, tutarlılığı istem ve yapılandırılmış çıktı sağlar.' },
       { t: 'mc',
         stage: 'Isınma',
         q: 'API anahtarını nerede tutmalısın?',
@@ -531,7 +531,13 @@ print(f"isabet: {basarili}/{len(TEST_SETI)}")</pre>
           'İlgili cümle yoksa LLM çağrısı yapmamak hem maliyeti hem uydurmayı azaltır.',
           'Kaynak numaralarını 1..len(secilen) aralığında doğrula; model var olmayan bir kaynağa atıf yapabilir.'
         ],
-        why: 'Bu, üretimdeki RAG asistanlarının iskeletidir: getirme → istem → model → ayıklama → doğrulama → güvenli varsayılan. Sahte istemci sayesinde her dal (başarı, kaynak yok, uydurma kaynak, bozuk çıktı) ağsız test edilir.' }
+        why: 'Bu, üretimdeki RAG asistanlarının iskeletidir: getirme → istem → model → ayıklama → doğrulama → güvenli varsayılan. Sahte istemci sayesinde her dal (başarı, kaynak yok, uydurma kaynak, bozuk çıktı) ağsız test edilir.' },
+      { t: 'mc',
+        stage: 'Hata avı',
+        q: 'Bir ekip arkadaşın Claude\'a şu isteği gönderiyor ve API <b>400 invalid_request_error</b> döndürüyor. API anahtarı ve model adı doğru. Hatanın nedeni ne?<pre class="code">yanit = client.messages.create(\n    model=MODEL_ADI,\n    max_tokens=300,\n    temperature=0,\n    system=SISTEM,\n    messages=[{"role": "user", "content": "&lt;yorum&gt;Soğuk geldi&lt;/yorum&gt;"}],\n)</pre>',
+        o: ['<code>temperature</code> parametresi: güncel Claude modelleri ve 2026-10-21 API sürümü bu parametreyi kabul etmiyor', '<code>max_tokens</code> çok düşük; 300 token cevaba yetmez', 'Sistem talimatı <code>messages</code> listesinin ilk elemanı olmalıydı', 'Yorum metni ayraç etiketiyle sarıldığı için istek geçersiz sayıldı'],
+        a: 0,
+        why: 'Anthropic, 2026-10-21 API sürümünde temperature, top_p ve top_k parametrelerini kaldırdı; Claude 4.7 ve sonraki modeller eski sürümlerde de varsayılan dışı değeri reddeder. Düzeltme, satırı silmektir; tutarlılık için istem, örnekler ve tool_choice ile yapılandırılmış çıktı kullanılır. max_tokens düşük olsaydı istek başarılı olur, cevap stop_reason="max_tokens" ile kesilirdi. Anthropic\'te sistem talimatı ayrı system parametresidir (messages\'a koymak OpenAI kalıbıdır). Ayraç etiketleri yalnız metindir, API için anlam taşımaz.' }
     ],
     faq: [
       { q: 'Hangi sağlayıcıyı ve modeli seçmeliyim?',
