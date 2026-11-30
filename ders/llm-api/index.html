@@ -4,7 +4,7 @@
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css"><link rel="stylesheet" href="../statik.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"LLM API'leriyle çalışmak: istemci, JSON ve araç çağrısı","description":"Sohbet API kavramlarını, Anthropic ve OpenAI SDK kalıplarını, API anahtarı güvenliğini, JSON çıktıyı pydantic ile doğrulamayı, araç çağırmayı, yeniden…","inLanguage":"tr","isAccessibleForFree":true,"learningResourceType":"Ders","educationalLevel":"İleri","url":"https://ysfdurak.github.io/kesit-python/ders/llm-api/","isPartOf":{"@type":"Course","name":"Kesit Python","url":"https://ysfdurak.github.io/kesit-python/","provider":{"@type":"Person","name":"Yusuf Durak"}}}</script></head>
 <body class="st"><a class="st-skip" href="#icerik">Ana içeriğe geç</a><header class="st-h"><a class="st-b" href="../../">Kesit Python</a><nav aria-label="Konum"><a href="../">Tüm dersler</a></nav></header>
 <main id="icerik" class="st-m"><span class="st-e">İleri · Yapay Zekâ</span><h1>LLM API'leriyle çalışmak: istemci, JSON ve araç çağrısı</h1><p class="st-l">Sohbet API kavramlarını, Anthropic ve OpenAI SDK kalıplarını, API anahtarı güvenliğini, JSON çıktıyı pydantic ile doğrulamayı, araç çağırmayı, yeniden denemeyi, maliyet hesabını, basit RAG'i, istem enjeksiyonu/KVKK risklerini ve değerlendirmeyi sahte bir istemciyle uygularsın.</p>
-<div class="st-c"><a class="st-p" href="../../#/lesson/llm-api">Uygulamada aç, 30 alıştırmayı çöz</a><span>Ücretsiz, hesap gerekmez, kurulum yok.</span></div>
+<div class="st-c"><a class="st-p" href="../../#/lesson/llm-api">Uygulamada aç, 31 alıştırmayı çöz</a><span>Ücretsiz, hesap gerekmez, kurulum yok.</span></div>
 <p class="st-not">Bu sayfa dersin okuma sürümüdür. Metin bir kutuyu çalıştırmanı ya da adıma geçmeni söylüyorsa dersi uygulamada aç.</p>
 <article class="panel theory">
 <h2>Kendi kodundan bir dil modeline soru sormak</h2>
@@ -16,7 +16,7 @@
 <tr><th>Kavram</th><th>Anlamı</th><th>Pratik not</th></tr>
 <tr><td>Mesaj rolleri (roles)</td><td><code>user</code> (kullanıcı), <code>assistant</code> (model); sırayla dizilen bir liste</td><td>Model hafızasızdır: her istekte tüm konuşma geçmişini yeniden gönderirsin</td></tr>
 <tr><td>Sistem talimatı (system prompt)</td><td>Modelin rolünü, tonunu, kurallarını belirleyen üst talimat</td><td>"Yalnızca verilen belgelere dayanarak cevap ver" gibi kurallar buraya</td></tr>
-<tr><td>Sıcaklık (temperature)</td><td>Cevabın rastgeleliği; düşük = tutarlı, yüksek = yaratıcı</td><td>Veri çıkarma, sınıflandırma için düşük (0-0.3)</td></tr>
+<tr><td>Sıcaklık (temperature)</td><td>Cevabın rastgeleliği; düşük = tutarlı, yüksek = yaratıcı</td><td>Sağlayıcıya göre değişir: OpenAI'da ayarlanır; Claude'da artık gönderilmez (aşağıdaki uyarıya bak)</td></tr>
 <tr><td>Token</td><td>Modelin metni böldüğü parçalar (kelime parçaları)</td><td>Ücret ve sınırlar token ile ölçülür; Türkçe metin İngilizceye göre daha çok token tutabilir</td></tr>
 <tr><td>Bağlam penceresi (context window)</td><td>Bir istekte modele sığan toplam token (girdi + çıktı)</td><td>Uzun belgeleri parçalayıp yalnızca ilgili kısmı gönder (RAG)</td></tr>
 <tr><td><code>max_tokens</code></td><td>Cevabın en fazla uzunluğu</td><td>Cevap kesilirse durma nedeni (stop reason) bunu söyler</td></tr>
@@ -31,7 +31,6 @@ client = anthropic.Anthropic()   # API anahtarını ANTHROPIC_API_KEY ortam değ
 yanit = client.messages.create(
     model="GUNCEL_MODEL_ADI",     # güncel model adını sağlayıcının belgesinden kontrol et
     max_tokens=512,
-    temperature=0.2,
     system="Sen Anadolu Market'in müşteri asistanısın. Kısa ve kibar cevap ver.",
     messages=[{"role": "user", "content": "İade süresi kaç gün?"}],
 )
@@ -51,6 +50,7 @@ yanit = client.chat.completions.create(
     ],
 )
 print(yanit.choices[0].message.content)</pre>
+<div class="warn"><b>Claude'da sıcaklık artık ayarlanmaz</b>Anthropic, Ekim 2026'daki API sürümünde (<code>2026-10-21</code>) <code>temperature</code>, <code>top_p</code> ve <code>top_k</code> parametrelerini kaldırdı: bu sürümde üçünden birini göndermek, varsayılan değeriyle bile olsa <b>400 hatası</b> verir. Daha eski API sürümlerinde de Claude 4.7 ve sonraki modeller varsayılan dışı bir değer görünce 400 döndürür. Bu yüzden Anthropic örneğinde <code>temperature</code> satırı yok. Tutarlı çıktı için sıcaklığa değil, net bir sistem talimatına, örneklere ve yapılandırılmış çıktıya (<code>tool_choice</code> ile zorunlu araç) güvenirsin. Sıcaklık kavramını bilmek yine işe yarar: OpenAI ve yerel modellerde (Ollama) hâlâ ayarlanır.</div>
 <div class="warn"><b>Model adlarını ezberleme</b>Model adları ve SDK ayrıntıları sık değişir. Kodda model adını bir ayar (ortam değişkeni ya da yapılandırma dosyası) olarak tut, güncel adı ve parametreleri sağlayıcının belgesinden kontrol et (Anthropic için docs.claude.com).</div>
 
 <h2>API anahtarı: koda değil ortama</h2>
@@ -366,6 +366,6 @@ async def akis(soru: str):
 <p>Model adını, istem şablonunu ve sıcaklığı sürüm kontrolünde tut; her isteğe bir istem sürümü etiketi ekleyip logla. Böylece "geçen hafta neden farklı cevap verdi" sorusunu cevaplayabilirsin. Kişisel veriyi loglamamak için maskeleme logdan önce yapılır.</p>
 </section>
 </article>
-<div class="st-c"><a class="st-p" href="../../#/lesson/llm-api/alistirma">Alıştırmalara geç (30)</a></div>
+<div class="st-c"><a class="st-p" href="../../#/lesson/llm-api/alistirma">Alıştırmalara geç (31)</a></div>
 <nav class="st-n" aria-label="Ders sırası"><a href="../web-guvenlik/">← Güvenli Python ve web güvenliği</a><a href="../prompt-muhendisligi/">Prompt mühendisliği ve yapılandırılmış çıktı →</a></nav></main>
 <footer class="st-f">Kesit ücretsiz bir eğitim ve portföy projesidir. Veri setleri hayalidir. <a href="/">Kesit ana sayfası</a> · <a href="/vaka/">Nasıl yapıldı</a></footer></body></html>
