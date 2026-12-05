@@ -671,6 +671,9 @@ button.chip.lk{text-decoration:none; padding:2px 8px; border:1px solid var(--lin
 
 .navgrp{color:color-mix(in srgb,var(--muted) 78%,var(--ink))}
 .ic[style*="--s6"]{color:#fff}@media (prefers-color-scheme:light){.ic[style*="--s7"]{color:#fff}}[data-theme="light"] .ic[style*="--s7"]{color:#fff}[data-theme="dark"] .ic[style*="--s7"]{color:#000}
+
+/* Açılış iletisi dururken alt bilgi ekranın altında bekler; içerik gelince aşağı itilip sayfayı kaydırmasın (CLS). */
+#main:has(> #boot){min-height:100vh;min-height:100svh}
 </style>
 </head>
 <body>
