@@ -45,7 +45,7 @@
     "bilinen-sinirlar.js": "23d04d62031625fcab817e6efb417485df982d02f559e83755b86bee26ad32d6",
     "favicon.svg": "f752530759152d5853cc10f5a91eeba4d50652e9f006b98ec26210b3d90fbf46",
     "portfolio.js": "cf723394b9921db899a72d238744ac2d1d64fdcb4c877405ffba0f9931dc3bc2",
-    "index.html": "5e38c6a06305bc05bf6959dcf0c48184425177f6666fd0aae1da8d49c57a2813",
+    "index.html": "218b002ad2ddf786c15d3ac005a7f40c9e4a7040137b3aefbfeef7aeb31f2fac",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "manifest.webmanifest": "224f56be34d66da9132edc66837f559c084256dc65b0dcbdbd9c84d04c0e96c7",
     "vendor/fonts.css": "f300e5fb02e700983fc9ea4e092d3e9e7254848aec837ccef8ecf8edb5c6d32c",
@@ -237,6 +237,13 @@
         "sitemap.xml"
       ],
       "note": "Açılış küçültme: ders gövdeleri modül modül (dersler.js + govde/, c_*/n_*/x_*/ex_anahtar.js kaldırıldı), açılış 3,5 → 0,6 MB gzip; 156 statik ders sayfası; kurulum derslerine 15 kod görevi."
+    },
+    {
+      "date": "2026-12-05",
+      "files": [
+        "index.html"
+      ],
+      "note": "Açılış iletisi dururken #main en az ekran boyu (CSS :has): alt bilgi içerik gelince aşağı itilip sayfayı kaydırmıyor (canlıda CLS 0,425). Kaynak dalındaki index.html'e de eklendi."
     }
   ]
 }
