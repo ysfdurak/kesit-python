@@ -3,8 +3,8 @@
 <meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Kesit Python"><meta property="og:title" content="pandas 3'te ne değişti: Copy-on-Write, str türü, inplace ve pd.col"><meta property="og:description" content="Bilgisayarındaki pandas 3.x ile bu sayfadaki pandas 2.2 arasındaki farklar: zincirleme atamanın sessizce etkisiz kalması, varsayılan str türü, pandas…"><meta property="og:url" content="https://ysfdurak.github.io/kesit-python/ders/pandas-3/"><meta property="og:image" content="https://ysfdurak.github.io/kesit-python/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css"><link rel="stylesheet" href="../statik.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"pandas 3'te ne değişti: Copy-on-Write, str türü, inplace ve pd.col","description":"Bilgisayarındaki pandas 3.x ile bu sayfadaki pandas 2.2 arasındaki farklar: zincirleme atamanın sessizce etkisiz kalması, varsayılan str türü, pandas…","inLanguage":"tr","isAccessibleForFree":true,"learningResourceType":"Ders","educationalLevel":"İleri","url":"https://ysfdurak.github.io/kesit-python/ders/pandas-3/","isPartOf":{"@type":"Course","name":"Kesit Python","url":"https://ysfdurak.github.io/kesit-python/","provider":{"@type":"Person","name":"Yusuf Durak"}}}</script></head>
 <body class="st"><a class="st-skip" href="#icerik">Ana içeriğe geç</a><header class="st-h"><a class="st-b" href="../../">Kesit Python</a><nav aria-label="Konum"><a href="../">Tüm dersler</a></nav></header>
-<main id="icerik" class="st-m"><span class="st-e">İleri · Veri analizi ve bilimi</span><h1>pandas 3'te ne değişti: Copy-on-Write, str türü, inplace ve pd.col</h1><p class="st-l">Bilgisayarındaki pandas 3.x ile bu sayfadaki pandas 2.2 arasındaki farklar: zincirleme atamanın sessizce etkisiz kalması, varsayılan str türü, pandas 3.1'de kullanımdan kalkan inplace, pd.col ifadeleri ve DataFrame.select. İki sürümde de aynı sonucu veren kod yazma alışkanlığı.</p>
-<div class="st-c"><a class="st-p" href="../../#/lesson/pandas-3">Uygulamada aç, 6 alıştırmayı çöz</a><span>Ücretsiz, hesap gerekmez, kurulum yok.</span></div>
+<main id="icerik" class="st-m"><span class="st-e">İleri · Veri analizi ve bilimi</span><h1>pandas 3'te ne değişti: Copy-on-Write, str türü, inplace ve pd.col</h1><p class="st-l">Bilgisayarındaki pandas 3.x ile bu sayfadaki pandas 2.2 arasındaki farklar: zincirleme atamanın sessizce etkisiz kalması, varsayılan str türü, pandas 3.1'de kullanımdan kalkan inplace, pd.col ifadeleri, DataFrame.select ve tarih sütunlarının nanosaniyeden mikrosaniyeye geçmesi. İki sürümde de aynı sonucu veren kod yazma alışkanlığı.</p>
+<div class="st-c"><a class="st-p" href="../../#/lesson/pandas-3">Uygulamada aç, 9 alıştırmayı çöz</a><span>Ücretsiz, hesap gerekmez, kurulum yok.</span></div>
 <p class="st-not">Bu sayfa dersin okuma sürümüdür. Metin bir kutuyu çalıştırmanı ya da adıma geçmeni söylüyorsa dersi uygulamada aç.</p>
 <article class="panel theory"><h2>Neden bu ders?</h2>
 <p>Bu sayfadaki Python motoru (Pyodide) <b>pandas 2.2</b> kullanır. Kendi bilgisayarına bugün <code>pip install pandas</code> yazarsan <b>pandas 3.x</b> gelir: 3.0 Ocak 2026'da, 3.1 Ekim 2026'da çıktı. Bu derslerdeki alıştırmalar iki sürümde de aynı sonucu verecek biçimde yazıldı. Ama iş yerinde eline geçecek eski betikler öyle değil: Anadolu Market'in 2023'te yazılmış aylık ciro raporu pandas 3'te hata vermeden çalışır, ama bir sütunu <b>sessizce</b> güncellemeyebilir. Bu ders, o tür sürprizleri önceden tanıman için.</p>
@@ -15,6 +15,8 @@
 <tr><td><code>pd.col()</code> ifadeleri</td><td>3.0</td><td><code>assign</code> ve <code>loc</code> içinde lambda yerine okunur ifade</td></tr>
 <tr><td><code>DataFrame.select()</code>, <code>filter(cond=...)</code></td><td>3.1</td><td>Polars'a benzer sütun seçme ve satır süzme</td></tr>
 <tr><td>11 yöntemde <code>inplace</code> kullanımdan kalktı</td><td>3.1</td><td>Her çağrıda <code>Pandas4Warning</code>; pandas 4.0'da silinecek</td></tr>
+<tr><td>Metinden okunan tarihler <code>datetime64[us]</code></td><td>3.0</td><td><code>astype("int64")</code> nanosaniye değil mikrosaniye sayısı verir</td></tr>
+<tr><td>Sayıdan kurulan tarihler de <code>[us]</code> (<code>unit="s"</code> dahil)</td><td>3.1</td><td>Epoch saniyesinden tarih kurup geri çeviren kod 1000 kat sapar</td></tr>
 </table></div>
 
 <h2>1. Copy-on-Write: zincirleme atama sessizce boşa gider</h2>
@@ -122,12 +124,48 @@ rapor = (
 print(rapor.round(3))</pre>
 <div class="warn"><b>filter iki farklı iş yapar</b>Eski <code>filter(items=..., like=..., regex=...)</code> sütun ya da satır <b>etiketlerini</b> seçer. Yeni <code>filter(cond=...)</code> satırları <b>değere göre</b> süzer. <code>df.filter([True, False])</code> gibi konum bazlı bir boolean listesi hâlâ etiket seçimi sayılır; maskeyi her zaman <code>cond=</code> ile ver.</div>
 
-<h2>5. Eski bir betiği pandas 3'e taşımak</h2>
+<h2>5. Tarih sütunları artık mikrosaniye: [us]</h2>
+<p>Bir tarih sütunu içeride "1970-01-01'den bu yana kaç birim geçti" diye tek bir tam sayı olarak saklanır. Birimin adı <b>çözünürlüktür</b> (resolution). pandas 2'de bu birim her zaman nanosaniyeydi: <code>datetime64[ns]</code>. pandas 3.0'dan beri metinden okunan tarihler <b>mikrosaniye</b> çözünürlükte gelir: <code>datetime64[us]</code>. pandas 3.1 aynı kuralı sayıdan kurulan tarihlere de uyguladı; <code>pd.to_datetime(saniyeler, unit="s")</code> artık <code>[us]</code> döndürür.</p>
+<p>Neden değişti? 64 bitlik bir sayıyla nanosaniye sayınca ancak 1677 ile 2262 yılları arasını tutabiliyorsun. 1500 yılından bir arşiv kaydı ya da 2300'e uzanan bir kira sözleşmesi <code>OutOfBoundsDatetime</code> hatası veriyordu. Mikrosaniye ile aralık yüz binlerce yıla çıkar ve günlük işte mikrosaniyeden ince bir ayrıma neredeyse hiç gerek olmaz.</p>
+<div class="tbl-wrap"><table>
+<tr><th>Kod</th><th>pandas 2.2 (bu sayfa)</th><th>pandas 3.1 (bilgisayarın)</th></tr>
+<tr><td><code>pd.to_datetime(s).dtype</code></td><td><code>datetime64[ns]</code></td><td><code>datetime64[us]</code></td></tr>
+<tr><td><code>pd.to_datetime(sayilar, unit="s").dtype</code></td><td><code>datetime64[ns]</code></td><td><code>datetime64[us]</code></td></tr>
+<tr><td><code>.astype("int64")</code> ile 1 Aralık 2026 08:30</td><td>1796113800000000000</td><td>1796113800000000</td></tr>
+<tr><td><code>select_dtypes("datetime64[ns]")</code></td><td>tarih sütununu seçer</td><td>seçmez (3.1'de yalnız ns sütunları)</td></tr>
+</table></div>
+<p>Tarihleri karşılaştırmak, sıralamak, <code>.dt.month</code> almak, iki tarihi çıkarmak, <code>merge</code> ve <code>concat</code> etkilenmez: pandas farklı çözünürlükleri kendisi eşler. Sorun, tarihi <b>ham sayıya</b> çevirdiğin yerde çıkar. Eski betiklerde sık görülen kalıp şudur:</p>
+<pre class="code"># pandas 2'de doğru, pandas 3'te 1000 kat küçük sonuç verir
+siparis["epoch"] = siparis["zaman"].astype("int64") // 10**9</pre>
+<p>Hata vermez; yalnız 1,79 milyar yerine 1,79 milyon üretir. Bu sayı bir API'ye ya da veritabanına gidiyorsa tarih 1970'in ocak ayına düşer. İki sürümde de aynı sonucu veren yol, birimi <b>kendin söylemektir</b>: <code>.dt.as_unit("s")</code> sütunu saniye çözünürlüğüne çevirir, sonra tam sayıya geçersin.</p>
+<pre class="py">import pandas as pd
+
+siparis = pd.DataFrame({
+    "no": [1001, 1002],
+    "zaman": pd.to_datetime(["2026-12-01 08:30", "2026-12-02 17:45"]),
+})
+print("çözünürlük:", siparis["zaman"].dtype)
+
+# birimi açıkça söyle: iki sürümde de saniye cinsinden aynı sayı
+siparis["epoch"] = siparis["zaman"].dt.as_unit("s").astype("int64")
+print(siparis)</pre>
+<p>Tür seçerken de birimi bağlama. <code>select_dtypes("datetime64")</code> birimsiz yazıldığında her çözünürlükteki tarih sütununu seçer:</p>
+<pre class="py">import pandas as pd
+
+df = pd.DataFrame({
+    "teslim": pd.to_datetime(["2026-12-01", "2026-12-03"]),
+    "adet": [3, 5],
+})
+print(list(df.select_dtypes("datetime64").columns))</pre>
+<div class="warn"><b>Ters yön de aynı tuzağa düşer</b>Elindeki sayılar milisaniye ise <code>pd.to_datetime(ms, unit="ms")</code> yaz; birimi atlayıp sayıyı nanosaniye sanılmasına bırakma. Sonra çözünürlüğü merak edersen <code>.dt.unit</code> ile sor.</div>
+
+<h2>6. Eski bir betiği pandas 3'e taşımak</h2>
 <div class="steps-list"><ol>
 <li>Sanal ortamda (virtual environment) pandas 3.1'i kur ve betiği uyarılar hataya dönecek biçimde çalıştır: <code>python -W error::FutureWarning -W error::DeprecationWarning rapor.py</code>.</li>
 <li><code>inplace=True</code> geçen her satırı atamaya çevir (arama: <code>inplace=True</code>).</li>
 <li><code>df[...][...] =</code> ve sonucu atanmayan <code>df["x"].fillna(...)</code> gibi zincirleri <code>.loc</code> ya da atamayla yaz.</li>
 <li><code>dtype == object</code> ve <code>select_dtypes("object")</code> kullanan yerleri <code>select_dtypes(include=["object", "string"])</code> ile değiştir.</li>
+<li><code>astype("int64")</code>, <code>// 10**9</code>, <code>.view("int64")</code> ve <code>"datetime64[ns]"</code> geçen yerleri ara; tarihi sayıya çeviren her satırda birimi <code>.dt.as_unit(...)</code> ile açıkça söyle.</li>
 <li>Çıktıyı eski sürümün çıktısıyla karşılaştır: aynı girdiyle iki CSV üret ve <code>pd.testing.assert_frame_equal</code> ile kıyasla. Fark yoksa taşıma bitti.</li>
 </ol></div>
 
@@ -137,8 +175,8 @@ print(rapor.round(3))</pre>
 <h3>Uyarı senin kodundan mı, kütüphaneden mi?</h3>
 <p>Uyarının yığın izi (stack trace) çoğu zaman kullandığın bir kütüphaneye çıkar. O durumda kendi kodunu değiştirmek işe yaramaz; kütüphanenin yeni sürümünü bekle ya da uyarıyı yalnız o modül için sustur: <code>warnings.filterwarnings("ignore", category=Pandas4Warning, module="eski_kutuphane")</code>.</p>
 <h3>Bu sayfadaki motor ne zaman pandas 3'e geçecek?</h3>
-<p>Tarayıcı motorunun yeni sürümü (Pyodide 314, Python 3.14) çıktı; geçiş planlanıyor. O zamana kadar bu derslerde iki sürümde de aynı çalışan kalıplar kullanılıyor: <code>.loc</code> ile atama, <code>inplace</code> yok, metin sütunu seçimi <code>select_dtypes(include=["object", "string"])</code> ile.</p>
+<p>Tarayıcı motorunun yeni sürümü (Pyodide 314, Python 3.14) çıktı; geçiş planlanıyor. O zamana kadar bu derslerde iki sürümde de aynı çalışan kalıplar kullanılıyor: <code>.loc</code> ile atama, <code>inplace</code> yok, metin sütunu seçimi <code>select_dtypes(include=["object", "string"])</code> ile, tarihten sayıya geçiş <code>.dt.as_unit(...)</code> ile.</p>
 </section></article>
-<div class="st-c"><a class="st-p" href="../../#/lesson/pandas-3/alistirma">Alıştırmalara geç (6)</a></div>
+<div class="st-c"><a class="st-p" href="../../#/lesson/pandas-3/alistirma">Alıştırmalara geç (9)</a></div>
 <nav class="st-n" aria-label="Ders sırası"><a href="../pandas-ileri/">← İleri pandas: şekil, pencere ve zincir</a><a href="../pandas-zaman-serisi/">Zaman serisi analizi →</a></nav></main>
 <footer class="st-f">Kesit ücretsiz bir eğitim ve portföy projesidir. Veri setleri hayalidir. <a href="/">Kesit ana sayfası</a> · <a href="/vaka/">Nasıl yapıldı</a></footer></body></html>

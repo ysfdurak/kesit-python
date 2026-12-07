@@ -5,7 +5,7 @@
   "scope": "Pages yayın paketi; eski ders/ ve sitemap.xml korunur. Tüm eğitim içeriği için uzman onayı değildir.",
   "counts": {
     "lessons": 157,
-    "exercises": 3262,
+    "exercises": 3265,
     "paths": 11,
     "practice": 562,
     "exams": 18
@@ -22,14 +22,14 @@
   "files": {
     "exams.js": "e6447b3675f6dbab43b485a0d35f31bd82c31309b5ff49e60a07b7d4b91ed07a",
     "icon-512-maskable.png": "7d6362bf905215994073ec8c641638a0362d32b5ac2231f2abe5f26407b7c091",
-    "sw.js": "3701f36f2700270aad8325039c26357c6e4d5d4d0fcb1f173a12e8413dc27667",
+    "sw.js": "77c592f49c5ffcdbb7b7db436c4b879319c3a9f50fdd3fa0dd36597b4c51bc37",
     "interview.js": "97ad7aab971d315d46947984f3a9884a4945aa0683963fd7899e690209509e2e",
     "recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "icon-192.png": "c331edf7ac8249ec9e521bf2ed55e59b2b13fb8a20838db4cbceefd4e85d2f06",
     "levels.js": "0895cefe174c08ece531897f87b685d087f3be808db7e8411c6004390311c2d4",
     "app2.js": "b16b035845fefd31758945ff3af607bb7dde30481a56732073e604d505227a02",
     "LICENSE.md": "eb182f21b6afad27726556b57c249818b7e5bc57037e8dacc06e4754e939cc2d",
-    "README.md": "85700e49cd2648ab61c3407ef92ae38b552eb15c8a458d97b29351fbf2050f97",
+    "README.md": "30f24137928d7fb954c5b8b1f25c31308a10e13870482e921294fbcb08de5274",
     "arena.js": "158ba1b5d487b54c247ab1a19f06ad992198988fdcd9282783e4d6b15d044662",
     "apple-touch-icon.png": "41a89750bb1b70b3d71b49fc4b45f9b10c9d49c0be3dfbcc47c7c3c4a538749c",
     "engine.js": "cf6b358b3c21e1045a22cc0b22484e632311d3549f33e8ba76335d1c5bc633c3",
@@ -165,7 +165,7 @@
     "tests/vaka_depo.py": "0f92c75629101d2b0900776e83742c0a5bc5d0dca438bbf26a8c5fe182d9421d",
     "sitemap.xml": "117ba7f6833a7fe35c2dcd6f021d34ca210f42784466881c62309f122970099a",
     ".github/workflows/progress-quality.yml": "2e8ec77818d748a4c7cc7018ded42cb4a51c60b05e80c84085615ea7cccea426",
-    "dersler.js": "979594f524c9899e242fae3ec807b493558c166b2c89559051c99c8c01c2c858",
+    "dersler.js": "91b45d8a07ac40f7f696fb9c81bd2bf8c4cfc1e1f22865203d3bbf91a8e7ba43",
     "govde/akis-kontrolu.js": "981c457043022909b2c3a8e938f9d2ff71a7c7ff5e95d928b701da9b02148a32",
     "govde/baslangic.js": "6f3ae3adf124b91040f62d14bfe58515ec2be6c91e6a8972a51946001cffbfef",
     "govde/bilgisayarina-gec.js": "b9e3d803a64f316396ed95ea7f3be495b6a730c17476fe369512ada087abce2a",
@@ -186,7 +186,7 @@
     "govde/standart-kutuphane.js": "08f704fbf16b159e28f2576c844e8c1e647684235d8629739fefa0337e215801",
     "govde/test.js": "b1e64af5be2ccc2ec7bc45eb904aa718631d8d7f41537f98a6828af41c2b8756",
     "govde/uretime-hazirlik.js": "86c1c779c830a0a8e6b135e3257a4b78a7b7d94e0756b72ec9170108cd443c58",
-    "govde/veri-analizi-ve-bilimi.js": "fedc27a7b0837014e6ea0bc1b063158a1ab249b87df0544be8ad40d67e2d206c",
+    "govde/veri-analizi-ve-bilimi.js": "e71cc9ba5c4a9195b751753aebe6d48d112409188e3ffa174b88d5d44fb585dd",
     "govde/veri-analizine-giris.js": "f81c9260cc0f834c82b1dba6336a235f544cc7b5808a288d205d516b1d9b9ca1",
     "govde/veri-muhendisligi.js": "0dce30fdea21e55168b18876ba61614a616ec96c8f27dc931a5d1a7af00d615c",
     "govde/veri-yapilari-ve-algoritmalar.js": "5aad6e61bcea4febadc9c6e9c7355d1878058259bdf4f0c044094c56b978b1ce",
@@ -244,6 +244,16 @@
         "index.html"
       ],
       "note": "Açılış iletisi dururken #main en az ekran boyu (CSS :has): alt bilgi içerik gelince aşağı itilip sayfayı kaydırmıyor (canlıda CLS 0,425). Kaynak dalındaki index.html'e de eklendi."
+    },
+    {
+      "date": "2026-12-07",
+      "files": [
+        "sw.js",
+        "README.md",
+        "dersler.js",
+        "govde/veri-analizi-ve-bilimi.js"
+      ],
+      "note": "Güncellik Radarı 7.12: pandas-3 dersine tarih çözünürlüğü [us] bölümü ve 3 alıştırma (3.262 → 3.265); statik ders sayfası, ders dizini, gövde paketi ve sw.js yeniden üretildi; ders/statik.css'e açılış kayması kuralı geldi."
     }
   ]
 }
