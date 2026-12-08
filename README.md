@@ -78,3 +78,13 @@ node tools/gen_exams.mjs > kaynak/v3/s1/sinav_roller.js   # patika sınavların�
 `pyodide_verify.mjs` pandas gibi paketleri Pyodide CDN'inden indirir; ağ yoksa tam Pyodide sürümünü ([0.27.8](https://github.com/pyodide/pyodide/releases/tag/0.27.8)) indirip `.whl` dosyalarını `node_modules/pyodide/` içine kopyalayın.
 
 Yayımlanan içeriğin tamamı iki ortamda doğrulanmıştır: yerel CPython ve tarayıcıdaki Pyodide.
+
+## Kurumda kurulum
+
+Tarayıcıda çalışır; kurum ağındaki herhangi bir web sunucusuna (IIS, nginx) kopyalanması yeter, sunucu programı ya da
+veritabanı gerekmez. Kurum paketinde kullanım ölçümü yoktur. Adımlar ve BT için "veri nerede, dışarıya ne gider"
+tablosu: [KURULUM.md](KURULUM.md) · paketler: [Sürümler](https://github.com/ysfdurak/kesit-python/releases).
+Kurumunuzda kullanıyorsanız haber verirseniz sevinirim: iletisim@ysfdurak.com
+
+**Organisation install:** runs in the browser; copy the release package to any internal web server. See
+[KURULUM.md](KURULUM.md) (English summary at the end).
