@@ -22,7 +22,7 @@
   "files": {
     "exams.js": "e6447b3675f6dbab43b485a0d35f31bd82c31309b5ff49e60a07b7d4b91ed07a",
     "icon-512-maskable.png": "7d6362bf905215994073ec8c641638a0362d32b5ac2231f2abe5f26407b7c091",
-    "sw.js": "77c592f49c5ffcdbb7b7db436c4b879319c3a9f50fdd3fa0dd36597b4c51bc37",
+    "sw.js": "8e87c3da0f6c73ca817a04635a4efaa37d3800d9fe6cd5f9e7a7a82dda36c3b0",
     "interview.js": "97ad7aab971d315d46947984f3a9884a4945aa0683963fd7899e690209509e2e",
     "recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "icon-192.png": "c331edf7ac8249ec9e521bf2ed55e59b2b13fb8a20838db4cbceefd4e85d2f06",
@@ -45,7 +45,7 @@
     "bilinen-sinirlar.js": "23d04d62031625fcab817e6efb417485df982d02f559e83755b86bee26ad32d6",
     "favicon.svg": "f752530759152d5853cc10f5a91eeba4d50652e9f006b98ec26210b3d90fbf46",
     "portfolio.js": "cf723394b9921db899a72d238744ac2d1d64fdcb4c877405ffba0f9931dc3bc2",
-    "index.html": "218b002ad2ddf786c15d3ac005a7f40c9e4a7040137b3aefbfeef7aeb31f2fac",
+    "index.html": "bc0031b5e88c848ac5e18ce701e4c0b0e3585a741b463b07fd35f3201c7831cc",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "manifest.webmanifest": "224f56be34d66da9132edc66837f559c084256dc65b0dcbdbd9c84d04c0e96c7",
     "vendor/fonts.css": "f300e5fb02e700983fc9ea4e092d3e9e7254848aec837ccef8ecf8edb5c6d32c",
