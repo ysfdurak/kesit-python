@@ -56,6 +56,17 @@ assert '<title>Kesit Python</title>' in html
 html = html.replace('<title>Kesit Python</title>', '<title>Kesit Python</title>\n' + meta, 1)
 html = html.replace('</body>', '''<script>if('serviceWorker' in navigator && /^https:|^http:\\/\\/localhost/.test(location.href) && !/claude|claudeusercontent/.test(location.host)) navigator.serviceWorker.register('sw.js').catch(()=>{});</script>\n</body>''', 1)
 assert 'vendor/fonts.css' in html and 'serviceWorker' in html and 'fonts.googleapis' not in html
+# CSP: satır içi betikler (açılış çubuğu, servis çalışanı kaydı) 'unsafe-inline' yerine SHA-256 özetiyle izinli.
+# Satır içi olay işleyicisi (onclick=) bu politikayla çalışmaz; varsa paket durur. Aralık 2026 portföy taraması.
+import base64, hashlib
+_ozet = []
+for _m in re.finditer(r'<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>', html):
+    _o = "'sha256-" + base64.b64encode(hashlib.sha256(_m.group(1).encode('utf-8')).digest()).decode() + "'"
+    if _o not in _ozet: _ozet.append(_o)
+_isl = re.search(r'<[^>]+\son[a-z]+="', html)
+if _isl: raise SystemExit('satır içi olay işleyicisi CSP ile çalışmaz: ' + html[_isl.start():_isl.start() + 80])
+html = html.replace("script-src 'self' 'unsafe-inline';", "script-src 'self' " + ' '.join(_ozet) + ';', 1)
+assert "script-src 'self' 'unsafe-inline'" not in html
 open(O + '/index.html', 'w', encoding='utf-8').write(html)
 shutil.copytree('data', O + '/data')
 shutil.copytree('pypaket', O + '/pypaket')
