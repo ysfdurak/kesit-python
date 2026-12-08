@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-11-08",
+  "date": "2026-12-08",
   "baseCommit": "25300248a1490c38ebc484547e7cd1fe056974b1",
   "scope": "Bu iyileştirme paketinde değişen dosyalar; tüm ürün için uzman onayı değildir.",
   "checks": [
@@ -15,7 +15,7 @@
     "tests/recovery.cjs": "9990ef25ded436773fef0d4659d287bdbb3a3caa94817eb768a0b4ac129a31f8",
     "belgeler/AUDIT.md": "f336741624ad00d157d3208781fa4f9f5b58dcb8bf02a9d973a0a5ecbc43819e",
     "kaynak/app.js": "27232621ce10011af0111935bb8d744aaff03582e6f170abda4ed2cb413dd17c",
-    "kaynak/index.html": "011ffbb2766a73d9f42276a8ad70f42a9d02231a912be3eccb03a64a18d70159",
+    "kaynak/index.html": "cf0da710255b3757c2f39d67f99446998e274d80add0203c110aa4dc879fa8c9",
     "kaynak/sync.js": "ddb04af7b67ed2a3f3f126002742f94c7d2ff44583df6760b7b3b91be8588f4b",
     "tools/build.py": "7f39c35e6776c247187103630275b59ff7f407d0217c548c869b89a9925524f6",
     "vaka/depo/index.html": "8d890a4f727725eb27bdb2c218d55d1ed70d55a75c4314029619692ae0a3906c",

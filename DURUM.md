@@ -6,7 +6,7 @@ Bu dosya `kaynak` dalında tutulur (`main` derlenmiş sitedir). `tools/durum-kon
 | Alan | Değer |
 |---|---|
 | **Sürüm** | sürüm numarası yok, yayın tarihi `release-manifest.json` içinde |
-| **Son doğrulama** | 2026-12-01 · GitHub proje denetim kaydı (GH-001…038) gözden geçirmesi, CI yeşil |
+| **Son doğrulama** | 2026-12-08 · Pages paketinde CSP satır içi betikleri 'unsafe-inline' yerine SHA-256 özetiyle izinli (tools/ghpack.py üretir, satır içi işleyici varsa paket durur); paket tarayıcıda konsol hatasız, Pyodide CSP altında kod çalıştırıyor · önceki: 2026-12-01 · GitHub proje denetim kaydı (GH-001…038) gözden geçirmesi, CI yeşil |
 | **Test** | `progress-quality.yml` (ilerleme kurtarma, alıştırma çözümlerinin gerçek Python denetimi) |
 | **Demo** | https://ysfdurak.github.io/kesit-python/ |
 | **Yayın** | `kaynak` dalı düzenlenir; derlenen site `main` dalına alınır, GitHub Pages yayınlar |
