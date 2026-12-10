@@ -211,7 +211,7 @@ const BENZETIM_RE = /taklit|\b[Ss]ahte ?(API|istemci|model|modül|yanıt|LLM|Red
    kendisini değil, aynı mantığı Python'da kurar. Araç burada da çalışıyorsa (openpyxl, pandas, bs4) ders bu listede yok. */
 const ARAC_DISARIDA = new Set(['api-web', 'http-api', 'entegrasyon-saas', 'fastapi', 'flask', 'django-giris', 'django-ileri', 'kimlik-yetki',
   'postgresql-python', 'redis-kuyruk', 'spark-dagitik', 'akis-isleme', 'bulut-temelleri', 'docker-deploy', 'orkestrasyon', 'dbt-elt',
-  'mlops-yasam-dongusu', 'sistem-tasarimi', 'gui-tkinter', 'prompt-muhendisligi', 'llm-api', 'llm-ajanlar', 'llm-degerlendirme',
+  'mlops-yasam-dongusu', 'sistem-tasarimi', 'gui-tkinter', 'prompt-muhendisligi', 'llm-api', 'llm-async-arac', 'llm-ajanlar', 'llm-degerlendirme',
   'rag-uygulamasi', 'yerel-modeller-hf', 'ajan-uretimde', 'mcp-protokolu', 'proje-api', 'proje-ai', 'proje-iade-ajani',
   'proje-rapor-ajani', 'proje-oto-api']);
 function kosuKipi(e, lessonId) {

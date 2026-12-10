@@ -10,7 +10,7 @@ Yaşayan hâkimiyet dokümanı: projeyi açıp anlatabilmen ve bir mülakatta ka
 | Kimin için | İlk satırını yazacak olandan veri analisti, otomasyon, backend, ML ve LLM uygulaması yazan geliştiriciye |
 | Canlı | https://ysfdurak.github.io/kesit-python/ |
 | Depo | `ysfdurak/kesit-python`; `kaynak` = kaynak + araçlar + üreteçler, `main` = `gh/kesit-python` paketi |
-| Sayılar (Kasım 2026 sonu) | 156 ders, 3.255 ders içi alıştırma (1.961 kod, 609 seçmeli, 479 çıktı tahmini, 169 sıralama, 37 kendi bilgisayarında), 562 pratik, 250 Arena, 18 sınav |
+| Sayılar (10 Aralık 2026) | 158 ders, 3.275 ders içi alıştırma (1.970 kod, 619 seçmeli, 480 çıktı tahmini, 169 sıralama, 37 kendi bilgisayarında), 562 pratik, 250 Arena, 18 sınav |
 | Sunucu | Yok. Python, Web Worker'da Pyodide 0.27.8 ile çalışır (jsDelivr'dan, sürümlü, önbellekte kalır); ilerleme `localStorage` (`pythonpatika.v1`) |
 | Lisans | Kod PolyForm Shield 1.0.0, içerik CC BY-NC 4.0 |
 
@@ -97,3 +97,4 @@ Sunucu yok. `python3 tools/ghpack.py` → `gh/kesit-python/` → `main` dalına 
 |---|---|
 | 2026-11-22 | pandas 3 denetimi (CPython), Windows kendi bilgisayarında görevleri |
 | 2026-11-27 | Ders gövdeleri modül modül (açılış 3,5 → 0,6 MB gzip), statik ders sayfaları derlemede (156), kurulum derslerine 15 kod görevi, bu rehber |
+| 2026-12-10 | Yeni ders `llm-async-arac` (Claude async tools: running sonucu, wait aracı, Models API desteği, async/senkron kararı, riskli araç kilidi), 5 kod görevi; `llm-api` dersinden bağlantı |
