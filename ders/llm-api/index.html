@@ -149,6 +149,7 @@ if yanit.stop_reason == "tool_use":
     sonuc = siparis_durumu(**istek.input)          # aracı SEN çalıştırırsın
     # sonucu tool_result olarak geri gönder, model son cevabı yazsın</pre>
 <p>Önemli güvenlik ilkesi: model yalnızca <b>istekte bulunur</b>. Hangi aracın gerçekten çalışacağına, argümanların geçerli olup olmadığına ve kullanıcının o işleme yetkisi olup olmadığına senin kodun karar verir. "Para transferi yap" gibi geri alınamaz işlemler insan onayı olmadan araç olarak açılmaz.</p>
+<p>Bu düzen aracın saniyeler içinde döndüğünü varsayar. Araç dakikalar sürüyorsa (rapor üretimi, yavaş ERP sorgusu) Claude'u bekletmeden önce "çalışıyor" deyip sonucu sonra göndermek mümkündür: <a href="../llm-async-arac/">Yavaş araç dersi</a></p>
 <pre class="py">import json
 
 def siparis_durumu(siparis_no):
@@ -367,5 +368,5 @@ async def akis(soru: str):
 </section>
 </article>
 <div class="st-c"><a class="st-p" href="../../#/lesson/llm-api/alistirma">Alıştırmalara geç (31)</a></div>
-<nav class="st-n" aria-label="Ders sırası"><a href="../web-guvenlik/">← Güvenli Python ve web güvenliği</a><a href="../prompt-muhendisligi/">Prompt mühendisliği ve yapılandırılmış çıktı →</a></nav></main>
+<nav class="st-n" aria-label="Ders sırası"><a href="../web-guvenlik/">← Güvenli Python ve web güvenliği</a><a href="../llm-async-arac/">Yavaş araç: önce 'çalışıyor' de (async tools) →</a></nav></main>
 <footer class="st-f">Kesit ücretsiz bir eğitim ve portföy projesidir. Veri setleri hayalidir. <a href="/">Kesit ana sayfası</a> · <a href="/vaka/">Nasıl yapıldı</a></footer></body></html>
