@@ -14,7 +14,7 @@
     "tests/artifact.cjs": "1ab82740817f37d2934e90f25997c4a6e7d07d50138d538c70de82f27fa0ddfc",
     "tests/recovery.cjs": "9990ef25ded436773fef0d4659d287bdbb3a3caa94817eb768a0b4ac129a31f8",
     "belgeler/AUDIT.md": "f336741624ad00d157d3208781fa4f9f5b58dcb8bf02a9d973a0a5ecbc43819e",
-    "kaynak/app.js": "27232621ce10011af0111935bb8d744aaff03582e6f170abda4ed2cb413dd17c",
+    "kaynak/app.js": "9c298c7841d3a244aae804a36b0e82b420af8454f670c882b23ff2f86116e8c6",
     "kaynak/index.html": "cf0da710255b3757c2f39d67f99446998e274d80add0203c110aa4dc879fa8c9",
     "kaynak/sync.js": "ddb04af7b67ed2a3f3f126002742f94c7d2ff44583df6760b7b3b91be8588f4b",
     "tools/build.py": "7f39c35e6776c247187103630275b59ff7f407d0217c548c869b89a9925524f6",
@@ -68,6 +68,17 @@
         "kaynak/v2/i1/pandas-3.js"
       ],
       "note": "Güncellik Radarı 7.12: pandas-3 dersine tarih çözünürlüğü [us] bölümü ve 3 alıştırma (pandas-3-7/8/9); açılış kayması kuralı (#24) kaynak/index.html'e taşındı, önceden yalnız derlenmiş index.html'deydi ve her derleme siliyordu."
+    },
+    {
+      "date": "2026-12-10",
+      "files": [
+        "kaynak/v2/p3/llm-async-arac.js",
+        "kaynak/v2/i3/llm-api.js",
+        "kaynak/levels.js",
+        "kaynak/paths.js",
+        "kaynak/app.js"
+      ],
+      "note": "Güncellik: Claude Messages API async tools (9 Aralık 2026) için yeni ders llm-async-arac (running sonucu, wait aracı, Models API desteği, async/senkron kararı, riskli araç kilidi) ve 5 kod görevi; app.js'de benzetim listesine eklendi."
     }
   ]
 }

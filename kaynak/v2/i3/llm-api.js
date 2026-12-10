@@ -161,6 +161,7 @@ if yanit.stop_reason == "tool_use":
     sonuc = siparis_durumu(**istek.input)          # aracı SEN çalıştırırsın
     # sonucu tool_result olarak geri gönder, model son cevabı yazsın</pre>
 <p>Önemli güvenlik ilkesi: model yalnızca <b>istekte bulunur</b>. Hangi aracın gerçekten çalışacağına, argümanların geçerli olup olmadığına ve kullanıcının o işleme yetkisi olup olmadığına senin kodun karar verir. "Para transferi yap" gibi geri alınamaz işlemler insan onayı olmadan araç olarak açılmaz.</p>
+<p>Bu düzen aracın saniyeler içinde döndüğünü varsayar. Araç dakikalar sürüyorsa (rapor üretimi, yavaş ERP sorgusu) Claude'u bekletmeden önce "çalışıyor" deyip sonucu sonra göndermek mümkündür: <button class="btn sm" data-go="lesson" data-id="llm-async-arac">Yavaş araç dersi</button></p>
 <pre class="py">import json
 
 def siparis_durumu(siparis_no):
