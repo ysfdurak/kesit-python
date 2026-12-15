@@ -2,7 +2,7 @@
 
 **Sıfırdan işe hazır seviyeye Türkçe Python eğitimi. Kurulum yok, hesap yok.** Tarayıcında çalışan gerçek Python motoruyla (Pyodide) kod yazarsın; alıştırmalar otomatik testlerle anında denetlenir.
 
-**Dene:** https://ysfdurak.github.io/kesit-python/
+**Dene:** https://kesit.ysfdurak.com/python/
 
 ![Tarayıcıda çalışan Python](ekran/alistirma.png)
 
@@ -25,13 +25,13 @@
 
 
 ## İngilizce tanıtım turu
-Arayüz Türkçe kalır. İngilizce okuyan ziyaretçi için adresin sonuna `?lang=en` eklenir ([https://ysfdurak.github.io/kesit-python/?lang=en](https://ysfdurak.github.io/kesit-python/?lang=en)): her ekranı anlatan bir rehber paneli ve menü/başlıklarda İngilizce karşılıklar açılır; `?lang=tr` kapatır. Ayrıntı: [INGILIZCE-TUR.md](INGILIZCE-TUR.md).
+Arayüz Türkçe kalır. İngilizce okuyan ziyaretçi için adresin sonuna `?lang=en` eklenir ([https://kesit.ysfdurak.com/python/?lang=en](https://kesit.ysfdurak.com/python/?lang=en)): her ekranı anlatan bir rehber paneli ve menü/başlıklarda İngilizce karşılıklar açılır; `?lang=tr` kapatır. Ayrıntı: [INGILIZCE-TUR.md](INGILIZCE-TUR.md).
 ## Bilinen sınırlar
 - Tarayıcıda gerçek iş parçacığı, süreç ve doğrudan ağ yok; bu konuları anlatan dersler kendi bilgisayarında beklenen çıktıyı yazar. Flask, Django, Docker, Spark gibi araçların alıştırmaları taklit eder, "Kendi bilgisayarında" görevleri gerçeğini çalıştırmanı ister.
 - input() girdileri kod çalışmadan önce verilir.
 
 ## Kaynak kod ve kardeş projeler
-Uygulamanın düzenlenebilir kaynağı, derleme ve test araçları [`kaynak` dalındadır](https://github.com/ysfdurak/kesit-python/tree/kaynak). Aynı mantıkla hazırlanmış diğer eğitimler: **[Kesit SQL](https://ysfdurak.github.io/kesit-sql/)**, **[Kesit Power BI](https://ysfdurak.github.io/kesit-powerbi/)**, **[Kesit İstatistik](https://ysfdurak.github.io/kesit-istatistik/)** ve **[Kesit Excel](https://ysfdurak.github.io/kesit-excel/)**. Banka, İK, teslimat, havayolu ve bisiklet veri setleri üç uygulamada aynıdır; Anadolu Market'te aynı şirket ve siparişler kullanılır, Power BI modeli zenginleştirilmiştir.
+Uygulamanın düzenlenebilir kaynağı, derleme ve test araçları [`kaynak` dalındadır](https://github.com/ysfdurak/kesit-python/tree/kaynak). Aynı mantıkla hazırlanmış diğer eğitimler: **[Kesit SQL](https://kesit.ysfdurak.com/sql/)**, **[Kesit Power BI](https://kesit.ysfdurak.com/powerbi/)**, **[Kesit İstatistik](https://kesit.ysfdurak.com/istatistik/)** ve **[Kesit Excel](https://kesit.ysfdurak.com/excel/)**. Banka, İK, teslimat, havayolu ve bisiklet veri setleri üç uygulamada aynıdır; Anadolu Market'te aynı şirket ve siparişler kullanılır, Power BI modeli zenginleştirilmiştir.
 
 ## Yapay zekâ kullanımı
 Ürün kararlarını ve kapsamı Yusuf Durak belirledi; kod ve içerik yapay zekâ (Claude) ile geliştirildi.
@@ -49,9 +49,9 @@ Uygulamanın düzenlenebilir kaynağı, derleme ve test araçları [`kaynak` dal
 - 250 Python Arena problems, 292 interview questions, 160 common-mistake notes, 18 exams and 8 fictional datasets.
 - Progress stays in the browser and can be backed up to a file. The Python engine is downloaded from jsDelivr on first run.
 
-The interface and lessons are in Turkish. Add `?lang=en` to the address ([ysfdurak.github.io/kesit-python/?lang=en](https://ysfdurak.github.io/kesit-python/?lang=en)) for an English guide that explains each screen.
+The interface and lessons are in Turkish. Add `?lang=en` to the address ([kesit.ysfdurak.com/python/?lang=en](https://kesit.ysfdurak.com/python/?lang=en)) for an English guide that explains each screen.
 
-Try it: https://ysfdurak.github.io/kesit-python/ · Sister apps: [SQL](https://github.com/ysfdurak/kesit-sql), [Power BI](https://github.com/ysfdurak/kesit-powerbi), [Statistics](https://github.com/ysfdurak/kesit-istatistik), [Excel](https://github.com/ysfdurak/kesit-excel).
+Try it: https://kesit.ysfdurak.com/python/ · Sister apps: [SQL](https://github.com/ysfdurak/kesit-sql), [Power BI](https://github.com/ysfdurak/kesit-powerbi), [Statistics](https://github.com/ysfdurak/kesit-istatistik), [Excel](https://github.com/ysfdurak/kesit-excel).
 
 ## Sorumluluk notu
 Ücretsiz, ticari olmayan bir eğitim ve portföy projesidir; içerik “olduğu gibi” sunulur. Veri setlerindeki tüm şirketler, kişiler ve kayıtlar hayalidir. Python Software Foundation ya da Python Institute ile bağlantılı değildir.
@@ -59,7 +59,7 @@ Try it: https://ysfdurak.github.io/kesit-python/ · Sister apps: [SQL](https://g
 ## Uçtan uca vaka: depo toplama süresi
 Dört Kesit uygulaması tek bir iş sorusunda birleşir: Anadolu Market Gebze deposunda raf düzeni değişti; toplama süresi kısaldı mı, kısaldıysa yaymaya yeter mi? SQL → Python → Power BI → İstatistik. Her adım öncekinin beklenen çıktısıyla başlar ve sonrakini açar; ilerleme tarayıcıda `kesit.vaka.depo` anahtarında ortaktır.
 
-- Bu uygulamadaki adım: [/kesit-python/vaka/depo/](https://ysfdurak.github.io/kesit-python/vaka/depo/). 2. adım: SQL çıktısını pandas ile denetle (temizlik, vardiya karışımı, vardiya içi fark). Sayfa uygulamanın Python motorunu (`pyworker.js`) kullanır; çözüm `tests/vaka_depo.py` ile CI'da CPython + pandas ile denetlenir.
+- Bu uygulamadaki adım: [/python/vaka/depo/](https://kesit.ysfdurak.com/python/vaka/depo/). 2. adım: SQL çıktısını pandas ile denetle (temizlik, vardiya karışımı, vardiya içi fark). Sayfa uygulamanın Python motorunu (`pyworker.js`) kullanır; çözüm `tests/vaka_depo.py` ile CI'da CPython + pandas ile denetlenir.
 - Veri ve sayfa üreteci: [ysfdurak.github.io › vaka/depo-kaynak](https://github.com/ysfdurak/ysfdurak.github.io/tree/main/vaka/depo-kaynak). Sayfayı elle düzenleme; üreteçte değiştirip dört depoya yeniden yaz.
 
 ## Lisans
