@@ -1,7 +1,8 @@
 /* Kesit Python: arama motorları için statik ders sayfaları ve site haritası (tools/govde.cjs çağırır).
    Biçim Kesit SQL'in araclar/statik.js üretecindekiyle aynıdır; tarayıcı yerine derlemede normalleştirilmiş ders verisini kullanır. */
 const fs=require('fs');
-const SITE='https://ysfdurak.github.io';
+const SITE='https://kesit.ysfdurak.com';
+const yol=a=>a.dir.replace('kesit-',''); // yayın yolu: kesit.ysfdurak.com/sql/
 const app={dir:'kesit-python',ad:'Kesit Python',konu:'Python',hash:i=>'#/lesson/'+i,exHash:i=>'#/lesson/'+i+'/alistirma'};
 const esc=s=>String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 const duz=h=>String(h||'').replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>').replace(/\s+/g,' ').trim();
@@ -21,14 +22,14 @@ function govde(b,app,idler){
 }
 function sayfa(app,l,i,L,idler,css){
  const lv=LV[l.lv]||LV[l.lvl]||'';
- const url=`${SITE}/${app.dir}/ders/${l.id}/`, ac=`../../${app.hash(l.id)}`;
+ const url=`${SITE}/${yol(app)}/ders/${l.id}/`, ac=`../../${app.hash(l.id)}`;
  const ozet=kes(duz(l.sum)||duz(l.body),155);
  const ex=(l.ex||[]).filter(Boolean).length;
  const on=L[i-1],son=L[i+1];
- const J={'@context':'https://schema.org','@type':'LearningResource',name:l.title,description:ozet,inLanguage:'tr',isAccessibleForFree:true,learningResourceType:'Ders',educationalLevel:lv,url,isPartOf:{'@type':'Course',name:app.ad,url:`${SITE}/${app.dir}/`,provider:{'@type':'Person',name:'Yusuf Durak'}}};
- return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1">
+ const J={'@context':'https://schema.org','@type':'LearningResource',name:l.title,description:ozet,inLanguage:'tr',isAccessibleForFree:true,learningResourceType:'Ders',educationalLevel:lv,url,isPartOf:{'@type':'Course',name:app.ad,url:`${SITE}/${yol(app)}/`,provider:{'@type':'Person',name:'Yusuf Durak'}}};
+ return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'"><script src="../../tasima.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(l.title)} | ${esc(app.ad)}</title><meta name="description" content="${esc(ozet)}"><link rel="canonical" href="${url}">
-<meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="${esc(app.ad)}"><meta property="og:title" content="${esc(l.title)}"><meta property="og:description" content="${esc(ozet)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/${app.dir}/og.png"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="${esc(app.ad)}"><meta property="og:title" content="${esc(l.title)}"><meta property="og:description" content="${esc(ozet)}"><meta property="og:url" content="${url}"><meta property="og:image" content="${SITE}/${yol(app)}/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css"><link rel="stylesheet" href="../statik.css"><script type="application/ld+json">${ld(J)}</script></head>
 <body class="st"><a class="st-skip" href="#icerik">Ana içeriğe geç</a><header class="st-h"><a class="st-b" href="../../">${esc(app.ad)}</a><nav aria-label="Konum"><a href="../">Tüm dersler</a></nav></header>
 <main id="icerik" class="st-m"><span class="st-e">${esc([lv,l.mod].filter(Boolean).join(' · '))}</span><h1>${esc(l.title)}</h1>${l.sum?`<p class="st-l">${l.sum}</p>`:''}
@@ -40,10 +41,10 @@ function sayfa(app,l,i,L,idler,css){
 <footer class="st-f">Kesit ücretsiz bir eğitim ve portföy projesidir. Veri setleri hayalidir. <a href="/">Kesit ana sayfası</a> · <a href="/vaka/">Nasıl yapıldı</a></footer></body></html>`;
 }
 function dizin(app,L){
- const url=`${SITE}/${app.dir}/ders/`, baslik=`${app.konu} dersleri`;
+ const url=`${SITE}/${yol(app)}/ders/`, baslik=`${app.konu} dersleri`;
  const blok=LVS.map(v=>{const g=L.filter(l=>(LV[l.lv]||LV[l.lvl])===v); if(!g.length) return ''; const md={}; g.forEach(l=>(md[l.mod||'Diğer']=md[l.mod||'Diğer']||[]).push(l)); return `<h2>${v}</h2>`+Object.entries(md).map(([m,ls])=>`<h3>${esc(m)}</h3><ul>${ls.map(l=>`<li><a href="${l.id}/">${esc(l.title)}</a></li>`).join('')}</ul>`).join('');}).join('');
  const ek=L.filter(l=>!LVS.includes(LV[l.lv]||LV[l.lvl]));
- return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${baslik} | ${esc(app.ad)}</title><meta name="description" content="${L.length} ücretsiz Türkçe ${esc(app.konu)} dersi. Kurulum ve hesap gerekmez; tarayıcıda yazarak öğren."><link rel="canonical" href="${url}"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css"><link rel="stylesheet" href="statik.css"></head>
+ return `<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'"><script src="../tasima.js"></script><meta name="viewport" content="width=device-width,initial-scale=1"><title>${baslik} | ${esc(app.ad)}</title><meta name="description" content="${L.length} ücretsiz Türkçe ${esc(app.konu)} dersi. Kurulum ve hesap gerekmez; tarayıcıda yazarak öğren."><link rel="canonical" href="${url}"><link rel="icon" href="../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css"><link rel="stylesheet" href="statik.css"></head>
 <body class="st"><a class="st-skip" href="#icerik">Ana içeriğe geç</a><header class="st-h"><a class="st-b" href="../">${esc(app.ad)}</a></header><main id="icerik" class="st-m"><h1>${baslik}</h1><p class="st-l">${L.length} ücretsiz Türkçe ders. Metni burada oku, alıştırmaları uygulamada çöz.</p><div class="st-c"><a class="st-p" href="../">Uygulamayı aç</a></div><div class="st-d">${blok}${ek.length?`<h2>Diğer</h2><ul>${ek.map(l=>`<li><a href="${l.id}/">${esc(l.title)}</a></li>`).join('')}</ul>`:''}</div></main><footer class="st-f"><a href="/">Kesit ana sayfası</a></footer></body></html>`;
 }
 const CSS_EK=`
@@ -66,7 +67,7 @@ module.exports=function(ST,L){
  const idler=new Set(L.map(l=>l.id));
  L.forEach((l,i)=>{fs.mkdirSync(D+'/'+l.id,{recursive:true});fs.writeFileSync(D+'/'+l.id+'/index.html',sayfa(app,l,i,L,idler));});
  fs.writeFileSync(D+'/index.html',dizin(app,L));
- const urls=[SITE+'/'+app.dir+'/',SITE+'/'+app.dir+'/ders/',...L.map(l=>SITE+'/'+app.dir+'/ders/'+l.id+'/'),...(fs.existsSync(ST+'/vaka/depo/index.html')?[SITE+'/'+app.dir+'/vaka/depo/']:[])];
+ const urls=[SITE+'/'+yol(app)+'/',SITE+'/'+yol(app)+'/ders/',...L.map(l=>SITE+'/'+yol(app)+'/ders/'+l.id+'/'),...(fs.existsSync(ST+'/vaka/depo/index.html')?[SITE+'/'+yol(app)+'/vaka/depo/']:[])];
  fs.writeFileSync(ST+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n');
  return L.length;
 };

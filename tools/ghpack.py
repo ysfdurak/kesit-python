@@ -37,7 +37,7 @@ html = html[:first] + '<script>function __b(p){var e=document.getElementById("bo
 html = re.sub(r'<link rel="preconnect" href="https://fonts\.g[^>]*>\n?', '', html)
 html = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com[^>]*>', '<link rel="stylesheet" href="vendor/fonts.css">', html)
 html = html.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
-meta = '''<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'">
+meta = '''<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><script src="tasima.js"></script>
 <meta name="theme-color" content="#3B6FD6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -48,8 +48,8 @@ meta = '''<meta http-equiv="Content-Security-Policy" content="default-src 'self'
 <meta property="og:site_name" content="Kesit Python">
 <meta property="og:title" content="Kesit Python: sıfırdan işe hazır Python">
 <meta property="og:description" content="Kurulum yok, hesap yok. Python'ı tarayıcında çalıştırarak öğren: dersler, otomatik testli alıştırmalar, öğrenme yolları, mülakat ve Python Arena.">
-<meta property="og:image" content="https://ysfdurak.github.io/kesit-python/og.png">
-<meta property="og:url" content="https://ysfdurak.github.io/kesit-python/">
+<meta property="og:image" content="https://kesit.ysfdurak.com/python/og.png">
+<meta property="og:url" content="https://kesit.ysfdurak.com/python/">
 <meta name="twitter:card" content="summary_large_image">
 '''
 assert '<title>Kesit Python</title>' in html
@@ -75,9 +75,9 @@ shutil.copytree('kaynak/gh/static', O, dirs_exist_ok=True)
 # Service worker: içerik özetiyle sürümlenir, ilk ziyarette çekirdek dosyaları önbelleğe alır, eski sürümü siler
 import hashlib
 _fontlar = ['vendor/' + u for u in re.findall(r'url\(([^)]+\.woff2)\)', open(O + '/vendor/fonts.css', encoding='utf-8').read())]
-_pre = ['./', 'index.html', 'config.js', 'pyworker.js', 'vendor/fonts.css', 'data/manifest.json'] + _fontlar + tags + TEMBEL
+_pre = ['./', 'tasima.js', 'config.js', 'pyworker.js', 'vendor/fonts.css', 'data/manifest.json'] + _fontlar + tags + TEMBEL
 _h = hashlib.sha256()
-for f in sorted(set(x for x in _pre if x != './')):
+for f in sorted(set('index.html' if x == './' else x for x in _pre)):  # './' sunulan index.html'dir
     _h.update(open(O + '/' + f, 'rb').read())
 _sw = open(O + '/sw.js', encoding='utf-8').read().replace('__SURUM__', _h.hexdigest()[:12]).replace('__ONBELLEK__', json.dumps(_pre, ensure_ascii=False))
 open(O + '/sw.js', 'w', encoding='utf-8').write(_sw)
