@@ -38,7 +38,7 @@ function sayfa(app,l,i,L,idler,css){
 <article class="panel theory">${govde(l.body,app,idler)}</article>
 <div class="st-c"><a class="st-p" href="${ex&&app.exHash?`../../${app.exHash(l.id)}`:ac}">${ex?`Alıştırmalara geç (${ex})`:'Uygulamada devam et'}</a></div>
 <nav class="st-n" aria-label="Ders sırası">${on?`<a href="../${on.id}/">← ${esc(on.title)}</a>`:'<span></span>'}${son?`<a href="../${son.id}/">${esc(son.title)} →</a>`:'<span></span>'}</nav></main>
-<footer class="st-f">Kesit ücretsiz bir eğitim ve portföy projesidir. Veri setleri hayalidir. <a href="/">Kesit ana sayfası</a> · <a href="/vaka/">Nasıl yapıldı</a></footer></body></html>`;
+<footer class="st-f">Kesit ücretsiz bir eğitim ve portföy projesidir. Veri setleri hayalidir. <a href="/">Kesit ana sayfası</a></footer></body></html>`;
 }
 function dizin(app,L){
  const url=`${SITE}/${yol(app)}/ders/`, baslik=`${app.konu} dersleri`;
