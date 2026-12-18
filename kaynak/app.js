@@ -69,6 +69,18 @@ function validDone() { return Object.keys(P.done || {}).filter(id => LMAP[id]).l
 function writeNow() { if (KESIT_STORAGE.isBlocked()) return; try { KESIT_STORAGE.setItem(KEY, JSON.stringify(P)); KESIT_STORAGE.setItem('kesit.ozet.python', JSON.stringify({ bitti: validDone(), toplam: ORDERED.length, alistirma: solvedEx() })); } catch (e) { if (!saveWarned) { saveWarned = true; toast('Tarayıcı ilerlemeni kaydedemedi: depolama dolu ya da kapalı. Profil\'den dosya yedeği al.'); } } window.dispatchEvent(new CustomEvent('py-saved')); }
 function save() { if (KESIT_STORAGE.isBlocked()) return; P._ts = Date.now(); clearTimeout(saveT); saveT = setTimeout(writeNow, 150); }
 window.addEventListener('pagehide', () => { if (saveT) { clearTimeout(saveT); writeNow(); } });
+/* Aynı tarayıcıda iki sekme: öbür sekmenin kaydı bu sekmenin belleğine birleştirilir (mergeProgress, hiçbir şey silinmez).
+   Yoksa son yazan sekme öbüründe çözülen alıştırmaları silerdi. Birleştirme kendi başına yazmaz (sekmeler arası döngü olmasın);
+   bekleyen bir kayıt varsa o, birleşmiş hâli yazar. Öbür sekmede ilerleme sıfırlandıysa sıfırlama benimsenir. */
+window.addEventListener('storage', ev => {
+  if (ev.key !== KEY || !ev.newValue || KESIT_STORAGE.isBlocked()) return;
+  let o; try { o = JSON.parse(ev.newValue); } catch (x) { return; } if (!o || typeof o !== 'object' || Array.isArray(o)) return;
+  const bekliyor = !!saveT;
+  if ((+o.sifirlandi || 0) > (+P.sifirlandi || 0)) { replaceProgress(o); return; }
+  mergeProgress(o); if ((+o.sifirlandi || 0) > 0) P.sifirlandi = Math.max(+P.sifirlandi || 0, +o.sifirlandi);
+  if (!bekliyor) { clearTimeout(saveT); saveT = null; }
+  try { renderStats(); } catch (x) { /* yan çubuk yoksa geç */ }
+});
 function replaceProgress(o) { Object.keys(P).forEach(k => delete P[k]); Object.assign(P, FRESH(), o); P.pilot = pilotNorm(P.pilot); save(); render(); }
 /* Yedek: birleştirme. Yerel ilerleme asla kaybolmaz; aynı kayıtta ileride olan kazanır. */
 function mergeProgress(o) {
@@ -320,7 +332,9 @@ function mountCodeEx(wrap, e, key, opt = {}) {
     if (act === 'ex-ai') { copyText(aiPrompt({ dil: 'Python', gorev: e.q, ek: e.stdin && e.stdin.length ? 'input() girdileri: ' + e.stdin.join(', ') : '', kod: ta.value, sonuc: out && !out.hidden ? out.innerHTML : '' })); return; }
     if (act === 'ex-hint') { const h = $('.hints', wrap); const hints = e.hints || []; if (!hints.length) { toast('Bu görevde ipucu yok.'); return; } hintN = Math.min(hintN + 1, hints.length); h.hidden = false; h.innerHTML = hints.slice(0, hintN).map((x, i) => '<div class="tip"><b>İpucu ' + (i + 1) + '</b>' + x + '</div>').join(''); if (hintN < hints.length) b.textContent = 'Bir ipucu daha'; else b.disabled = true; }
     if (act === 'ex-sol') { const s = $('.solbox', wrap); s.hidden = !s.hidden; if (!s.hidden && !s.innerHTML) { s.innerHTML = '<p class="eyebrow">Örnek çözüm</p>' + codebox(e.sol || '', { label: 'çözüm' }) + (e.why ? '<p class="muted">' + e.why + '</p>' : ''); } }
-    if (act === 'ex-reset') { ta.value = e.start || ''; ta.dispatchEvent(new Event('input')); out.hidden = true; }
+    /* Sıfırla geri alınabilir (hata defteri: kullanıcının yazdığını değiştiren düğme sorar ya da geri alınır) */
+    if (act === 'ex-reset') { const eski = ta.value; ta.value = e.start || ''; ta.dispatchEvent(new Event('input')); if (eski.trim() && eski !== (e.start || '')) { wrap._eski = eski; out.hidden = false; out.innerHTML = '<div class="msg note" role="status">Kod başlangıç hâline döndü. <button class="btn sm" data-act="ex-undo">Geri al</button></div>'; } else out.hidden = true; }
+    if (act === 'ex-undo') { if (wrap._eski != null) { ta.value = wrap._eski; wrap._eski = null; ta.dispatchEvent(new Event('input')); } out.hidden = true; }
     if (act === 'ex-run' || act === 'ex-check') {
       const check = act === 'ex-check'; out.hidden = false; out.innerHTML = busyHTML();
       let res; try { res = await E.run({ code: ta.value, tests: check ? (e.tests || '') : '', stdin: e.stdin, needs: (e.needs || []).concat(needsOf(ta.value)) }); } catch (x) { out.innerHTML = engineFail(); return; }
@@ -687,7 +701,7 @@ VIEWS.profile = { html() {
   $('[data-theme]', m).addEventListener('change', ev => { P.theme = ev.target.value; applyTheme(); save(); });
   $('[data-level]', m).addEventListener('change', ev => { P.level = ev.target.value; save(); render(); });
   $('[data-goal]', m).addEventListener('change', ev => { P.goal = ev.target.value; save(); render(); });
-  m.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.act === 'prog-export') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'kesit-python', v: 1, date: today(), data: P }, null, 1)], { type: 'application/json' })); a.download = 'kesit-python-ilerleme-' + today() + '.json'; a.click(); P.bkDone = validDone(); save(); } if (b.dataset.act === 'prog-reset') { if (confirm('Tüm ilerleme silinsin mi? Bu geri alınamaz.')) { replaceProgress({ welcomed: true }); toast('İlerleme silindi.'); } } });
+  m.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.act === 'prog-export') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'kesit-python', v: 1, date: today(), data: P }, null, 1)], { type: 'application/json' })); a.download = 'kesit-python-ilerleme-' + today() + '.json'; a.click(); P.bkDone = validDone(); save(); } if (b.dataset.act === 'prog-reset') { if (confirm('Tüm ilerleme silinsin mi? Bu geri alınamaz.')) { replaceProgress({ welcomed: true, sifirlandi: Date.now() }); toast('İlerleme silindi.'); } } });
   m.addEventListener('change', ev => { const el = ev.target; if (el.dataset.act === 'prog-import' && el.files[0]) { const r = new FileReader(); r.onload = () => { let o; try { o = JSON.parse(r.result); } catch (e) { toast('Bu dosya okunamadı: geçerli bir JSON değil. Hiçbir şey değiştirilmedi.'); el.value = ''; return; } const c = checkBackup(o); if (c.err) { toast(c.err); el.value = ''; return; } const added = mergeProgress(c.data); render(); toast('Yedek bu cihazdakiyle birleştirildi' + (added ? ': ' + added + ' ders eklendi.' : '.')); }; r.readAsText(el.files[0]); } });
 } };
 
