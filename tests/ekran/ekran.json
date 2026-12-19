@@ -1,0 +1,122 @@
+{
+ "_aciklama": "Kesit Python ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri). Yerelde: python3 -m http.server 8765 & python3 tests/ekran/ekran_testleri.py --adres http://127.0.0.1:8765/ --ayar tests/ekran/ekran.json",
+ "diller": {
+  "tr": ""
+ },
+ "gorunum": [
+  390,
+  844
+ ],
+ "bekle_ms": 1500,
+ "sure_asimi_ms": 60000,
+ "ortak_oturum": true,
+ "hazirla": [
+  {
+   "js": "async () => { for (let i = 0; i < 100 && !(window.PY_LESSONS && document.querySelector('main') && document.querySelector('main').innerText.trim().length > 20); i++) await new Promise(r => setTimeout(r, 300)); if (!window.PY_LESSONS) throw new Error('Kesit Python açılmadı: içerik yüklenmedi') }"
+  }
+ ],
+ "yok": {
+  "dil": "Kesit Türkçe bir eğitimdir; ?lang=en yalnız İngilizce tanıtım paneli ekler.",
+  "esit": "Aynı kavramı iki ekranda gösteren sayı yok: yol kartı yalnız o yolun zorunlu derslerini, Dersler sayfası ders başına alıştırmayı sayar.",
+  "gecersiz": "Sayı ya da tarih girilen form alanı yok; kod alanına yazılan her metin Python'un hata iletisiyle döner.",
+  "rastgele": "İlerleme kuralları (iki sekme, bozuk yedek, dev taslak, Sıfırla) tests/tarayici_on_test.py'de.",
+  "dosya": "İndirilen dosyalar JSON yedek ve veri seti; sayı biçimi denetlenecek Excel/CSV çıktısı uygulamada üretilmiyor.",
+  "bos": "Cevap denetimi tarayıcıda Python motoru (Pyodide, ~10 MB) ister; boş kodun reddi tests/tarayici_on_test.py ve motor testlerinde.",
+  "taslak": "Kod alanı renklendirme katmanının altında; Playwright alanı tıklanamaz sayıyor, bu yüzden yenileme sonrası taslak bu testte denenmiyor. Taslağın kayda yazıldığını iki_sekme bölümü ve tests/tarayici_on_test.py sınar."
+ },
+ "iki_sekme": [
+  {
+   "ad": "İki sekmede yazılan taslaklar",
+   "sayfa": "#/lesson/kurulum-windows",
+   "hazirla_b": [
+    {
+     "js": "() => [...document.querySelectorAll('button')].find(b => b.innerText.startsWith('Alıştırmalar ('))?.click()"
+    },
+    {
+     "bekle": 500
+    }
+   ],
+   "a": [
+    {
+     "js": "() => [...document.querySelectorAll('button')].find(b => b.innerText.startsWith('Alıştırmalar ('))?.click()"
+    },
+    {
+     "bekle": 500
+    },
+    {
+     "js": "() => { const t = document.querySelector('#ta-kurulum-windows_windows-k1'); t.value = 'print(\"A sekmesi\")'; t.dispatchEvent(new Event('input', {bubbles: true})) }"
+    },
+    {
+     "bekle": 1200
+    }
+   ],
+   "b": [
+    {
+     "js": "() => { const t = document.querySelector('#ta-kurulum-windows_windows-k2'); t.value = 'print(\"B sekmesi\")'; t.dispatchEvent(new Event('input', {bubbles: true})) }"
+    },
+    {
+     "bekle": 1200
+    }
+   ],
+   "kontrol": "() => { const pg = JSON.parse(localStorage.getItem('pythonpatika.v1') || '{}').pg || {}; const v = Object.values(pg).join(' | '); return v.includes('A sekmesi') && v.includes('B sekmesi') || 'kayıttaki taslaklar: ' + v.slice(0, 120) }"
+  }
+ ],
+ "duzen": [
+  {
+   "ad": "Ana sayfa",
+   "sayfa": "",
+   "haric": "div.panel:has(> .stripe)",
+   "_haric_neden": "Karşılama kartındaki dekoratif şerit kartın köşesinden bilerek taşar ve kırpılır (yazı değil)."
+  },
+  {
+   "ad": "Öğrenme yolları",
+   "sayfa": "#/paths"
+  },
+  {
+   "ad": "Dersler",
+   "sayfa": "#/lessons"
+  },
+  {
+   "ad": "Ders",
+   "sayfa": "#/lesson/kurulum-windows"
+  },
+  {
+   "ad": "Pratik",
+   "sayfa": "#/practice"
+  },
+  {
+   "ad": "Arena",
+   "sayfa": "#/arena"
+  },
+  {
+   "ad": "Sınavlar",
+   "sayfa": "#/exams"
+  },
+  {
+   "ad": "Mülakat",
+   "sayfa": "#/interview"
+  },
+  {
+   "ad": "Veri setleri",
+   "sayfa": "#/data"
+  },
+  {
+   "ad": "Sık hatalar",
+   "sayfa": "#/mistakes",
+   "haric": "[data-act=cb-copy]",
+   "_haric_neden": "Bilinen bulgu (on-test/uygula/kesit-python.md): telefonda sayfa sonundaki son kod kutusunun \"Kopyala\" düğmesi alt menünün altında yarım kalıyor; ayrı iş."
+  },
+  {
+   "ad": "İlerlemem",
+   "sayfa": "#/profile"
+  },
+  {
+   "ad": "Hakkında",
+   "sayfa": "#/hakkinda"
+  }
+ ],
+ "artik_izin": [
+  "NaN"
+ ],
+ "_artik_izin_neden": "pandas dersleri ve görev açıklamaları NaN'ı konu olarak anlatır."
+}
