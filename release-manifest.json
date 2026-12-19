@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-12-08",
+  "date": "2026-12-19",
   "baseCommit": "25300248a1490c38ebc484547e7cd1fe056974b1",
   "scope": "Bu iyileştirme paketinde değişen dosyalar; tüm ürün için uzman onayı değildir.",
   "checks": [
@@ -9,13 +9,13 @@
     "Chromium ilk görev / ilk ekran axe kontrolü"
   ],
   "files": {
-    ".github/workflows/progress-quality.yml": "1390ebae88030dea64af7c8efe28611a52c0e63379d482db80e3caa6474d2be7",
+    ".github/workflows/progress-quality.yml": "70fcb00e011ff67e7bf44638b777b44c5ade38f1be45a30a391e1d97ccab8a64",
     "kaynak/recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "tests/artifact.cjs": "1ab82740817f37d2934e90f25997c4a6e7d07d50138d538c70de82f27fa0ddfc",
     "tests/recovery.cjs": "9990ef25ded436773fef0d4659d287bdbb3a3caa94817eb768a0b4ac129a31f8",
     "belgeler/AUDIT.md": "f336741624ad00d157d3208781fa4f9f5b58dcb8bf02a9d973a0a5ecbc43819e",
-    "kaynak/app.js": "ede79e6cbf477dd83fa496964644192dc0ae9f3511ad13c13f9fb679b8623883",
-    "kaynak/index.html": "cf0da710255b3757c2f39d67f99446998e274d80add0203c110aa4dc879fa8c9",
+    "kaynak/app.js": "0592c1f83cf4fc9be75fb35ac96bc0067f1294960427c39474bac43993dca717",
+    "kaynak/index.html": "fc5c4d44b89ad741b0f04036da0c96b76327b807c64e9e6cc3cfb864e4f99629",
     "kaynak/sync.js": "ddb04af7b67ed2a3f3f126002742f94c7d2ff44583df6760b7b3b91be8588f4b",
     "tools/build.py": "7f39c35e6776c247187103630275b59ff7f407d0217c548c869b89a9925524f6",
     "vaka/depo/index.html": "5ebe73303844bcf60641bca07aaa94bf77852a6b065f03935715c23538141a51",
