@@ -102,9 +102,7 @@
   },
   {
    "ad": "Sık hatalar",
-   "sayfa": "#/mistakes",
-   "haric": "[data-act=cb-copy]",
-   "_haric_neden": "Bilinen bulgu (on-test/uygula/kesit-python.md): telefonda sayfa sonundaki son kod kutusunun \"Kopyala\" düğmesi alt menünün altında yarım kalıyor; ayrı iş."
+   "sayfa": "#/mistakes"
   },
   {
    "ad": "İlerlemem",
