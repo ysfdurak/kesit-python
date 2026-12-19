@@ -2,8 +2,11 @@
 (varsayılan: depo kökü; kaynak dalında derlenmiş paket gh/kesit-python). Playwright Chromium ister; Python motoru gerekmez.
 1) İki sekme: aynı tarayıcıda iki sekme açıkken bir sekmenin kaydı öbüründe çözülen alıştırmayı silmemeli. Eskiden her sekme
    kendi bellekteki kopyasını yazıyordu: son yazan kazanıyor, öbürünün ilerlemesi kayboluyordu.
-2) Sıfırla: alıştırmada yazılan kod "Sıfırla" ile sorulmadan siliniyordu; artık "Geri al" ile geri gelir."""
-import functools, http.server, json, os, sys, threading
+2) Sıfırla: alıştırmada yazılan kod "Sıfırla" ile sorulmadan siliniyordu; artık "Geri al" ile geri gelir.
+3) Tur 2 (19 Aralık 2026): xp alanı metin ya da sonsuz olan yedek "depolama dolu" diyerek bütün oturumun kaydını düşürüyordu;
+   artık hiçbir şey değiştirmeden reddedilir.
+4) Tur 2: MB'larca yapıştırılan taslak sonraki bütün kayıtları düşürüyordu; artık o taslak kayda yazılmaz, ilerleme yazılır."""
+import functools, http.server, json, os, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
 
 DEPO = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -59,13 +62,35 @@ def main():
         sonra = b.evaluate('(s) => document.querySelector(s).value', sec)
         if sonra != yazilan:
             sorun.append(f'Sıfırla yazılan kodu geri alınamaz biçimde sildi (Geri al düğmesi: {geri_var}, sonra: {sonra!r})')
+        # 3) Bozuk yedek reddedilmeli, sonraki kayıt yazılabilmeli
+        c = ctx.new_page(); c.on('pageerror', lambda e: hatalar.append(str(e)))
+        c.goto(adres); c.evaluate('() => localStorage.clear()'); c.goto(adres + '#/profile'); c.reload(); c.wait_for_timeout(2000)
+        for yedek in ('{"app":"kesit-python","data":{"done":{"python-nedir":"2026-12-01"},"xp":"abc"}}', '{"app":"kesit-python","data":{"done":{"python-nedir":"2026-12-01"},"xp":1e309}}'):
+            f = tempfile.mktemp(suffix='.json'); open(f, 'w').write(yedek)
+            c.set_input_files('input[data-act=prog-import]', f); c.wait_for_timeout(800)
+        c.goto(adres + '#/lesson/kosullar'); c.wait_for_timeout(1500)
+        c.click('[data-act=l-read]'); c.wait_for_timeout(600)  # "Okudum, tamam": kayıt tetikler
+        kayit = json.loads(c.evaluate('(k) => localStorage.getItem(k)', ANAHTAR) or '{}')
+        if (kayit.get('done') or {}).get('python-nedir'):
+            sorun.append('bozuk yedek (xp metin/sonsuz) reddedilmedi')
+        if not (kayit.get('read') or {}).get('kosullar'):
+            sorun.append('bozuk yedekten sonra ilerleme kaydedilemiyor (oturumdaki ilerleme kaybolur)')
+        # 4) Dev taslak: 6 MB yapıştırılır, sonraki kayıt yine yazılmalı
+        b.goto(adres + f'#/lesson/{DERS}'); b.wait_for_timeout(1500)
+        b.get_by_role('button', name='Alıştırmalar').first.click(); b.wait_for_selector(sec, state='attached')
+        ta_yaz(b, sec, '# ' + 'x' * (6 * 1024 * 1024)); b.wait_for_timeout(1500)
+        b.goto(adres + '#/lesson/fonksiyonlar'); b.wait_for_timeout(1500)
+        b.click('[data-act=l-read]'); b.wait_for_timeout(600)
+        kayit = json.loads(b.evaluate('(k) => localStorage.getItem(k)', ANAHTAR) or '{}')
+        if not (kayit.get('read') or {}).get('fonksiyonlar'):
+            sorun.append('dev taslaktan sonra ilerleme kaydedilemiyor')
         tarayici.close()
     srv.shutdown()
     if hatalar:
         sorun.append('sayfa hatası: ' + hatalar[0][:200])
     if sorun:
         print('TARAYICI ÖN TEST: KIRMIZI\n- ' + '\n- '.join(sorun)); sys.exit(1)
-    print('TARAYICI ÖN TEST: TEMİZ (iki sekmede ilerleme korunuyor, Sıfırla geri alınabiliyor)')
+    print('TARAYICI ÖN TEST: TEMİZ (iki sekme, Sıfırla, bozuk yedek, dev taslak)')
 
 
 if __name__ == '__main__':

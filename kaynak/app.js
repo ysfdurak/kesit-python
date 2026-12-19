@@ -66,7 +66,11 @@ function solvedEx() { return Object.keys(P.ex || {}).filter(k => LMAP[k.split('#
 /* İlerleme var mı: "Başla" ya da "Devam et" kararı buna bakar. Yalnız ders açmak ilerleme sayılmaz. */
 function hasProgress() { return validDone() > 0 || solvedEx() > 0 || Object.keys(P.read || {}).some(id => LMAP[id]); }
 function validDone() { return Object.keys(P.done || {}).filter(id => LMAP[id]).length; }
-function writeNow() { if (KESIT_STORAGE.isBlocked()) return; try { KESIT_STORAGE.setItem(KEY, JSON.stringify(P)); KESIT_STORAGE.setItem('kesit.ozet.python', JSON.stringify({ bitti: validDone(), toplam: ORDERED.length, alistirma: solvedEx() })); } catch (e) { if (!saveWarned) { saveWarned = true; toast('Tarayıcı ilerlemeni kaydedemedi: depolama dolu ya da kapalı. Profil\'den dosya yedeği al.'); } } window.dispatchEvent(new CustomEvent('py-saved')); }
+/* Tur 2 (19 Aralık 2026): MB'larca yapıştırılan taslak depolamayı doldurup sonraki bütün kayıtları düşürüyordu. TASLAK_SINIR'ı aşan
+   taslak (P.pg, P.drafts) kayda yazılmaz, ekranda durur; hata iletisi gerçek nedeni söyler. */
+const TASLAK_SINIR = 100000; let taslakUyarildi = false;
+function kayitMetni() { return JSON.stringify(P, (k, v) => { if ((k !== 'pg' && k !== 'drafts') || !v || typeof v !== 'object') return v; const o = {}; for (const x in v) { if (typeof v[x] === 'string' && v[x].length > TASLAK_SINIR) { if (!taslakUyarildi) { taslakUyarildi = true; try { toast('Bu taslak çok uzun (' + v[x].length.toLocaleString('tr-TR') + ' karakter), kaydedilmiyor. İlerlemen kaydedilmeye devam ediyor.'); } catch (er) { /* */ } } continue; } o[x] = v[x]; } return o; }); }
+function writeNow() { if (KESIT_STORAGE.isBlocked()) return; try { KESIT_STORAGE.setItem(KEY, kayitMetni()); KESIT_STORAGE.setItem('kesit.ozet.python', JSON.stringify({ bitti: validDone(), toplam: ORDERED.length, alistirma: solvedEx() })); } catch (e) { if (!saveWarned) { saveWarned = true; const dolu = e && (e.name === 'QuotaExceededError' || e.code === 22); toast(dolu ? 'Tarayıcı ilerlemeni kaydedemedi: depolama dolu ya da kapalı. Profil\'den dosya yedeği al.' : 'Tarayıcı ilerlemeni kaydedemedi: kayıtta okunamayan bir alan var (' + String(e && e.message || e).slice(0, 60) + '). Profil\'den dosya yedeği al.'); } } window.dispatchEvent(new CustomEvent('py-saved')); }
 function save() { if (KESIT_STORAGE.isBlocked()) return; P._ts = Date.now(); clearTimeout(saveT); saveT = setTimeout(writeNow, 150); }
 window.addEventListener('pagehide', () => { if (saveT) { clearTimeout(saveT); writeNow(); } });
 /* Aynı tarayıcıda iki sekme: öbür sekmenin kaydı bu sekmenin belleğine birleştirilir (mergeProgress, hiçbir şey silinmez).
@@ -108,6 +112,8 @@ function checkBackup(o) {
   const d = o.app ? o.data : o;
   if (!d || typeof d !== 'object' || (!d.done && !d.ex && d.xp == null)) return { err: 'Bu dosya bir Kesit Python ilerleme dosyası değil.' };
   if (!o.app) { const ids = Object.keys(d.done || {}), ok = ids.filter(id => LMAP[id]).length; const exKeys = Object.keys(d.ex || {}).slice(0, 200), exOk = exKeys.filter(k => LMAP[k.split('#')[0]] || /^(bank#|exam:)/.test(k)).length; if ((ids.length && ok < ids.length / 2) || (!ids.length && exKeys.length && exOk < exKeys.length / 2)) return { err: 'Bu dosyadaki derslerin çoğu Kesit Python\'da yok; başka bir uygulamanın yedeği olabilir. Hiçbir şey değiştirilmedi.' }; }
+  /* Tur 2: xp metin ya da sonsuz olan yedek birleşince her kayıt reddediliyordu (oturumdaki bütün ilerleme kayboluyordu). */
+  if (d.xp != null && (typeof d.xp !== 'number' || !Number.isFinite(d.xp) || d.xp < 0)) return { err: 'Bu yedekte XP alanı okunamıyor. Hiçbir şey değiştirilmedi.' };
   return { data: d };
 }
 function addXP(n) { P.xp = (P.xp || 0) + n; const d = today(); P.days[d] = (P.days[d] || 0) + n; save(); }
