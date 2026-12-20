@@ -116,5 +116,6 @@
  "artik_izin": [
   "NaN"
  ],
- "_artik_izin_neden": "pandas dersleri ve görev açıklamaları NaN'ı konu olarak anlatır."
+ "_artik_izin_neden": "pandas dersleri ve görev açıklamaları NaN'ı konu olarak anlatır.",
+ "kayma": {"bekle": "#main > .wrap"}
 }
