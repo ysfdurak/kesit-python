@@ -37,7 +37,7 @@ html = html[:first] + '<script>function __b(p){var e=document.getElementById("bo
 html = re.sub(r'<link rel="preconnect" href="https://fonts\.g[^>]*>\n?', '', html)
 html = re.sub(r'<link rel="stylesheet" href="https://fonts\.googleapis\.com[^>]*>', '<link rel="stylesheet" href="vendor/fonts.css">', html)
 html = html.replace('<meta name="claude:viewport-fit-sides" content="cover">\n', '')
-meta = '''<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><script src="tasima.js"></script>
+meta = '''<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://cdn.jsdelivr.net https://olcum.ysfdurak.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'"><script src="tasima.js"></script><script src="olcum-ders.js" data-proje="kesit-python" data-uygulama defer></script>
 <meta name="theme-color" content="#3B6FD6">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="icon" href="icon-192.png" type="image/png" sizes="192x192">
@@ -65,7 +65,7 @@ for _m in re.finditer(r'<script(?![^>]*\bsrc=)[^>]*>([\s\S]*?)</script>', html):
     if _o not in _ozet: _ozet.append(_o)
 _isl = re.search(r'<[^>]+\son[a-z]+="', html)
 if _isl: raise SystemExit('satır içi olay işleyicisi CSP ile çalışmaz: ' + html[_isl.start():_isl.start() + 80])
-html = html.replace("script-src 'self' 'unsafe-inline';", "script-src 'self' " + ' '.join(_ozet) + ';', 1)
+html = html.replace("script-src 'self' 'unsafe-inline';", "script-src 'self' https://olcum.ysfdurak.com " + ' '.join(_ozet) + ';', 1)
 assert "script-src 'self' 'unsafe-inline'" not in html
 open(O + '/index.html', 'w', encoding='utf-8').write(html)
 shutil.copytree('data', O + '/data')
