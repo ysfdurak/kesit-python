@@ -23,7 +23,7 @@
   "files": {
     "exams.js": "e6447b3675f6dbab43b485a0d35f31bd82c31309b5ff49e60a07b7d4b91ed07a",
     "icon-512-maskable.png": "7d6362bf905215994073ec8c641638a0362d32b5ac2231f2abe5f26407b7c091",
-    "sw.js": "c1057d8d49dbbffd2cff42877925dd24522dc4305ccbcc1a412b96730616fd6a",
+    "sw.js": "50032eadde34f1af567508a088c5907b2bddca5ee77ce8b0c6131500ff26879d",
     "interview.js": "97ad7aab971d315d46947984f3a9884a4945aa0683963fd7899e690209509e2e",
     "recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "icon-192.png": "c331edf7ac8249ec9e521bf2ed55e59b2b13fb8a20838db4cbceefd4e85d2f06",
@@ -45,8 +45,8 @@
     "paths.js": "d0786bdd951ab84e68daa57a5ed9674291258136030240d25941004352a90d24",
     "bilinen-sinirlar.js": "23d04d62031625fcab817e6efb417485df982d02f559e83755b86bee26ad32d6",
     "favicon.svg": "f752530759152d5853cc10f5a91eeba4d50652e9f006b98ec26210b3d90fbf46",
-    "portfolio.js": "799f9acdd0e7a3c9ae7fd16e663d02c9969df4e984d5c374351756c3b2cbf1ab",
-    "index.html": "41c0d2a9e04e1adc3f4f2acb3f070dbe6baef3125b46a967ccc03c43379629d0",
+    "portfolio.js": "017009b0572f8329a6c28f2e2e3051b77a83d02314fc128a347d45d8bff6aeb7",
+    "index.html": "3e6b07afe81b2d039f7c9ceec6b22cf379775ffbd84c678386537ee2281248f9",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "manifest.webmanifest": "224f56be34d66da9132edc66837f559c084256dc65b0dcbdbd9c84d04c0e96c7",
     "vendor/fonts.css": "f300e5fb02e700983fc9ea4e092d3e9e7254848aec837ccef8ecf8edb5c6d32c",
@@ -285,6 +285,17 @@
         "govde/veri-analizi-ve-bilimi.js"
       ],
       "note": "Güncellik radarı 21.12 (kaynak #53): polars-duckdb dersine Polars 2 ve DuckDB 2.0 LTS bölümleri ve 5 alıştırma; Pythonic kod modülüne yeni ders python-315 (Python 3.15: lazy import, frozendict, sentinel, comprehension içinde yıldız) ve 8 alıştırma (158 → 159 ders, 3.275 → 3.288 alıştırma); statik ders sayfası ders/python-315/, site haritası, ders dizini, gövde paketleri (pythonic-kod, veri-analizi-ve-bilimi), İngilizce tur ve README sayıları, sw.js önbellek adı yeniden üretildi; ders/statik.css kaynak dalındaki taşma kuralını (19 Aralık) aldı."
+    },
+    {
+      "date": "2026-12-21",
+      "files": [
+        "index.html",
+        "portfolio.js",
+        "sw.js",
+        "olcum-ders.js",
+        "ders/*"
+      ],
+      "note": "Anonim kullanım ölçümü (ysfdurak.com ortak ölçüm servisi, proje kesit-python), kaynak PR'ıyla aynı değişiklik: yalnız kesit.ysfdurak.com'da olcum-ders.js ortak ölçümü yükler; uygulamada ekran adı adresin # kısmından (ders:<kimlik>, diğer ekranlar adıyla), ders okuma sayfalarında sayfa:<kimlik>, etkin süre ve gelinen site gider; yazılan kod, cevap ve ilerleme gitmez. CSP'lere olcum.ysfdurak.com eklendi; Hakkında › Gizlilik ve ders sayfası alt bilgisi güncellendi."
     }
   ]
 }
