@@ -8,7 +8,7 @@ Sıfırdan ileri seviyeye, tarayıcıda **gerçek Python** çalıştırarak Tür
 
 | Bölüm | Kapsam |
 |---|---|
-| Dersler | 156 ders, 3.240 otomatik testli alıştırma (Temel / Orta / İleri) |
+| Dersler | 159 ders, 3.288 otomatik testli alıştırma (Temel / Orta / İleri) |
 | Öğrenme yolları | 11 rol: Python Temelleri, Veri Analisti, Veri Bilimci, Veri Mühendisi, Backend, Makine Öğrenmesi, Web, Yapay Zekâ ile Python, Otomasyon, BT İş Analisti (isteğe bağlı), Sertifika ve Mülakat |
 | Yapay Zekâ | LLM API, istem mühendisliği, embedding ve vektör arama, RAG, ajanlar, üretimde ajan, MCP, karar odaklı mimari, LLM değerlendirme, yerel modeller, YZ bitirme projesi + ML dersleri |
 | Pratik | 562 seviyeli görev (140'ı gerçek veri setleriyle) |

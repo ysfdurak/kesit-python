@@ -3562,16 +3562,17 @@ L.push({
   id: 'polars-duckdb',
   lv: 'ileri',
   mod: 'Veri Bilimi Araçları',
-  min: 55,
+  min: 65,
   needs: ['pandas', 'polars', 'duckdb', 'pyarrow'],
   title: 'Büyük veri araçları: polars, DuckDB, Parquet ve PySpark',
-  sum: 'pandas\'ın bellek ve tek çekirdek sınırını aşarsın: chunksize ile parçalı okuma, polars ifadeleri ve lazy API, DuckDB ile DataFrame\'e SQL, Arrow/Parquet ve PySpark\'a giriş; veri boyutuna göre araç seçersin.',
+  sum: 'pandas\'ın bellek ve tek çekirdek sınırını aşarsın: chunksize ile parçalı okuma, polars ifadeleri ve lazy API, DuckDB ile DataFrame\'e SQL, Arrow/Parquet ve PySpark\'a giriş; veri boyutuna göre araç seçersin. Polars 2 ve DuckDB 2.0 ile gelen değişiklikleri (satır sırası, collect_schema, Map, VARIANT, destek takvimi) tanırsın.',
   goals: [
     'pandas\'ın neden ve hangi boyutta zorlandığını açıklayıp chunksize ile parçalı okuma yapabilirim.',
     'polars ile filter, with_columns, group_by().agg ve join zincirleri kurup lazy API ile scan/collect kullanabilirim.',
     'DuckDB ile pandas/polars DataFrame\'lerini ve Parquet dosyalarını SQL ile güvenli parametrelerle sorgulayabilirim.',
     'Parquet ve Arrow\'un sütun tabanlı yapısını kullanarak yalnızca gereken sütunları okuyabilirim.',
-    'Veri boyutu ve ekip koşullarına göre pandas, polars, DuckDB ve PySpark arasında gerekçeli seçim yapabilirim.'
+    'Veri boyutu ve ekip koşullarına göre pandas, polars, DuckDB ve PySpark arasında gerekçeli seçim yapabilirim.',
+    'Polars 2\'de sıraya güvenen group_by/join kodunu maintain_order=True ile düzeltip türleri collect_schema() ile önceden denetleyebilirim; DuckDB 2.0\'a geçerken dosya uyumluluğunu ve LTS takvimini gözetirim.'
   ],
   body: `
 <h2>pandas yetmediğinde</h2>
@@ -3663,6 +3664,46 @@ print(type(plan).__name__)          # henüz hiçbir şey okunmadı
 print(plan.collect().rows())        # şimdi çalıştı
 </pre>
 <div class="tip"><b>Kural: dosyadan okuyorsan scan ile başla</b><code>read_csv</code> her şeyi okur, <code>scan_csv</code> yalnızca gerekeni. Etkileşimli keşifte eager mod rahattır; üretimdeki rapor betiklerinde lazy zinciri kur, en sonda bir kez <code>collect()</code> çağır. <code>plan.explain()</code> optimize edilmiş planı metin olarak gösterir.</div>
+<h3>Polars 2'de ne değişti (6 Ekim 2026)</h3>
+<p>Kendi bilgisayarına bugün <code>pip install polars</code> yazarsan <b>Polars 2.x</b> gelir. Bu sayfadaki motorda (Pyodide) <b>polars 1.18</b> var; alıştırmalar iki sürümde de aynı sonucu verecek biçimde yazıldı. Eski bir betiği 2'ye taşırken şu dört değişikliği bil:</p>
+<div class="tbl-wrap"><table>
+<tr><th>Değişiklik</th><th>Kodunu nasıl etkiler?</th></tr>
+<tr><td><code>collect()</code> varsayılan olarak <b>akış motoruyla</b> (streaming engine) çalışır</td><td>Çoğu sorgu daha az bellekle ve daha hızlı biter; ayar gerekmez</td></tr>
+<tr><td><code>join</code>, <code>group_by</code>, <code>unpivot</code> gibi işlemler satır sırasını <b>garanti etmez</b></td><td>Sıraya güvenen kod hata vermeden farklı sonuç üretir. Sıra gerekiyorsa <code>maintain_order=True</code> ya da açık <code>sort</code></td></tr>
+<tr><td>Bellek yetmeyince <b>diske taşma</b> (out-of-core, spill to disk) varsayılan olarak açık</td><td>RAM'in ~%80'inde diske yazmaya başlar, varsayılan disk payı 64 GB. Şimdilik sıralama, pencere fonksiyonları ve birçok ifade taşar; join ve group_by sırada</td></tr>
+<tr><td>Yeni <code>pl.Map</code> türü</td><td>Arrow <code>MapType</code> (anahtar → değer, Python sözlüğü gibi) artık <code>List(Struct)</code> olarak değil, kendi türüyle okunur: <code>.map.get()</code>, <code>.map.keys()</code>, <code>.map.contains_key()</code></td></tr>
+</table></div>
+<p>Sürüm numarasının büyük artmasının asıl nedeni ikinci satır. Polars 1'de tek iş parçacıklı küçük veride <code>group_by</code> çoğu zaman ilk görülme sırasını verirdi ve kimse fark etmeden buna güvenirdi. Polars 2'nin akış motorunda aynı kod başka sırayla döner. Kural, iki sürümde de aynı: sıra raporun parçasıysa onu sen iste.</p>
+<pre class="py">import polars as pl
+
+siparisler = pl.DataFrame({
+    "gun": ["01", "01", "02", "02", "03"],
+    "sehir": ["Van", "İzmir", "Van", "Bursa", "İzmir"],
+    "tutar": [120, 900, 80, 300, 150],
+})
+# Sıra gerekiyorsa iste: şehirler ilk sipariş sırasıyla gelir (Polars 1 ve 2'de aynı)
+ozet = siparisler.group_by("sehir", maintain_order=True).agg(pl.col("tutar").sum().alias("ciro"))
+print(ozet.rows())
+# Planı çalıştırmadan türleri gör: veri okunmaz, tür hatası hemen çıkar
+plan = siparisler.lazy().with_columns((pl.col("tutar") * 1.2).alias("kdvli"))
+sema = plan.collect_schema()
+print(sema.names(), sema["kdvli"])
+</pre>
+<p>Polars 2 türlerde de daha katı: veri uyuşmazlığını sessizce düzeltmek yerine hata verir. Hatayı 20 dakikalık bir işin sonunda değil başında görmek için <code>lf.collect_schema()</code> çağır: planın her sütununun türünü veriyi okumadan çözer. Tarayıcıdaki polars 1.18'de de vardır.</p>
+<p><code>pl.Map</code> yalnız Polars 2'de var; aşağıdaki kutu bu sayfada çalışmaz:</p>
+<pre class="code">import polars as pl   # Polars 2.x
+
+df = pl.DataFrame({
+    "musteri": ["Ayşe", "Mert"],
+    "puan": pl.Series([{"kargo": 5, "urun": 4}, {"urun": 3}],
+                      dtype=pl.Map(pl.String, pl.Int64)),
+})
+print(df.select(
+    "musteri",
+    pl.col("puan").map.get("kargo").alias("kargo"),          # Mert: null
+    pl.col("puan").map.contains_key("kargo").alias("var_mi"),
+))</pre>
+<p class="muted"><small>Kaynak: Polars 2.0 sürüm duyurusu (pola.rs, 6 Ekim 2026) ve Polars belgelerindeki 2.0 geçiş rehberi.</small></p>
 
 <h2>3. DuckDB: DataFrame'e SQL</h2>
 <p>Ekipte herkes SQL biliyorsa (Kesit SQL'den hatırlarsın) <b>DuckDB</b> en kısa yoldur. Kurulum gerektirmeyen, süreç içinde çalışan (in-process) bir analitik veritabanıdır; SQLite'ın analitik kardeşi gibi düşün. En sevilen özelliği: Python değişkenindeki bir pandas ya da polars DataFrame'ini <b>tablo adıymış gibi</b> sorgulayabilirsin. Sonucu <code>.fetchall()</code> ile demet listesi, <code>.df()</code> ile pandas, <code>.pl()</code> ile polars olarak alırsın.</p>
@@ -3687,6 +3728,22 @@ print(list(pdf.columns), len(pdf))
 </pre>
 <p>DuckDB de sütun tabanlıdır, tüm çekirdekleri kullanır ve bellekten büyük veride diske taşarak çalışabilir. Üstelik dosyaları doğrudan sorgular: <code>SELECT * FROM 'satislar/*.parquet'</code> yazman yeterli; yükleme adımı yok.</p>
 <div class="warn"><b>SQL'de metin tek tırnakla yazılır</b>DuckDB'de <code>"İzmir"</code> bir <b>sütun adı</b> sayılır ve "Referenced column İzmir not found" hatası alırsın. Metin sabitleri için <code>'İzmir'</code> kullan. Kullanıcıdan gelen değeri f-string ile sorguya gömme; <code>duckdb.execute("... WHERE sehir = ?", [sehir])</code> ile parametre geçir (SQL enjeksiyonunu önler).</div>
+<h3>DuckDB 2.0 LTS (21 Ekim 2026)</h3>
+<p>Bu sayfadaki motorda <b>DuckDB 1.1</b> var; bilgisayarına bugün <code>pip install duckdb</code> yazarsan <b>2.0</b> gelir. Bu dersteki SQL iki sürümde de aynı çalışır. Bilmen gereken iki şey:</p>
+<ul>
+<li><b>VARIANT türü artık tam destekli.</b> JSON gibi her satırda farklı biçimde olabilen yarı yapılı veriyi (ör. olay kayıtları) metin olarak değil, sütun tabanlı ikili biçimde tutar. DuckDB ortak yapıyı kendisi bulup parçalar (shredding); bu yüzden JSON metnine göre iyi sıkışır ve hızlı sorgulanır. <code>variant_type()</code>, <code>variant_keys()</code> gibi <code>variant_*</code> fonksiyonları ve Parquet'e VARIANT okuma/yazma geldi. 1.5'te tanıtılmıştı, 2.0'da tam oturdu.</li>
+<li><b>Destek takvimi.</b> 2.0 uzun süreli destekli (LTS) sürümdür, en az Ekim 2027'ye kadar. Önceki LTS olan <b>1.4'ün desteği 17 Kasım 2026'da bitti</b>; 1.5'in desteği Mart 2027'ye uzatıldı. Sunucunda 1.4 çalışıyorsa artık güvenlik düzeltmesi gelmez: 1.5'e ya da 2.0'a geç.</li>
+</ul>
+<pre class="code">-- DuckDB 2.0 (bu sayfadaki 1.1'de VARIANT yok)
+CREATE TABLE olaylar (veri VARIANT);
+INSERT INTO olaylar VALUES
+    ('{"musteri": {"id": 42, "etiket": ["a", "b"]}}'::JSON::VARIANT),
+    ('{"olay": "tiklama", "x": 10, "y": 20}'::JSON::VARIANT);
+SELECT variant_type(veri), variant_keys(veri) FROM olaylar;
+-- OBJECT  [musteri]
+-- OBJECT  [olay, x, y]</pre>
+<div class="warn"><b>Geçmeden önce dene</b>DuckDB 2.0'ın <b>oluşturduğu</b> veritabanı dosyasını (<code>.duckdb</code>) 2.0'dan eski sürümler <b>okuyamaz</b>. 2.0, eski sürümün oluşturduğu dosyaları okuyup yazabilir ve o dosyalar eski sürümlerde açılmaya devam eder. Aynı dosyaları birden çok betik ya da ekip kullanıyorsa önce bir kopyada dene, okuyanları ve yazanları birlikte yükselt. Parquet ve CSV dosyaları bu sorundan etkilenmez. Ayrıca eski lambda yazımı (<code>x -&gt; x + 1</code>) varsayılan olarak kapandı; <code>lambda x: x + 1</code> yaz.</div>
+<p class="muted"><small>Kaynak: DuckDB 2.0.0 LTS sürüm duyurusu (duckdb.org, 21 Ekim 2026).</small></p>
 
 <h2>4. Arrow ve Parquet: ortak dil</h2>
 <p><b>Apache Arrow</b>, sütun tabanlı bir bellek biçimidir; polars, DuckDB ve pandas 2+ bu biçimi konuşur, böylece araçlar arasında veri <b>kopyalanmadan</b> el değiştirir. <b>Parquet</b> ise Arrow'un diskteki karşılığı gibidir: sütun tabanlı, şemalı (her sütunun türü dosyada yazar) ve sıkıştırılmış bir dosya biçimi. CSV'ye göre genellikle birkaç kat küçük ve okuması çok daha hızlıdır; çünkü yalnızca istenen sütunlar okunur ve her blokta min/max istatistikleri sayesinde ilgisiz bloklar atlanır.</p>
@@ -4014,7 +4071,70 @@ print(isaretli["sehir_ort"].to_list())
         'Günlük özet: group_by("gun").agg(... sum ..., pl.len()...).sort("gun").collect().rows()',
         'DuckDB için LazyFrame\'i collect edip bir değişkene ata, sorguda o değişkenin adını kullan; ORDER BY SUM(tutar) DESC, sehir LIMIT 1.'
       ],
-      why: 'Gerçek pipeline\'larda aynı süzülmüş veri birden fazla rapora beslenir. Süzmeyi bir kez tanımlayıp farklı araçlarla tüketmek tekrarı azaltır; polars ve DuckDB Arrow üzerinden aynı veriyi kopyasız paylaşır.' }
+      why: 'Gerçek pipeline\'larda aynı süzülmüş veri birden fazla rapora beslenir. Süzmeyi bir kez tanımlayıp farklı araçlarla tüketmek tekrarı azaltır; polars ve DuckDB Arrow üzerinden aynı veriyi kopyasız paylaşır.' },
+    { t: 'mc',
+      stage: 'Isınma',
+      id: 'polars-duckdb-12',
+      q: 'Eski bir rapor betiği <code>lf.group_by("sehir").agg(...).collect()</code> sonucunun ilk satırını "ilk siparişin geldiği şehir" diye kullanıyor. Polars 1\'de hep doğru çıkan rapor, Polars 2\'ye geçince bazen başka şehir gösteriyor; hata mesajı yok. En olası neden ve düzeltme hangisi?',
+      o: [
+        'Polars 2\'de collect() varsayılan olarak akış motoruyla çalışır ve group_by satır sırasını garanti etmez; group_by("sehir", maintain_order=True) ya da açık bir sort gerekir',
+        'Polars 2\'de group_by kaldırıldı; aynı iş yalnız SQL ile yapılabilir',
+        'Polars 2 bellek dolunca diske taşarken bazı satırları atar; bellek artırılmalı',
+        'Yeni Map türü yüzünden şehir adları sözlüğe dönüştü; sütunu cast ile metne çevirmek gerekir'
+      ],
+      a: 0,
+      why: 'Polars 2\'nin büyük sürüm olmasının asıl nedeni budur: varsayılan akış motoru join, group_by ve unpivot gibi işlemlerde satır sırasını garanti etmez. Kod hata vermez, yalnız sonuç değişir. Sıra raporun parçasıysa maintain_order=True ile ya da sort ile açıkça iste; bu iki yazım Polars 1\'de de aynı çalışır. Diske taşma satır atmaz, yalnız ara sonucu diske yazar.' },
+    { t: 'code',
+      stage: 'Hata avı',
+      id: 'polars-duckdb-13',
+      diff: 2,
+      q: '<p>Anadolu Market\'in açılış raporu şehirleri <b>ilk siparişin geldiği sırayla</b> (tablo saate göre sıralı) ve toplam cirolarıyla listeliyor. Aşağıdaki <code>acilis_sirasi(df)</code> Polars 1\'de çoğu gün doğru çıkıyordu; Polars 2\'nin akış motorunda sıra karışıyor, çünkü <code>group_by</code> satır sırasını garanti etmez. Fonksiyonu düzelt: <code>[(sehir, ciro), ...]</code> listesi şehirlerin tabloda ilk göründüğü sırayla dönsün. Sırayı açıkça iste: <code>maintain_order=True</code>.</p>',
+      start: 'import polars as pl\n\n\ndef acilis_sirasi(df):\n    ozet = df.group_by("sehir").agg(pl.col("tutar").sum().alias("ciro"))\n    return ozet.rows()\n\n\nsiparisler = pl.DataFrame({\n    "saat": ["08:01", "08:03", "08:04", "08:09", "08:12", "08:15"],\n    "sehir": ["Van", "İzmir", "Van", "Bursa", "Ankara", "İzmir"],\n    "tutar": [120, 900, 80, 300, 450, 150],\n})\nprint(acilis_sirasi(siparisler))\n',
+      sol: 'import polars as pl\n\n\ndef acilis_sirasi(df):\n    ozet = df.group_by("sehir", maintain_order=True).agg(pl.col("tutar").sum().alias("ciro"))\n    return ozet.rows()\n\n\nsiparisler = pl.DataFrame({\n    "saat": ["08:01", "08:03", "08:04", "08:09", "08:12", "08:15"],\n    "sehir": ["Van", "İzmir", "Van", "Bursa", "Ankara", "İzmir"],\n    "tutar": [120, 900, 80, 300, 450, 150],\n})\nprint(acilis_sirasi(siparisler))\n',
+      tests: 'import polars as pl\n_r = [tuple(x) for x in acilis_sirasi(siparisler)]\nassert _r == [("Van", 200), ("İzmir", 1050), ("Bursa", 300), ("Ankara", 450)], f"ilk görülme sırası Van, İzmir, Bursa, Ankara olmalı; gelen {_r}"\n_s = [f"S{i:02d}" for i in range(40)][::-1]\n_d = pl.DataFrame({"sehir": _s * 3, "tutar": list(range(120))})\n_b = [tuple(x) for x in acilis_sirasi(_d)]\nassert [s for s, _ in _b] == _s, "40 şehirli tabloda da şehirler ilk göründükleri sırayla gelmeli"\nassert _b[0] == ("S39", 120), f"ciro şehrin tutar toplamı olmalı (0 + 40 + 80 = 120); gelen {_b[0]}"\nassert "maintain_order" in __kod__, "sırayı açıkça iste: group_by(..., maintain_order=True). Polars 1\'de bugün doğru çıkması yarın da çıkacağı anlamına gelmez"\n',
+      hints: [
+        'Hata group_by satırında: sırayı garanti etmeyen bir işlemin sırasına güveniliyor.',
+        'df.group_by("sehir", maintain_order=True) grupları ilk görüldükleri sırayla verir.'
+      ],
+      why: 'maintain_order=True grupları girdideki ilk görülme sırasıyla döndürür ve Polars 1\'de de, 2\'de de aynı sonucu verir. Bedeli biraz hızdır; sıra raporun parçası değilse onun yerine sonuca açık bir sort eklemek daha ucuzdur. Polars 1\'de küçük veride sıra çoğu zaman tutuyordu; testin 40 şehirli ikinci tablosu bu şansa güvenen kodu yakalar.' },
+    { t: 'code',
+      stage: 'Kendin yaz',
+      id: 'polars-duckdb-14',
+      diff: 2,
+      q: '<p>Gece çalışan bir polars hattı 20 dakika sonra tür hatasıyla düşüyor. Polars 2 türlerde daha katı olduğu için bu hatalar artacak. Hatayı başta yakalamak için <code>sema_hatalari(lf, beklenen)</code> fonksiyonunu yaz. <code>lf</code> bir LazyFrame, <code>beklenen</code> sütun adından polars türüne bir sözlük (ör. <code>{"tutar": pl.Float64}</code>). Fonksiyon planı <b>çalıştırmadan</b> <code>lf.collect_schema()</code> ile türleri okusun ve <code>beklenen</code>\'deki sırayla şu listeyi döndürsün: sütun yoksa <code>(ad, "eksik")</code>, türü farklıysa <code>(ad, str(gelen_tür))</code>. Sorun yoksa boş liste. <code>collect()</code> çağırma.</p>',
+      start: 'import polars as pl\n\n\ndef sema_hatalari(lf, beklenen):\n    hatalar = []\n    # TODO: sema = lf.collect_schema()  (veri okunmaz)\n    # TODO: beklenen sözlüğünü sırayla gez; eksik sütunu ve farklı türü hatalar listesine ekle\n    return hatalar\n\n\nham = pl.DataFrame({\n    "siparis_id": [1, 2, 3],\n    "tutar": ["1.500,00", "250,50", "90,00"],   # Türkçe ondalık: metin olarak okundu\n})\nplan = ham.lazy().with_columns((pl.col("siparis_id") * 10).alias("ref"))\nprint(sema_hatalari(plan, {"siparis_id": pl.Int64, "tutar": pl.Float64, "tarih": pl.Date}))\n',
+      sol: 'import polars as pl\n\n\ndef sema_hatalari(lf, beklenen):\n    hatalar = []\n    sema = lf.collect_schema()\n    for ad, tur in beklenen.items():\n        if ad not in sema:\n            hatalar.append((ad, "eksik"))\n        elif sema[ad] != tur:\n            hatalar.append((ad, str(sema[ad])))\n    return hatalar\n\n\nham = pl.DataFrame({\n    "siparis_id": [1, 2, 3],\n    "tutar": ["1.500,00", "250,50", "90,00"],   # Türkçe ondalık: metin olarak okundu\n})\nplan = ham.lazy().with_columns((pl.col("siparis_id") * 10).alias("ref"))\nprint(sema_hatalari(plan, {"siparis_id": pl.Int64, "tutar": pl.Float64, "tarih": pl.Date}))\n',
+      tests: 'import polars as pl\n_r = sema_hatalari(plan, {"siparis_id": pl.Int64, "tutar": pl.Float64, "tarih": pl.Date})\nassert [tuple(x) for x in _r] == [("tutar", "String"), ("tarih", "eksik")], f"tutar metin (String) geldi, tarih sütunu yok; gelen {_r}"\nassert sema_hatalari(plan, {"ref": pl.Int64, "siparis_id": pl.Int64}) == [], "türü doğru sütunlarda boş liste dönmeli"\ndef _patla(s):\n    raise RuntimeError("veri okundu")\n_lf = ham.lazy().with_columns(pl.col("tutar").map_batches(_patla, return_dtype=pl.String))\nassert [tuple(x) for x in sema_hatalari(_lf, {"tutar": pl.Float64})] == [("tutar", "String")], "şema planı çalıştırmadan okunmalı (collect_schema)"\nassert "collect_schema" in __kod__, "türleri lf.collect_schema() ile oku"\nassert ".collect()" not in __kod__, "collect() bütün planı çalıştırır; şema için gerekmez"\n',
+      hints: [
+        'sema = lf.collect_schema() sütun adından türe bir eşleme verir; veri okunmaz.',
+        'for ad, tur in beklenen.items(): önce ad in sema, sonra sema[ad] != tur denetle.',
+        'Tür adını metin olarak str(sema[ad]) verir: "String", "Int64" gibi.'
+      ],
+      why: 'collect_schema() planın tür çıkarımını yapar ama hiçbir satırı okumaz; testteki patlayan fonksiyon bu yüzden hiç çağrılmaz. Polars 2 veri uyuşmazlığını sessizce düzeltmek yerine hata verdiği için, uzun bir hattın başında bu denetimi yapmak hatayı dakikalar yerine saniyeler içinde gösterir. collect_schema() Polars 1.x\'te de vardır.' },
+    { t: 'mc',
+      stage: 'Kodu oku',
+      id: 'polars-duckdb-15',
+      q: '<p>Polars 2\'de şu tablo kuruluyor (bu sayfadaki polars 1.18\'de <code>pl.Map</code> yok, kod burada çalışmaz):</p><pre class="code">df = pl.DataFrame({\n    "musteri": ["Ayşe", "Mert", "Ece"],\n    "puan": pl.Series([{"kargo": 5, "urun": 4}, {"urun": 3}, {}],\n                      dtype=pl.Map(pl.String, pl.Int64)),\n    "konu": ["urun", "kargo", "urun"],\n})\nsonuc = df.select(\n    "musteri",\n    pl.col("puan").map.get(pl.col("konu")).alias("konu_puani"),\n    pl.col("puan").map.len().alias("adet"),\n)</pre><p><code>sonuc</code> tablosunda <code>konu_puani</code> ve <code>adet</code> sütunlarında hangi değerler bulunur?</p>',
+      o: [
+        'konu_puani: 4, null, null · adet: 2, 1, 0',
+        'konu_puani: 4, 3, null · adet: 2, 1, 0',
+        'konu_puani: 4, null, null · adet: 2, 2, 2',
+        'Hata: Mert\'in sözlüğünde "kargo" anahtarı olmadığı için KeyError'
+      ],
+      a: 0,
+      why: 'map.get anahtarı her satırda o satırın konu değerinden alır. Ayşe\'nin konusu "urun", puanı 4. Mert\'in konusu "kargo" ama sözlüğünde yalnız "urun" var; olmayan anahtar hata değil null verir. Ece\'nin sözlüğü boş, yine null. map.len her satırdaki anahtar sayısıdır: 2, 1, 0. Polars 2\'den önce aynı veri List(Struct(key, value)) olarak gelirdi ve bu aramayı elle yazmak gerekirdi.' },
+    { t: 'mc',
+      stage: 'Teşhis',
+      id: 'polars-duckdb-16',
+      q: 'Aralık 2026. Ekibin rapor sunucusunda DuckDB 1.4.3 çalışıyor; beş betik her sabah <code>ozet.duckdb</code> dosyasını okuyor. Bir geliştirici bu dosyayı her gece <b>sıfırdan oluşturan</b> betiği DuckDB 2.0\'a geçirmek istiyor. En doğru yaklaşım hangisi?',
+      o: [
+        '1.4 LTS\'nin desteği 17 Kasım 2026\'da bitti, yükseltmek doğru. Ama 2.0\'ın oluşturduğu dosyayı 2.0\'dan eski sürümler okuyamaz: önce bir kopyada dene, okuyan beş betiği de aynı anda yükselt',
+        'Yalnız gece betiğini 2.0\'a geçir; dosya biçimi değişmediği için okuyan betikler etkilenmez',
+        '1.4 bir LTS sürümü olduğu için Ekim 2027\'ye kadar destekli; acele etmeye gerek yok',
+        'Tabloları VARIANT sütununa çevir; VARIANT her sürümde aynı biçimde saklandığı için eski sürümler de okur'
+      ],
+      a: 0,
+      why: 'DuckDB 2.0.0 LTS (21 Ekim 2026) en az Ekim 2027\'ye kadar desteklidir; önceki LTS 1.4\'ün desteği 17 Kasım 2026\'da bitti, 1.5\'inki Mart 2027\'ye uzatıldı. 2.0 eski dosyaları okuyup yazabilir, ama kendi oluşturduğu dosya eski sürümlerde açılmaz. Gece betiği dosyayı sıfırdan oluşturduğu için yalnız onu yükseltmek sabah raporlarını kırar. VARIANT yarı yapılı veri türüdür, sürüm uyumluluğu sağlamaz.' }
   ],
   faq: [
     { q: 'polars öğrenince pandas\'ı bırakmalı mıyım?',

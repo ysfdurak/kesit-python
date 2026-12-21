@@ -79,6 +79,18 @@
         "kaynak/app.js"
       ],
       "note": "Güncellik: Claude Messages API async tools (9 Aralık 2026) için yeni ders llm-async-arac (running sonucu, wait aracı, Models API desteği, async/senkron kararı, riskli araç kilidi) ve 5 kod görevi; app.js'de benzetim listesine eklendi."
+    },
+    {
+      "date": "2026-12-21",
+      "files": [
+        "kaynak/v2/i2/polars-duckdb.js",
+        "kaynak/v2/o1/python-315.js",
+        "kaynak/levels.js",
+        "kaynak/paths.js",
+        "uretec/py315/python_315.py",
+        "tools/gloss_onayli.json"
+      ],
+      "note": "Güncellik Radarı 21.12: polars-duckdb dersine Polars 2 (akış motoru varsayılan, join/group_by/unpivot satır sırası, diske taşma, Map, collect_schema) ve DuckDB 2.0 LTS (VARIANT, 1.4 LTS desteğinin 17 Kasım 2026'da bitmesi, dosya uyumluluğu) bölümleri, 3 seçmeli ve 2 kod görevi (polars-duckdb-12..16); Pythonic kod modülüne yeni okuma dersi python-315 (PEP 810, 814, 661, 798), 5 seçmeli ve 3 kod görevi (3.12 karşılığıyla)."
     }
   ]
 }
