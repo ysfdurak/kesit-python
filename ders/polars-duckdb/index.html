@@ -3,8 +3,8 @@
 <meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Kesit Python"><meta property="og:title" content="polars, DuckDB ve Parquet: büyük veriye tek makinede"><meta property="og:description" content="pandas'ın bellek ve tek çekirdek sınırını aşarsın: chunksize ile parçalı okuma, polars ifadeleri ve lazy API, DuckDB ile DataFrame'e SQL, Arrow/Parquet ve…"><meta property="og:url" content="https://kesit.ysfdurak.com/python/ders/polars-duckdb/"><meta property="og:image" content="https://kesit.ysfdurak.com/python/og.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css"><link rel="stylesheet" href="../statik.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"polars, DuckDB ve Parquet: büyük veriye tek makinede","description":"pandas'ın bellek ve tek çekirdek sınırını aşarsın: chunksize ile parçalı okuma, polars ifadeleri ve lazy API, DuckDB ile DataFrame'e SQL, Arrow/Parquet ve…","inLanguage":"tr","isAccessibleForFree":true,"learningResourceType":"Ders","educationalLevel":"İleri","url":"https://kesit.ysfdurak.com/python/ders/polars-duckdb/","isPartOf":{"@type":"Course","name":"Kesit Python","url":"https://kesit.ysfdurak.com/python/","provider":{"@type":"Person","name":"Yusuf Durak"}}}</script></head>
 <body class="st"><a class="st-skip" href="#icerik">Ana içeriğe geç</a><header class="st-h"><a class="st-b" href="../../">Kesit Python</a><nav aria-label="Konum"><a href="../">Tüm dersler</a></nav></header>
-<main id="icerik" class="st-m"><span class="st-e">İleri · Veri analizi ve bilimi</span><h1>polars, DuckDB ve Parquet: büyük veriye tek makinede</h1><p class="st-l">pandas'ın bellek ve tek çekirdek sınırını aşarsın: chunksize ile parçalı okuma, polars ifadeleri ve lazy API, DuckDB ile DataFrame'e SQL, Arrow/Parquet ve PySpark'a giriş; veri boyutuna göre araç seçersin.</p>
-<div class="st-c"><a class="st-p" href="../../#/lesson/polars-duckdb">Uygulamada aç, 27 alıştırmayı çöz</a><span>Ücretsiz, hesap gerekmez, kurulum yok.</span></div>
+<main id="icerik" class="st-m"><span class="st-e">İleri · Veri analizi ve bilimi</span><h1>polars, DuckDB ve Parquet: büyük veriye tek makinede</h1><p class="st-l">pandas'ın bellek ve tek çekirdek sınırını aşarsın: chunksize ile parçalı okuma, polars ifadeleri ve lazy API, DuckDB ile DataFrame'e SQL, Arrow/Parquet ve PySpark'a giriş; veri boyutuna göre araç seçersin. Polars 2 ve DuckDB 2.0 ile gelen değişiklikleri (satır sırası, collect_schema, Map, VARIANT, destek takvimi) tanırsın.</p>
+<div class="st-c"><a class="st-p" href="../../#/lesson/polars-duckdb">Uygulamada aç, 32 alıştırmayı çöz</a><span>Ücretsiz, hesap gerekmez, kurulum yok.</span></div>
 <p class="st-not">Bu sayfa dersin okuma sürümüdür. Metin bir kutuyu çalıştırmanı ya da adıma geçmeni söylüyorsa dersi uygulamada aç.</p>
 <article class="panel theory">
 <h2>pandas yetmediğinde</h2>
@@ -96,6 +96,46 @@ print(type(plan).__name__)          # henüz hiçbir şey okunmadı
 print(plan.collect().rows())        # şimdi çalıştı
 </pre>
 <div class="tip"><b>Kural: dosyadan okuyorsan scan ile başla</b><code>read_csv</code> her şeyi okur, <code>scan_csv</code> yalnızca gerekeni. Etkileşimli keşifte eager mod rahattır; üretimdeki rapor betiklerinde lazy zinciri kur, en sonda bir kez <code>collect()</code> çağır. <code>plan.explain()</code> optimize edilmiş planı metin olarak gösterir.</div>
+<h3>Polars 2'de ne değişti (6 Ekim 2026)</h3>
+<p>Kendi bilgisayarına bugün <code>pip install polars</code> yazarsan <b>Polars 2.x</b> gelir. Bu sayfadaki motorda (Pyodide) <b>polars 1.18</b> var; alıştırmalar iki sürümde de aynı sonucu verecek biçimde yazıldı. Eski bir betiği 2'ye taşırken şu dört değişikliği bil:</p>
+<div class="tbl-wrap"><table>
+<tr><th>Değişiklik</th><th>Kodunu nasıl etkiler?</th></tr>
+<tr><td><code>collect()</code> varsayılan olarak <b>akış motoruyla</b> (streaming engine) çalışır</td><td>Çoğu sorgu daha az bellekle ve daha hızlı biter; ayar gerekmez</td></tr>
+<tr><td><code>join</code>, <code>group_by</code>, <code>unpivot</code> gibi işlemler satır sırasını <b>garanti etmez</b></td><td>Sıraya güvenen kod hata vermeden farklı sonuç üretir. Sıra gerekiyorsa <code>maintain_order=True</code> ya da açık <code>sort</code></td></tr>
+<tr><td>Bellek yetmeyince <b>diske taşma</b> (out-of-core, spill to disk) varsayılan olarak açık</td><td>RAM'in ~%80'inde diske yazmaya başlar, varsayılan disk payı 64 GB. Şimdilik sıralama, pencere fonksiyonları ve birçok ifade taşar; join ve group_by sırada</td></tr>
+<tr><td>Yeni <code>pl.Map</code> türü</td><td>Arrow <code>MapType</code> (anahtar → değer, Python sözlüğü gibi) artık <code>List(Struct)</code> olarak değil, kendi türüyle okunur: <code>.map.get()</code>, <code>.map.keys()</code>, <code>.map.contains_key()</code></td></tr>
+</table></div>
+<p>Sürüm numarasının büyük artmasının asıl nedeni ikinci satır. Polars 1'de tek iş parçacıklı küçük veride <code>group_by</code> çoğu zaman ilk görülme sırasını verirdi ve kimse fark etmeden buna güvenirdi. Polars 2'nin akış motorunda aynı kod başka sırayla döner. Kural, iki sürümde de aynı: sıra raporun parçasıysa onu sen iste.</p>
+<pre class="py">import polars as pl
+
+siparisler = pl.DataFrame({
+    "gun": ["01", "01", "02", "02", "03"],
+    "sehir": ["Van", "İzmir", "Van", "Bursa", "İzmir"],
+    "tutar": [120, 900, 80, 300, 150],
+})
+# Sıra gerekiyorsa iste: şehirler ilk sipariş sırasıyla gelir (Polars 1 ve 2'de aynı)
+ozet = siparisler.group_by("sehir", maintain_order=True).agg(pl.col("tutar").sum().alias("ciro"))
+print(ozet.rows())
+# Planı çalıştırmadan türleri gör: veri okunmaz, tür hatası hemen çıkar
+plan = siparisler.lazy().with_columns((pl.col("tutar") * 1.2).alias("kdvli"))
+sema = plan.collect_schema()
+print(sema.names(), sema["kdvli"])
+</pre>
+<p>Polars 2 türlerde de daha katı: veri uyuşmazlığını sessizce düzeltmek yerine hata verir. Hatayı 20 dakikalık bir işin sonunda değil başında görmek için <code>lf.collect_schema()</code> çağır: planın her sütununun türünü veriyi okumadan çözer. Tarayıcıdaki polars 1.18'de de vardır.</p>
+<p><code>pl.Map</code> yalnız Polars 2'de var; aşağıdaki kutu bu sayfada çalışmaz:</p>
+<pre class="code">import polars as pl   # Polars 2.x
+
+df = pl.DataFrame({
+    "musteri": ["Ayşe", "Mert"],
+    "puan": pl.Series([{"kargo": 5, "urun": 4}, {"urun": 3}],
+                      dtype=pl.Map(pl.String, pl.Int64)),
+})
+print(df.select(
+    "musteri",
+    pl.col("puan").map.get("kargo").alias("kargo"),          # Mert: null
+    pl.col("puan").map.contains_key("kargo").alias("var_mi"),
+))</pre>
+<p class="muted"><small>Kaynak: Polars 2.0 sürüm duyurusu (pola.rs, 6 Ekim 2026) ve Polars belgelerindeki 2.0 geçiş rehberi.</small></p>
 
 <h2>3. DuckDB: DataFrame'e SQL</h2>
 <p>Ekipte herkes SQL biliyorsa (Kesit SQL'den hatırlarsın) <b>DuckDB</b> en kısa yoldur. Kurulum gerektirmeyen, süreç içinde çalışan (in-process) bir analitik veritabanıdır; SQLite'ın analitik kardeşi gibi düşün. En sevilen özelliği: Python değişkenindeki bir pandas ya da polars DataFrame'ini <b>tablo adıymış gibi</b> sorgulayabilirsin. Sonucu <code>.fetchall()</code> ile demet listesi, <code>.df()</code> ile pandas, <code>.pl()</code> ile polars olarak alırsın.</p>
@@ -120,6 +160,22 @@ print(list(pdf.columns), len(pdf))
 </pre>
 <p>DuckDB de sütun tabanlıdır, tüm çekirdekleri kullanır ve bellekten büyük veride diske taşarak çalışabilir. Üstelik dosyaları doğrudan sorgular: <code>SELECT * FROM 'satislar/*.parquet'</code> yazman yeterli; yükleme adımı yok.</p>
 <div class="warn"><b>SQL'de metin tek tırnakla yazılır</b>DuckDB'de <code>"İzmir"</code> bir <b>sütun adı</b> sayılır ve "Referenced column İzmir not found" hatası alırsın. Metin sabitleri için <code>'İzmir'</code> kullan. Kullanıcıdan gelen değeri f-string ile sorguya gömme; <code>duckdb.execute("... WHERE sehir = ?", [sehir])</code> ile parametre geçir (SQL enjeksiyonunu önler).</div>
+<h3>DuckDB 2.0 LTS (21 Ekim 2026)</h3>
+<p>Bu sayfadaki motorda <b>DuckDB 1.1</b> var; bilgisayarına bugün <code>pip install duckdb</code> yazarsan <b>2.0</b> gelir. Bu dersteki SQL iki sürümde de aynı çalışır. Bilmen gereken iki şey:</p>
+<ul>
+<li><b>VARIANT türü artık tam destekli.</b> JSON gibi her satırda farklı biçimde olabilen yarı yapılı veriyi (ör. olay kayıtları) metin olarak değil, sütun tabanlı ikili biçimde tutar. DuckDB ortak yapıyı kendisi bulup parçalar (shredding); bu yüzden JSON metnine göre iyi sıkışır ve hızlı sorgulanır. <code>variant_type()</code>, <code>variant_keys()</code> gibi <code>variant_*</code> fonksiyonları ve Parquet'e VARIANT okuma/yazma geldi. 1.5'te tanıtılmıştı, 2.0'da tam oturdu.</li>
+<li><b>Destek takvimi.</b> 2.0 uzun süreli destekli (LTS) sürümdür, en az Ekim 2027'ye kadar. Önceki LTS olan <b>1.4'ün desteği 17 Kasım 2026'da bitti</b>; 1.5'in desteği Mart 2027'ye uzatıldı. Sunucunda 1.4 çalışıyorsa artık güvenlik düzeltmesi gelmez: 1.5'e ya da 2.0'a geç.</li>
+</ul>
+<pre class="code">-- DuckDB 2.0 (bu sayfadaki 1.1'de VARIANT yok)
+CREATE TABLE olaylar (veri VARIANT);
+INSERT INTO olaylar VALUES
+    ('{"musteri": {"id": 42, "etiket": ["a", "b"]}}'::JSON::VARIANT),
+    ('{"olay": "tiklama", "x": 10, "y": 20}'::JSON::VARIANT);
+SELECT variant_type(veri), variant_keys(veri) FROM olaylar;
+-- OBJECT  [musteri]
+-- OBJECT  [olay, x, y]</pre>
+<div class="warn"><b>Geçmeden önce dene</b>DuckDB 2.0'ın <b>oluşturduğu</b> veritabanı dosyasını (<code>.duckdb</code>) 2.0'dan eski sürümler <b>okuyamaz</b>. 2.0, eski sürümün oluşturduğu dosyaları okuyup yazabilir ve o dosyalar eski sürümlerde açılmaya devam eder. Aynı dosyaları birden çok betik ya da ekip kullanıyorsa önce bir kopyada dene, okuyanları ve yazanları birlikte yükselt. Parquet ve CSV dosyaları bu sorundan etkilenmez. Ayrıca eski lambda yazımı (<code>x -&gt; x + 1</code>) varsayılan olarak kapandı; <code>lambda x: x + 1</code> yaz.</div>
+<p class="muted"><small>Kaynak: DuckDB 2.0.0 LTS sürüm duyurusu (duckdb.org, 21 Ekim 2026).</small></p>
 
 <h2>4. Arrow ve Parquet: ortak dil</h2>
 <p><b>Apache Arrow</b>, sütun tabanlı bir bellek biçimidir; polars, DuckDB ve pandas 2+ bu biçimi konuşur, böylece araçlar arasında veri <b>kopyalanmadan</b> el değiştirir. <b>Parquet</b> ise Arrow'un diskteki karşılığı gibidir: sütun tabanlı, şemalı (her sütunun türü dosyada yazar) ve sıkıştırılmış bir dosya biçimi. CSV'ye göre genellikle birkaç kat küçük ve okuması çok daha hızlıdır; çünkü yalnızca istenen sütunlar okunur ve her blokta min/max istatistikleri sayesinde ilgisiz bloklar atlanır.</p>
@@ -249,6 +305,6 @@ print(isaretli["sehir_ort"].to_list())
 <p>Karar vermeden önce ölç: pandas'ta <code>df.memory_usage(deep=True).sum()</code>, polars'ta <code>df.estimated_size("mb")</code>. Metin sütunlarını kategoriye çevirmek ve 64 bit sayıları 32 bite indirmek (<code>pl.Int32</code>, <code>pl.Float32</code>) belleği ciddi azaltır; ancak para tutarlarında hassasiyet kaybını göze almadan float32 kullanma.</p>
 </section>
 </article>
-<div class="st-c"><a class="st-p" href="../../#/lesson/polars-duckdb/alistirma">Alıştırmalara geç (27)</a></div>
+<div class="st-c"><a class="st-p" href="../../#/lesson/polars-duckdb/alistirma">Alıştırmalara geç (32)</a></div>
 <nav class="st-n" aria-label="Ders sırası"><a href="../eda-kesifsel/">← Keşifsel veri analizi (EDA): sorudan bulguya</a><a href="../ml-regresyon-siniflandirma/">Regresyon ve sınıflandırma modelleri →</a></nav></main>
 <footer class="st-f">Kesit ücretsiz bir eğitim ve portföy projesidir. Veri setleri hayalidir. <a href="/">Kesit ana sayfası</a></footer></body></html>

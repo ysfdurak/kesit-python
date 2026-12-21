@@ -1,0 +1,127 @@
+<!doctype html><html lang="tr"><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self' data:; base-uri 'none'; form-action 'none'"><script src="../../tasima.js"></script><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python 3.15'te yeni: lazy import, frozendict, sentinel ve comprehension içinde yıldız | Kesit Python</title><meta name="description" content="9 Ekim 2026'da çıkan Python 3.15'in dört yeniliğini okursun: açık tembel import (PEP 810), değişmez sözlük frozendict (PEP 814), tekil işaret nesnesi…"><link rel="canonical" href="https://kesit.ysfdurak.com/python/ders/python-315/">
+<meta property="og:type" content="article"><meta property="og:locale" content="tr_TR"><meta property="og:site_name" content="Kesit Python"><meta property="og:title" content="Python 3.15'te yeni: lazy import, frozendict, sentinel ve comprehension içinde yıldız"><meta property="og:description" content="9 Ekim 2026'da çıkan Python 3.15'in dört yeniliğini okursun: açık tembel import (PEP 810), değişmez sözlük frozendict (PEP 814), tekil işaret nesnesi…"><meta property="og:url" content="https://kesit.ysfdurak.com/python/ders/python-315/"><meta property="og:image" content="https://kesit.ysfdurak.com/python/og.png"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="../../favicon.svg" type="image/svg+xml"><link rel="stylesheet" href="/vendor/fonts.css"><link rel="stylesheet" href="../statik.css"><script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Python 3.15'te yeni: lazy import, frozendict, sentinel ve comprehension içinde yıldız","description":"9 Ekim 2026'da çıkan Python 3.15'in dört yeniliğini okursun: açık tembel import (PEP 810), değişmez sözlük frozendict (PEP 814), tekil işaret nesnesi…","inLanguage":"tr","isAccessibleForFree":true,"learningResourceType":"Ders","educationalLevel":"Orta","url":"https://kesit.ysfdurak.com/python/ders/python-315/","isPartOf":{"@type":"Course","name":"Kesit Python","url":"https://kesit.ysfdurak.com/python/","provider":{"@type":"Person","name":"Yusuf Durak"}}}</script></head>
+<body class="st"><a class="st-skip" href="#icerik">Ana içeriğe geç</a><header class="st-h"><a class="st-b" href="../../">Kesit Python</a><nav aria-label="Konum"><a href="../">Tüm dersler</a></nav></header>
+<main id="icerik" class="st-m"><span class="st-e">Orta · Pythonic kod</span><h1>Python 3.15'te yeni: lazy import, frozendict, sentinel ve comprehension içinde yıldız</h1><p class="st-l">9 Ekim 2026'da çıkan Python 3.15'in dört yeniliğini okursun: açık tembel import (PEP 810), değişmez sözlük frozendict (PEP 814), tekil işaret nesnesi sentinel (PEP 661) ve comprehension içinde * ile açma (PEP 798). Bu sayfadaki motor Python 3.12 olduğu için 3.15 kodları burada çalışmaz; alıştırmalar aynı işi 3.12'de yazdırır.</p>
+<div class="st-c"><a class="st-p" href="../../#/lesson/python-315">Uygulamada aç, 8 alıştırmayı çöz</a><span>Ücretsiz, hesap gerekmez, kurulum yok.</span></div>
+<p class="st-not">Bu sayfa dersin okuma sürümüdür. Metin bir kutuyu çalıştırmanı ya da adıma geçmeni söylüyorsa dersi uygulamada aç.</p>
+<article class="panel theory"><h2>Bu ders neden okuma dersi?</h2>
+<p>Python 3.15, <b>9 Ekim 2026</b>'da çıktı. Bu sayfadaki Python motoru (Pyodide 0.27.8) ise <b>Python 3.12</b> çalıştırır. Bu yüzden bu dersteki 3.15 kodları <b>burada çalışmaz</b>: yeni sözdizimi (<code>lazy import</code>, comprehension içinde <code>*</code>) 3.12'de <code>SyntaxError</code>, yeni yerleşik adlar (<code>frozendict</code>, <code>sentinel</code>) <code>NameError</code> verir. Gri kutulardaki kodu bilgisayarındaki Python 3.15 ile dene. Yeşil "burada çalışır" kutuları ve kod görevleri aynı işi bugün 3.12'de nasıl yaptığını gösterir; iş yerinde eski sürümlerle çalışan kodu okurken de bunlarla karşılaşacaksın.</p>
+<div class="tbl-wrap"><table>
+<tr><th>Yenilik</th><th>PEP</th><th>Ne işe yarar?</th><th>3.12'deki karşılığı</th></tr>
+<tr><td><code>lazy import</code></td><td>810</td><td>Modülü ancak adı ilk kullanılınca yükler; açılış hızlanır</td><td>import'u fonksiyonun içine taşımak</td></tr>
+<tr><td><code>frozendict</code></td><td>814</td><td>Değiştirilemeyen, hash'lenebilen sözlük</td><td><code>types.MappingProxyType</code> (salt okunur görünüm)</td></tr>
+<tr><td><code>sentinel</code></td><td>661</td><td>"Değer verilmedi" gibi özel durumlar için okunur adlı, tekil nesne</td><td><code>EKSIK = object()</code></td></tr>
+<tr><td><code>[*x for x in ...]</code></td><td>798</td><td>Comprehension içinde yıldızla açma: düzleştirme ve birleştirme</td><td>İç içe iki <code>for</code>'lu comprehension</td></tr>
+</table></div>
+
+<h2>1. Açık tembel import: <code>lazy import</code> (PEP 810)</h2>
+<p>Büyük bir programı başlatınca Python dosyanın başındaki her <code>import</code>'u hemen yükler: dosyayı bulur, derler ve modülün üst düzey kodunu çalıştırır. Kullanıcı yalnız <code>--help</code> yazsa bile pandas ve matplotlib yüklenir, komut saniyelerce bekletir. 3.15'teki <code>lazy</code> sözcüğü (yumuşak anahtar sözcük, soft keyword) yüklemeyi adın <b>ilk kullanıldığı ana</b> erteler. İmportlar yine dosyanın başında, okunur biçimde durur.</p>
+<pre class="code">lazy import json
+lazy from pathlib import Path
+
+print("Başlıyor...")          # json ve pathlib henüz yüklenmedi
+
+veri = json.loads('{"sehir": "İzmir"}')   # json burada yüklenir
+klasor = Path(".")                       # pathlib burada yüklenir</pre>
+<p>Bilmen gereken kurallar:</p>
+<ul>
+<li>Modül yoksa <code>ModuleNotFoundError</code> import satırında değil, adın <b>ilk kullanıldığı satırda</b> çıkar. Hata izinde (traceback) iki yer de görünür.</li>
+<li><code>lazy</code> yalnız <b>modülün en üst düzeyinde</b> yazılabilir. Fonksiyon ya da sınıf gövdesinde, <code>try</code>/<code>except</code>/<code>finally</code> bloğunda yazmak <code>SyntaxError</code> verir. <code>lazy from modul import *</code> ve <code>lazy from __future__ import ...</code> da geçersizdir.</li>
+<li>Eski sürümlerde de çalışması gereken kodda sözcüğü yazamazsın (eski Python dosyayı hiç ayrıştıramaz). Onun yerine modülün başına <code>__lazy_modules__ = ["json", "pathlib"]</code> yazılır: 3.15 bu listedeki normal importları tembel yapar, eski sürümler listeyi görmezden gelir.</li>
+<li>Kodu değiştirmeden denemek için <code>python -X lazy_imports=all</code> ya da <code>PYTHON_LAZY_IMPORTS=all</code> uygun importların hepsini tembel yapar.</li>
+</ul>
+<p>Bugün 3.12'de aynı etkinin yolu, ağır importu yalnız onu kullanan fonksiyonun içine taşımaktır. Modül ilk çağrıda yüklenir, sonraki çağrılarda <code>sys.modules</code> önbelleğinden gelir:</p>
+<pre class="py">import sys
+
+def rapor_yaz(satirlar):
+    import csv, io          # yalnız rapor istenince yüklenir
+    tampon = io.StringIO()
+    csv.writer(tampon).writerows(satirlar)
+    return tampon.getvalue()
+
+print("csv yüklü mü?", "csv" in sys.modules)
+print(rapor_yaz([["sehir", "ciro"], ["İzmir", 1590]]).strip())
+print("csv yüklü mü?", "csv" in sys.modules)</pre>
+<p class="muted"><small>Bu tarayıcıdaki Python açılışta bazı modülleri kendisi yüklediği için ilk satır sende <code>True</code> da çıkabilir; kendi bilgisayarında <code>python -X importtime betik.py</code> hangi importun ne kadar sürdüğünü gösterir.</small></p>
+
+<h2>2. Değişmez sözlük: <code>frozendict</code> (PEP 814)</h2>
+<p><code>frozendict</code>, oluşturulduktan sonra değiştirilemeyen yerleşik bir sözlük türüdür. <code>frozenset</code>'in <code>set</code>'e olduğu şey, <code>frozendict</code>'in <code>dict</code>'e olduğudur:</p>
+<ul>
+<li>Anahtar ekleme, silme ya da değer değiştirme <code>TypeError</code> verir.</li>
+<li>Bütün anahtar ve değerleri hash'lenebilirse kendisi de <b>hash'lenebilir</b>: sözlük anahtarı, küme elemanı ya da <code>functools.cache</code> argümanı olabilir.</li>
+<li>Ekleme sırasını korur ama <b>karşılaştırmada sıraya bakmaz</b>: <code>frozendict(x=1, y=2) == frozendict(y=2, x=1)</code> doğrudur.</li>
+<li><code>dict</code>'in alt sınıfı <b>değildir</b>. <code>isinstance(ayar, dict)</code> denetimi frozendict'i reddeder; ikisini de kabul etmek için <code>isinstance(ayar, (dict, frozendict))</code> ya da <code>collections.abc.Mapping</code> kullan. <code>json</code>, <code>copy</code>, <code>pickle</code> ve <code>pprint</code> frozendict'i tanır.</li>
+</ul>
+<pre class="code">AYAR = frozendict(ucretsiz_esik=750, kargo_ucreti=49.9)
+AYAR["ucretsiz_esik"] = 0
+# TypeError: 'frozendict' object does not support item assignment
+
+fiyat_onbellegi = {frozendict(sehir="İzmir", tur="ekspres"): 89.9}   # anahtar olabilir</pre>
+<p>3.12'deki en yakın karşılık <code>types.MappingProxyType</code>: bir sözlüğün <b>salt okunur görünümü</b>. Görünüme yazamazsın, ama arkadaki sözlük değişirse görünüm de değişir; bu yüzden önce kopyala. Görünüm hash'lenemez, yani anahtar olarak kullanılamaz.</p>
+<pre class="py">from types import MappingProxyType
+
+ham = {"ucretsiz_esik": 750, "kargo_ucreti": 49.9}
+AYAR = MappingProxyType(dict(ham))     # kopyanın salt okunur görünümü
+try:
+    AYAR["ucretsiz_esik"] = 0
+except TypeError as hata:
+    print("yazılamaz:", hata)
+ham["ucretsiz_esik"] = 0               # kaynağı değiştirmek kopyayı etkilemez
+print(AYAR["ucretsiz_esik"])</pre>
+
+<h2>3. Tekil işaret nesnesi: <code>sentinel</code> (PEP 661)</h2>
+<p>Bir fonksiyonda "argüman hiç verilmedi" durumunu <code>None</code> ile işaretlemek, <code>None</code>'un kendisi anlamlı bir değer olduğunda hataya yol açar. Müşteri kaydını güncelleyen bir fonksiyon düşün: telefon verilmezse eskisi kalmalı, <code>None</code> verilirse numara silinmeli. Varsayılan <code>None</code> olunca iki durum ayırt edilemez. Bunun için yıllardır <code>EKSIK = object()</code> yazılırdı; ekrana <code>&lt;object object at 0x7f...&gt;</code> gibi okunmaz bir şey basar ve kopyalanınca ya da pickle ile taşınınca kimliğini koruyacağı garanti değildir. 3.15'teki yerleşik <code>sentinel</code> bunu düzeltir:</p>
+<pre class="code">EKSIK = sentinel("EKSIK")
+print(EKSIK)                       # EKSIK
+
+def guncelle(kayit, telefon: str | None | EKSIK = EKSIK):
+    yeni = dict(kayit)
+    if telefon is not EKSIK:       # sentinel'ler is ile karşılaştırılır
+        yeni["telefon"] = telefon
+    return yeni</pre>
+<p>Sentinel nesnesi yalnız kendisine eşittir, mantıksal değeri <code>True</code>'dur, <code>copy</code> ve <code>deepcopy</code> aynı nesneyi döndürür, tip ipucunda (type hint) <code>|</code> ile kullanılabilir ve modülde aynı adla tanımlıysa pickle ile taşınabilir. <code>repr="&lt;EKSIK&gt;"</code> argümanı ekrandaki yazımı değiştirir. 3.12'de aynı mantık:</p>
+<pre class="py">EKSIK = object()      # Python 3.15: EKSIK = sentinel("EKSIK")
+
+def guncelle(kayit, telefon=EKSIK):
+    yeni = dict(kayit)
+    if telefon is not EKSIK:
+        yeni["telefon"] = telefon
+    return yeni
+
+musteri = {"ad": "Ece", "telefon": "0532 000 00 00"}
+print(guncelle(musteri))                  # telefon verilmedi: eskisi kalır
+print(guncelle(musteri, telefon=None))    # açıkça silindi</pre>
+
+<h2>4. Comprehension içinde yıldızla açma (PEP 798)</h2>
+<p><code>[*a, *b]</code> ile listeleri, <code>{**a, **b}</code> ile sözlükleri birleştirmeyi biliyorsun. 3.15 aynı yıldızı comprehension'ın içine taşır; listelerin listesini düzleştirmek tek okunur ifadeye iner:</p>
+<pre class="code">sepetler = [["elma", "armut"], [], ["elma"]]
+[*s for s in sepetler]              # ['elma', 'armut', 'elma']
+{*s for s in sepetler}              # {'elma', 'armut'}
+
+ayarlar = [{"kargo": 49}, {"indirim": 10}, {"kargo": 0}]
+{**d for d in ayarlar}              # {'kargo': 0, 'indirim': 10}  (sonraki kazanır)
+
+(*s for s in sepetler)              # üreteç: elemanları tek tek verir</pre>
+<p>3.12'de aynı sonuç iç içe iki <code>for</code>'lu comprehension ya da <code>itertools.chain.from_iterable</code> ile alınır. İç içe comprehension'da <code>for</code>'lar, normal döngüdeki sırayla yazılır: önce dıştaki, sonra içteki.</p>
+<pre class="py">from itertools import chain
+
+sepetler = [["elma", "armut"], [], ["elma"]]
+print([urun for s in sepetler for urun in s])
+print(sorted({urun for s in sepetler for urun in s}))
+print(list(chain.from_iterable(sepetler)))
+
+ayarlar = [{"kargo": 49}, {"indirim": 10}, {"kargo": 0}]
+print({k: v for d in ayarlar for k, v in d.items()})</pre>
+
+<h2>Projende ne zaman kullanırsın?</h2>
+<ul>
+<li><b>Sözdizimi yenilikleri</b> (<code>lazy import</code>, comprehension içinde <code>*</code>) eski Python'da dosyanın <b>hiç açılmamasına</b> yol açar: hata ilk satırda değil, dosya ayrıştırılırken çıkar. Bunları yalnız <code>pyproject.toml</code>'da <code>requires-python = "&gt;=3.15"</code> yazan projede kullan.</li>
+<li><b>Yerleşik yeni adlar</b> (<code>frozendict</code>, <code>sentinel</code>) eski sürümde yalnız o satıra gelince <code>NameError</code> verir. Kütüphane yazıyorsan 3.12 karşılıklarını kullan ya da sürüme göre seç.</li>
+<li>Tembel importu bir kütüphane yazarken eski sürümleri de desteklemen gerekiyorsa <code>__lazy_modules__</code> listesiyle aç.</li>
+</ul>
+<p class="muted"><small>Kaynak: Python belgeleri, "What's New In Python 3.15" (Python 3.15, 9 Ekim 2026).</small></p></article>
+<div class="st-c"><a class="st-p" href="../../#/lesson/python-315/alistirma">Alıştırmalara geç (8)</a></div>
+<nav class="st-n" aria-label="Ders sırası"><a href="../dekoratorler/">← Dekoratörler (decorators) ve bağlam yöneticileri (context managers)</a><a href="../moduller-paketler/">Modüller ve paketler: import sisteminin içi →</a></nav></main>
+<footer class="st-f">Kesit ücretsiz bir eğitim ve portföy projesidir. Veri setleri hayalidir. <a href="/">Kesit ana sayfası</a></footer></body></html>
