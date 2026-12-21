@@ -1,16 +1,17 @@
 {
   "schema": 1,
-  "date": "2026-12-19",
-  "sourceCommit": "6946c86fb9f0b82432284c0c96a939aad8cafd0e",
+  "date": "2026-12-21",
+  "sourceCommit": "0005bb0fef97f6c6abac23551036e70f87831dac",
   "scope": "Pages yayın paketi; eski ders/ ve sitemap.xml korunur. Tüm eğitim içeriği için uzman onayı değildir.",
   "counts": {
-    "lessons": 158,
-    "exercises": 3275,
+    "lessons": 159,
+    "exercises": 3288,
     "paths": 11,
     "practice": 562,
     "exams": 18
   },
   "checks": [
+    "Radar 21.12: polars-duckdb (Polars 2, DuckDB 2.0 LTS) ve yeni python-315 dersi: CPython 3.13 PASS=40 FAIL=0; Pyodide 0.27.8 PASS=27 FAIL=0, örnekler hatasız; 159 ders Chromium UI TEMİZ",
     "Radar 30.11: pandas-3 dersi, llm-api ve prompt-muhendisligi: CPython (pandas 3.0.5) PASS=47 FAIL=0; Pyodide 0.27.8 PASS=37 FAIL=0, 21 örnek hatasız; pandas-3 alıştırmaları pandas 2.2.3 ve 3.1.1 ile ayrıca denendi",
     "Yeni 11 ders, 9 pratik, 11 mülakat: CPython PASS=135 FAIL=0",
     "156 ders, görünümler ve 18 sınav: Chromium UI TEMİZ",
@@ -22,14 +23,14 @@
   "files": {
     "exams.js": "e6447b3675f6dbab43b485a0d35f31bd82c31309b5ff49e60a07b7d4b91ed07a",
     "icon-512-maskable.png": "7d6362bf905215994073ec8c641638a0362d32b5ac2231f2abe5f26407b7c091",
-    "sw.js": "70c01c76b2237f59cbd5b131801924f8a21acbc2116dacb929fa4abaf727c16b",
+    "sw.js": "c1057d8d49dbbffd2cff42877925dd24522dc4305ccbcc1a412b96730616fd6a",
     "interview.js": "97ad7aab971d315d46947984f3a9884a4945aa0683963fd7899e690209509e2e",
     "recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "icon-192.png": "c331edf7ac8249ec9e521bf2ed55e59b2b13fb8a20838db4cbceefd4e85d2f06",
-    "levels.js": "e43db4997427d0d1ce221a51175e9285b6453692b6dd59c4d5990464c55a3044",
+    "levels.js": "1f4f2d702cf87b84f3fb5de781b233abf5e25992563956088f5d2ae9c465a854",
     "app2.js": "b16b035845fefd31758945ff3af607bb7dde30481a56732073e604d505227a02",
     "LICENSE.md": "eb182f21b6afad27726556b57c249818b7e5bc57037e8dacc06e4754e939cc2d",
-    "README.md": "f1c346b33620faed828fb97f3d2e08bc27927740dff8486ae91c9cb000d5ac4b",
+    "README.md": "deb9445bd82daed36c39e5ca08801f0b8b71c223aa92d8d7717238a8d4d628cb",
     "arena.js": "158ba1b5d487b54c247ab1a19f06ad992198988fdcd9282783e4d6b15d044662",
     "apple-touch-icon.png": "41a89750bb1b70b3d71b49fc4b45f9b10c9d49c0be3dfbcc47c7c3c4a538749c",
     "engine.js": "cf6b358b3c21e1045a22cc0b22484e632311d3549f33e8ba76335d1c5bc633c3",
@@ -41,7 +42,7 @@
     "LICENSE-ICERIK.md": "2e6e1bf83e923626d3b42a2fce6b25741e418d608ffc89c43adbc34f38f8a349",
     "config.js": "f46ce5004e44ed029955418dfe07ceb8f27621e0e645378acd00defdfea0f808",
     "bank.js": "ed6e9597ed870d1a0f3cfcd1d0cf066f64b734a58d7f8bcc971a8d8650a3a98b",
-    "paths.js": "c8a095995983a8a9edd6926c50a5851d461bd485caf5684541013bde6389ffbc",
+    "paths.js": "d0786bdd951ab84e68daa57a5ed9674291258136030240d25941004352a90d24",
     "bilinen-sinirlar.js": "23d04d62031625fcab817e6efb417485df982d02f559e83755b86bee26ad32d6",
     "favicon.svg": "f752530759152d5853cc10f5a91eeba4d50652e9f006b98ec26210b3d90fbf46",
     "portfolio.js": "799f9acdd0e7a3c9ae7fd16e663d02c9969df4e984d5c374351756c3b2cbf1ab",
@@ -159,13 +160,13 @@
     "data/anadolu_market/products.csv": "bf275268862209e918a3433525de563727781d4cd5d88f13e0828d28dbface62",
     "data/anadolu_market/orders.csv": "cc20d25badfc97be74c50d115b0790b1f00ba93c89e6613b3fb4303de0a80f02",
     "data/anadolu_market/employees.csv": "f357fc739e5051ce1ad04e4add593605377e4daf42bb57df7844d4c7c872ec22",
-    "en-tour.js": "77cd57de03981b6f1896ea23785dfc1679d94fc8bc328a2e9ec9fe5b3eb694a6",
+    "en-tour.js": "a26e39b16a53a646a2107f556466effe7ce51d8c7a51a60156f0f83e2798a83e",
     "vaka/depo/index.html": "5ebe73303844bcf60641bca07aaa94bf77852a6b065f03935715c23538141a51",
     "vaka/depo/beklenen.json": "491c33107a7dc22aaa897c1b219a012510b2e224e889e257b2be7a6342a426f3",
     "tests/vaka_depo.py": "0f92c75629101d2b0900776e83742c0a5bc5d0dca438bbf26a8c5fe182d9421d",
-    "sitemap.xml": "609bcbb8f77111331f3af1c53660950d9d9a81a6f47e23c83300b29efac75dec",
+    "sitemap.xml": "d6942efca5833036bba0db41359768df279695aa759155daf0774151aff17e37",
     ".github/workflows/progress-quality.yml": "37cf67bbff68378e9b8196124ff768eb46230ef3a16f3703b1a3c2199795b3b2",
-    "dersler.js": "5875b222ae5856e763935d581a28f9dc0a3a954583d42f4a35ef281f6839f254",
+    "dersler.js": "08c238aa984369dc5414163a88e90812cd7787c57fd3b3ba9bf035e4c315b7b3",
     "govde/akis-kontrolu.js": "981c457043022909b2c3a8e938f9d2ff71a7c7ff5e95d928b701da9b02148a32",
     "govde/baslangic.js": "6f3ae3adf124b91040f62d14bfe58515ec2be6c91e6a8972a51946001cffbfef",
     "govde/bilgisayarina-gec.js": "b9e3d803a64f316396ed95ea7f3be495b6a730c17476fe369512ada087abce2a",
@@ -182,11 +183,11 @@
     "govde/nesne-yonelimli-programlama.js": "789e8599d52336882e805a75ee0606bb1d365876322c8c3e3baf4934facd5414",
     "govde/orta-bitirme.js": "5a7da33c1d66e3ed2d86c95c7eb3a37fdbb1c28b268644c951618984105f0075",
     "govde/otomasyon-web-ve-araclar.js": "963f8970ade7278ad5e94d479309e86a78820b3dd1a0c4029838fb3c79ded47c",
-    "govde/pythonic-kod.js": "63b8b3d4da497341316c6d568e74984cc7e7a12fcc91c2fac705a7c01be4d964",
+    "govde/pythonic-kod.js": "b751f0f6bcac206133f06bf612ce2a58e411e6eeb575971e5200bc67d8a1d99d",
     "govde/standart-kutuphane.js": "08f704fbf16b159e28f2576c844e8c1e647684235d8629739fefa0337e215801",
     "govde/test.js": "b1e64af5be2ccc2ec7bc45eb904aa718631d8d7f41537f98a6828af41c2b8756",
     "govde/uretime-hazirlik.js": "86c1c779c830a0a8e6b135e3257a4b78a7b7d94e0756b72ec9170108cd443c58",
-    "govde/veri-analizi-ve-bilimi.js": "e71cc9ba5c4a9195b751753aebe6d48d112409188e3ffa174b88d5d44fb585dd",
+    "govde/veri-analizi-ve-bilimi.js": "cf4a91f48431a694bfd12946db33b5a920ef0f0161552e585150eedfa31dfa5e",
     "govde/veri-analizine-giris.js": "f81c9260cc0f834c82b1dba6336a235f544cc7b5808a288d205d516b1d9b9ca1",
     "govde/veri-muhendisligi.js": "0dce30fdea21e55168b18876ba61614a616ec96c8f27dc931a5d1a7af00d615c",
     "govde/veri-yapilari-ve-algoritmalar.js": "5aad6e61bcea4febadc9c6e9c7355d1878058259bdf4f0c044094c56b978b1ce",
@@ -269,6 +270,21 @@
         "govde/yapay-zeka.js"
       ],
       "note": "Güncellik: Claude Messages API async tools (9 Aralık 2026) için yeni ders llm-async-arac (Yapay Zekâ, llm-api'den sonra; 157 → 158 ders, 3.265 → 3.275 alıştırma); statik ders sayfası ders/llm-async-arac/, site haritası, ders dizini, gövde paketi, İngilizce tur sayıları ve sw.js (önbellek adı) yeniden üretildi."
+    },
+    {
+      "date": "2026-12-21",
+      "files": [
+        "sw.js",
+        "levels.js",
+        "README.md",
+        "paths.js",
+        "en-tour.js",
+        "sitemap.xml",
+        "dersler.js",
+        "govde/pythonic-kod.js",
+        "govde/veri-analizi-ve-bilimi.js"
+      ],
+      "note": "Güncellik radarı 21.12 (kaynak #53): polars-duckdb dersine Polars 2 ve DuckDB 2.0 LTS bölümleri ve 5 alıştırma; Pythonic kod modülüne yeni ders python-315 (Python 3.15: lazy import, frozendict, sentinel, comprehension içinde yıldız) ve 8 alıştırma (158 → 159 ders, 3.275 → 3.288 alıştırma); statik ders sayfası ders/python-315/, site haritası, ders dizini, gövde paketleri (pythonic-kod, veri-analizi-ve-bilimi), İngilizce tur ve README sayıları, sw.js önbellek adı yeniden üretildi; ders/statik.css kaynak dalındaki taşma kuralını (19 Aralık) aldı."
     }
   ]
 }

@@ -142,6 +142,8 @@ button.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink);
 .litem:hover{background:var(--surface-2)}
 .litem b{font-weight:600; display:block}
 .litem small{color:var(--muted); display:block; font-size:.82rem; line-height:1.4}
+/* Telefonda uzun kod adı (upper/strip/replace…) kutusundan taşmasın (ekran testi, 19 Aralık 2026) */
+.litem b,.litem small{overflow-wrap:anywhere}
 .check{width:22px; height:22px; border-radius:50%; border:2px solid var(--line); display:grid; place-items:center}
 .check.done{border:0; background:var(--ok); color:#fff}
 .check.part{border-color:var(--ok)}
