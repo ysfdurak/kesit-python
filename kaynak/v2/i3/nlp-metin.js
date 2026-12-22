@@ -204,7 +204,7 @@ print(siniflandirici("Kargo çok geç geldi, hiç memnun değilim"))</pre>
           'lower() Türkçe karakterleri (ç, ş, ğ) siler',
           '"I" harfini "ı" yerine "i" yapar, "İ" harfini de iki karaktere çevirir',
           'lower() yalnızca ilk harfi küçültür',
-          'Hiçbir sorunu yoktur, Python Türkçe ayarını otomatik algılar'
+          'Sorunu yoktur, Python Türkçe ayarını algılar'
         ],
         a: 1,
         why: 'lower() dilden bağımsız Unicode kurallarını uygular: I→i, İ→i+birleşen nokta. Bu yüzden "İADE".lower() "iade" ile eşleşmez. Çözüm önce I→ı, İ→i değişimi yapmaktır.' },

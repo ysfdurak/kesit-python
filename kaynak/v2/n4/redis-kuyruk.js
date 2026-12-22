@@ -243,7 +243,7 @@ print("tam jitter :", bekleme_plani(8, jitter=True))</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Celery görevi <code>acks_late=True</code> ile çalışıyor ve işçiler arada çöküyor. Görevi yazarken en önemli özellik hangisi olmalı?',
-      o: ['Görev olabildiğince hızlı bitmeli ki çökme penceresi daralsın', 'Görev idempotent olmalı', 'Görev hiçbir koşulda istisna fırlatmamalı, hataları yutmalı', 'Görev sonucu mutlaka sonuç deposuna (backend) yazılmalı'],
+      o: ['Görev olabildiğince hızlı bitmeli ki çökme penceresi daralsın', 'Görev idempotent olmalı', 'Görev istisna fırlatmamalı, hataları yutmalı', 'Görev sonucu mutlaka sonuç deposuna (backend) yazılmalı'],
       a: 1,
       why: 'acks_late ile mesaj iş bitince onaylanır; işçi onaydan önce çökerse mesaj başka işçiye tekrar teslim edilir (en az bir kez teslim). Görev idempotent değilse müşteri iki SMS alır ya da iki kez iade yapılır. Hız ve sonuç deposu bu sorunu çözmez; istisna fırlatmak ise yeniden deneme için gereklidir.'
     },

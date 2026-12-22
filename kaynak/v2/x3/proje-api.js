@@ -119,7 +119,7 @@ for t in [0, 0, 0, 0, 0.5, 1.2, 5]:
         stage: 'Isınma',
         q: 'Sabit pencereli hız sınırı (dakikada 100 istek) için hangisi doğru bir eleştiridir?',
         o: [
-          'Redis olmadan hiçbir şekilde uygulanamaz, bellekte çalışmaz',
+          'Redis olmadan uygulanamaz, bellekte çalışmaz',
           'Pencere sınırında iki saniyede 200 istek geçebilir',
           'Her istek için tüm zaman damgası geçmişini saklamak gerekir',
           'Kullanıcı başına değil yalnızca tüm sistem için uygulanabilir'

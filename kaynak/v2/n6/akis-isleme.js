@@ -215,7 +215,7 @@ for zaman, ad in olaylar:
       t: 'mc',
       stage: 'Isınma',
       q: '<code>bank.txns</code> topic\'inde 4 partition var ve aynı tüketici grubunda 6 tüketici çalışıyor. Ne olur?',
-      o: ['Her partition 1,5 tüketiciye bölünür, paralellik 6 olur', '4 tüketici birer partition okur, 2 tüketici boşta bekler', 'Kafka partition sayısını otomatik olarak 6\'ya çıkarır', 'Her mesaj 6 tüketicinin hepsine ayrı ayrı teslim edilir'],
+      o: ['Her partition 1,5 tüketiciye bölünür, paralellik 6 olur', '4 tüketici birer partition okur, 2 tüketici boşta bekler', 'Kafka partition sayısını 6\'ya çıkarır', 'Her mesaj 6 tüketicinin hepsine ayrı ayrı teslim edilir'],
       a: 1,
       why: 'Bir grup içinde her partition yalnız bir tüketiciye atanır; bu, partition içi sıranın korunmasını sağlar. Fazla tüketiciler yedek olarak bekler ve biri düşerse devreye girer. Paralelliği artırmak için partition sayısını artırmak gerekir. Mesajı herkese iletmek ise farklı grup kimlikleriyle olur.'
     },
@@ -223,7 +223,7 @@ for zaman, ad in olaylar:
       t: 'mc',
       stage: 'Isınma',
       q: 'Tüketici mesajı işleyip <b>sonra</b> offset\'i commit ediyor (en az bir kez). Commit\'ten hemen önce çökerse ne olur ve nasıl telafi edilir?',
-      o: ['Mesaj kaybolur, offset ilerlediği için telafisi yoktur', 'Kafka mesajı otomatik olarak siler, üreticinin yeniden göndermesi gerekir', 'Mesaj yeniden okunup ikinci kez işlenir, tüketiciyi idempotent yazmak gerekir', 'Tüketici grubu kalıcı olarak durur, offset\'leri elle sıfırlamak gerekir'],
+      o: ['Mesaj kaybolur, offset ilerlediği için telafisi yoktur', 'Kafka mesajı siler, üreticinin yeniden göndermesi gerekir', 'Mesaj yeniden okunup ikinci kez işlenir, tüketiciyi idempotent yazmak gerekir', 'Tüketici grubu kalıcı olarak durur, offset\'leri elle sıfırlamak gerekir'],
       a: 2,
       why: 'Commit edilmemiş offset\'ten yeniden başlanacağı için aynı mesaj bir kez daha işlenir. Bu yüzden en az bir kez teslimat, işlenen kimlikleri tutan ya da upsert ile yazan idempotent bir tüketiciyle birleştirilir. Kayıp, önce commit edip sonra işlemede (en çok bir kez) olur.'
     },

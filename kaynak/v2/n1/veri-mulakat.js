@@ -223,10 +223,10 @@ print("fark GA:", round(pb - pa - 1.96 * se, 4), "–", round(pb - pa + 1.96 * s
         stage: 'Isınma',
         q: 'Veri mühendisi mülakatı: "Günlük yükleme işin dün iki kez çalıştı. Sonuç tablosu ne olmalı?" Hangi tasarım idempotenttir?',
         o: [
-          'Her çalıştırmada satırları INSERT ile sona eklemek ve raporda DISTINCT kullanmak',
-          'O günün bölümünü (partition) silip yeniden yazmak ya da doğal anahtarla MERGE/UPSERT',
-          'İkinci çalıştırmayı bir kilit dosyasıyla tamamen engelleyip hata vermek',
-          'Her çalıştırmanın sonucunu ayrı bir tabloya yazıp elle seçmek'
+          'Satırları INSERT ile eklemek, raporda DISTINCT kullanmak',
+          'O günün bölümünü (partition) silip yeniden yazmak',
+          'İkinci çalıştırmayı kilit dosyasıyla engelleyip hata vermek',
+          'Her çalıştırmayı ayrı tabloya yazıp elle seçmek'
         ],
         a: 1,
         why: 'İdempotent iş, kaç kez çalışırsa çalışsın aynı sonucu üretir. Bölüm üzerine yazma ve anahtarlı UPSERT bunu sağlar. Sona ekleme kopyalar üretir; DISTINCT tam kopyaları gizler ama düzeltilmiş verinin eski sürümünü bırakır.'

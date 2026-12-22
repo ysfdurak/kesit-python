@@ -26,7 +26,7 @@ L.push(Object.assign({ id: 'llm-async-arac', lv: 'ileri' }, {
     "40 saniye bekleyip sorgunun sonucunu <code>tool_result</code> bloğuyla göndermek",
     "İş kimliğiyle <code>status: \"running\"</code> olan sonuç",
     "Kullanıcıya \"lütfen bekleyin\" diyen bir text bloğu, tool_result olmadan",
-    "Hiç cevap vermemek, Claude sonuç gelene kadar kendiliğinden bekler"
+    "Cevap vermemek, Claude sonuç gelene kadar bekler"
    ],
    "a": 1,
    "why": "İlk sonuç hemen gider ve çağrıyı açık bırakır. Text bloğu tool_result yerine geçmez; cevapsız bırakılan çağrı da sonraki istekte 400 hatası verir."

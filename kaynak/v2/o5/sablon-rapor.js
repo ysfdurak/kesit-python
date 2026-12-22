@@ -225,10 +225,10 @@ Path("cikti/haftalik.html").write_text(html, encoding="utf-8")</pre>
       stage: 'Isınma',
       q: 'Jinja2\'de <code>autoescape=True</code> ne işe yarar?',
       o: [
-        'Şablondaki tüm HTML etiketlerini silerek yalnızca düz metin üretir',
-        'Değişkenlerden gelen &lt;, >, & karakterlerini kaçırıp XSS\'i önler',
-        'Tanımsız değişkenlerde boş metin yerine hemen hata fırlatır',
-        'Şablonu ilk kullanımda derleyip sonraki çağrılar için önbelleğe alır'
+        'Şablondaki HTML etiketlerini silip düz metin üretir',
+        'Değişkendeki < ve > gibi karakterleri kaçırıp XSS\'i önler',
+        'Tanımsız değişkende boş metin yerine hata fırlatır',
+        'Şablonu derleyip sonraki çağrılar için önbelleğe alır'
       ],
       a: 1,
       why: 'autoescape yalnızca {{ }} ile basılan değerleri kaçırır, şablonun kendi etiketlerine dokunmaz. Tanımsız değişken için StrictUndefined, önbellek için Environment\'ın yeniden kullanımı gerekir.' },

@@ -41,7 +41,7 @@ L.push(Object.assign({ id: 'proje-oto-stok', lv: 'ileri' }, {
    "o": [
     "Yazılmamalı",
     "Yine de ilerletilmeli",
-    "Tamamen silinmeli",
+    "Veritabanından silinmeli",
     "Gönderildi diye işaretlenmeli"
    ],
    "a": 0,

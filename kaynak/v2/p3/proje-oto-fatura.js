@@ -53,7 +53,7 @@ L.push(Object.assign({ id: 'proje-oto-fatura', lv: 'ileri' }, {
    "o": [
     "Sayfadaki doğru metni",
     "Bir hata mesajını",
-    "Boş ya da eksik metin",
+    "Boş metin",
     "Görüntünün tam dosyasını"
    ],
    "a": 2,

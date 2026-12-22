@@ -52,7 +52,7 @@ print(olgu[["TarihKey", "tutar"]].head(3))</pre><div class="tbl-wrap"><table><tr
       { t: 'mc',
         stage: 'Isınma',
         q: 'Neden Power BI\'a tek bir dev düz tablo yerine yıldız şeması (olgu + boyutlar) vermek tercih edilir?',
-        o: ['Power BI düz tabloları hiçbir şekilde içe aktaramadığı için yıldız şeması zorunludur', 'Boyut bilgisi her satırda tekrarlanmaz, model küçülür, filtreler öngörülebilir çalışır', 'Yıldız şeması verinin ilk kez ve tamamen Excel\'de açılmasını sağlar', 'Olgu tablosunda yalnız metin sütunlar bulunduğu için sıkıştırma çok artar'],
+        o: ['Power BI düz tabloları içe aktaramadığı için yıldız şeması zorunludur', 'Boyut bilgisi her satırda tekrarlanmaz, model küçülür, filtreler öngörülebilir çalışır', 'Yıldız şeması verinin ilk kez Excel\'de açılmasını sağlar', 'Olgu tablosunda yalnız metin sütunlar bulunduğu için sıkıştırma çok artar'],
         a: 1,
         why: 'Düz tablo da yüklenebilir ama ürün adı, kategori, şehir gibi metinler her satırda tekrarlanır. Yıldız şemasında boyut bir kez tutulur, ilişkiler üzerinden filtrelenir; aynı Tarih boyutu Satışlar ve Hedefler gibi birden çok olguyu birlikte filtreleyebilir.' },
       { t: 'predict',

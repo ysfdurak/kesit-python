@@ -122,7 +122,7 @@ loop.close()
       { t: 'mc',
         stage: 'Isınma',
         q: '<code>TaskGroup</code> içinde üç görev var; biri <code>ValueError</code> fırlatıyor. Ne olur?',
-        o: ['Diğer iki görev çalışmaya devam eder, hata yalnızca loglanır', 'Diğerleri iptal edilir, blok sonunda <code>ExceptionGroup</code> fırlatılır', 'Olay döngüsü durur ve program anında kapanır', 'Hata veren görev otomatik olarak bir kez daha denenir'],
+        o: ['Diğer iki görev çalışmaya devam eder, hata yalnızca loglanır', 'Diğerleri iptal edilir, blok sonunda <code>ExceptionGroup</code> fırlatılır', 'Olay döngüsü durur ve program anında kapanır', 'Hata veren görev bir kez daha denenir'],
         a: 1,
         why: 'TaskGroup yapılandırılmış eşzamanlılık sağlar: bir görev başarısız olunca kardeşleri iptal edilir ve tüm hatalar ExceptionGroup içinde toplanıp blok çıkışında fırlatılır; except* ValueError ile yakalanır.' },
       { t: 'predict',

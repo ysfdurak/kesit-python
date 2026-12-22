@@ -317,7 +317,7 @@ def test_baskasi_onaylayamaz():
       t: 'mc',
       stage: 'Isınma',
       q: 'DRF\'te <code>has_object_permission</code> ne zaman çağrılır?',
-      o: ['Her istekte, view metodu çalışmadan hemen önce', 'View <code>self.get_object()</code> çağırdığında', 'Yalnız liste (<code>list</code>) isteklerinde, her satır için', 'Serializer doğrulaması bittikten sonra, kaydetmeden önce'],
+      o: ['Her istekte, view metodu çalışmadan önce', 'View <code>self.get_object()</code> çağırdığında', 'Yalnız liste (<code>list</code>) isteklerinde, her satır için', 'Serializer doğrulaması bittikten sonra, kaydetmeden önce'],
       a: 1,
       why: 'has_permission her istekte çalışır; has_object_permission ise view get_object() ile tek bir nesne aldığında devreye girer. Liste uç noktasında çağrılmaz; bu yüzden listede görünürlük get_queryset ile süzülmelidir, yoksa liste herkesin kayıtlarını döndürür.'
     },

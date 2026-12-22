@@ -68,7 +68,7 @@ L.push(Object.assign({ id: 'otomasyon-isletim', lv: 'ileri' }, {
    "o": [
     "Hepsini karantinaya yazıp bitir",
     "İşi durdur, kaynağa bak",
-    "Hatalıları sessizce at",
+    "Hatalıları at, kalanı yükle",
     "Satırları tahminle düzelt"
    ],
    "a": 1,

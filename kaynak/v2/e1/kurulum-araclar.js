@@ -45,7 +45,7 @@ uv run main.py                # projenin ortamında çalıştır</pre><p>Ekibin 
         o: [
           'Her yıl Ekim\'de yeni bir 3.x çıkar ve bir sürüm toplam yaklaşık 5 yıl desteklenir',
           'Yeni sürümler düzensiz çıkar, her sürüm sonsuza dek güvenlik yaması almaya devam eder',
-          'Her ay yeni bir 3.x çıkar, eski sürümler yeni çıkanla birlikte hemen kaldırılır',
+          'Her ay yeni bir 3.x çıkar, eski sürümler yeni çıkanla birlikte kaldırılır',
           'Yalnızca sondaki sayı (3.12.4\'teki 4) yeni dil özellikleri ve söz dizimi getirir'
         ],
         a: 0,
@@ -59,7 +59,7 @@ uv run main.py                # projenin ortamında çalıştır</pre><p>Ekibin 
         o: [
           'İkinci yazım paketi daha hızlı indirir ve sıkıştırılmış biçimde kurar',
           'Paket, tam olarak o <code>python</code> komutunun çalıştırdığı yorumlayıcıya kurulur',
-          'pip artık tek başına bir komut olarak hiçbir işletim sisteminde bulunmuyor',
+          'pip komutu artık işletim sistemlerinde bulunmuyor',
           'İkinci yazım sanal ortama gerek kalmadan tüm projeleri birbirinden yalıtır'
         ],
         a: 1,

@@ -202,10 +202,10 @@ ProfileReport(df, title="Uçuşlar", minimal=True).to_file("profil.html")</pre>
         stage: 'Isınma',
         q: 'Kalkış rötarında ortalama 25 dk, medyan 7 dk, çarpıklık 3,2. Yöneticiye "tipik bir uçuş ne kadar gecikiyor?" sorusuna hangi özetle cevap verirsin?',
         o: [
-          'Ortalama: tüm uçuşları hesaba kattığı için en adil özettir',
-          'Medyan ve %90\'lık dilim birlikte: tipik değer ve kuyruk',
-          'En büyük değer, çünkü yöneticiler en kötü durumu sorar',
-          'Standart sapma'
+          'Ortalama, çünkü tüm uçuşları hesaba katar',
+          'Medyan ve yanında %90\'lık dilim',
+          'En büyük değer, çünkü en kötü durumu gösterir',
+          'Ortalama ve yanında standart sapma'
         ],
         a: 1,
         why: 'Sağa çarpık dağılımda ortalama uzun kuyruk tarafından yukarı çekilir; "tipik" uçuşu medyan anlatır. Kuyruğu (ciddi rötarları) görünür kılmak için %90 ya da %95\'lik dilimi yanına ekle.'
@@ -223,10 +223,10 @@ ProfileReport(df, title="Uçuşlar", minimal=True).to_file("profil.html")</pre>
         stage: 'Isınma',
         q: 'Profil çıkarırken 62 uçuşta yolcu sayısının (<code>pax</code>) 0 olduğunu gördün. İlk adımın ne olmalı?',
         o: [
-          'Bu satırları hemen sil, sıfır yolculu uçuş olamaz, ortalamayı bozarlar',
+          'Bu satırları sil, sıfır yolculu uçuş olamaz, ortalamayı bozarlar',
           'Önce pax = 0 satırlarını status ile çaprazlayıp nedenini anlamak',
           'Sıfırları uçak tipine göre ortalama yolcu sayısıyla doldurmak',
-          'pax sütununu analizden tamamen çıkar'
+          'pax sütununu analizden çıkar'
         ],
         a: 1,
         why: 'Tuhaf bir değer önce açıklanır, sonra karar verilir. <code>pd.crosstab(f["pax"] == 0, f["status"])</code> 62 satırın tamamının iptal uçuş olduğunu gösterir: bu bir hata değil, işin kendisi. Doluluk hesabında iptalleri dışlamak doğru karar olur; silmek ya da doldurmak iptal oranı bilgisini yok eder.'

@@ -208,7 +208,7 @@ print("trend başı-sonu:", round(ayrisim.trend.dropna().iloc[0], 1), "→", rou
         id: 'pandas-zaman-serisi-1',
         stage: 'Isınma',
         q: 'Aylık ciroyu <code>resample("MS").sum()</code> ve <code>resample("ME").sum()</code> ile ayrı ayrı topladın. İki sonuç arasındaki fark nedir?',
-        o: ['Toplamlar farklıdır, MS ayın ilk yarısını, ME ikinci yarısını toplar', 'Toplamlar aynıdır, yalnızca etiket ayın ilk ya da son günüdür', 'ME pandas 3\'te kaldırıldı, iki sürümde de yalnızca MS çalışır', 'MS haftalık kovalar üretir, ME ise aylık kovalar üretir'],
+        o: ['Toplamlar farklıdır, MS ayın ilk yarısını, ME ikinci yarısını toplar', 'Toplamlar aynıdır, yalnızca satırın tarihi farklıdır', 'ME pandas 3\'te kaldırıldı, iki sürümde de yalnızca MS çalışır', 'MS haftalık kovalar üretir, ME ise aylık kovalar üretir'],
         a: 1,
         why: 'İkisi de aynı ay kovalarını kullanır; MS (month start) etiketi ayın 1\'i, ME (month end) ayın son günüdür. pandas 3\'te kaldırılan eski "M" takma adıdır, "ME" değil.' },
       { t: 'mc',

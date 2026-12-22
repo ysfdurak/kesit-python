@@ -266,7 +266,7 @@ except ConnectionError:
       why: 'pytest, test dosyalarını yüklerken bir import kancasıyla assert ifadelerini ara değerleri kaydeden koda dönüştürür (assertion rewriting). Düz Python\'da assert yalnızca AssertionError fırlatır.' },
     { t: 'mc', stage: 'Isınma',
       q: 'Ürün kataloğunu dosyadan okuyan, okunması 3 saniye süren ve testlerde yalnızca okunan (değiştirilmeyen) bir fixture yazıyorsun. Hangi scope en uygun?',
-      o: ['scope="function", her test kendi kopyasını alsın', 'scope="module" ya da "session", veri bir kez yüklensin', 'scope="class", çünkü veri sınıfa aittir', 'Fixture değil, her testin başında dosyayı oku'], a: 1,
+      o: ['scope="function", her test kendi kopyasını alsın', 'scope="module", veri bir kez yüklensin', 'scope="class", çünkü veri sınıfa aittir', 'Fixture değil, her testin başında dosyayı oku'], a: 1,
       why: 'Pahalı ve salt okunur veri bir kez yüklenip paylaşılabilir. Veriyi değiştiren testler olsaydı paylaşım testleri birbirine bağımlı yapardı; o zaman function scope doğru olurdu.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?',
       code: 'import pytest\n\ndef bol(a, b):\n    if b == 0:\n        raise ZeroDivisionError("bölen sıfır olamaz")\n    return a / b\n\nwith pytest.raises(ZeroDivisionError, match="sıfır") as hata:\n    bol(10, 0)\n    print("bu satır")\nprint(hata.type.__name__, "|", hata.value)\n',

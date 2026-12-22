@@ -24,7 +24,7 @@ L.push(Object.assign({ id: 'proje-etl', lv: 'ileri' }, {
    "stage": "Isınma",
    "q": "Aynı parti dosyası yanlışlıkla ikinci kez geldi. Yüklemenin idempotent olması bu durumda ne demektir?",
    "o": [
-    "İkinci dosya hata verip iş tamamen durur",
+    "İkinci dosya hata verip iş durur",
     "Tablo silinir ve her şey baştan yüklenir",
     "İkinci çalıştırma sonucu değiştirmez",
     "Dosya yalnızca bir kez okunabilir hâle gelir"
@@ -52,7 +52,7 @@ L.push(Object.assign({ id: 'proje-etl', lv: 'ileri' }, {
    "o": [
     "Nedeniyle ayır, işe devam et, sayıyı raporla",
     "Tüm partiyi iptal et ve sabah birinin bakmasını bekle",
-    "Satırı sessizce atla, kimse fark etmesin",
+    "Satırı atla, rapora yazma",
     "Kullanıcı numarasına 0 yazıp olay tablosuna ekle"
    ],
    "a": 0,

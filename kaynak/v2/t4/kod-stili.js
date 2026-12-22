@@ -229,7 +229,7 @@ select = ["E", "F", "I", "N", "B"]   # pycodestyle, pyflakes, import, adlandırm
       o: [
         'Yerel modüller, üçüncü taraf, standart kütüphane',
         'Standart kütüphane, üçüncü taraf, yerel modüller',
-        'Tamamen alfabetik, gruplamaya gerek yok',
+        'Alfabetik, gruplamaya gerek yok',
         'Üçüncü taraf, standart kütüphane, yerel modüller'
       ],
       a: 1,

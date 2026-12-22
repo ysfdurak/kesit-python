@@ -158,7 +158,7 @@ for i, (egt, tst) in enumerate(TimeSeriesSplit(n_splits=3, test_size=168).split(
       o: [
         'Saatlik veri için 5 kat azdır, 20 kat gerekir',
         'Rastgele bölmede model komşu saatleri (gelecek dahil) eğitimde görür: sızıntı',
-        'Ridge gibi doğrusal modeller zaman serisinde hiçbir koşulda kullanılamaz',
+        'Ridge gibi doğrusal modeller zaman serisinde kullanılamaz',
         'shuffle=True verildiğinde ölçekleme adımı sütun sırasını bozar ve skor şişer'
       ],
       a: 1,
@@ -171,7 +171,7 @@ for i, (egt, tst) in enumerate(TimeSeriesSplit(n_splits=3, test_size=168).split(
       o: [
         'MAPE büyük hataları karesini aldığı için RMSE\'den de fazla cezalandırır',
         'MAPE yalnız günlük ve daha seyrek (haftalık, aylık) veride hesaplanabilir',
-        'y = 0 olan saatlerde sıfıra bölme olur; metrik sonsuz ya da tanımsız çıkar',
+        'y = 0 olan saatlerde sıfıra bölme olur, metrik sonsuz çıkar',
         'MAPE negatif değer alabilir ve bu yüzden modeller arasında karşılaştırılamaz'
       ],
       a: 2,

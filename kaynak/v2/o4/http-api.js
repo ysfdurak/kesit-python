@@ -215,7 +215,7 @@ print("Retry-After ile:", bekleme(0, retry_after="7"))</pre>
       why: '401 kimliğin doğrulanamadığını (token yok ya da geçersiz) söyler; 403 ise kim olduğun bilindiği halde bu işleme yetkin olmadığını. İkisinde de tekrar denemek işe yaramaz.' },
     { t: 'mc', stage: 'Isınma',
       q: 'Kargo API anahtarını ekip olarak paylaşacağınız bir projede nerede tutmalısın?',
-      o: ['Ortam değişkeninde ya da gizli anahtar yöneticisinde', 'config.py içinde sabit olarak, depo zaten özel olduğu için', 'README dosyasında, yeni gelen herkes kolayca bulsun', 'Adresin sorgu parametresinde, her istekle birlikte'], a: 0,
+      o: ['Gizli anahtar yöneticisinde', 'config.py içinde sabit olarak, depo zaten özel olduğu için', 'README dosyasında, yeni gelen herkes kolayca bulsun', 'Adresin sorgu parametresinde, her istekle birlikte'], a: 0,
       why: 'Kodda ya da depoda duran anahtar, depoya erişen herkese ve geçmişe sızar. Adres parametreleri günlüklere düşer. Doğru yer ortam değişkeni ya da secret manager; yerel .env dosyası da .gitignore\'da olmalı.' },
     { t: 'predict', stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',

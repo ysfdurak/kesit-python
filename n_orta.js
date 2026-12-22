@@ -811,7 +811,7 @@ async def odeme(request: Request, x_imza: str = Header(...)):
       t: 'mc',
       stage: 'Isınma',
       q: 'Bir tedarikçinin sistemi webhook sunmuyor, yalnız <code>GET /orders?since=...</code> uç noktası var. Siparişleri en fazla 10 dakika gecikmeyle almak istiyorsun. Doğru kalıp hangisi?',
-      o: ['10 dakikada bir çalışan betik, son updated_at imleç olarak saklanır', 'Bir webhook alıcısı yazıp tedarikçinin bize kendiliğinden istek göndermesini beklemek', 'Her çalıştırmada bütün siparişleri baştan çekip tabloya yeniden eklemek', 'Sorgu aralığını 1 saniyeye indirip imleç tutmadan hep son sayfayı okumak'],
+      o: ['10 dakikada bir çalışan betik, son updated_at imleç olarak saklanır', 'Bir webhook alıcısı yazıp tedarikçinin istek göndermesini beklemek', 'Her çalıştırmada bütün siparişleri baştan çekip tabloya yeniden eklemek', 'Sorgu aralığını 1 saniyeye indirip imleç tutmadan hep son sayfayı okumak'],
       a: 0,
       why: 'Webhook sunmayan sistemde çekme (polling) tek seçenektir. İmleç yalnız yeni kayıtları istemeni sağlar; bütün veriyi her seferinde çekmek kotayı yer ve tekrar yaratır, imleçsiz sık sorgu ise hem israf hem tekrar demektir.'
     },
@@ -827,7 +827,7 @@ async def odeme(request: Request, x_imza: str = Header(...)):
       t: 'mc',
       stage: 'Isınma',
       q: 'Sheets\'e bayi satışlarını yazan betik zamanlayıcı yüzünden aynı sabah iki kez çalıştı ve satırlar ikiye katlandı. Kalıcı çözüm hangisi?',
-      o: ['Betiğin başına bekleme (sleep) koymak', 'Satırları her çalıştırmada append_row ile eklemeye devam edip haftada bir elle temizlemek', 'Anahtar sütununa göre upsert yapmak: varsa güncelle, yoksa ekle', 'Tabloyu her çalıştırmada tamamen silip baştan yazmak'],
+      o: ['Betiğin başına bekleme (sleep) koymak', 'Satır eklemeyi sürdürüp haftada bir elle temizlemek', 'Kaydı anahtarından bulup varsa güncellemek', 'Tabloyu her çalıştırmada silip baştan yazmak'],
       a: 2,
       why: 'Upsert betiği idempotent yapar: kaç kez çalışırsa çalışsın sonuç aynıdır. Tamamen silip yazmak da tekrar etmez ama başkalarının elle eklediği sütunları ve biçimi siler, yazma sırasında tabloyu boş gösterir ve kotayı gereksiz harcar.'
     },
@@ -1921,7 +1921,7 @@ print(s.ad, "v" + str(s.surum), s.parmak_izi, "|", s.aciklama)</pre>
           'Önce tüm olumlu, sonra tüm olumsuz örnekleri art arda koymak',
           'Her etiketten örnek koymak, etiketleri karıştırmak, sınır durum eklemek',
           'Değerlendirme setindeki soruların aynısını örnek olarak kullanmak',
-          'Tek bir uzun örnek yeterlidir, sayının hiçbir etkisi yoktur'
+          'Tek bir uzun örnek yeterlidir, sayının etkisi yoktur'
         ],
         a: 1,
         why: 'Model son gördüğü örneklere ve sık gördüğü etikete kayabilir; dengeli ve karışık örnekler bunu azaltır. Değerlendirme sorularını örnek yapmak ölçümü şişirir (veri sızıntısı).'
@@ -3605,7 +3605,7 @@ except ConnectionError:
       why: 'pytest, test dosyalarını yüklerken bir import kancasıyla assert ifadelerini ara değerleri kaydeden koda dönüştürür (assertion rewriting). Düz Python\'da assert yalnızca AssertionError fırlatır.' },
     { t: 'mc', stage: 'Isınma',
       q: 'Ürün kataloğunu dosyadan okuyan, okunması 3 saniye süren ve testlerde yalnızca okunan (değiştirilmeyen) bir fixture yazıyorsun. Hangi scope en uygun?',
-      o: ['scope="function", her test kendi kopyasını alsın', 'scope="module" ya da "session", veri bir kez yüklensin', 'scope="class", çünkü veri sınıfa aittir', 'Fixture değil, her testin başında dosyayı oku'], a: 1,
+      o: ['scope="function", her test kendi kopyasını alsın', 'scope="module", veri bir kez yüklensin', 'scope="class", çünkü veri sınıfa aittir', 'Fixture değil, her testin başında dosyayı oku'], a: 1,
       why: 'Pahalı ve salt okunur veri bir kez yüklenip paylaşılabilir. Veriyi değiştiren testler olsaydı paylaşım testleri birbirine bağımlı yapardı; o zaman function scope doğru olurdu.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?',
       code: 'import pytest\n\ndef bol(a, b):\n    if b == 0:\n        raise ZeroDivisionError("bölen sıfır olamaz")\n    return a / b\n\nwith pytest.raises(ZeroDivisionError, match="sıfır") as hata:\n    bol(10, 0)\n    print("bu satır")\nprint(hata.type.__name__, "|", hata.value)\n',
@@ -3900,10 +3900,10 @@ print({k: v for d in ayarlar for k, v in d.items()})</pre>
         stage: 'Isınma',
         q: 'Python 3.15\'te <code>a = frozendict(x=1, y=2)</code> ve <code>b = frozendict(y=2, x=1)</code> tanımlı. Hangisi <b>doğrudur</b>?',
         o: [
-          'a == b True ve hash(a) == hash(b); ikisi de sözlük anahtarı ya da küme elemanı olabilir',
+          'hash(a) == hash(b) True; ikisi aynı sözlük anahtarı olur',
           'a == b False; frozendict anahtarların sırasını da karşılaştırır',
           'isinstance(a, dict) True; frozendict dict\'in alt sınıfıdır',
-          'a["z"] = 3 çalışır: yeni anahtar eklenebilir, yalnız var olan değer değiştirilemez'
+          'a["z"] = 3 çalışır; yalnız var olan değer değişmez'
         ],
         a: 0,
         why: 'frozendict ekleme sırasını korur ama karşılaştırmada sıraya bakmaz; içindekiler hash\'lenebilir olduğu için kendisi de hash\'lenebilir. dict\'in alt sınıfı değildir, doğrudan object\'ten türer; isinstance(a, dict) False döner. Hiçbir değişikliğe izin vermez: a["z"] = 3 TypeError verir.' },
@@ -4828,7 +4828,7 @@ print("doğru :", "".join(ekran))</pre>
         'Pencereyi bir kez çizip programı sonlandırır',
         'Tüm callback\'leri sırayla bir kez çalıştırır',
         'Pencere kapanana dek olayları bekleyip işleyen döngüyü başlatır',
-        'Arka planda yeni bir iş parçacığı açar ve hemen döner'
+        'Arka planda yeni bir iş parçacığı açar ve döner'
       ],
       a: 2,
       why: 'mainloop olay döngüsüdür: kuyruktaki tıklama, tuş, zamanlayıcı olaylarını alıp ilgili callback\'leri çağırır ve pencere kapanana kadar geri dönmez. Ondan sonraki satırlar pencere kapanınca çalışır.'
@@ -4837,7 +4837,7 @@ print("doğru :", "".join(ekran))</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Bir Frame içinde etiketi <code>pack()</code>, altındaki düğmeleri <code>grid()</code> ile yerleştirdin. Ne beklemelisin?',
-      o: ['Donma ya da TclError, ayrı Frame kullanmalısın', 'grid çağrıları otomatik olarak pack\'e dönüştürülür', 'İkisi aynı kapta sorunsuz birlikte çalışır', 'Yalnız ilk kullanılan yöntem geçerli olur, diğeri yok sayılır'],
+      o: ['TclError alırsın, ayrı Frame kullanmalısın', 'grid çağrıları pack\'e dönüştürülür, düzen bozulmaz', 'İkisi aynı kapta sorunsuz birlikte çalışır', 'Yalnız ilk kullanılan yöntem geçerli olur, diğeri yok sayılır'],
       a: 0,
       why: 'Aynı kap içinde iki yerleşim yöneticisi boyut için birbiriyle yarışır; tkinter bunu hata ile engeller ya da donar. Farklı düzenler için her birini ayrı bir Frame\'e koy.'
     },
@@ -5358,7 +5358,7 @@ print(Hesap._sayac)</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Hesap sınıfının <code>__init__</code> metodunda <code>self.__pin = "1234"</code> yazılmış. Sınıf dışından bu değere hangi adla erişilir?',
-      o: ['<code>h.__pin</code>', '<code>h._Hesap__pin</code>', '<code>h._pin</code>', 'Hiçbir şekilde erişilemez'],
+      o: ['<code>h.__pin</code>', '<code>h._Hesap__pin</code>', '<code>h._pin</code>', 'Dışarıdan erişilemez'],
       a: 1,
       why: 'Sınıf gövdesinde yazılan __ad biçimli adlar _SinifAdi__ad olarak yeniden adlandırılır (name mangling). h.__pin AttributeError verir. Erişim mümkündür ama sözleşmeyi bozar; Python gerçek gizlilik sağlamaz.'
     },
@@ -5374,7 +5374,7 @@ print(Hesap._sayac)</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Yalnız getter\'ı olan (setter tanımlanmamış) bir property\'ye <code>nesne.alan = 5</code> ile değer atamaya çalışırsan ne olur?',
-      o: ['Değer sessizce yok sayılır', 'AttributeError fırlatılır', 'Getter yeni değeri döndürmeye başlar', 'Nesnenin __dict__\'ine alan eklenir'],
+      o: ['Değer yok sayılır', 'AttributeError fırlatılır', 'Getter yeni değeri döndürmeye başlar', 'Nesnenin __dict__\'ine alan eklenir'],
       a: 1,
       why: 'Setter\'ı olmayan property salt okunurdur; Python atamayı AttributeError ile reddeder. Sessizce yok sayma ya da __dict__\'e yazma olmaz, çünkü property sınıf düzeyinde tanımlıdır ve nesne sözlüğünden önce gelir.'
     },
@@ -8065,7 +8065,7 @@ for anahtar, deger in ayar.items():
       o: [
         'Kodda bir sabit olarak, örn. DB_PAROLA = "..."',
         'Depoya giren ayar.yaml dosyasında',
-        'Ortam değişkeninde ya da sır yöneticisinde',
+        'Sunucunun sır yöneticisinde',
         'README dosyasında, ekip bulabilsin diye'
       ],
       a: 2,
@@ -8079,7 +8079,7 @@ for anahtar, deger in ayar.items():
         'safe_load belirgin biçimde daha hızlı çalışır',
         'Yalnız temel tipleri üretir, keyfi nesne kurmaz',
         'safe_load yorum satırlarını da sözlüğe ekler',
-        'yaml.load Python 3 sürümünde tamamen kaldırıldı'
+        'yaml.load Python 3 sürümünde kaldırıldı'
       ],
       a: 1,
       why: 'yaml.load uygun olmayan bir yükleyiciyle YAML etiketlerinden Python nesneleri kurabilir; bu güvenilmeyen dosyada kod çalıştırma açığıdır. safe_load yalnızca sözlük, liste, metin, sayı, bool, null ve tarih üretir. Hız farkı ve yorum okuma konuyla ilgisizdir; yaml.load hâlâ vardır.'
@@ -8633,7 +8633,7 @@ for dosya in track(["ocak.csv", "subat.csv", "mart.csv"], description="İşleniy
       why: 'nargs="+" en az bir değer toplar ve sonucu liste olarak verir. nargs="*" sıfır ya da daha çok, "?" sıfır ya da bir değer demektir. nargs verilmezse seçenek tek değer alır.' },
     { t: 'mc', stage: 'Isınma',
       q: 'Gece çalışan stok betiğin veritabanına bağlanamadı. Zamanlayıcının (cron/CI) hatayı fark etmesi için ne yapmalısın?',
-      o: ['Hatayı stdout\'a yazıp 0 ile çıkmak', 'Hiçbir şey yazmadan 0 ile çıkmak', 'Hata mesajını stderr\'e yazıp 0 dışı bir kodla çıkmak', 'Hata mesajını bir log dosyasına yazıp 0 çıkış koduyla normal bitirmek'], a: 2,
+      o: ['Hatayı stdout\'a yazıp 0 ile çıkmak', 'Bir şey yazmadan 0 ile çıkmak', 'Hata mesajını stderr\'e yazıp 0 dışı bir kodla çıkmak', 'Hata mesajını bir log dosyasına yazıp 0 çıkış koduyla normal bitirmek'], a: 2,
       why: 'Otomasyon araçları başarıyı çıkış koduna bakarak anlar: 0 başarı, 0 dışı hata. Mesaj stderr\'e gider ki stdout\'taki veri bozulmasın. Yalnızca dosyaya yazmak kimseyi uyarmaz.' },
     { t: 'mc', stage: 'Isınma',
       q: 'Bir ayar hem varsayılanda (5), hem yapılandırma dosyasında (10), hem <code>STOK_ESIK=7</code> ortam değişkeninde, hem de <code>--esik 3</code> argümanında verilmiş. Yaygın öncelik kuralına göre hangisi kullanılır?',
@@ -9346,7 +9346,7 @@ print("Retry-After ile:", bekleme(0, retry_after="7"))</pre>
       why: '401 kimliğin doğrulanamadığını (token yok ya da geçersiz) söyler; 403 ise kim olduğun bilindiği halde bu işleme yetkin olmadığını. İkisinde de tekrar denemek işe yaramaz.' },
     { t: 'mc', stage: 'Isınma',
       q: 'Kargo API anahtarını ekip olarak paylaşacağınız bir projede nerede tutmalısın?',
-      o: ['Ortam değişkeninde ya da gizli anahtar yöneticisinde', 'config.py içinde sabit olarak, depo zaten özel olduğu için', 'README dosyasında, yeni gelen herkes kolayca bulsun', 'Adresin sorgu parametresinde, her istekle birlikte'], a: 0,
+      o: ['Gizli anahtar yöneticisinde', 'config.py içinde sabit olarak, depo zaten özel olduğu için', 'README dosyasında, yeni gelen herkes kolayca bulsun', 'Adresin sorgu parametresinde, her istekle birlikte'], a: 0,
       why: 'Kodda ya da depoda duran anahtar, depoya erişen herkese ve geçmişe sızar. Adres parametreleri günlüklere düşer. Doğru yer ortam değişkeni ya da secret manager; yerel .env dosyası da .gitignore\'da olmalı.' },
     { t: 'predict', stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
@@ -10787,17 +10787,17 @@ schtasks /create /sc weekly /d MON /st 07:45 /tn HaftalikRapor /tr "C:\\rapor\\.
       stage: 'Isınma',
       q: 'Bu projede yan etkiler (dosya yazma, e-posta) neden yalnızca en dıştaki <code>calistir</code> fonksiyonunda toplanıyor?',
       o: [
-        'Python iç içe çağrılan fonksiyonlarda dosya yazmaya izin vermediği için',
-        'Diğer parçalar saf kalır: kolay test edilir ve dry-run tek bir kontrolle sağlanır',
-        'Böylece program daha az bellek kullanır ve daha hızlı çalışır',
-        'argparse yalnızca en dıştaki fonksiyonda çağrılabildiği için'
+        'Python iç içe fonksiyonlarda dosya yazdırmadığı için',
+        'Öbür parçalar dosya yazmadan test edilebilsin diye',
+        'Program daha az bellek kullansın diye',
+        'argparse yalnızca en dıştaki fonksiyonda çağrıldığı için'
       ],
       a: 1,
       why: 'Girdi alıp çıktı döndüren saf fonksiyonlar dosya sistemi kurmadan test edilir. Yan etkiler tek yerde olunca dry-run, loglama ve hata yönetimi de tek yerde yapılır.' },
     { t: 'mc',
       stage: 'Isınma',
       q: 'Aynı günlük CSV klasöre yanlışlıkla iki kez kopyalandı ve tekrarlar ayıklanmadı. Raporda ne görülür?',
-      o: ['Program çöker ve rapor hiç üretilmez', 'Ciro ve adetler şişer, hata mesajı çıkmaz', 'pydantic tekrarları kendiliğinden atar', 'Yalnızca e-posta ekinde fark görülür'],
+      o: ['Program çöker ve rapor hiç üretilmez', 'Ciro ve adetler şişer, hata mesajı çıkmaz', 'pydantic tekrarları atar', 'Yalnızca e-posta ekinde fark görülür'],
       a: 1,
       why: 'Tekrarlı satırlar geçerli satırlardır; doğrulamadan geçer ve toplamları büyütür. Bu yüzden (sipariş no, ürün) gibi bir anahtarla tekrar kontrolü ve tekrar sayısının loglanması gerekir.' },
     { t: 'mc',
@@ -11765,10 +11765,10 @@ Path("cikti/haftalik.html").write_text(html, encoding="utf-8")</pre>
       stage: 'Isınma',
       q: 'Jinja2\'de <code>autoescape=True</code> ne işe yarar?',
       o: [
-        'Şablondaki tüm HTML etiketlerini silerek yalnızca düz metin üretir',
-        'Değişkenlerden gelen &lt;, >, & karakterlerini kaçırıp XSS\'i önler',
-        'Tanımsız değişkenlerde boş metin yerine hemen hata fırlatır',
-        'Şablonu ilk kullanımda derleyip sonraki çağrılar için önbelleğe alır'
+        'Şablondaki HTML etiketlerini silip düz metin üretir',
+        'Değişkendeki < ve > gibi karakterleri kaçırıp XSS\'i önler',
+        'Tanımsız değişkende boş metin yerine hata fırlatır',
+        'Şablonu derleyip sonraki çağrılar için önbelleğe alır'
       ],
       a: 1,
       why: 'autoescape yalnızca {{ }} ile basılan değerleri kaçırır, şablonun kendi etiketlerine dokunmaz. Tanımsız değişken için StrictUndefined, önbellek için Environment\'ın yeniden kullanımı gerekir.' },
@@ -12048,7 +12048,7 @@ L.push(Object.assign({ id: 'proje-analist', lv: 'orta' }, {
     "Boşlara 0 yazarım, sefer zamanında kalkmış sayılır",
     "İptalleri ayrı sayar, hesaptan çıkarır, sayısını yazarım",
     "Tablonun ortalamasını olduğu gibi alırım, pandas boşları halleder",
-    "İptalleri sessizce silerim, raporda hiç anmam, tablo temiz görünür"
+    "İptalleri silerim, raporda anmam, tablo temiz görünür"
    ],
    "a": 1,
    "why": "İptal bir gecikme değil, ayrı bir sonuçtur. 0 yazmak ortalamayı iyi gösterir, sessizce silmek de okura yalan söyler. Çıkardığın satır sayısını yazmak raporu denetlenebilir kılar."
@@ -12074,7 +12074,7 @@ L.push(Object.assign({ id: 'proje-analist', lv: 'orta' }, {
     "Varsayımla bu kadar düşerdi, küçük bir deneme öneririm",
     "Tampon koyarsak geç kalkış kesinlikle bu kadar düşer",
     "Veri bunu kanıtladı, ayrıca denemeye hiç gerek yok",
-    "Sonuç belirsiz olduğu için hiçbir öneri yapamam"
+    "Sonuç belirsiz olduğu için öneri yapamam"
    ],
    "a": 0,
    "why": "Hesap bir senaryodur, ölçüm değildir. Varsayımı söyleyip küçük denemeyle ölçmeyi önermek hem karar verdirir hem güveni korur."
@@ -12318,9 +12318,9 @@ L.push(Object.assign({ id: 'proje-mutabakat', lv: 'orta' }, {
    "stage": "Isınma",
    "q": "Kupon servisinden gelen dosyada 1.511 satır, senin hesabında 1.508 kupon var. Fark 3 satır. Ne dersin?",
    "o": [
-    "Fark küçük olduğu için kabul eder, işi hemen kapatırım",
+    "Fark küçük olduğu için kabul eder, işi kapatırım",
     "Satır satır karşılaştırırım, hatalar birbirini götürebilir",
-    "Dosyayı silip servis ekibinden hemen yenisini isterim",
+    "Dosyayı silip servis ekibinden yenisini isterim",
     "Kendi hesabımı dosyadaki sayıya göre düzeltip geçerim"
    ],
    "a": 1,

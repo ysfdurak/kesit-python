@@ -891,7 +891,7 @@ print(shlex.split(r"TargetDir=C:\\Python312"))   # tırnaksız: ters bölü kayb
       q: '<code>where.exe python</code> komutu şu iki satırı yazdırıyor:<br><code>C:\\Users\\ayse\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe</code><br><code>C:\\Users\\ayse\\AppData\\Local\\Programs\\Python\\Python312\\python.exe</code><br>Terminale <code>python</code> yazınca ne olur?',
       o: [
         'Gerçek kurulum her zaman takma addan önce geldiği için Python 3.12 açılır',
-        'İlk satırdaki Store takma adı çalışır, Store açılır ya da "not found" yazar',
+        'İlk satırdaki Store takma adı çalışır, Store açılır',
         'Windows iki eşleşmeyi görünce hangisini istediğini soran bir menü açar',
         'Komut belirsiz olduğu için hiçbiri çalışmaz ve terminal hata kodu döner'
       ],
@@ -3229,7 +3229,7 @@ for s in siparisler:
     { t: 'mc',
       stage: 'Isınma',
       q: '<code>m.get("adres", {}).get("sehir", "?")</code> ifadesinde ilk get\'e neden <code>{}</code> varsayılanı verilir?',
-      o: ['Boş sözlük daha az bellek kullandığı için', 'Adres yoksa ikinci .get boş sözlükte güvenle çalışsın diye', 'Python get\'te varsayılanı zorunlu tuttuğu için', 'Şehir alanını sözlükte otomatik olarak oluşturup "?" ile doldurmak için'],
+      o: ['Boş sözlük daha az bellek kullandığı için', 'Adres yoksa ikinci .get boş sözlükte güvenle çalışsın diye', 'Python get\'te varsayılanı zorunlu tuttuğu için', 'Şehir alanını sözlükte oluşturup "?" ile doldurmak için'],
       a: 1,
       why: 'Adres anahtarı yoksa varsayılansız get None döndürür ve None.get(...) AttributeError verir. {} döndüğünde ikinci get onun üzerinde çalışır ve "?" verir. Varsayılan zorunlu değildir ve hiçbir alan oluşturmaz.' },
     { t: 'predict',
@@ -4078,13 +4078,13 @@ print(toplam_boyut_yigin(disk))</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: 'Özyinelemeli bir fonksiyonda temel durum (base case) hiç yazılmazsa ne olur?',
-      o: ['Python fonksiyonu otomatik olarak döngüye çevirir', 'Fonksiyon kendini durmadan çağırır ve RecursionError oluşur', 'Fonksiyon None döndürüp sessizce biter', 'SyntaxError verir, kod hiç çalışmaz'],
+      o: ['Python fonksiyonu döngüye çevirir', 'Fonksiyon kendini durmadan çağırır ve RecursionError oluşur', 'Fonksiyon None döndürüp biter', 'SyntaxError verir, kod hiç çalışmaz'],
       a: 1,
       why: 'Temel durum olmadan her çağrı yeni bir çağrı yapar; yığın yaklaşık 1000 çerçevelik sınıra ulaşınca Python RecursionError fırlatır. Söz dizimi açısından kod geçerlidir, bu yüzden SyntaxError oluşmaz.' },
     { t: 'mc',
       stage: 'Isınma',
       q: 'Naif <code>fib(n) = fib(n-1) + fib(n-2)</code> neden büyük n için çok yavaştır?',
-      o: ['Büyük sayıları toplamak her adımda daha fazla bellek ve zaman istediği için', 'Aynı alt değerler tekrar tekrar hesaplanır, çağrı sayısı üstel büyür', 'Python özyinelemeli fonksiyonları her çağrıda yeniden derlediği için', 'Her çağrı bir önceki çağrının listesini baştan kopyaladığı için'],
+      o: ['Büyük sayıları toplamak her adımda daha uzun sürer', 'Aynı alt değerler tekrar tekrar hesaplanır', 'Python özyinelemeli fonksiyonu her çağrıda yeniden derler', 'Her çağrı bir öncekinin listesini kopyalar'],
       a: 1,
       why: 'Her çağrı iki çağrı daha yapar ve fib(n-2) gibi değerler ağacın farklı dallarında defalarca yeniden hesaplanır. Memoization her değeri bir kez hesaplayarak çağrı sayısını doğrusal düzeye indirir.' },
     { t: 'predict',
@@ -4971,7 +4971,7 @@ select = ["E", "F", "I", "N", "B"]   # pycodestyle, pyflakes, import, adlandırm
       o: [
         'Yerel modüller, üçüncü taraf, standart kütüphane',
         'Standart kütüphane, üçüncü taraf, yerel modüller',
-        'Tamamen alfabetik, gruplamaya gerek yok',
+        'Alfabetik, gruplamaya gerek yok',
         'Üçüncü taraf, standart kütüphane, yerel modüller'
       ],
       a: 1,

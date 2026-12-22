@@ -270,7 +270,7 @@ for sayi in [61, 62, 125, 3_521_614_606_207]:
         q: 'Ağ bölünmesi sırasında Lezzet Kurye cüzdan bakiyesi için hangi davranış doğrudur?',
         o: [
           'Her iki tarafta da harcamaya izin ver, bölünme bitince farkı kapatırsın',
-          'Bakiyenin kesin bilinemediği tarafta harcamayı reddet ya da beklet (tutarlılığı seç)',
+          'Bakiyenin kesin bilinemediği tarafta harcamayı reddet (tutarlılığı seç)',
           'Bakiyeyi önbellekten oku, önbellek her zaman erişilebilirdir',
           'CAP teoremi yalnızca NoSQL veritabanlarında geçerlidir, burada önemsizdir'
         ],

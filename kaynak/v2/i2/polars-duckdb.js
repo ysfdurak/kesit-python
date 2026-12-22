@@ -521,10 +521,10 @@ print(isaretli["sehir_ort"].to_list())
       id: 'polars-duckdb-12',
       q: 'Eski bir rapor betiği <code>lf.group_by("sehir").agg(...).collect()</code> sonucunun ilk satırını "ilk siparişin geldiği şehir" diye kullanıyor. Polars 1\'de hep doğru çıkan rapor, Polars 2\'ye geçince bazen başka şehir gösteriyor; hata mesajı yok. En olası neden ve düzeltme hangisi?',
       o: [
-        'Polars 2\'de collect() varsayılan olarak akış motoruyla çalışır ve group_by satır sırasını garanti etmez; group_by("sehir", maintain_order=True) ya da açık bir sort gerekir',
-        'Polars 2\'de group_by kaldırıldı; aynı iş yalnız SQL ile yapılabilir',
-        'Polars 2 bellek dolunca diske taşarken bazı satırları atar; bellek artırılmalı',
-        'Yeni Map türü yüzünden şehir adları sözlüğe dönüştü; sütunu cast ile metne çevirmek gerekir'
+        'Akış motoru group_by satır sırasını garanti etmez, maintain_order=True gerekir',
+        'group_by Polars 2\'de kaldırıldı, aynı iş SQL ile yazılmalı',
+        'Bellek dolunca bazı satırlar atılıyor, bellek artırılmalı',
+        'Yeni Map türü şehir adlarını bozdu, sütunu cast ile metne çevirmek gerekir'
       ],
       a: 0,
       why: 'Polars 2\'nin büyük sürüm olmasının asıl nedeni budur: varsayılan akış motoru join, group_by ve unpivot gibi işlemlerde satır sırasını garanti etmez. Kod hata vermez, yalnız sonuç değişir. Sıra raporun parçasıysa maintain_order=True ile ya da sort ile açıkça iste; bu iki yazım Polars 1\'de de aynı çalışır. Diske taşma satır atmaz, yalnız ara sonucu diske yazar.' },
@@ -572,7 +572,7 @@ print(isaretli["sehir_ort"].to_list())
       id: 'polars-duckdb-16',
       q: 'Aralık 2026. Ekibin rapor sunucusunda DuckDB 1.4.3 çalışıyor; beş betik her sabah <code>ozet.duckdb</code> dosyasını okuyor. Bir geliştirici bu dosyayı her gece <b>sıfırdan oluşturan</b> betiği DuckDB 2.0\'a geçirmek istiyor. En doğru yaklaşım hangisi?',
       o: [
-        '1.4 LTS\'nin desteği 17 Kasım 2026\'da bitti, yükseltmek doğru. Ama 2.0\'ın oluşturduğu dosyayı 2.0\'dan eski sürümler okuyamaz: önce bir kopyada dene, okuyan beş betiği de aynı anda yükselt',
+        'Dosyayı 2.0 oluşturunca eski sürümler okuyamaz: önce kopyada dene, beş betiği de aynı anda yükselt',
         'Yalnız gece betiğini 2.0\'a geçir, dosya biçimi değişmediği için okuyan betikler etkilenmez',
         '1.4 bir LTS sürümü olduğu için Ekim 2027\'ye kadar destekli, acele etmeye gerek yok',
         'Tabloları VARIANT sütununa çevir, VARIANT her sürümde aynı biçimde saklandığı için eski sürümler de okur'

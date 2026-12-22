@@ -283,7 +283,7 @@ print("doğru :", "".join(ekran))</pre>
         'Pencereyi bir kez çizip programı sonlandırır',
         'Tüm callback\'leri sırayla bir kez çalıştırır',
         'Pencere kapanana dek olayları bekleyip işleyen döngüyü başlatır',
-        'Arka planda yeni bir iş parçacığı açar ve hemen döner'
+        'Arka planda yeni bir iş parçacığı açar ve döner'
       ],
       a: 2,
       why: 'mainloop olay döngüsüdür: kuyruktaki tıklama, tuş, zamanlayıcı olaylarını alıp ilgili callback\'leri çağırır ve pencere kapanana kadar geri dönmez. Ondan sonraki satırlar pencere kapanınca çalışır.'
@@ -292,7 +292,7 @@ print("doğru :", "".join(ekran))</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Bir Frame içinde etiketi <code>pack()</code>, altındaki düğmeleri <code>grid()</code> ile yerleştirdin. Ne beklemelisin?',
-      o: ['Donma ya da TclError, ayrı Frame kullanmalısın', 'grid çağrıları otomatik olarak pack\'e dönüştürülür', 'İkisi aynı kapta sorunsuz birlikte çalışır', 'Yalnız ilk kullanılan yöntem geçerli olur, diğeri yok sayılır'],
+      o: ['TclError alırsın, ayrı Frame kullanmalısın', 'grid çağrıları pack\'e dönüştürülür, düzen bozulmaz', 'İkisi aynı kapta sorunsuz birlikte çalışır', 'Yalnız ilk kullanılan yöntem geçerli olur, diğeri yok sayılır'],
       a: 0,
       why: 'Aynı kap içinde iki yerleşim yöneticisi boyut için birbiriyle yarışır; tkinter bunu hata ile engeller ya da donar. Farklı düzenler için her birini ayrı bir Frame\'e koy.'
     },

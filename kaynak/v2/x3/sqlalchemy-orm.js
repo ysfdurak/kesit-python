@@ -97,7 +97,7 @@ async def tablolari_kur():
         o: [
           'Tek bir <code>op.alter_column(..., new_column_name=...)</code> satırı',
           '<code>ad</code> sütununu silen ve <code>tam_ad</code> ekleyen iki işlem',
-          'Hiçbir işlem, autogenerate ad değişikliğini görmez',
+          'İşlem üretilmez, autogenerate ad değişikliğini görmez',
           'Tabloyu silip yeniden oluşturan tek bir <code>op.drop_table</code>'
         ],
         a: 1,

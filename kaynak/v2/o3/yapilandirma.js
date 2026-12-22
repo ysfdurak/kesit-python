@@ -233,7 +233,7 @@ for anahtar, deger in ayar.items():
       o: [
         'Kodda bir sabit olarak, örn. DB_PAROLA = "..."',
         'Depoya giren ayar.yaml dosyasında',
-        'Ortam değişkeninde ya da sır yöneticisinde',
+        'Sunucunun sır yöneticisinde',
         'README dosyasında, ekip bulabilsin diye'
       ],
       a: 2,
@@ -247,7 +247,7 @@ for anahtar, deger in ayar.items():
         'safe_load belirgin biçimde daha hızlı çalışır',
         'Yalnız temel tipleri üretir, keyfi nesne kurmaz',
         'safe_load yorum satırlarını da sözlüğe ekler',
-        'yaml.load Python 3 sürümünde tamamen kaldırıldı'
+        'yaml.load Python 3 sürümünde kaldırıldı'
       ],
       a: 1,
       why: 'yaml.load uygun olmayan bir yükleyiciyle YAML etiketlerinden Python nesneleri kurabilir; bu güvenilmeyen dosyada kod çalıştırma açığıdır. safe_load yalnızca sözlük, liste, metin, sayı, bool, null ve tarih üretir. Hız farkı ve yorum okuma konuyla ilgisizdir; yaml.load hâlâ vardır.'

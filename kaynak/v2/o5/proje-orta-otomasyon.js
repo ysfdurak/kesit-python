@@ -476,17 +476,17 @@ schtasks /create /sc weekly /d MON /st 07:45 /tn HaftalikRapor /tr "C:\\rapor\\.
       stage: 'Isınma',
       q: 'Bu projede yan etkiler (dosya yazma, e-posta) neden yalnızca en dıştaki <code>calistir</code> fonksiyonunda toplanıyor?',
       o: [
-        'Python iç içe çağrılan fonksiyonlarda dosya yazmaya izin vermediği için',
-        'Diğer parçalar saf kalır: kolay test edilir ve dry-run tek bir kontrolle sağlanır',
-        'Böylece program daha az bellek kullanır ve daha hızlı çalışır',
-        'argparse yalnızca en dıştaki fonksiyonda çağrılabildiği için'
+        'Python iç içe fonksiyonlarda dosya yazdırmadığı için',
+        'Öbür parçalar dosya yazmadan test edilebilsin diye',
+        'Program daha az bellek kullansın diye',
+        'argparse yalnızca en dıştaki fonksiyonda çağrıldığı için'
       ],
       a: 1,
       why: 'Girdi alıp çıktı döndüren saf fonksiyonlar dosya sistemi kurmadan test edilir. Yan etkiler tek yerde olunca dry-run, loglama ve hata yönetimi de tek yerde yapılır.' },
     { t: 'mc',
       stage: 'Isınma',
       q: 'Aynı günlük CSV klasöre yanlışlıkla iki kez kopyalandı ve tekrarlar ayıklanmadı. Raporda ne görülür?',
-      o: ['Program çöker ve rapor hiç üretilmez', 'Ciro ve adetler şişer, hata mesajı çıkmaz', 'pydantic tekrarları kendiliğinden atar', 'Yalnızca e-posta ekinde fark görülür'],
+      o: ['Program çöker ve rapor hiç üretilmez', 'Ciro ve adetler şişer, hata mesajı çıkmaz', 'pydantic tekrarları atar', 'Yalnızca e-posta ekinde fark görülür'],
       a: 1,
       why: 'Tekrarlı satırlar geçerli satırlardır; doğrulamadan geçer ve toplamları büyütür. Bu yüzden (sipariş no, ürün) gibi bir anahtarla tekrar kontrolü ve tekrar sayısının loglanması gerekir.' },
     { t: 'mc',

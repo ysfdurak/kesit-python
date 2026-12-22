@@ -193,10 +193,10 @@ print("öğrenilen sınırlar:", model[0].sinir_.round(0))
       stage: 'Isınma',
       q: 'Bir müşteriye ait 20 işlemin tutar ortalamasını <code>groupby("account_id")["amount"].transform("mean")</code> ile hesaplayıp her işlemin "hesap ortalaması" özelliği yaptın. Dolandırıcılık modeli testte çok iyi, canlıda kötü. En olası neden?',
       o: [
-        'groupby yerine agg ile tek satıra indirip sonra merge etmek gerekirdi',
-        'Ortalama, işlemden sonraki işlemleri de içeriyor: geleceği sızdırıyor',
-        'Tutar sütunu ölçeklenmeden ortalaması alınamaz',
-        'Uç değerlerden etkilenmemesi için ortalama yerine medyan kullanılmalıydı'
+        'transform yerine agg kullanıp merge etmek gerekirdi',
+        'Ortalamaya işlemden sonraki işlemler de giriyor',
+        'Tutar sütunu ölçeklenmeden ortalaması alınmış',
+        'Uç değerler yüzünden medyan kullanılmalıydı'
       ],
       a: 1,
       why: 'transform("mean") tüm satırları kullanır; işlem anında gelecekteki işlemleri bilemezsin. Doğrusu shift(1).expanding().mean() ile yalnız geçmişi kullanmaktır. Medyan ya da ölçek sızıntıyı çözmez.'
@@ -209,7 +209,7 @@ print("öğrenilen sınırlar:", model[0].sinir_.round(0))
         '23 ile 0 sayıca uzak görünür, sin/cos ikisini çemberde yan yana koyar',
         'Saat tam sayı olduğu için model hata verir, sin/cos ondalığa çevirir',
         'Saat sütunu kategoriktir, sin/cos one-hot kodlamanın kısa yoludur',
-        'Hiçbir sorun çıkmaz, sin/cos kodlaması yalnız ağaç tabanlı modellerde gerekir'
+        'Sorun çıkmaz, sin/cos kodlaması yalnız ağaç tabanlı modellerde gerekir'
       ],
       a: 0,
       why: 'Döngüsel değişkenlerde uç değerler komşudur. sin(2π·saat/24) ve cos(2π·saat/24) çifti her saati çember üzerinde bir noktaya koyar; 23 ile 0 arasındaki uzaklık 1 ile 2 arasındaki kadar olur. Ağaç modelleri eşikle bölebildiği için buna daha az ihtiyaç duyar.'

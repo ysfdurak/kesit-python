@@ -183,7 +183,7 @@ bgf = BetaGeoFitter(penalizer_coef=0.01).fit(ozet["frequency"], ozet["recency"],
         stage: 'Isınma',
         q: 'Web cirosu düştü. KPI ağacına göre <code>ciro = ziyaretçi × dönüşüm oranı × AOV</code>. İlk analiz adımın hangisi olmalı?',
         o: [
-          'Hemen yeni bir tasarımla A/B testi başlatıp sonucu beklemek',
+          'Yeni bir tasarımla A/B testi başlatıp sonucu beklemek',
           'Üç çarpanın değişimini ayrı ayrı hesaplayıp düşeni bulmak',
           'Ciroyu ürün bazında listeleyip en çok düşen ürünü bulmak',
           'Geçen yılın aynı ayıyla karşılaştırıp bir ay daha beklemek'

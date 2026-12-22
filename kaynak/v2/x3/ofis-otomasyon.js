@@ -90,10 +90,10 @@ schtasks /run /tn "AnadoluRapor"                   # şimdi dene</pre>
         stage: 'Isınma',
         q: 'Her 15 dakikada çalışan bir otomasyon için hangi bildirim politikası doğrudur?',
         o: [
-          'Her çalıştırmanın sonunda kanala kısa bir başarı mesajı göndermek',
-          'Durum değişince ya da hatada bildirmek, tekrarı susturmak',
-          'Tüm sonuçları biriktirip yalnız haftalık bir özet e-postası göndermek',
-          'Bildirim göndermeyip her şeyi yalnızca log dosyasına yazmak'
+          'Her çalıştırmanın sonunda bildirmek',
+          'Yalnız durum değişince bildirmek',
+          'Sonuçları biriktirip haftada bir bildirmek',
+          'Bildirmeyip yalnız log dosyasına yazmak'
         ],
         a: 1,
         why: 'Günde 96 başarı mesajı kanalı gürültüye çevirir ve insanlar onu sessize alır; o zaman gerçek hata da görülmez. Haftalık özet ya da yalnız log ise hatayı geç fark ettirir.'

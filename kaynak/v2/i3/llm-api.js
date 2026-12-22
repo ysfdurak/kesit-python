@@ -313,17 +313,17 @@ print(f"isabet: {basarili}/{len(TEST_SETI)}")</pre>
       { t: 'mc',
         stage: 'Isınma',
         q: 'Şikayet metinlerinden kategori çıkaran bir sistemde sıcaklık (temperature) için en uygun seçim hangisi?',
-        o: ['Yüksek (ör. 1.5); model daha çok kategori bulsun', 'Düşük (ör. 0-0.2); aynı girdiye tutarlı çıktı gelsin', 'Sıcaklık yalnızca maliyeti etkiler, seçim fark etmez', 'Her istekte rastgele bir sıcaklık seçilmelidir'],
+        o: ['Yüksek (ör. 1.5), model daha çok kategori bulsun', 'Düşük (ör. 0-0.2), aynı girdiye benzer çıktı gelsin', 'Orta (ör. 0.7), sıcaklık yalnızca maliyeti etkiler', 'İstekten isteğe değişen, sonuçlar çeşitlensin'],
         a: 1,
         why: 'Sıcaklık rastgeleliği belirler. Veri çıkarma ve sınıflandırmada tutarlılık istenir; yaratıcı metin üretiminde daha yüksek değerler kullanılır. Sıcaklık maliyeti doğrudan etkilemez. Bu seçim sıcaklığın ayarlandığı sağlayıcılar (OpenAI, yerel modeller) içindir; Claude\'da sıcaklık artık gönderilmez, tutarlılığı istem ve yapılandırılmış çıktı sağlar.' },
       { t: 'mc',
         stage: 'Isınma',
         q: 'API anahtarını nerede tutmalısın?',
         o: [
-          'Kodun başında bir sabit olarak, ekip kolayca bulsun diye',
+          'Kodun başında, ekibin bulacağı bir sabitte',
           'Git deposundaki config.json dosyasında',
-          'Ortam değişkeninde ya da gizli anahtar yöneticisinde, koda ve depoya girmeden',
-          'Kullanıcıya gösterilen hata mesajında, hata ayıklama kolay olsun diye'
+          'Koda ve depoya girmeyen bir ortam değişkeninde',
+          'Projenin README dosyasında, kurulum adımlarında'
         ],
         a: 2,
         why: 'Koda ya da depoya giren anahtar sızmış sayılır. Ortam değişkeni ve gizli anahtar yöneticisi (secret manager) standarttır; loglarda bile maskelenmelidir.' },
