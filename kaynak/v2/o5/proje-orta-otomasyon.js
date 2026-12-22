@@ -486,7 +486,7 @@ schtasks /create /sc weekly /d MON /st 07:45 /tn HaftalikRapor /tr "C:\\rapor\\.
     { t: 'mc',
       stage: 'Isınma',
       q: 'Aynı günlük CSV klasöre yanlışlıkla iki kez kopyalandı ve tekrarlar ayıklanmadı. Raporda ne görülür?',
-      o: ['Program çöker ve rapor hiç üretilmez', 'Ciro ve adetler şişer; hata mesajı çıkmaz', 'pydantic tekrarları kendiliğinden atar', 'Yalnızca e-posta ekinde fark görülür'],
+      o: ['Program çöker ve rapor hiç üretilmez', 'Ciro ve adetler şişer, hata mesajı çıkmaz', 'pydantic tekrarları kendiliğinden atar', 'Yalnızca e-posta ekinde fark görülür'],
       a: 1,
       why: 'Tekrarlı satırlar geçerli satırlardır; doğrulamadan geçer ve toplamları büyütür. Bu yüzden (sipariş no, ürün) gibi bir anahtarla tekrar kontrolü ve tekrar sayısının loglanması gerekir.' },
     { t: 'mc',

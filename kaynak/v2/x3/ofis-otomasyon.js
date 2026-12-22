@@ -77,7 +77,7 @@ schtasks /run /tn "AnadoluRapor"                   # şimdi dene</pre>
         q: 'Görev Zamanlayıcı\'da "oturum açmasa da çalıştır" seçili görev, <code>Z:\\raporlar</code> klasörünü bulamıyor; elle çalıştırınca sorun yok. En olası neden?',
         o: [
           'Görevdeki Python sürümü, betiğin istediğinden eski',
-          'Eşlenmiş sürücüler etkileşimsiz oturumda yok; UNC yolu gerekir',
+          'Eşlenmiş sürücüler etkileşimsiz oturumda yok, UNC yolu gerekir',
           'Klasörde çok fazla dosya olduğu için listeleme zaman aşımına uğruyor',
           'Görev yönetici yetkisiyle (en yüksek ayrıcalık) çalışmıyor'
         ],
@@ -91,7 +91,7 @@ schtasks /run /tn "AnadoluRapor"                   # şimdi dene</pre>
         q: 'Her 15 dakikada çalışan bir otomasyon için hangi bildirim politikası doğrudur?',
         o: [
           'Her çalıştırmanın sonunda kanala kısa bir başarı mesajı göndermek',
-          'Durum değişince ya da hatada bildirmek; tekrarı susturmak',
+          'Durum değişince ya da hatada bildirmek, tekrarı susturmak',
           'Tüm sonuçları biriktirip yalnız haftalık bir özet e-postası göndermek',
           'Bildirim göndermeyip her şeyi yalnızca log dosyasına yazmak'
         ],

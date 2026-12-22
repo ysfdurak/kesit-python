@@ -268,7 +268,7 @@ print("doğru :", "".join(ekran))</pre>
       q: '<code>tk.Button(pencere, text="Hesapla", command=hesapla())</code> yazıldı. Ne olur?',
       o: [
         'Düğmeye her basıldığında hesapla iki kez arka arkaya çalışır',
-        'Kurulumda bir kez çalışır; tıklama hiçbir şey yapmaz',
+        'Kurulumda bir kez çalışır, tıklama hiçbir şey yapmaz',
         'SyntaxError: command parametresi parantezli çağrı almaz',
         'Düğme ancak ikinci tıklamadan itibaren hesapla\'yı çalıştırır'
       ],
@@ -292,7 +292,7 @@ print("doğru :", "".join(ekran))</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Bir Frame içinde etiketi <code>pack()</code>, altındaki düğmeleri <code>grid()</code> ile yerleştirdin. Ne beklemelisin?',
-      o: ['Donma ya da TclError; ayrı Frame kullanmalısın', 'grid çağrıları otomatik olarak pack\'e dönüştürülür', 'İkisi aynı kapta sorunsuz birlikte çalışır', 'Yalnız ilk kullanılan yöntem geçerli olur, diğeri yok sayılır'],
+      o: ['Donma ya da TclError, ayrı Frame kullanmalısın', 'grid çağrıları otomatik olarak pack\'e dönüştürülür', 'İkisi aynı kapta sorunsuz birlikte çalışır', 'Yalnız ilk kullanılan yöntem geçerli olur, diğeri yok sayılır'],
       a: 0,
       why: 'Aynı kap içinde iki yerleşim yöneticisi boyut için birbiriyle yarışır; tkinter bunu hata ile engeller ya da donar. Farklı düzenler için her birini ayrı bir Frame\'e koy.'
     },

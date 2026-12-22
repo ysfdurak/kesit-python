@@ -339,7 +339,7 @@ print(s.ad, "v" + str(s.surum), s.parmak_izi, "|", s.aciklama)</pre>
           'Önce tüm olumlu, sonra tüm olumsuz örnekleri art arda koymak',
           'Her etiketten örnek koymak, etiketleri karıştırmak, sınır durum eklemek',
           'Değerlendirme setindeki soruların aynısını örnek olarak kullanmak',
-          'Tek bir uzun örnek yeterlidir; sayının hiçbir etkisi yoktur'
+          'Tek bir uzun örnek yeterlidir, sayının hiçbir etkisi yoktur'
         ],
         a: 1,
         why: 'Model son gördüğü örneklere ve sık gördüğü etikete kayabilir; dengeli ve karışık örnekler bunu azaltır. Değerlendirme sorularını örnek yapmak ölçümü şişirir (veri sızıntısı).'
@@ -349,10 +349,10 @@ print(s.ad, "v" + str(s.surum), s.parmak_izi, "|", s.aciklama)</pre>
         stage: 'Isınma',
         q: 'Sıcaklığı (temperature) 0 yaptın ve sistem isteminde "yalnızca JSON" dedin. Model çıktısını yine de pydantic ile doğrulamalı mısın?',
         o: [
-          'Hayır; sıcaklık 0 iken model her seferinde şemaya uygun çıktı üretir',
-          'Evet; düşük sıcaklık tutarlılığı artırır ama şemaya uymayı garanti etmez',
-          'Hayır; doğrulama yalnızca sıcaklık 1\'in üstündeyken gerekir',
-          'Evet; ama yalnızca model hata verdiğinde onu başka modelle değiştirmek için'
+          'Hayır, sıcaklık 0 iken model her seferinde şemaya uygun çıktı üretir',
+          'Evet, düşük sıcaklık tutarlılığı artırır ama şemaya uymayı garanti etmez',
+          'Hayır, doğrulama yalnızca sıcaklık 1\'in üstündeyken gerekir',
+          'Evet, ama yalnızca model hata verdiğinde onu başka modelle değiştirmek için'
         ],
         a: 1,
         why: 'Sıcaklık örnekleme çeşitliliğini azaltır, modelin talimata uyacağını garanti etmez. Açıklama eklenmesi, uydurma değer, eksik alan her sıcaklıkta görülebilir; doğrulama + sınırlı yeniden deneme şarttır.'

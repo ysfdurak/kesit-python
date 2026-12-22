@@ -44,7 +44,7 @@ con.close()
         t: 'mc',
         stage: 'Isınma',
         q: '<code>veri.oku("anadolu_market", "orders")</code> ile okunan tabloda <code>order_date</code> sütunu için hangisi doğrudur?',
-        o: ['Otomatik olarak datetime türüne çevrilir, .dt hemen kullanılabilir', 'Metin gelir; .dt için parse_dates ya da pd.to_datetime gerekir', 'Tamsayı (Unix zaman damgası) olarak gelir', 'Sütun okunmaz, ayrıca yüklenmesi gerekir'],
+        o: ['Otomatik olarak datetime türüne çevrilir, .dt hemen kullanılabilir', 'Metin gelir, .dt için parse_dates ya da pd.to_datetime gerekir', 'Tamsayı (Unix zaman damgası) olarak gelir', 'Sütun okunmaz, ayrıca yüklenmesi gerekir'],
         a: 1,
         why: 'CSV dosyasında tarih yalnızca metindir. pandas, sen <code>parse_dates=["order_date"]</code> demezsen onu metin bırakır; <code>.dt.year</code> gibi işlemler o zaman hata verir.'
       },

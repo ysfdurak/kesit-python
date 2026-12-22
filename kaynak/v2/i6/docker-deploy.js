@@ -285,7 +285,7 @@ gunicorn -k uvicorn.workers.UvicornWorker -w 4 market.main:app    # ikisi birlik
     { t: 'mc',
       stage: 'Isınma',
       q: '12-factor ilkelerine göre üretim veritabanı şifresi nerede durmalıdır?',
-      o: ['Dockerfile içinde ENV satırında', 'Çalışma anında verilen ortam değişkeninde ya da sır yöneticisinde', 'Kodun içinde, sürüm kontrolündeki ayarlar.py dosyasında sabit olarak; böylece her ortam aynı değeri görür', 'Git deposundaki .env dosyasında'],
+      o: ['Dockerfile içinde ENV satırında', 'Çalışma anında verilen ortam değişkeninde ya da sır yöneticisinde', 'Kodun içinde, sürüm kontrolündeki ayarlar.py dosyasında sabit olarak, böylece her ortam aynı değeri görür', 'Git deposundaki .env dosyasında'],
       a: 1,
       why: 'Ortama göre değişen yapılandırma, özellikle sırlar, imaja ve koda gömülmez. ENV satırı imajın katmanlarında kalır, git\'teki dosya ise depoya erişen herkese açıktır. Şifre çalışma anında ortam değişkeni ya da AWS Secrets Manager, Key Vault gibi bir sır yöneticisiyle verilir.' },
     { t: 'predict',

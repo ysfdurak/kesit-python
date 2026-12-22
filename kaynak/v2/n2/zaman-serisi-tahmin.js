@@ -156,7 +156,7 @@ for i, (egt, tst) in enumerate(TimeSeriesSplit(n_splits=3, test_size=168).split(
       stage: 'Isınma',
       q: 'Saatlik talep modelini <code>KFold(5, shuffle=True)</code> ile çapraz doğruladın; skor harika, canlıda kötü. Neden?',
       o: [
-        'Saatlik veri için 5 kat azdır; 20 kat gerekir',
+        'Saatlik veri için 5 kat azdır, 20 kat gerekir',
         'Rastgele bölmede model komşu saatleri (gelecek dahil) eğitimde görür: sızıntı',
         'Ridge gibi doğrusal modeller zaman serisinde hiçbir koşulda kullanılamaz',
         'shuffle=True verildiğinde ölçekleme adımı sütun sırasını bozar ve skor şişer'
@@ -183,9 +183,9 @@ for i, (egt, tst) in enumerate(TimeSeriesSplit(n_splits=3, test_size=168).split(
       q: 'Bir modelin test MASE değeri (mevsimsel naive ölçekli) 0.8 çıktı. Bu ne anlama gelir?',
       o: [
         'Model test tahminlerinin %80\'inde gerçek değeri tam olarak tutturuyor',
-        'Modelin MAE\'si, eğitimdeki mevsimsel naive hatasının %80\'i kadar; temel çizgiden iyi',
+        'Modelin MAE\'si, eğitimdeki mevsimsel naive hatasının %80\'i kadar, temel çizgiden iyi',
         'Model mevsimsel naive\'den %80 daha kötü',
-        'Modelin açıkladığı varyans oranı (R²) 0.8 demektir; MASE ile R² aynı ölçüdür'
+        'Modelin açıkladığı varyans oranı (R²) 0.8 demektir, MASE ile R² aynı ölçüdür'
       ],
       a: 1,
       why: 'MASE = MAE / (eğitim döneminde mevsimsel naive\'in MAE\'si). 1\'in altı, modelin basit mevsimsel tekrar stratejisinden daha az hata yaptığını gösterir. Ölçekten bağımsız olduğu için farklı istasyonları karşılaştırmaya da yarar.'

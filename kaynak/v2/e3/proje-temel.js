@@ -135,7 +135,7 @@ print("Hatalı satırlar:", hatalilar)
           'main(): programın girişi ve sonucu gösteren yer',
           'sehre_gore_ciro(siparisler): şehir → tutar hesaplayan fonksiyon',
           'raporu_kaydet(metin, yol): metni diske yazan fonksiyon',
-          'Hiçbiri; her fonksiyon gerektiğinde ekrana yazabilir'
+          'Hiçbiri, her fonksiyon gerektiğinde ekrana yazabilir'
         ],
         a: 1,
         why: 'Hesap fonksiyonları saf olmalı: veri alır, değer döndürür. Böylece test edilebilir ve farklı sunumlarda (e-posta, dosya, ekran) yeniden kullanılır. Ekrana ve dosyaya yazma yalnız uçlarda (main, kaydet) yapılır.' },

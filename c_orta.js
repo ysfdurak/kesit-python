@@ -1635,7 +1635,7 @@ except TypeError as e:
 `,
     ex: [
       { t: 'mc', q: 'Alt sınıfta <code>__init__</code> tanımlanırsa üst sınıfın <code>__init__</code> metodu ne olur?',
-        o: ['Otomatik olarak önce çalışır; alt sınıfın __init__ metodu onun ardından gelir', 'Otomatik olarak sonra çalışır', 'Çağrılmaz; super().__init__ ile açıkça çağrılmalıdır', 'SyntaxError oluşur'],
+        o: ['Otomatik olarak önce çalışır, alt sınıfın __init__ metodu onun ardından gelir', 'Otomatik olarak sonra çalışır', 'Çağrılmaz, super().__init__ ile açıkça çağrılmalıdır', 'SyntaxError oluşur'],
         a: 2, why: 'Python üst sınıf kurucusunu örtük çağırmaz; alt sınıf kurucu yazıyorsa ortak nitelikler için super().__init__(...) çağırmak alt sınıfın sorumluluğudur.' },
       { t: 'code', id: 'kalitim-polimorfizm-1',
         q: '<p>Verilen <code>Hesap</code> sınıfından türeyen <code>Kredili</code> sınıfını yaz: <code>Kredili(no, bakiye=0.0, limit=1000.0)</code>; kurucu ortak alanlar için <code>super().__init__</code> kullansın ve <code>limit</code> niteliğini eklesin. <code>cek(tutar)</code> metodunu ez: <code>tutar &gt; bakiye + limit</code> ise <code>ValueError</code> yükseltsin, değilse bakiyeden düşsün (eksiye inebilir).</p>',
@@ -1902,7 +1902,7 @@ print(tahsil_et(KrediKarti(), 149.9))</pre>
         hints: ['kalemler: list[float] = field(default_factory=list)', '@dataclass(frozen=True, order=True) class Para'],
         why: 'default_factory her örneğe ayrı liste verir; frozen değiştirilemez ve hashlenebilir yapar, order karşılaştırma metotlarını üretir.' },
       { t: 'mc', q: '<code>def bul(no: str) -> str | None</code> imzası çağıran tarafa ne söyler?',
-        o: ['Fonksiyon her zaman str döndürür; None yalnız belge amaçlı yazılmıştır', 'Sonuç None olabilir, kullanmadan önce kontrol gerekir', 'Parametre isteğe bağlıdır', 'Fonksiyon hata yükseltebilir'],
+        o: ['Fonksiyon her zaman str döndürür, None yalnız belge amaçlı yazılmıştır', 'Sonuç None olabilir, kullanmadan önce kontrol gerekir', 'Parametre isteğe bağlıdır', 'Fonksiyon hata yükseltebilir'],
         a: 1, why: '| None dönüş tipi "bulunamayabilir" anlamına gelir; mypy, None kontrolü yapılmadan .upper() gibi kullanımları hata olarak raporlar.' },
       { t: 'code', id: 'dataclass-typing-3',
         q: '<p>Tip ipuçlarıyla iki fonksiyon yaz. <code>sehir_toplam(kayitlar: list[dict[str, object]], sehir: str) -> float</code>: her kayıt <code>"sehir"</code> ve <code>"tutar"</code> anahtarlı sözlük; verilen şehrin tutar toplamını döndürsün. <code>musteri_bul(musteriler: dict[str, str], no: str) -> str | None</code>: anahtar yoksa <code>None</code> döndürsün. Her iki fonksiyonun dönüş tipi ipucu (<code>__annotations__["return"]</code>) tanımlı olmalı.</p>',
@@ -2129,7 +2129,7 @@ except AssertionError as e:
 `,
     ex: [
       { t: 'mc', q: '<code>raise VeriHatasi("bozuk") from e</code> yazımının amacı nedir?',
-        o: ['e istisnasını bastırmak', 'Yeni istisnayı yükseltirken asıl nedeni (e) zincire eklemek', 'İki istisnayı aynı anda yükseltmek; önce e, sonra yeni istisna fırlatılır', 'e istisnasını yeniden denemek'],
+        o: ['e istisnasını bastırmak', 'Yeni istisnayı yükseltirken asıl nedeni (e) zincire eklemek', 'İki istisnayı aynı anda yükseltmek, önce e, sonra yeni istisna fırlatılır', 'e istisnasını yeniden denemek'],
         a: 1, why: 'from, yeni istisnanın __cause__ alanına eskisini koyar; iz kaydında her iki hata da görünür. from None ise zinciri keser.' },
       { t: 'code', id: 'hata-tasarim-1',
         q: '<p>İstisna hiyerarşisi kur: <code>BankaHatasi(Exception)</code>, ondan türeyen <code>HesapBulunamadi</code> ve <code>YetersizBakiye</code>. <code>YetersizBakiye</code> kurucusu <code>(istenen, mevcut)</code> alsın, mesajı <code>f"{istenen} istendi, {mevcut} var"</code> olsun ve <code>eksik</code> niteliğinde farkı tutsun. <code>cek(hesaplar, no, tutar)</code> fonksiyonu: hesap yoksa <code>HesapBulunamadi(no)</code>, bakiye yetmezse <code>YetersizBakiye</code> yükseltsin; başarılıysa bakiyeyi düşüp yeni bakiyeyi döndürsün.</p>',
@@ -3483,7 +3483,7 @@ print("5000 havale:", havale("TR01", "TR02", 5000.0), bakiyeler())</pre>
       why: 'Bağlantı bağlam yöneticisi olarak kullanılınca hatasız çıkışta commit, istisnada rollback yapar; CHECK kısıtı eksi bakiyeyi veritabanı seviyesinde engeller.' },
 
     { t: 'mc', q: '<code>with con:</code> bloğu bittiğinde sqlite3 bağlantısına ne olur?',
-      o: ['Bağlantı kapanır', 'Transaction commit edilir, bağlantı açık kalır', 'Tablolar silinir', 'Hiçbir şey; with yalnızca dosyalar içindir'],
+      o: ['Bağlantı kapanır', 'Transaction commit edilir, bağlantı açık kalır', 'Tablolar silinir', 'Hiçbir şey, with yalnızca dosyalar içindir'],
       a: 1,
       why: 'sqlite3.Connection\'ın bağlam yöneticisi transaction\'ı yönetir: hatasız çıkışta commit, istisnada rollback. Bağlantıyı kapatmak için ayrıca close() gerekir.' },
 
@@ -3727,7 +3727,7 @@ print("gerçek saat şu an gece mi?", IslemKurali().gece_mi())</pre>
       why: 'Testler arayüzü önceden belirledi; sınıf yalnızca onları geçecek kadar yazıldı. setUp her testte yeni sepet kurduğu için testler birbirini etkilemez.' },
 
     { t: 'mc', q: '<code>suite = loadTestsFromTestCase(T)</code> yükledin ve <code>run(suite)</code> çağırdın. Sonra <code>[t.id() for t in suite]</code> boş liste döndü. Neden?',
-      o: ['Testler başarısız olduğu için suite temizlendi', 'id() yalnızca pytest\'te vardır', 'TextTestRunner suite\'i çalıştırdıktan sonra içini boşaltır', 'loadTestsFromTestCase tembel (lazy) çalışır; testler ancak ilk gezinmede yüklenir ve biter'],
+      o: ['Testler başarısız olduğu için suite temizlendi', 'id() yalnızca pytest\'te vardır', 'TextTestRunner suite\'i çalıştırdıktan sonra içini boşaltır', 'loadTestsFromTestCase tembel (lazy) çalışır, testler ancak ilk gezinmede yüklenir ve biter'],
       a: 2,
       why: 'unittest, çalıştırılan testleri bellekten düşürmek için suite\'i run sonrasında boşaltır. Test adlarını ya da sayısını kaydetmek istiyorsan run çağrısından önce topla.' },
 
@@ -4144,7 +4144,7 @@ except RuntimeError as e:
       a: 1,
       why: 'Yeni dal açmak (switch -c) işi ana koddan izole eder. stash yarım işi geçici kaldırır, wip commit geçmişi kirletir, main\'e push ise tam da kaçınılması gereken şeydir.' },
     { t: 'mc', q: 'Bir ekip arkadaşın yanlışlıkla <code>.env</code> dosyasını commit edip push etti ve sonra sildi. Şimdi ne yapılmalı?',
-      o: ['Hiçbir şey; dosya silindiği için sorun kalmadı', '.env\'i .gitignore\'a eklemek yeterli', 'İçindeki anahtarları derhal iptal edip yenilemek ve .gitignore\'a eklemek', 'Depoyu silip temiz geçmişle yeniden oluşturmak; anahtarlar böylece güvende kalır'],
+      o: ['Hiçbir şey, dosya silindiği için sorun kalmadı', '.env\'i .gitignore\'a eklemek yeterli', 'İçindeki anahtarları derhal iptal edip yenilemek ve .gitignore\'a eklemek', 'Depoyu silip temiz geçmişle yeniden oluşturmak, anahtarlar böylece güvende kalır'],
       a: 2,
       why: 'Push edilen içerik Git geçmişinde ve uzak sunucuda kalır; silmek geçmişi temizlemez. Sızan anahtar artık sızmış sayılır ve iptal edilir. .gitignore tekrarını önler ama olanı geri almaz.' },
     { t: 'mc', q: 'Kod incelemesinde (code review) aşağıdaki yorumlardan hangisi iyi örnektir?',
@@ -4462,7 +4462,7 @@ print("başarılı:", sonuc.wasSuccessful())</pre>
       why: 'Her kural için pozitif, negatif ve sınır testi yazılır; fabrika fonksiyonu test verisini kısa tutar. Bozulmuş kurala karşı testin düşmesi, testin gerçekten çalıştığını gösterir.' },
 
     { t: 'mc', q: 'Raporda tutarları JSON\'a <code>"8500.00"</code> metni olarak yazdık, <code>8500.0</code> sayısı olarak değil. Bunun nedeni nedir?',
-      o: ['JSON sayı tipini desteklemez', 'Metin daha az yer kaplar', 'Alıcı taraf metni kayıpsız Decimal\'e çevirebilir; float yuvarlama hatası taşıyabilir', 'json.dumps Decimal\'i kendiliğinden metne çevirir, bu yüzden başka bir biçimde yazmak mümkün olmaz'],
+      o: ['JSON sayı tipini desteklemez', 'Metin daha az yer kaplar', 'Alıcı taraf metni kayıpsız Decimal\'e çevirebilir, float yuvarlama hatası taşıyabilir', 'json.dumps Decimal\'i kendiliğinden metne çevirir, bu yüzden başka bir biçimde yazmak mümkün olmaz'],
       a: 2,
       why: 'JSON sayıları çoğu dilde float olarak okunur ve para hassasiyeti kaybolabilir; metin ise Decimal("8500.00") ile birebir geri döner. json.dumps Decimal\'i tanımaz, default ile biz çeviririz.' }
   ],

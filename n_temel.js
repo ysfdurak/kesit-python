@@ -337,9 +337,9 @@ print(bastan_calistir(hucreler[:3]))</pre>
       stage: 'Isınma',
       q: 'Notebook\'ta hücreler yukarıdan aşağı şu sayaçları gösteriyor: <code>[4]</code>, <code>[2]</code>, <code>[7]</code>. Bu ne anlama gelir ve ne yapmalısın?',
       o: [
-        'Hücreler karışık sırada çalışmış; sonuca güvenmeden önce Restart and Run All yap',
-        'Üç hücre aynı anda paralel çalışmış; sonuçlar bu yüzden daha hızlı gelmiş',
-        'Sayaçlar hücrenin kaç saniye sürdüğünü gösterir; en uzun süren 7 saniye',
+        'Hücreler karışık sırada çalışmış, sonuca güvenmeden önce Restart and Run All yap',
+        'Üç hücre aynı anda paralel çalışmış, sonuçlar bu yüzden daha hızlı gelmiş',
+        'Sayaçlar hücrenin kaç saniye sürdüğünü gösterir, en uzun süren 7 saniye',
         'Sayaçlar yalnızca bilgi amaçlıdır, notebook\'un doğruluğuyla ilgisi yoktur'
       ],
       a: 0,
@@ -891,7 +891,7 @@ print(shlex.split(r"TargetDir=C:\\Python312"))   # tırnaksız: ters bölü kayb
       q: '<code>where.exe python</code> komutu şu iki satırı yazdırıyor:<br><code>C:\\Users\\ayse\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe</code><br><code>C:\\Users\\ayse\\AppData\\Local\\Programs\\Python\\Python312\\python.exe</code><br>Terminale <code>python</code> yazınca ne olur?',
       o: [
         'Gerçek kurulum her zaman takma addan önce geldiği için Python 3.12 açılır',
-        'İlk satırdaki Store takma adı çalışır; Store açılır ya da "not found" yazar',
+        'İlk satırdaki Store takma adı çalışır, Store açılır ya da "not found" yazar',
         'Windows iki eşleşmeyi görünce hangisini istediğini soran bir menü açar',
         'Komut belirsiz olduğu için hiçbiri çalışmaz ve terminal hata kodu döner'
       ],
@@ -919,7 +919,7 @@ print(shlex.split(r"TargetDir=C:\\Python312"))   # tırnaksız: ters bölü kayb
         'pandas paketini PATH\'te ilk sırada bulunan Python sürümüne kurar',
         'pandas paketini bilgisayardaki tüm Python sürümlerine birden kurar',
         'pandas paketini yalnızca Python 3.11 kurulumuna kurar',
-        'py komutu yalnızca betik çalıştırır; pip ile birlikte kullanılamaz'
+        'py komutu yalnızca betik çalıştırır, pip ile birlikte kullanılamaz'
       ],
       a: 2,
       why: 'py başlatıcısı PATH\'e bakmaz, kayıt defterindeki kurulumlardan istenen sürümü seçer. -m pip o sürümün kendi pip modülünü çalıştırır; böylece paket tam olarak 3.11\'e gider. "pip install" yazmak ise PATH\'te ilk bulunan pip\'e, yani belki de başka bir sürüme kurar.'
@@ -1221,8 +1221,8 @@ print("Sonuç:", sonuc)</pre>
       stage: 'Isınma',
       q: 'Kullanıcı ayarlarında <code>"editor.formatOnSave": false</code>, projenin <code>.vscode/settings.json</code> dosyasında <code>"editor.formatOnSave": true</code> yazıyor. O projede bir dosyayı kaydedince ne olur?',
       o: [
-        'Biçimlendirilmez; kullanıcı ayarı kişisel olduğu için her zaman kazanır',
-        'Biçimlendirilir; çalışma alanı ayarı kullanıcı ayarını ezer',
+        'Biçimlendirilmez, kullanıcı ayarı kişisel olduğu için her zaman kazanır',
+        'Biçimlendirilir, çalışma alanı ayarı kullanıcı ayarını ezer',
         'VS Code çakışma olduğunu söyleyip hangisini istediğini sorar',
         'İki ayar çeliştiği için ikisi de yok sayılır ve varsayılan kullanılır'
       ],
@@ -2199,7 +2199,7 @@ print("Çıkış kodu:", kod)
   ex: [{ t: 'mc',
       stage: 'Isınma',
       q: 'Terminalde <code>/home/ayse/proje</code> klasöründesin ve <code>cd ..</code> yazıyorsun. Ardından <code>pwd</code> ne gösterir?',
-      o: ['/home/ayse/proje/..', '/home/ayse', '/home', 'Hata verir; .. bir klasör adı değildir'],
+      o: ['/home/ayse/proje/..', '/home/ayse', '/home', 'Hata verir, .. bir klasör adı değildir'],
       a: 1,
       why: '<code>..</code> her klasörde bulunan "bir üst klasör" kısaltmasıdır. cd .. seni proje\'nin üstüne, /home/ayse\'ye taşır. pwd sadeleşmiş yolu yazar, ".." içeren hâli değil.' },
     { t: 'mc',
@@ -4971,7 +4971,7 @@ select = ["E", "F", "I", "N", "B"]   # pycodestyle, pyflakes, import, adlandırm
       o: [
         'Yerel modüller, üçüncü taraf, standart kütüphane',
         'Standart kütüphane, üçüncü taraf, yerel modüller',
-        'Tamamen alfabetik; gruplamaya gerek yok',
+        'Tamamen alfabetik, gruplamaya gerek yok',
         'Üçüncü taraf, standart kütüphane, yerel modüller'
       ],
       a: 1,

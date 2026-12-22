@@ -322,7 +322,7 @@ print(f"isabet: {basarili}/{len(TEST_SETI)}")</pre>
         o: [
           'Kodun başında bir sabit olarak, ekip kolayca bulsun diye',
           'Git deposundaki config.json dosyasında',
-          'Ortam değişkeninde ya da gizli anahtar yöneticisinde; koda ve depoya girmeden',
+          'Ortam değişkeninde ya da gizli anahtar yöneticisinde, koda ve depoya girmeden',
           'Kullanıcıya gösterilen hata mesajında, hata ayıklama kolay olsun diye'
         ],
         a: 2,
@@ -332,7 +332,7 @@ print(f"isabet: {basarili}/{len(TEST_SETI)}")</pre>
         q: 'Bir sohbet botunda kullanıcı ikinci soruyu sorduğunda model ilk soruyu "hatırlamıyor". En olası neden?',
         o: [
           'Bağlam penceresi yalnızca tek bir mesaj alabilecek kadar küçük tutulmuştur',
-          'İkinci istekte önceki user/assistant mesajları gönderilmemiştir; API hafızasızdır',
+          'İkinci istekte önceki user/assistant mesajları gönderilmemiştir, API hafızasızdır',
           'Sıcaklık çok düşük ayarlandığı için model önceki soruyu yok saymıştır',
           'Sistem talimatı çok uzun olduğu için önceki mesajların yerini doldurmuştur'
         ],

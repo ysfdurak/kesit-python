@@ -259,7 +259,7 @@ print(ayar.smtp_port, ayar.dry_run, ayar.smtp_sifre)</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: 'pydantic v2\'de varsayılanı olmayan <code>iban: str | None</code> alanı için hangisi doğrudur?',
-      o: ['Alan opsiyoneldir; verilmezse None olur', 'Alan zorunludur ama değeri None olabilir', 'Alan yalnızca None değerini kabul eder', 'Bu yazım v2\'de sözdizimi hatasıdır'],
+      o: ['Alan opsiyoneldir, verilmezse None olur', 'Alan zorunludur ama değeri None olabilir', 'Alan yalnızca None değerini kabul eder', 'Bu yazım v2\'de sözdizimi hatasıdır'],
       a: 1,
       why: 'Tip ipucundaki None yalnızca "None değeri kabul edilir" demektir. Alanın verilmeyebilmesi için varsayılan gerekir: iban: str | None = None.' },
     { t: 'predict',

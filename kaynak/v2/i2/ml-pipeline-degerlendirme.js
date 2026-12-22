@@ -395,7 +395,7 @@ print(type(pickle.loads(veri)).__name__)
       o: [
         'StandardScaler lojistik regresyonla birlikte kullanılamaz',
         'cross_val_score ölçeklenmiş veriyi kabul etmez',
-        'Ölçekleyici doğrulama katlarını da gördü; skor iyimser (sızıntı)',
+        'Ölçekleyici doğrulama katlarını da gördü, skor iyimser (sızıntı)',
         'cv=5 dengesiz veride hata verir'
       ],
       a: 2,

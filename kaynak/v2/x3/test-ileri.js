@@ -100,9 +100,9 @@ class Musteri(HttpUser):
         stage: 'Isınma',
         q: 'Yük testinde ortalama yanıt süresi 120 ms, p99 ise 2.400 ms. Bu ne anlama gelir?',
         o: [
-          'Sistem sağlıklı; ortalama hedefin altında',
-          'İsteklerin %1\'i 2,4 saniyeden uzun sürüyor; kuyruk gecikmesi incelenmeli',
-          'Ölçüm hatalı; p99 ortalamanın en fazla iki katı olabilir',
+          'Sistem sağlıklı, ortalama hedefin altında',
+          'İsteklerin %1\'i 2,4 saniyeden uzun sürüyor, kuyruk gecikmesi incelenmeli',
+          'Ölçüm hatalı, p99 ortalamanın en fazla iki katı olabilir',
           'İsteklerin %99\'u 2,4 saniyeden uzun sürüyor ve sistem çökmek üzere'
         ],
         a: 1,

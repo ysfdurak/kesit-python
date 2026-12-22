@@ -280,7 +280,7 @@ print(isaretli["sehir_ort"].to_list())
       q: '16 GB RAM\'li bir bilgisayarda 60 GB\'lık sipariş CSV\'sinden şehir bazlı ciro çıkarman gerekiyor. <code>pd.read_csv("siparisler.csv")</code> neden büyük olasılıkla başarısız olur?',
       o: [
         'pandas CSV dosyalarını yalnızca 2 GB\'a kadar açabilir',
-        'pandas tüm veriyi belleğe yükler; veri RAM\'den büyük olunca yetmez',
+        'pandas tüm veriyi belleğe yükler, veri RAM\'den büyük olunca yetmez',
         'pandas yalnızca tek çekirdek kullandığı için işlem zaman aşımına uğrar',
         'CSV biçimi 60 GB boyutunu desteklemez'
       ],
@@ -292,8 +292,8 @@ print(isaretli["sehir_ort"].to_list())
       o: [
         'Dosya okunur ve süzülmüş sonuç plan değişkenine yazılır',
         'Yalnızca ilk 1000 satır okunup önizleme hazırlanır',
-        'Hiçbir şey okunmaz; collect() çağrılınca optimize edilip çalışır',
-        'Hata verir; scan_csv sonrasında filter kullanılamaz'
+        'Hiçbir şey okunmaz, collect() çağrılınca optimize edilip çalışır',
+        'Hata verir, scan_csv sonrasında filter kullanılamaz'
       ],
       a: 2,
       why: 'scan_csv bir LazyFrame döndürür; zincir yalnızca sorgu planı kurar. collect() çağrıldığında polars planı optimize eder (süzmeyi okumaya iter, gereksiz sütunları atlar) ve çalıştırır.' },
@@ -304,7 +304,7 @@ print(isaretli["sehir_ort"].to_list())
         'Parquet dosyaları her zaman RAM\'de tutulur',
         'Parquet metin olduğu için daha kolay ayrıştırılır',
         'Parquet satırları sıralı sakladığından arama yapılabilir',
-        'Sütun tabanlıdır; yalnızca istenen iki sütunun verisi okunur'
+        'Sütun tabanlıdır, yalnızca istenen iki sütunun verisi okunur'
       ],
       a: 3,
       why: 'Parquet veriyi sütun sütun saklar; okuyucu yalnızca istenen sütunların bloklarını diskten çeker. CSV satır tabanlı metin olduğu için iki sütun için bile tüm dosya taranır. Parquet ikilidir, metin değildir.' },
@@ -573,9 +573,9 @@ print(isaretli["sehir_ort"].to_list())
       q: 'Aralık 2026. Ekibin rapor sunucusunda DuckDB 1.4.3 çalışıyor; beş betik her sabah <code>ozet.duckdb</code> dosyasını okuyor. Bir geliştirici bu dosyayı her gece <b>sıfırdan oluşturan</b> betiği DuckDB 2.0\'a geçirmek istiyor. En doğru yaklaşım hangisi?',
       o: [
         '1.4 LTS\'nin desteği 17 Kasım 2026\'da bitti, yükseltmek doğru. Ama 2.0\'ın oluşturduğu dosyayı 2.0\'dan eski sürümler okuyamaz: önce bir kopyada dene, okuyan beş betiği de aynı anda yükselt',
-        'Yalnız gece betiğini 2.0\'a geçir; dosya biçimi değişmediği için okuyan betikler etkilenmez',
-        '1.4 bir LTS sürümü olduğu için Ekim 2027\'ye kadar destekli; acele etmeye gerek yok',
-        'Tabloları VARIANT sütununa çevir; VARIANT her sürümde aynı biçimde saklandığı için eski sürümler de okur'
+        'Yalnız gece betiğini 2.0\'a geçir, dosya biçimi değişmediği için okuyan betikler etkilenmez',
+        '1.4 bir LTS sürümü olduğu için Ekim 2027\'ye kadar destekli, acele etmeye gerek yok',
+        'Tabloları VARIANT sütununa çevir, VARIANT her sürümde aynı biçimde saklandığı için eski sürümler de okur'
       ],
       a: 0,
       why: 'DuckDB 2.0.0 LTS (21 Ekim 2026) en az Ekim 2027\'ye kadar desteklidir; önceki LTS 1.4\'ün desteği 17 Kasım 2026\'da bitti, 1.5\'inki Mart 2027\'ye uzatıldı. 2.0 eski dosyaları okuyup yazabilir, ama kendi oluşturduğu dosya eski sürümlerde açılmaz. Gece betiği dosyayı sıfırdan oluşturduğu için yalnız onu yükseltmek sabah raporlarını kırar. VARIANT yarı yapılı veri türüdür, sürüm uyumluluğu sağlamaz.' }

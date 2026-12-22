@@ -104,7 +104,7 @@ print(("çay", "şeker") == ("şeker", "çay"))   # demette sıra önemli</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: '<code>t = ("AM-7", [1, 2])</code> tanımlandıktan sonra hangisi doğrudur?',
-      o: ['t[1] = [3] çalışır, t[1].append(3) hata verir', 't[1].append(3) çalışır, ama hash(t) TypeError verir', 'İkisi de çalışır; demet aslında değişebilir', 'Demet içine liste konamaz, tanım hata verir'],
+      o: ['t[1] = [3] çalışır, t[1].append(3) hata verir', 't[1].append(3) çalışır, ama hash(t) TypeError verir', 'İkisi de çalışır, demet aslında değişebilir', 'Demet içine liste konamaz, tanım hata verir'],
       a: 1,
       why: 'Demet içindeki referansı değiştiremezsin (t[1] = ... hata verir) ama gösterilen liste değişebilir. İçinde liste olduğu için demetin karması hesaplanamaz; sözlük anahtarı ya da küme elemanı olamaz.' },
     { t: 'predict',

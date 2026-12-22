@@ -261,7 +261,7 @@ NameError: name 'komisyn' is not defined. Did you mean: 'komisyon'?</pre><p>Okum
           '<code>NameError</code>, çünkü boşluklar bir değişken adı sayılır',
           '<code>IndentationError</code>, çünkü beklenmeyen bir girinti var',
           '<code>TypeError</code>, çünkü boşluk metinle toplanmaz',
-          'Hata olmaz; Python baştaki boşlukları her zaman yok sayar'
+          'Hata olmaz, Python baştaki boşlukları her zaman yok sayar'
         ],
         a: 1,
         why: 'Python\'da girinti söz diziminin parçasıdır; bir bloğun içinde olmayan satır sütun 0\'dan başlamalıdır. Gereksiz girinti "IndentationError: unexpected indent" verir ve program hiç çalışmaz.'
@@ -484,8 +484,8 @@ uv run main.py                # projenin ortamında çalıştır</pre><p>Ekibin 
         q: 'Python\'ın sürüm döngüsü (PEP 602) için hangisi doğrudur?',
         o: [
           'Her yıl Ekim\'de yeni bir 3.x çıkar ve bir sürüm toplam yaklaşık 5 yıl desteklenir',
-          'Yeni sürümler düzensiz çıkar; her sürüm sonsuza dek güvenlik yaması almaya devam eder',
-          'Her ay yeni bir 3.x çıkar; eski sürümler yeni çıkanla birlikte hemen kaldırılır',
+          'Yeni sürümler düzensiz çıkar, her sürüm sonsuza dek güvenlik yaması almaya devam eder',
+          'Her ay yeni bir 3.x çıkar, eski sürümler yeni çıkanla birlikte hemen kaldırılır',
           'Yalnızca sondaki sayı (3.12.4\'teki 4) yeni dil özellikleri ve söz dizimi getirir'
         ],
         a: 0,
@@ -1509,7 +1509,7 @@ print(("çay", "şeker") == ("şeker", "çay"))   # demette sıra önemli</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: '<code>t = ("AM-7", [1, 2])</code> tanımlandıktan sonra hangisi doğrudur?',
-      o: ['t[1] = [3] çalışır, t[1].append(3) hata verir', 't[1].append(3) çalışır, ama hash(t) TypeError verir', 'İkisi de çalışır; demet aslında değişebilir', 'Demet içine liste konamaz, tanım hata verir'],
+      o: ['t[1] = [3] çalışır, t[1].append(3) hata verir', 't[1].append(3) çalışır, ama hash(t) TypeError verir', 'İkisi de çalışır, demet aslında değişebilir', 'Demet içine liste konamaz, tanım hata verir'],
       a: 1,
       why: 'Demet içindeki referansı değiştiremezsin (t[1] = ... hata verir) ama gösterilen liste değişebilir. İçinde liste olduğu için demetin karması hesaplanamaz; sözlük anahtarı ya da küme elemanı olamaz.' },
     { t: 'predict',
@@ -2226,7 +2226,7 @@ print(round(statistics.stdev(sureler), 2))</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: 'Projende <code>random.py</code> adlı bir dosya oluşturdun. Aynı klasördeki başka bir dosyada <code>import random</code> ve <code>random.randint(1, 6)</code> yazınca <code>AttributeError</code> alıyorsun. Sebep nedir?',
-      o: ['randint Python 3.12 sürümünde kaldırıldı, yerine choice gelmeli', 'Python önce kendi klasörüne bakar; senin random.py yüklendi', 'import random yalnızca bir fonksiyonun içinde yazılınca çalışır', 'randint için mutlaka from random import * yazmak gerekir'],
+      o: ['randint Python 3.12 sürümünde kaldırıldı, yerine choice gelmeli', 'Python önce kendi klasörüne bakar, senin random.py yüklendi', 'import random yalnızca bir fonksiyonun içinde yazılınca çalışır', 'randint için mutlaka from random import * yazmak gerekir'],
       a: 1,
       why: 'Modül arama yolunun (sys.path) başında çalıştırılan dosyanın klasörü vardır. Aynı adlı dosyan standart kütüphaneyi gölgeler. Dosyanı yeniden adlandır (ve oluşmuşsa __pycache__ klasörünü sil).' },
     { t: 'predict',
@@ -3823,7 +3823,7 @@ print(temizle("  Anadolu Market Rapor "))
         stage: 'Isınma',
         q: '<code>key=itemgetter("sehir", "tutar")</code> her eleman için ne döndürür?',
         o: [
-          'Yalnızca "sehir" değerini döndürür; ikinci argüman tamamen yok sayılır',
+          'Yalnızca "sehir" değerini döndürür, ikinci argüman tamamen yok sayılır',
           '("sehir", "tutar") metinlerinden oluşan sabit bir demet',
           '(k["sehir"], k["tutar"]) demeti döndürür',
           'İki alanı içeren yeni bir sözlük: {"sehir": ..., "tutar": ...}'
@@ -4150,7 +4150,7 @@ for deneme in range(1, 4):
         q: 'Bir fonksiyonda önce <code>except Exception:</code>, altında <code>except ValueError:</code> bloğu var. <code>int("abc")</code> hata verince ne olur?',
         o: [
           'ValueError bloğu çalışır, çünkü Python en özel bloğu seçer',
-          'Exception bloğu çalışır; ValueError bloğuna hiç ulaşılmaz',
+          'Exception bloğu çalışır, ValueError bloğuna hiç ulaşılmaz',
           'Önce Exception, ardından ValueError bloğu sırayla çalışır',
           'Python SyntaxError verir'
         ],
@@ -5113,7 +5113,7 @@ print("Hatalı satırlar:", hatalilar)
           'main(): programın girişi ve sonucu gösteren yer',
           'sehre_gore_ciro(siparisler): şehir → tutar hesaplayan fonksiyon',
           'raporu_kaydet(metin, yol): metni diske yazan fonksiyon',
-          'Hiçbiri; her fonksiyon gerektiğinde ekrana yazabilir'
+          'Hiçbiri, her fonksiyon gerektiğinde ekrana yazabilir'
         ],
         a: 1,
         why: 'Hesap fonksiyonları saf olmalı: veri alır, değer döndürür. Böylece test edilebilir ve farklı sunumlarda (e-posta, dosya, ekran) yeniden kullanılır. Ekrana ve dosyaya yazma yalnız uçlarda (main, kaydet) yapılır.' },
@@ -5602,8 +5602,8 @@ print(Siparis.sozlukten(json.loads(metin)) == s)</pre>
 <div class="note"><b>Gerçek işte</b>Kurumsal projelerde veri sınıfları genellikle bir <code>models.py</code> ya da <code>domain/</code> klasöründe durur; dış dünyayla temas eden her yerde (API yanıtı, CSV satırı, kuyruk mesajı) <code>sozlukten</code>/<code>sozluge</code> gibi tek bir dönüştürücü bulunur. Değer nesneleri (para, adres, tarih aralığı) <code>frozen=True</code> yapılır ve <code>replace</code> ile güncellenir; böylece bir fonksiyonun adresini "yanlışlıkla" değiştirmesi imkânsızlaşır. CI'da <code>mypy --strict</code> ya da pyright çalıştıran ekiplerde imzasız fonksiyon kod incelemesinden geçmez.</div>
 `,
   ex: [
-    { t: 'mc', stage: 'Isınma', q: '<code>@dataclass</code> sınıfında <code>KDV: ClassVar[float] = 0.20</code> yazılırsa ne olur?', o: ['KDV kurucunun ilk parametresi olur', 'KDV alan sayılmaz; sınıf niteliği olarak kalır', 'ValueError: değiştirilebilir varsayılan', 'KDV yalnız repr\'de görünür'], a: 1, why: 'ClassVar ile işaretlenen adlar dataclass alanı değildir: __init__, __repr__, __eq__ ve fields() bunları görmez. Sınıf sabitleri için doğru araçtır.' },
-    { t: 'mc', stage: 'Isınma', q: '<code>a</code> frozen bir dataclass nesnesi. <code>b = replace(a, ilce="Bornova")</code> ne yapar?', o: ['a nesnesini yerinde değiştirip onu döndürür', 'Her durumda FrozenInstanceError fırlatır', 'Yeni nesne üretir; doğrulama yine çalışır', 'a ile aynı nesneyi, değişmeden döndürür'], a: 2, why: 'replace, verilen alanlar değiştirilmiş yeni bir nesne oluşturur; kurucu ve __post_init__ yeniden çalıştığı için doğrulama da tekrar yapılır. a değişmez.' },
+    { t: 'mc', stage: 'Isınma', q: '<code>@dataclass</code> sınıfında <code>KDV: ClassVar[float] = 0.20</code> yazılırsa ne olur?', o: ['KDV kurucunun ilk parametresi olur', 'KDV alan sayılmaz, sınıf niteliği olarak kalır', 'ValueError: değiştirilebilir varsayılan', 'KDV yalnız repr\'de görünür'], a: 1, why: 'ClassVar ile işaretlenen adlar dataclass alanı değildir: __init__, __repr__, __eq__ ve fields() bunları görmez. Sınıf sabitleri için doğru araçtır.' },
+    { t: 'mc', stage: 'Isınma', q: '<code>a</code> frozen bir dataclass nesnesi. <code>b = replace(a, ilce="Bornova")</code> ne yapar?', o: ['a nesnesini yerinde değiştirip onu döndürür', 'Her durumda FrozenInstanceError fırlatır', 'Yeni nesne üretir, doğrulama yine çalışır', 'a ile aynı nesneyi, değişmeden döndürür'], a: 2, why: 'replace, verilen alanlar değiştirilmiş yeni bir nesne oluşturur; kurucu ve __post_init__ yeniden çalıştığı için doğrulama da tekrar yapılır. a değişmez.' },
     { t: 'predict', stage: 'Kodu oku', q: '<code>compare=False</code> alanı eşitliği nasıl etkiler?', code: 'from dataclasses import dataclass, field\n\n@dataclass\nclass Musteri:\n    no: str\n    ad: str = field(compare=False)\n\na = Musteri("M1", "Ayşe Kaya")\nb = Musteri("M1", "Ayşe K.")\nc = Musteri("M2", "Ayşe Kaya")\nprint(a == b, a == c)\n', o: ['False False', 'True False', 'False True', 'True True'], a: 1, why: 'ad alanı karşılaştırmadan çıkarıldı; eşitlik yalnız no\'ya bakar. a ve b aynı no\'ya sahip (True), a ve c farklı (False).' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu dataclass kalıtımı ne yapar?', raises: true, code: 'from dataclasses import dataclass\n\n@dataclass\nclass Kayit:\n    olusturan: str = "sistem"\n\n@dataclass\nclass Talep(Kayit):\n    konu: str\n\nprint(Talep(konu="Çukur"))\n', o: ['Talep(olusturan=\'sistem\', konu=\'Çukur\')', 'Talep(konu=\'Çukur\', olusturan=\'sistem\')', 'TypeError hatası verir', 'AttributeError hatası verir'], a: 2, why: 'Alt sınıf alanları üst sınıfınkilerin arkasına eklenir; varsayılanlı olusturan\'dan sonra varsayılansız konu gelemez. Sınıf tanımlanırken TypeError: non-default argument \'konu\' follows default argument. Çözüm: kw_only=True.' },
     { t: 'predict', stage: 'Kodu oku', q: '<code>order=True</code> sıralaması hangi alanlara bakar?', code: 'from dataclasses import dataclass, field\n\n@dataclass(order=True)\nclass Gorev:\n    oncelik: int\n    baslik: str = field(compare=False)\n\ngorevler = [Gorev(2, "rapor"), Gorev(1, "yedek"), Gorev(2, "arşiv")]\nprint([g.baslik for g in sorted(gorevler)])\n', o: ['[\'yedek\', \'arşiv\', \'rapor\']', '[\'yedek\', \'rapor\', \'arşiv\']', '[\'arşiv\', \'rapor\', \'yedek\']', 'TypeError hatası verir'], a: 1, why: 'baslik karşılaştırmadan çıkarıldığı için yalnız oncelik kullanılır. sorted kararlıdır: eşit öncelikli rapor ve arşiv özgün sıralarını korur.' },
@@ -6204,7 +6204,7 @@ print(max(hesaplar, key=attrgetter("bakiye")))</pre>
 `,
   ex: [
     { t: 'mc', stage: 'Isınma', q: 'Anadolu Market\'te bir <code>Siparis</code> nesnesi birden çok <code>Kalem</code> nesnesini listesinde tutuyor. Bu iki sınıf arasındaki ilişkinin adı nedir?', o: ['Kalıtım: Kalem, Siparis\'ten türemeli', 'Kompozisyon: sipariş kalemlere sahiptir', 'Polimorfizm: aynı metot adları', 'Kapsülleme: alt çizgili adlar'], a: 1, why: 'Bir sipariş kalemleri içerir (has-a); kalem bir sipariş türü değildir (is-a değil). Bu yüzden kalıtım yanlış olur; doğru araç kompozisyondur.' },
-    { t: 'mc', stage: 'Isınma', q: '<code>b = copy.copy(a)</code> sonrasında <code>b.etiketler.append("yeni")</code> yazıyorsun. <code>a.etiketler</code> ne olur?', o: ['Değişmez; sığ kopya her şeyi ayırır', 'TypeError verir', '"yeni" a\'da da görünür; liste ortaktır', 'a.etiketler silinir'], a: 2, why: 'Sığ kopya yeni bir dış nesne yaratır ama niteliklerdeki liste aynı listeyi gösterir. İç listeyi de ayırmak için copy.deepcopy gerekir.' },
+    { t: 'mc', stage: 'Isınma', q: '<code>b = copy.copy(a)</code> sonrasında <code>b.etiketler.append("yeni")</code> yazıyorsun. <code>a.etiketler</code> ne olur?', o: ['Değişmez, sığ kopya her şeyi ayırır', 'TypeError verir', '"yeni" a\'da da görünür, liste ortaktır', 'a.etiketler silinir'], a: 2, why: 'Sığ kopya yeni bir dış nesne yaratır ama niteliklerdeki liste aynı listeyi gösterir. İç listeyi de ayırmak için copy.deepcopy gerekir.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?', code: 'class Hesap:\n    def __init__(self, bakiye):\n        self.bakiye = bakiye\n\ndef sifirla(h):\n    h.bakiye = 0\n    h = Hesap(999)\n\na = Hesap(500)\nsifirla(a)\nprint(a.bakiye)\n', o: ['500', '0', '999', 'None'], a: 1, why: 'h.bakiye = 0 dışarıdaki nesneyi değiştirir. Ardından h = Hesap(999) yalnızca yerel h adını yeni nesneye bağlar; a hâlâ eski nesneyi gösterir ve bakiyesi 0\'dır.' },
     { t: 'predict', stage: 'Kodu oku', q: '<code>__eq__</code> tanımlanmamış bu sınıfta çıktı ne olur?', code: 'class Urun:\n    def __init__(self, kod):\n        self.kod = kod\n\na = Urun("K-1")\nb = Urun("K-1")\nc = a\nprint(a == b, a == c, a is c)\n', o: ['True True True', 'False True True', 'True True False', 'False False True'], a: 1, why: 'Varsayılan == kimlik karşılaştırır: a ve b aynı veriye sahip ama ayrı nesnelerdir, False. c ise a\'nın takma adıdır, hem == hem is True.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Zincirleme çağrı ne yapar?', raises: true, code: 'class Sepet:\n    def __init__(self):\n        self.urunler = []\n    def ekle(self, u):\n        self.urunler.append(u)\n\ns = Sepet()\ns.ekle("çay").ekle("şeker")\nprint(s.urunler)\n', o: ['[\'çay\', \'şeker\']', '[\'çay\']', 'AttributeError hatası verir', 'TypeError hatası verir'], a: 2, why: 'ekle return yazmadığı için None döndürür; None.ekle(...) çağrısı AttributeError: \'NoneType\' object has no attribute \'ekle\' verir. Zincirleme için return self gerekir.' },
@@ -10076,7 +10076,7 @@ print(dogrula(1_700_000_000, govde, imza, simdi=1_700_009_999))
         'Her zaman 409 Conflict dönüp istemciyi uyarmalı',
         'Anahtarı yok sayıp isteği normal bir POST gibi işlemeli'
       ], a: 1, why: 'Idempotency anahtarının amacı yeniden denemeyi güvenli yapmaktır: aynı anahtar + aynı gövde ilk yanıtı aynen alır, para ikinci kez çekilmez. Anahtar farklı bir gövdeyle gelirse ancak o zaman hata dönülür.' },
-    { t: 'mc', stage: 'Isınma', q: 'İki operatör aynı siparişi düzenliyor. İkincisi PUT isteğinde <code>If-Match: "v3"</code> gönderdi ama sunucudaki sürüm <code>"v4"</code>. Doğru yanıt hangisi?', o: ['200 OK; son yazan kazanır', '304 Not Modified', '412 Precondition Failed', '404 Not Found'], a: 2, why: 'If-Match bir ön koşuldur: istemci "yalnız sürüm v3 ise güncelle" der. Sürüm değiştiyse 412 dönülür ve kayıp güncelleme (lost update) önlenir. 304 yalnız GET\'teki If-None-Match içindir.' },
+    { t: 'mc', stage: 'Isınma', q: 'İki operatör aynı siparişi düzenliyor. İkincisi PUT isteğinde <code>If-Match: "v3"</code> gönderdi ama sunucudaki sürüm <code>"v4"</code>. Doğru yanıt hangisi?', o: ['200 OK, son yazan kazanır', '304 Not Modified', '412 Precondition Failed', '404 Not Found'], a: 2, why: 'If-Match bir ön koşuldur: istemci "yalnız sürüm v3 ise güncelle" der. Sürüm değiştiyse 412 dönülür ve kayıp güncelleme (lost update) önlenir. 304 yalnız GET\'teki If-None-Match içindir.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?', code: 'import hmac, hashlib\n\nanahtar = b"gizli"\ngovde = b\'{"tutar": 100}\'\nimza = hmac.new(anahtar, govde, hashlib.sha256).hexdigest()\nyeniden = b\'{"tutar":100}\'\nprint(len(imza), hmac.compare_digest(imza, hmac.new(anahtar, yeniden, hashlib.sha256).hexdigest()))\n', o: ['64 False', '64 True', '32 False', '32 True'], a: 0, why: 'SHA-256 32 bayttır, onaltılık gösterimi 64 karakter. Aynı JSON\'un boşluksuz yazımı farklı baytlardır; imza tutmaz. Bu yüzden imza ham gövde üzerinde doğrulanır.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?', code: 'def uygulama(environ, start_response):\n    yol = environ["PATH_INFO"]\n    if yol == "/saglik":\n        start_response("200 OK", [("Content-Type", "text/plain")])\n        return [b"tamam"]\n    start_response("404 Not Found", [])\n    return [b"yok: ", yol.encode()]\n\ndef cagir(yol):\n    durum = []\n    govde = b"".join(uygulama({"PATH_INFO": yol}, lambda d, b: durum.append(d)))\n    return durum[0].split()[0], govde.decode()\n\nprint(cagir("/saglik"), cagir("/x"))\n', o: [
         '(\'200\', \'tamam\') (\'404\', \'yok: /x\')',
@@ -10286,12 +10286,12 @@ print(len(kayit))               # kullanılmayan nesne önbellekten düştü
   ex: [
     { t: 'mc', stage: 'Isınma', q: '<code>def f(lst): lst.append(1)</code> ve <code>def g(lst): lst = [1]</code> tanımlı. <code>a = []</code> için <code>f(a); g(a)</code> sonrasında <code>a</code> nedir ve neden?', o: [
         '[], çünkü Python argümanları her zaman kopyalar',
-        '[1]; f aynı nesneyi değiştirir, g yalnız yerel adı bağlar',
-        '[1, 1]; iki fonksiyon da listeye eleman ekler',
+        '[1], f aynı nesneyi değiştirir, g yalnız yerel adı bağlar',
+        '[1, 1], iki fonksiyon da listeye eleman ekler',
         '[1] ama yalnızca g tanımı f\'ten sonra geldiği için'
       ], a: 1, why: 'Parametre çağıranın nesnesine bağlanır. append nesneyi yerinde değiştirir, çağıran görür. lst = [1] ise yalnızca yerel adı yeni bir listeye bağlar; dışarıdaki a etkilenmez.' },
     { t: 'mc', stage: 'Isınma', q: '200 MB\'lık bir <code>bytes</code> tamponundan 50 parçayı işleyeceksin. <code>memoryview</code> kullanmanın kazancı nedir?', o: [
-        'Dilimler kopyalanmaz; her parça aynı belleğe açılan bir penceredir',
+        'Dilimler kopyalanmaz, her parça aynı belleğe açılan bir penceredir',
         'Veriyi otomatik olarak sıkıştırır ve diskte saklar',
         'bytes nesnesini değişebilir yapar, böylece yerinde düzenlenir',
         'Dilimleme paralel iş parçacıklarında çalıştırılır'
@@ -11195,7 +11195,7 @@ x = eski_fn()  # type: ignore[no-untyped-call]   # her zaman hata koduyla sustur
       ], a: 1, why: 'Fonksiyon list[float] alırsa listeye 3.5 ekleyebilir ve çağıranın tamsayı listesini bozar; bu yüzden list değişmezdir. Sequence ekleme metodu sunmaz, okuma güvenlidir; Sequence[int] bu yüzden Sequence[float] yerine geçer.' },
     { t: 'mc', stage: 'Isınma', q: '<code>Annotated[int, Aralik(0, 100)]</code> çalışma anında ne yapar?', o: [
         'Değeri otomatik olarak 0-100 aralığında doğrular',
-        'Hiçbir şey denetlemez; tipe okunabilir bir ek bilgi (metadata) iliştirir',
+        'Hiçbir şey denetlemez, tipe okunabilir bir ek bilgi (metadata) iliştirir',
         'int tipini Aralik tipine dönüştürür',
         'Yalnızca mypy çalıştırıldığında var olur, çalışma anında silinir'
       ], a: 1, why: 'Annotated yalnızca bilgi taşır; denetimi yapan ayrı bir koddur. pydantic ve FastAPI bu ek bilgiyi get_type_hints(include_extras=True) ile okuyup doğrulama uygular.' },
@@ -11967,7 +11967,7 @@ print(eklentiler["json"]({"sube": 34, "adet": 3}))</pre>
 <div class="note"><b>Gerçek işte</b>Şirket içi kütüphanelerde akış neredeyse hep aynıdır: <code>main</code> dalına birleştirilen PR → <code>v1.4.0</code> etiketi → CI testleri koşar, <code>python -m build</code>, <code>twine check</code>, önce iç TestPyPI benzeri "staging" depoya, onaydan sonra Artifactory/Nexus'a yükler. Senden beklenen, bu adımları elle bir kez yapıp anlamış olman ve <code>pyproject.toml</code>'daki bir hatanın hangi adımda patlayacağını tahmin edebilmendir.</div>
 <div class="tip"><b>Paket verisi</b>Pakete JSON/CSV gibi dosya koyuyorsan <code>open("veri/oranlar.json")</code> yazma; kurulumdan sonra çalışma klasörü farklıdır. <code>importlib.resources.files("anadolu_skor") / "veri/oranlar.json"</code> kullan ve dosyanın wheel'e girdiğini <code>unzip -l</code> ile doğrula.</div>`,
   ex: [
-    { t: 'mc', stage: 'Isınma', q: 'Yeni paketini gerçek PyPI\'ye yüklemeden önce neden TestPyPI\'de deneme yükleme yaparsın?', o: ['TestPyPI yüklemeyi daha hızlı yapar, gerçek PyPI ise kuyrukta bekletir', 'Aynı sürüm PyPI\'ye bir kez yüklenir; hatayı provada yakalarsın', 'twine yalnız TestPyPI\'ye yükleyebilir, PyPI\'ye pip yükler', 'PyPI, önce TestPyPI\'de görmediği her paketi reddeder'], a: 1, why: 'PyPI\'de dosyayı silsen bile aynı sürüm numarasını tekrar yükleyemezsin. README render hatası, eksik dosya ya da yanlış ad gibi sorunları TestPyPI\'de görüp düzeltirsin. Diğer şıklar doğru değil: iki sunucu da aynı yazılımı çalıştırır ve twine ikisine de yükler.' },
+    { t: 'mc', stage: 'Isınma', q: 'Yeni paketini gerçek PyPI\'ye yüklemeden önce neden TestPyPI\'de deneme yükleme yaparsın?', o: ['TestPyPI yüklemeyi daha hızlı yapar, gerçek PyPI ise kuyrukta bekletir', 'Aynı sürüm PyPI\'ye bir kez yüklenir, hatayı provada yakalarsın', 'twine yalnız TestPyPI\'ye yükleyebilir, PyPI\'ye pip yükler', 'PyPI, önce TestPyPI\'de görmediği her paketi reddeder'], a: 1, why: 'PyPI\'de dosyayı silsen bile aynı sürüm numarasını tekrar yükleyemezsin. README render hatası, eksik dosya ya da yanlış ad gibi sorunları TestPyPI\'de görüp düzeltirsin. Diğer şıklar doğru değil: iki sunucu da aynı yazılımı çalıştırır ve twine ikisine de yükler.' },
     { t: 'mc', stage: 'Isınma', q: '<code>pyproject.toml</code> içindeki <code>[build-system]</code> tablosunun görevi nedir?', o: ['Paketin çalışma zamanında ihtiyaç duyduğu bağımlılıkları listeler', 'CI\'da hangi testlerin hangi sırayla koşacağını belirler', 'Derleme arka ucunu ve onun gereksinimlerini söyler', 'PyPI sayfasındaki açıklama ve sınıflandırıcıları belirler'], a: 2, why: 'requires derleme ortamına kurulacak paketleri (ör. hatchling), build-backend ise çağrılacak modülü (hatchling.build) verir. Çalışma zamanı bağımlılıkları [project] altındaki dependencies alanındadır; açıklama da [project] tablosundan gelir.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Wheel dosya adını parçalayan bu kod ne yazdırır?', code: 'ad = "anadolu_skor-1.2.0-py3-none-any.whl"\nparcalar = ad.removesuffix(".whl").split("-")\nprint(len(parcalar), parcalar[1], parcalar[-1])\n', o: ['5 1.2.0 any', '4 1.2.0 any', '5 1.2.0 any.whl', '6 anadolu any'], a: 0, why: 'removesuffix ".whl" uzantısını atar; kalan metin tirelerden 5 parçaya ayrılır: ad, sürüm, python etiketi, abi, platform. Paket adındaki tire alt çizgiye çevrildiği için ad tek parçadır.' },
     { t: 'predict', stage: 'Kodu oku', q: 'PyPI ad normalleştirmesini uygulayan bu kod ne yazdırır?', code: 'import re\nadlar = ["Anadolu_Skor", "anadolu.skor", "ANADOLU--skor", "anadolu-skor2"]\nnormal = {re.sub(r"[-_.]+", "-", a).lower() for a in adlar}\nprint(len(normal))\n', o: ['4', '1', '2', '3'], a: 2, why: 'İlk üç ad "anadolu-skor" olur: art arda gelen -, _ ve . karakterleri tek tireye iner, harfler küçülür. "anadolu-skor2" farklı bir projedir. Kümede 2 eleman kalır; PyPI de ilk üçünü aynı proje sayar.' },
@@ -12172,10 +12172,10 @@ X.push({
 <p>Çakışma (merge conflict) en çok iki kişi aynı satırı değiştirince çıkar. Sık <code>git pull</code>, küçük değişiklik ve işi önceden konuşmak çakışmayı azaltır. Çıktığında iki tarafın niyetini oku, gerekiyorsa arkadaşına sor, sonra testleri yeniden çalıştır.</p>`,
   ex: [
     { t: 'mc', stage: 'Teşhis', id: 'git-proje-yapisi-o1', q: '<p>Hata kaydı açacaksın. Hangisi en kullanışlı issue metnidir?</p>',
-      o: ['Rapor yine bozuk çıkıyor, bugün içinde acil bakılması gerekiyor lütfen', 'Sürüm 1.4: --ay 2024-12 ile toplam 0 çıkıyor, 1.450 bekleniyordu; adımlar ekte', 'Dün çalışıyordu, bugün açınca çalışmıyor, neden olduğunu anlamadım', 'Kod çok kötü yazılmış, bence tamamen baştan yazılması gerekiyor'], a: 1,
+      o: ['Rapor yine bozuk çıkıyor, bugün içinde acil bakılması gerekiyor lütfen', 'Sürüm 1.4: --ay 2024-12 ile toplam 0 çıkıyor, 1.450 bekleniyordu, adımlar ekte', 'Dün çalışıyordu, bugün açınca çalışmıyor, neden olduğunu anlamadım', 'Kod çok kötü yazılmış, bence tamamen baştan yazılması gerekiyor'], a: 1,
       why: 'İyi kayıt, başka birinin sorunu tekrar üretmesini sağlar: sürüm, adımlar, beklenen ve gerçek sonuç.' },
     { t: 'mc', stage: 'Teşhis', id: 'git-proje-yapisi-o2', q: '<p>Pull request\'te inceleyen onay verdi, ama CI\'daki iki test kırmızı. Ne yaparsın?</p>',
-      o: ['Birleştirmem; önce testlerin neden düştüğünü çözerim', 'Onay verildiği için hiç bekletmeden hemen birleştiririm', 'Kırmızı testleri kapatıp ardından birleştiririm', 'Yerelde geçiyorsa CI önemsizdir, birleştiririm'], a: 0,
+      o: ['Birleştirmem, önce testlerin neden düştüğünü çözerim', 'Onay verildiği için hiç bekletmeden hemen birleştiririm', 'Kırmızı testleri kapatıp ardından birleştiririm', 'Yerelde geçiyorsa CI önemsizdir, birleştiririm'], a: 0,
       why: 'Onay ve otomatik testler ayrı sorulara cevap verir. Testler düşerken birleştirmek hatayı herkesin dalına taşır.' },
     { t: 'mc', stage: 'Teşhis', id: 'git-proje-yapisi-o3', q: '<p>İki geliştirici aynı fonksiyonun aynı satırını farklı dallarda değiştirdi. Birleştirmede ne beklersin?</p>',
       o: ['Git en son yazılan satırı otomatik olarak seçer', 'İki satır da dosyaya otomatik olarak eklenir', 'Git çakışma bildirir, kararı kişi verir', 'Dallardan biri kendiliğinden silinip gider'], a: 2,
@@ -13838,7 +13838,7 @@ con.close()
         t: 'mc',
         stage: 'Isınma',
         q: '<code>veri.oku("anadolu_market", "orders")</code> ile okunan tabloda <code>order_date</code> sütunu için hangisi doğrudur?',
-        o: ['Otomatik olarak datetime türüne çevrilir, .dt hemen kullanılabilir', 'Metin gelir; .dt için parse_dates ya da pd.to_datetime gerekir', 'Tamsayı (Unix zaman damgası) olarak gelir', 'Sütun okunmaz, ayrıca yüklenmesi gerekir'],
+        o: ['Otomatik olarak datetime türüne çevrilir, .dt hemen kullanılabilir', 'Metin gelir, .dt için parse_dates ya da pd.to_datetime gerekir', 'Tamsayı (Unix zaman damgası) olarak gelir', 'Sütun okunmaz, ayrıca yüklenmesi gerekir'],
         a: 1,
         why: 'CSV dosyasında tarih yalnızca metindir. pandas, sen <code>parse_dates=["order_date"]</code> demezsen onu metin bırakır; <code>.dt.year</code> gibi işlemler o zaman hata verir.'
       },

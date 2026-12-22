@@ -240,7 +240,7 @@ async def odeme(request: Request, x_imza: str = Header(...)):
       t: 'mc',
       stage: 'Isınma',
       q: 'Bir tedarikçinin sistemi webhook sunmuyor, yalnız <code>GET /orders?since=...</code> uç noktası var. Siparişleri en fazla 10 dakika gecikmeyle almak istiyorsun. Doğru kalıp hangisi?',
-      o: ['10 dakikada bir çalışan betik; son updated_at imleç olarak saklanır', 'Bir webhook alıcısı yazıp tedarikçinin bize kendiliğinden istek göndermesini beklemek', 'Her çalıştırmada bütün siparişleri baştan çekip tabloya yeniden eklemek', 'Sorgu aralığını 1 saniyeye indirip imleç tutmadan hep son sayfayı okumak'],
+      o: ['10 dakikada bir çalışan betik, son updated_at imleç olarak saklanır', 'Bir webhook alıcısı yazıp tedarikçinin bize kendiliğinden istek göndermesini beklemek', 'Her çalıştırmada bütün siparişleri baştan çekip tabloya yeniden eklemek', 'Sorgu aralığını 1 saniyeye indirip imleç tutmadan hep son sayfayı okumak'],
       a: 0,
       why: 'Webhook sunmayan sistemde çekme (polling) tek seçenektir. İmleç yalnız yeni kayıtları istemeni sağlar; bütün veriyi her seferinde çekmek kotayı yer ve tekrar yaratır, imleçsiz sık sorgu ise hem israf hem tekrar demektir.'
     },
@@ -248,7 +248,7 @@ async def odeme(request: Request, x_imza: str = Header(...)):
       t: 'mc',
       stage: 'Isınma',
       q: 'Webhook imzasını doğrularken neden <code>beklenen == gelen</code> yerine <code>hmac.compare_digest(beklenen, gelen)</code> kullanılır?',
-      o: ['compare_digest onaltılık imzalardaki büyük-küçük harf farkını yok sayar', '== uzun metinlerde (64 karakterden fazla) karşılaştırma yaparken hata verir', 'Süresi ilk farklı karaktere bağlı değildir; zamanlama saldırısını önler', 'compare_digest imzayı ayrıca sha256 ile yeniden özetler'],
+      o: ['compare_digest onaltılık imzalardaki büyük-küçük harf farkını yok sayar', '== uzun metinlerde (64 karakterden fazla) karşılaştırma yaparken hata verir', 'Süresi ilk farklı karaktere bağlı değildir, zamanlama saldırısını önler', 'compare_digest imzayı ayrıca sha256 ile yeniden özetler'],
       a: 2,
       why: '== ilk farklı karakterde durur; saldırgan yanıt sürelerini ölçerek imzayı karakter karakter tahmin edebilir. compare_digest sabit zamanda karşılaştırır. Harf duyarlılığı ve yeniden özetleme yapmaz.'
     },

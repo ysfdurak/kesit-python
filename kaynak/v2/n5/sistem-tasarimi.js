@@ -258,8 +258,8 @@ for sayi in [61, 62, 125, 3_521_614_606_207]:
         q: 'Sipariş API\'sini 3 kopyaya çıkardın ama kullanıcılar zaman zaman sepetlerinin boşaldığını söylüyor. En olası neden?',
         o: [
           'Yük dengeleyici round robin yerine least connections stratejisini kullanmalıydı',
-          'Sepet sunucunun belleğinde tutuluyor; istek başka kopyaya gidince görünmüyor',
-          'Üç kopya fazla geliyor; onun yerine sunucu dikey olarak ölçeklenmeliydi',
+          'Sepet sunucunun belleğinde tutuluyor, istek başka kopyaya gidince görünmüyor',
+          'Üç kopya fazla geliyor, onun yerine sunucu dikey olarak ölçeklenmeliydi',
           'Veritabanı replikasyonu açık olduğu için sepet kayıtları arada siliniyor'
         ],
         a: 1,
@@ -269,9 +269,9 @@ for sayi in [61, 62, 125, 3_521_614_606_207]:
         stage: 'Isınma',
         q: 'Ağ bölünmesi sırasında Lezzet Kurye cüzdan bakiyesi için hangi davranış doğrudur?',
         o: [
-          'Her iki tarafta da harcamaya izin ver; bölünme bitince farkı kapatırsın',
+          'Her iki tarafta da harcamaya izin ver, bölünme bitince farkı kapatırsın',
           'Bakiyenin kesin bilinemediği tarafta harcamayı reddet ya da beklet (tutarlılığı seç)',
-          'Bakiyeyi önbellekten oku; önbellek her zaman erişilebilirdir',
+          'Bakiyeyi önbellekten oku, önbellek her zaman erişilebilirdir',
           'CAP teoremi yalnızca NoSQL veritabanlarında geçerlidir, burada önemsizdir'
         ],
         a: 1,

@@ -80,7 +80,7 @@ async def akis(soru: str):
       { t: 'mc',
         stage: 'Isınma',
         q: 'OpenAI SDK\'sıyla yazılmış bir sınıflandırma betiğini yerel Ollama modeline taşımak istiyorsun. En az değişiklik hangisi?',
-        o: ['SDK\'yı kaldırıp HTTP isteklerini socket modülüyle elle yazmak', 'İstemciyi base_url="http://localhost:11434/v1" ile kurup model adını değiştirmek', 'Mesajları JSON yerine düz metin olarak göndermek gerekir', 'Yerel modeller sohbet biçimini desteklemez; istemi tek metne çevirmek'],
+        o: ['SDK\'yı kaldırıp HTTP isteklerini socket modülüyle elle yazmak', 'İstemciyi base_url="http://localhost:11434/v1" ile kurup model adını değiştirmek', 'Mesajları JSON yerine düz metin olarak göndermek gerekir', 'Yerel modeller sohbet biçimini desteklemez, istemi tek metne çevirmek'],
         a: 1,
         why: 'Ollama, vLLM ve LM Studio OpenAI uyumlu uç nokta sunar; aynı SDK base_url ve model adı değişerek kullanılır. API anahtarı yok sayılır ama boş bırakılmaz.' },
       { t: 'mc',

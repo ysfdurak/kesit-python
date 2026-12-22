@@ -235,10 +235,10 @@ for yeni in ["Biraz geç geldi", "Ambalaj yırtıktı", "Kurye kapıyı çarptı
         stage: 'Isınma',
         q: 'Kosinüs benzerliği iki vektörün neyini karşılaştırır?',
         o: [
-          'Uzunluklarını; uzun metinler her zaman daha benzer çıkar',
-          'Yönlerini; uzunluktan bağımsız olarak aradaki açıyı ölçer',
-          'Ortak kelime sayısını; vektörleri kelime listesine çevirir',
-          'Bellekteki adreslerini; aynı nesne mi diye bakar'
+          'Uzunluklarını, uzun metinler her zaman daha benzer çıkar',
+          'Yönlerini, uzunluktan bağımsız olarak aradaki açıyı ölçer',
+          'Ortak kelime sayısını, vektörleri kelime listesine çevirir',
+          'Bellekteki adreslerini, aynı nesne mi diye bakar'
         ],
         a: 1,
         why: 'cos = a·b / (‖a‖‖b‖): normlara bölündüğü için uzunluk etkisi kalkar, yalnız açı kalır. Vektörler önceden normalize edilmişse nokta çarpımı kosinüsle aynıdır.' },
@@ -261,7 +261,7 @@ for yeni in ["Biraz geç geldi", "Ambalaj yırtıktı", "Kurye kapıyı çarptı
         o: [
           'Önce ilk k sonucu al, sonra yetkisiz olanları listeden at',
           'Sıralamadan önce: yalnız kullanıcının görebildiği belgeler arasında ara',
-          'Filtreye gerek yok; LLM istemde yetkisiz belgeyi kullanmamasını söyler',
+          'Filtreye gerek yok, LLM istemde yetkisiz belgeyi kullanmamasını söyler',
           'Yalnız LLM\'in ürettiği cevap metninde kişisel veri maskelenmeli'
         ],
         a: 1,

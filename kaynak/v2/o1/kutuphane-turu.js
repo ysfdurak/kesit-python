@@ -187,7 +187,7 @@ for kategori, paketler in sorted(rapor.items()):
       why: 'openpyxl .xlsx dosyasını hücre, biçim ve formül düzeyinde okur ve yazar. python-docx Word, BeautifulSoup HTML içindir; APScheduler işi zamanlar ama Excel üretmez (ikisi birlikte kullanılabilir).' },
     { t: 'mc', stage: 'Isınma',
       q: 'Bir blog yazısındaki komut <code>pip install reqeusts</code>. Ne yapmalısın?',
-      o: ['Çalıştır; pip yanlış yazılan adı en yakın pakete otomatik düzeltir', 'Çalıştırma; olası sahte paket, adı resmî belgeden doğrula', 'Önce --user ile kendi kullanıcına kur, sonra dene', 'Çalıştır; zararlı olsa bile import etmedikçe kod çalışmaz'], a: 1,
+      o: ['Çalıştır, pip yanlış yazılan adı en yakın pakete otomatik düzeltir', 'Çalıştırma, olası sahte paket, adı resmî belgeden doğrula', 'Önce --user ile kendi kullanıcına kur, sonra dene', 'Çalıştır, zararlı olsa bile import etmedikçe kod çalışmaz'], a: 1,
       why: 'Bu klasik typosquatting örneğidir. pip adı düzeltmez; ayrıca kaynak dağıtımlar kurulum sırasında kod çalıştırabildiği için import etmesen de zarar görebilirsin. Adı her zaman resmî kaynaktan doğrula.' },
     { t: 'mc', stage: 'Isınma',
       q: 'İki PDF kütüphanesi arasında seçim yapıyorsun. Hangisi en güçlü <b>kırmızı bayrak</b>dır?',

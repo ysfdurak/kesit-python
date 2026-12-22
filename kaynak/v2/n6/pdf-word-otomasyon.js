@@ -214,7 +214,7 @@ print(kvkk_maskele("İletişim: irem.celik@ornek.com, 0532 123 45 67, IBAN TR33 
       t: 'mc',
       stage: 'Isınma',
       q: 'Bir tedarikçi faturasında <code>PdfReader(yol).pages[0].extract_text()</code> boş metin döndürüyor; PDF\'i açınca fatura görünüyor ama fareyle metin seçilemiyor. En olası sebep ve çözüm hangisi?',
-      o: ['PDF şifreli; şifreyi kaldırmak yeterli', 'Belge taranmış görüntü; önce OCR (ör. Tesseract) gerekir', 'pypdf Türkçe karakterleri okuyamadığı için metin silinmiş', 'Sayfa döndürülmüş; rotate(90) ile düzeltilince metin gelir'],
+      o: ['PDF şifreli, şifreyi kaldırmak yeterli', 'Belge taranmış görüntü, önce OCR (ör. Tesseract) gerekir', 'pypdf Türkçe karakterleri okuyamadığı için metin silinmiş', 'Sayfa döndürülmüş, rotate(90) ile düzeltilince metin gelir'],
       a: 1,
       why: 'Metin katmanı olmayan PDF bir resimden ibarettir; extract_text okuyacak harf bulamaz. Görüntüyü OCR ile metne çevirmek gerekir. Şifreli PDF\'te pypdf hata verir; döndürme metin katmanını değiştirmez; pypdf Unicode metni okur.'
     },
@@ -230,7 +230,7 @@ print(kvkk_maskele("İletişim: irem.celik@ornek.com, 0532 123 45 67, IBAN TR33 
       t: 'mc',
       stage: 'Isınma',
       q: 'Müşteri ekstrelerini bir analiz ekibine göndermeden önce adları <code>İ*** Ç****</code> biçiminde maskeliyorsun. Hangisi doğrudur?',
-      o: ['Maskelenen veri artık kişisel veri sayılmaz; istenen her ekibe ve servise gönderilebilir', 'Kişiye geri bağlanabiliyorsa veri hâlâ kişiseldir; yalnız gerekeni paylaş', 'Maskeleme yalnız log dosyalarında gereklidir, belge içeriğinde gerekmez', 'Maskelemeyi, verinin ulaştığı en son sistemde yapmak en güvenli yoldur'],
+      o: ['Maskelenen veri artık kişisel veri sayılmaz, istenen her ekibe ve servise gönderilebilir', 'Kişiye geri bağlanabiliyorsa veri hâlâ kişiseldir, yalnız gerekeni paylaş', 'Maskeleme yalnız log dosyalarında gereklidir, belge içeriğinde gerekmez', 'Maskelemeyi, verinin ulaştığı en son sistemde yapmak en güvenli yoldur'],
       a: 1,
       why: 'Maskeleme anonimleştirme değildir: hesap numarası, şehir ve doğum tarihi duruyorsa kişi yeniden tanımlanabilir. Veri minimizasyonu (yalnız gerekeni paylaşmak) ve maskeyi kaynağa en yakın adımda uygulamak KVKK\'nın temel beklentileridir.'
     },

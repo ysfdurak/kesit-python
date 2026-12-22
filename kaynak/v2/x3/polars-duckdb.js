@@ -58,7 +58,7 @@ WHERE ay = '2024-07';</pre>
         q: 'Olay verisi <code>gun=YYYY-MM-DD</code> klasörlerine bölümlenmiş. <code>WHERE gun = \'2024-07-15\'</code> sorgusu hızlıdır ama <code>WHERE CAST(olay_zamani AS DATE) = \'2024-07-15\'</code> yavaştır. Neden?',
         o: [
           'İkinci sorgu tarihleri metin olarak karşılaştırdığı için her satırda ayrı dönüşüm yapar',
-          'Budama yalnız bölüm sütunundaki filtrede çalışır; ikincisi tüm klasörleri açar',
+          'Budama yalnız bölüm sütunundaki filtrede çalışır, ikincisi tüm klasörleri açar',
           'CAST işlemi Parquet\'te desteklenmediği için DuckDB veriyi önce CSV\'ye çevirir',
           'İkinci sorgu satır grubu istatistiklerini kapatır ve yavaş bir dizin taraması kullanır'
         ],

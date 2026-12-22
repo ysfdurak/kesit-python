@@ -334,7 +334,7 @@ print(len(satirlar), "olay;", [s["adim"] for s in satirlar], "| hepsi aynı iz:"
           'Yalnızca modelin doğru bildiği kolay örnekleri koymak',
           'Gerçek dağılımdan örnek almak, zor ve sınır durumları eklemek',
           'Altın örnekleri istemde few-shot örnek olarak da kullanmak',
-          'Seti hiç sürümlememek; her hafta baştan yeniden yazmak'
+          'Seti hiç sürümlememek, her hafta baştan yeniden yazmak'
         ],
         a: 1,
         why: 'Altın set gerçek trafiği temsil etmeli ve modelin zorlanacağı sınır durumları içermeli. İstemde kullanılan örnekler ölçümü şişirir; sürümsüz set ise iki çalıştırmayı karşılaştırılamaz kılar.'
@@ -357,10 +357,10 @@ print(len(satirlar), "olay;", [s["adim"] for s in satirlar], "| hepsi aynı iz:"
         stage: 'Isınma',
         q: 'Bir RAG asistanında getirme ölçütleri çok iyi (recall@5 = 0.95), ama kullanıcılar uydurma fiyatlardan şikâyet ediyor. Önce hangi ölçüte bakmalısın?',
         o: [
-          'MRR; doğru belge ilk sırada değilse fiyat uydurulur',
+          'MRR, doğru belge ilk sırada değilse fiyat uydurulur',
           'Sadakat: cevaptaki iddiaların getirilen kaynaklarda geçip geçmediği',
-          'Gecikme yüzdelikleri; yavaş cevaplar uydurma bilgiye yol açar',
-          'Parça boyutu; parçalar küçüldükçe uydurma kendiliğinden azalır'
+          'Gecikme yüzdelikleri, yavaş cevaplar uydurma bilgiye yol açar',
+          'Parça boyutu, parçalar küçüldükçe uydurma kendiliğinden azalır'
         ],
         a: 1,
         why: 'Getirme doğru belgeleri buluyorsa sorun üretim katmanındadır. Sadakat (faithfulness) ve atıf denetimi, cevaptaki sayı ve iddiaların kaynaklarda bulunup bulunmadığını ölçer.'

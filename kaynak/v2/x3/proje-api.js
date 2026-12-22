@@ -106,7 +106,7 @@ for t in [0, 0, 0, 0, 0.5, 1.2, 5]:
         q: 'compose\'da <code>api</code> servisi <code>migrate: {condition: service_completed_successfully}</code> ile bekliyor. Bunun kazancı nedir?',
         o: [
           'API, gelen ilk istekte migration\'ı kendisi çalıştırır',
-          'Şema güncellenmeden API başlamaz; migration bir kez çalışır',
+          'Şema güncellenmeden API başlamaz, migration bir kez çalışır',
           'Migration başarısız olsa bile API eski şemayla açılmaya devam eder',
           'Veritabanı için ayrıca sağlık kontrolü yazmak gereksiz hâle gelir'
         ],

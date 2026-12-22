@@ -251,7 +251,7 @@ print("tam jitter :", bekleme_plani(8, jitter=True))</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Kurye paneli sipariş durumlarını Redis pub/sub ile alıyor. Panel 2 dakika bağlantısız kaldıktan sonra o aralıkta yayınlanan mesajlara ne olur?',
-      o: ['Redis onları kanal başına saklar ve panel bağlanınca sırayla iletir', 'Kaybolur; o an bağlı olmayan aboneye teslim edilmez', 'PUBLISH komutu yayıncıya hata olarak geri döner', 'Mesajlar kanala abone olan bir sonraki istemciye aktarılır'],
+      o: ['Redis onları kanal başına saklar ve panel bağlanınca sırayla iletir', 'Kaybolur, o an bağlı olmayan aboneye teslim edilmez', 'PUBLISH komutu yayıncıya hata olarak geri döner', 'Mesajlar kanala abone olan bir sonraki istemciye aktarılır'],
       a: 1,
       why: 'Redis pub/sub "ateşle ve unut" modelidir (at-most-once): mesaj yalnız o anda bağlı abonelere gider, hiçbir yerde saklanmaz. Kaçırılmaması gereken olaylar için Redis Streams (XADD/XREADGROUP) ya da kalıcı bir kuyruk kullanılır.'
     },

@@ -212,7 +212,7 @@ assert oran == 1.0, "yön testi başarısız"
         'Kavram kayması: hedef ile girdi arasındaki ilişki değişti',
         'Etiket kayması: hedefin tanımı değişti',
         'Veri (girdi) kayması: özelliklerin dağılımı değişti',
-        'Kayma yoktur; mevsimsellik kayma sayılmaz'
+        'Kayma yoktur, mevsimsellik kayma sayılmaz'
       ],
       a: 2,
       why: 'Girdi dağılımı (P(X)) değişti, ilişki (P(y|X)) aynı: bu veri ya da kovaryat kaymasıdır. Kavram kaymasında aynı girdi farklı hedefe götürür. Mevsimsellik de kaymadır; model o mevsimi eğitimde görmediyse risklidir.'
@@ -222,9 +222,9 @@ assert oran == 1.0, "yön testi başarısız"
       stage: 'Isınma',
       q: 'Haftalık izleme raporunda bir özelliğin PSI değeri 0.31 çıktı. En uygun yorum hangisi?',
       o: [
-        'Kararlı; 1\'in altındaki her PSI normaldir',
-        'Büyük kayma; nedenini incele, gerekirse yeniden eğitimi değerlendir',
-        'Model kesin bozulmuştur; önceki sürüme hemen geri dönülmeli ve trafik kesilmeli',
+        'Kararlı, 1\'in altındaki her PSI normaldir',
+        'Büyük kayma, nedenini incele, gerekirse yeniden eğitimi değerlendir',
+        'Model kesin bozulmuştur, önceki sürüme hemen geri dönülmeli ve trafik kesilmeli',
         'PSI yalnız hedef değişken için anlamlıdır'
       ],
       a: 1,

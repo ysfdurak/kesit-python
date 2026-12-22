@@ -258,8 +258,8 @@ def test_rapor_mart_katmanina_yazilir():
       stage: 'Isınma',
       q: 'S3 konsolunda <code>ham/kanat/ucuslar/</code> bir klasör gibi görünüyor. Gerçekte nedir?',
       o: [
-        'Diskte gerçekten ayrı bir dizin; içine dosya taşınır ve yetkisi ayrı verilir',
-        'Anahtarların ortak öneki; ayrı bir nesne olması gerekmez',
+        'Diskte gerçekten ayrı bir dizin, içine dosya taşınır ve yetkisi ayrı verilir',
+        'Anahtarların ortak öneki, ayrı bir nesne olması gerekmez',
         'Ayrı bir alt kova (sub-bucket)',
         'Yalnızca konsolun tuttuğu bir etiket (tag)'
       ],
@@ -280,9 +280,9 @@ def test_rapor_mart_katmanina_yazilir():
       stage: 'Isınma',
       q: 'Bir ekip her dakika birkaç KB\'lık JSON dosyasını S3\'e yazıyor ve Athena sorguları çok yavaş. En olası neden ve çözüm nedir?',
       o: [
-        'Depolama sınıfı yanlış; Glacier\'a taşınmalı',
-        'Küçük dosya sorunu; dosyalar büyük parçalarda birleştirilmeli',
-        'Bölge yanlış; veri başka bölgeye kopyalanmalı',
+        'Depolama sınıfı yanlış, Glacier\'a taşınmalı',
+        'Küçük dosya sorunu, dosyalar büyük parçalarda birleştirilmeli',
+        'Bölge yanlış, veri başka bölgeye kopyalanmalı',
         'JSON yerine CSV kullanılırsa sorun kendiliğinden kalkar'
       ],
       a: 1,

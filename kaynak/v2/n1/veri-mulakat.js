@@ -211,9 +211,9 @@ print("fark GA:", round(pb - pa - 1.96 * se, 4), "–", round(pb - pa + 1.96 * s
         q: '<code>WHERE customer_id NOT IN (SELECT customer_id FROM kara_liste)</code> sorgusu hiç satır döndürmüyor; kara listede bir satırın customer_id\'si NULL. Neden?',
         o: [
           'NOT IN alt sorguda yalnız tek bir sütun ve en fazla 1000 değer kabul eder',
-          'x NOT IN (..., NULL) hiçbir zaman TRUE olmaz; sonuç UNKNOWN',
+          'x NOT IN (..., NULL) hiçbir zaman TRUE olmaz, sonuç UNKNOWN',
           'NULL değerler alt sorguda otomatik silinir, sorgu boş liste görür',
-          'SQLite NOT IN\'i desteklemez; NOT EXISTS zorunludur'
+          'SQLite NOT IN\'i desteklemez, NOT EXISTS zorunludur'
         ],
         a: 1,
         why: '<code>x &lt;&gt; NULL</code> UNKNOWN döner; NOT IN bunların VE\'si olduğu için hiçbir satır TRUE olmaz. Güvenli kalıp <code>NOT EXISTS</code> ya da alt sorguya <code>WHERE customer_id IS NOT NULL</code> eklemektir.'

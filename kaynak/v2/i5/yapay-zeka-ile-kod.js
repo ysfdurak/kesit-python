@@ -163,7 +163,7 @@ print("hatalar:", hatalar)</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: 'Asistandan bir fonksiyon isteyeceksin. Hangi istem en iyi sonucu verir?',
-      o: ['"Python ile tarih işleyen, hızlı ve kullanışlı bir fonksiyon yaz; ne gerektiğini sen düşün."', '"Python 3.12, stdlib. is_gunu_ekle(tarih, n): hafta sonunu atla. Örnek: Cuma + 1 → Pazartesi. Önce testler."', '"Dünyanın en iyi ve en hızlı tarih fonksiyonunu yaz, kesinlikle hata yapma, testlere gerek yok."', '"Bir tarih fonksiyonu lazım; iş günleriyle ilgili, sen ne uygun görürsen onu yap."'],
+      o: ['"Python ile tarih işleyen, hızlı ve kullanışlı bir fonksiyon yaz, ne gerektiğini sen düşün."', '"Python 3.12, stdlib. is_gunu_ekle(tarih, n): hafta sonunu atla. Örnek: Cuma + 1 → Pazartesi. Önce testler."', '"Dünyanın en iyi ve en hızlı tarih fonksiyonunu yaz, kesinlikle hata yapma, testlere gerek yok."', '"Bir tarih fonksiyonu lazım, iş günleriyle ilgili, sen ne uygun görürsen onu yap."'],
       a: 1,
       why: 'İyi istem sürümü, kısıtı, fonksiyon imzasını, kuralı, somut girdi-çıktı örneğini ve çıktı biçimini (önce testler) içerir. "Hata yapma" gibi ifadeler bilgi taşımaz; belirsiz istem ortalama ve varsayımlarla dolu kod getirir.' },
     { t: 'mc',

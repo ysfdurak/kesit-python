@@ -113,7 +113,7 @@ print(temizle("  Anadolu Market Rapor "))
         stage: 'Isınma',
         q: '<code>key=itemgetter("sehir", "tutar")</code> her eleman için ne döndürür?',
         o: [
-          'Yalnızca "sehir" değerini döndürür; ikinci argüman tamamen yok sayılır',
+          'Yalnızca "sehir" değerini döndürür, ikinci argüman tamamen yok sayılır',
           '("sehir", "tutar") metinlerinden oluşan sabit bir demet',
           '(k["sehir"], k["tutar"]) demeti döndürür',
           'İki alanı içeren yeni bir sözlük: {"sehir": ..., "tutar": ...}'

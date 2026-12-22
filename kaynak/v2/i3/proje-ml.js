@@ -370,8 +370,8 @@ print(rapor)</pre>
         o: [
           'Eşiği düşürmek: daha çok müşteriye teklif, daha az kaçırılan',
           'Eşiği yükseltmek: yalnızca çok emin olunanlara teklif',
-          'Eşiği 0.5\'te bırakmak; maliyetler eşiği etkilemez',
-          'Eşiği 1.0 yapmak; hiç teklif göndermemek en ucuzu'
+          'Eşiği 0.5\'te bırakmak, maliyetler eşiği etkilemez',
+          'Eşiği 1.0 yapmak, hiç teklif göndermemek en ucuzu'
         ],
         a: 0,
         why: 'FN, FP\'den 15 kat pahalıysa birkaç gereksiz teklif, tek bir kaçırılan müşteriden ucuzdur. Eşiği düşürmek FN\'yi azaltıp FP\'yi artırır; doğru nokta maliyet hesabıyla bulunur.' },

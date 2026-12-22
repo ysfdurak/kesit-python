@@ -227,7 +227,7 @@ print("dürüst grafikte görünen:", gorunen_oran(b))</pre>
         id: 'seaborn-plotly-2',
         stage: 'Isınma',
         q: 'İki şubenin cirosu 1000 ve 1020 TL. Çubuk grafikte y ekseni 990\'dan başlatılmış. Sonuç ne olur?',
-        o: ['Hiçbir şey değişmez; eksen yalnızca görünümü etkiler', 'Fark gerçekte %2 iken görsel olarak 3 kat görünür', 'Grafik daha doğru olur çünkü fark netleşir', 'matplotlib çubuk grafikte bu ayara izin vermez'],
+        o: ['Hiçbir şey değişmez, eksen yalnızca görünümü etkiler', 'Fark gerçekte %2 iken görsel olarak 3 kat görünür', 'Grafik daha doğru olur çünkü fark netleşir', 'matplotlib çubuk grafikte bu ayara izin vermez'],
         a: 1,
         why: 'Çubuğun boyu değeri temsil eder; eksen 990\'dan başlarsa çubuklar 10 ve 30 birim boyunda görünür ve 1.02 oranı 3 kat gibi algılanır. Çubuk grafikte eksen 0\'dan başlamalı.' },
       { t: 'mc',

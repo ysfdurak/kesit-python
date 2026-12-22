@@ -285,10 +285,10 @@ for yazilan in ["Eskisehir", "Kayseeri", "Ankra", "İzmir"]:
         stage: 'Isınma',
         q: 'Bir ödül programında bazı aktarmalar mil kazandırıyor (negatif maliyet). En düşük maliyetli rotayı bulmak için Dijkstra kullanılabilir mi?',
         o: [
-          'Evet; Dijkstra her türlü kenar ağırlığıyla her zaman doğru çalışır',
-          'Hayır; negatif kenarda Dijkstra yanılabilir, Bellman-Ford gerekir',
-          'Evet; yeter ki öncelik kuyruğu yerine sıradan bir kuyruk kullanılsın',
-          'Hayır; en kısa yol kavramı yalnızca ağırlıksız graflarda tanımlıdır'
+          'Evet, Dijkstra her türlü kenar ağırlığıyla her zaman doğru çalışır',
+          'Hayır, negatif kenarda Dijkstra yanılabilir, Bellman-Ford gerekir',
+          'Evet, yeter ki öncelik kuyruğu yerine sıradan bir kuyruk kullanılsın',
+          'Hayır, en kısa yol kavramı yalnızca ağırlıksız graflarda tanımlıdır'
         ],
         a: 1,
         why: 'Dijkstra kuyruktan çıkan düğümün mesafesini kesinleşmiş sayar; negatif bir kenar bu varsayımı bozar. Bellman-Ford O(V·E) sürede negatif kenarları (ve negatif döngüyü) ele alır.' },
@@ -811,7 +811,7 @@ async def odeme(request: Request, x_imza: str = Header(...)):
       t: 'mc',
       stage: 'Isınma',
       q: 'Bir tedarikçinin sistemi webhook sunmuyor, yalnız <code>GET /orders?since=...</code> uç noktası var. Siparişleri en fazla 10 dakika gecikmeyle almak istiyorsun. Doğru kalıp hangisi?',
-      o: ['10 dakikada bir çalışan betik; son updated_at imleç olarak saklanır', 'Bir webhook alıcısı yazıp tedarikçinin bize kendiliğinden istek göndermesini beklemek', 'Her çalıştırmada bütün siparişleri baştan çekip tabloya yeniden eklemek', 'Sorgu aralığını 1 saniyeye indirip imleç tutmadan hep son sayfayı okumak'],
+      o: ['10 dakikada bir çalışan betik, son updated_at imleç olarak saklanır', 'Bir webhook alıcısı yazıp tedarikçinin bize kendiliğinden istek göndermesini beklemek', 'Her çalıştırmada bütün siparişleri baştan çekip tabloya yeniden eklemek', 'Sorgu aralığını 1 saniyeye indirip imleç tutmadan hep son sayfayı okumak'],
       a: 0,
       why: 'Webhook sunmayan sistemde çekme (polling) tek seçenektir. İmleç yalnız yeni kayıtları istemeni sağlar; bütün veriyi her seferinde çekmek kotayı yer ve tekrar yaratır, imleçsiz sık sorgu ise hem israf hem tekrar demektir.'
     },
@@ -819,7 +819,7 @@ async def odeme(request: Request, x_imza: str = Header(...)):
       t: 'mc',
       stage: 'Isınma',
       q: 'Webhook imzasını doğrularken neden <code>beklenen == gelen</code> yerine <code>hmac.compare_digest(beklenen, gelen)</code> kullanılır?',
-      o: ['compare_digest onaltılık imzalardaki büyük-küçük harf farkını yok sayar', '== uzun metinlerde (64 karakterden fazla) karşılaştırma yaparken hata verir', 'Süresi ilk farklı karaktere bağlı değildir; zamanlama saldırısını önler', 'compare_digest imzayı ayrıca sha256 ile yeniden özetler'],
+      o: ['compare_digest onaltılık imzalardaki büyük-küçük harf farkını yok sayar', '== uzun metinlerde (64 karakterden fazla) karşılaştırma yaparken hata verir', 'Süresi ilk farklı karaktere bağlı değildir, zamanlama saldırısını önler', 'compare_digest imzayı ayrıca sha256 ile yeniden özetler'],
       a: 2,
       why: '== ilk farklı karakterde durur; saldırgan yanıt sürelerini ölçerek imzayı karakter karakter tahmin edebilir. compare_digest sabit zamanda karşılaştırır. Harf duyarlılığı ve yeniden özetleme yapmaz.'
     },
@@ -1305,7 +1305,7 @@ print(kvkk_maskele("İletişim: irem.celik@ornek.com, 0532 123 45 67, IBAN TR33 
       t: 'mc',
       stage: 'Isınma',
       q: 'Bir tedarikçi faturasında <code>PdfReader(yol).pages[0].extract_text()</code> boş metin döndürüyor; PDF\'i açınca fatura görünüyor ama fareyle metin seçilemiyor. En olası sebep ve çözüm hangisi?',
-      o: ['PDF şifreli; şifreyi kaldırmak yeterli', 'Belge taranmış görüntü; önce OCR (ör. Tesseract) gerekir', 'pypdf Türkçe karakterleri okuyamadığı için metin silinmiş', 'Sayfa döndürülmüş; rotate(90) ile düzeltilince metin gelir'],
+      o: ['PDF şifreli, şifreyi kaldırmak yeterli', 'Belge taranmış görüntü, önce OCR (ör. Tesseract) gerekir', 'pypdf Türkçe karakterleri okuyamadığı için metin silinmiş', 'Sayfa döndürülmüş, rotate(90) ile düzeltilince metin gelir'],
       a: 1,
       why: 'Metin katmanı olmayan PDF bir resimden ibarettir; extract_text okuyacak harf bulamaz. Görüntüyü OCR ile metne çevirmek gerekir. Şifreli PDF\'te pypdf hata verir; döndürme metin katmanını değiştirmez; pypdf Unicode metni okur.'
     },
@@ -1321,7 +1321,7 @@ print(kvkk_maskele("İletişim: irem.celik@ornek.com, 0532 123 45 67, IBAN TR33 
       t: 'mc',
       stage: 'Isınma',
       q: 'Müşteri ekstrelerini bir analiz ekibine göndermeden önce adları <code>İ*** Ç****</code> biçiminde maskeliyorsun. Hangisi doğrudur?',
-      o: ['Maskelenen veri artık kişisel veri sayılmaz; istenen her ekibe ve servise gönderilebilir', 'Kişiye geri bağlanabiliyorsa veri hâlâ kişiseldir; yalnız gerekeni paylaş', 'Maskeleme yalnız log dosyalarında gereklidir, belge içeriğinde gerekmez', 'Maskelemeyi, verinin ulaştığı en son sistemde yapmak en güvenli yoldur'],
+      o: ['Maskelenen veri artık kişisel veri sayılmaz, istenen her ekibe ve servise gönderilebilir', 'Kişiye geri bağlanabiliyorsa veri hâlâ kişiseldir, yalnız gerekeni paylaş', 'Maskeleme yalnız log dosyalarında gereklidir, belge içeriğinde gerekmez', 'Maskelemeyi, verinin ulaştığı en son sistemde yapmak en güvenli yoldur'],
       a: 1,
       why: 'Maskeleme anonimleştirme değildir: hesap numarası, şehir ve doğum tarihi duruyorsa kişi yeniden tanımlanabilir. Veri minimizasyonu (yalnız gerekeni paylaşmak) ve maskeyi kaynağa en yakın adımda uygulamak KVKK\'nın temel beklentileridir.'
     },
@@ -1921,7 +1921,7 @@ print(s.ad, "v" + str(s.surum), s.parmak_izi, "|", s.aciklama)</pre>
           'Önce tüm olumlu, sonra tüm olumsuz örnekleri art arda koymak',
           'Her etiketten örnek koymak, etiketleri karıştırmak, sınır durum eklemek',
           'Değerlendirme setindeki soruların aynısını örnek olarak kullanmak',
-          'Tek bir uzun örnek yeterlidir; sayının hiçbir etkisi yoktur'
+          'Tek bir uzun örnek yeterlidir, sayının hiçbir etkisi yoktur'
         ],
         a: 1,
         why: 'Model son gördüğü örneklere ve sık gördüğü etikete kayabilir; dengeli ve karışık örnekler bunu azaltır. Değerlendirme sorularını örnek yapmak ölçümü şişirir (veri sızıntısı).'
@@ -1931,10 +1931,10 @@ print(s.ad, "v" + str(s.surum), s.parmak_izi, "|", s.aciklama)</pre>
         stage: 'Isınma',
         q: 'Sıcaklığı (temperature) 0 yaptın ve sistem isteminde "yalnızca JSON" dedin. Model çıktısını yine de pydantic ile doğrulamalı mısın?',
         o: [
-          'Hayır; sıcaklık 0 iken model her seferinde şemaya uygun çıktı üretir',
-          'Evet; düşük sıcaklık tutarlılığı artırır ama şemaya uymayı garanti etmez',
-          'Hayır; doğrulama yalnızca sıcaklık 1\'in üstündeyken gerekir',
-          'Evet; ama yalnızca model hata verdiğinde onu başka modelle değiştirmek için'
+          'Hayır, sıcaklık 0 iken model her seferinde şemaya uygun çıktı üretir',
+          'Evet, düşük sıcaklık tutarlılığı artırır ama şemaya uymayı garanti etmez',
+          'Hayır, doğrulama yalnızca sıcaklık 1\'in üstündeyken gerekir',
+          'Evet, ama yalnızca model hata verdiğinde onu başka modelle değiştirmek için'
         ],
         a: 1,
         why: 'Sıcaklık örnekleme çeşitliliğini azaltır, modelin talimata uyacağını garanti etmez. Açıklama eklenmesi, uydurma değer, eksik alan her sıcaklıkta görülebilir; doğrulama + sınırlı yeniden deneme şarttır.'
@@ -2839,7 +2839,7 @@ for kategori, paketler in sorted(rapor.items()):
       why: 'openpyxl .xlsx dosyasını hücre, biçim ve formül düzeyinde okur ve yazar. python-docx Word, BeautifulSoup HTML içindir; APScheduler işi zamanlar ama Excel üretmez (ikisi birlikte kullanılabilir).' },
     { t: 'mc', stage: 'Isınma',
       q: 'Bir blog yazısındaki komut <code>pip install reqeusts</code>. Ne yapmalısın?',
-      o: ['Çalıştır; pip yanlış yazılan adı en yakın pakete otomatik düzeltir', 'Çalıştırma; olası sahte paket, adı resmî belgeden doğrula', 'Önce --user ile kendi kullanıcına kur, sonra dene', 'Çalıştır; zararlı olsa bile import etmedikçe kod çalışmaz'], a: 1,
+      o: ['Çalıştır, pip yanlış yazılan adı en yakın pakete otomatik düzeltir', 'Çalıştırma, olası sahte paket, adı resmî belgeden doğrula', 'Önce --user ile kendi kullanıcına kur, sonra dene', 'Çalıştır, zararlı olsa bile import etmedikçe kod çalışmaz'], a: 1,
       why: 'Bu klasik typosquatting örneğidir. pip adı düzeltmez; ayrıca kaynak dağıtımlar kurulum sırasında kod çalıştırabildiği için import etmesen de zarar görebilirsin. Adı her zaman resmî kaynaktan doğrula.' },
     { t: 'mc', stage: 'Isınma',
       q: 'İki PDF kütüphanesi arasında seçim yapıyorsun. Hangisi en güçlü <b>kırmızı bayrak</b>dır?',
@@ -3193,7 +3193,7 @@ print(musteriler)                          # orijinal aynı</pre>
   ex: [
     { t: 'mc', stage: 'Isınma',
       q: '<code>am_kampanya</code> modülünde <code>__all__ = ["uygula"]</code> tanımlı; modülde ayrıca <code>ORAN</code> ve <code>_log</code> adları var. <code>from am_kampanya import *</code> sonrası ad alanına hangileri girer?',
-      o: ['uygula, ORAN ve _log', 'Yalnızca uygula', 'uygula ve ORAN', 'Hiçbiri; __all__ yalnızca belgelemedir'], a: 1,
+      o: ['uygula, ORAN ve _log', 'Yalnızca uygula', 'uygula ve ORAN', 'Hiçbiri, __all__ yalnızca belgelemedir'], a: 1,
       why: '__all__ tanımlıysa yıldızlı import YALNIZCA o listeyi getirir. __all__ olmasaydı alt çizgisiz adlar (uygula, ORAN) gelirdi; _log her iki durumda da gelmez.' },
     { t: 'mc', stage: 'Isınma',
       q: 'Bir modülün en üstünde <code>print("yüklendi")</code> var. Aynı programda <code>import am_rapor</code> satırı üç farklı yerde çalışıyor. Ekranda kaç kez "yüklendi" görünür?',
@@ -3601,7 +3601,7 @@ except ConnectionError:
       why: 'Dosya adı test_*.py olduğu için dosya taranır, ama içindeki fonksiyonlardan yalnızca adı "test" ile BAŞLAYANLAR toplanır. kontrol_test sonda test içerir, _test_gizli alt çizgiyle başlar; ikisi de toplanmaz.' },
     { t: 'mc', stage: 'Isınma',
       q: 'pytest\'te başarısız <code>assert toplam == 120</code> satırı, unittest\'teki gibi özel bir metot kullanmadan sol ve sağ değerleri nasıl gösterebiliyor?',
-      o: ['Python 3.8\'den beri assert her başarısızlıkta değerleri kendisi yazdırıyor', 'pytest, test modüllerini yüklerken assert ifadelerini yeniden yazıyor', 'pytest her testi arka planda pdb hata ayıklayıcısında adım adım çalıştırıyor', 'Değerleri göstermiyor; yalnızca dosya adını ve satır numarasını gösteriyor'], a: 1,
+      o: ['Python 3.8\'den beri assert her başarısızlıkta değerleri kendisi yazdırıyor', 'pytest, test modüllerini yüklerken assert ifadelerini yeniden yazıyor', 'pytest her testi arka planda pdb hata ayıklayıcısında adım adım çalıştırıyor', 'Değerleri göstermiyor, yalnızca dosya adını ve satır numarasını gösteriyor'], a: 1,
       why: 'pytest, test dosyalarını yüklerken bir import kancasıyla assert ifadelerini ara değerleri kaydeden koda dönüştürür (assertion rewriting). Düz Python\'da assert yalnızca AssertionError fırlatır.' },
     { t: 'mc', stage: 'Isınma',
       q: 'Ürün kataloğunu dosyadan okuyan, okunması 3 saniye süren ve testlerde yalnızca okunan (değiştirilmeyen) bir fixture yazıyorsun. Hangi scope en uygun?',
@@ -3877,8 +3877,8 @@ print({k: v for d in ayarlar for k, v in d.items()})</pre>
         q: 'Python 3.15\'te modülün başında <code>lazy import olmayan_paket</code> yazılı ve bu paket kurulu değil. <code>ModuleNotFoundError</code> hangi anda fırlatılır?',
         o: [
           'Modül yüklenirken, import satırında',
-          'Adın ilk kullanıldığı satırda; hata izinde import satırı da görünür',
-          'Hiç fırlatılmaz; ad None olarak kalır',
+          'Adın ilk kullanıldığı satırda, hata izinde import satırı da görünür',
+          'Hiç fırlatılmaz, ad None olarak kalır',
           'Program bittiğinde, bütün tembel importlar denetlenirken'
         ],
         a: 1,
@@ -3926,7 +3926,7 @@ print({k: v for d in ayarlar for k, v in d.items()})</pre>
         o: [
           '["elma", "armut", "elma"] ve {"elma", "armut"}',
           '[["elma", "armut"], [], ["elma"]] ve {"elma", "armut"}',
-          '["elma", "armut", "elma"] ve SyntaxError; küme comprehension\'ında yıldız olmaz',
+          '["elma", "armut", "elma"] ve SyntaxError, küme comprehension\'ında yıldız olmaz',
           '["elma", "armut", "", "elma"] ve {"elma", "armut", ""}'
         ],
         a: 0,
@@ -4249,7 +4249,7 @@ print("Toplam ek ücret:", toplam)</pre>
       t: 'mc',
       stage: 'Isınma',
       q: '<code>class C(A, B): pass</code> tanımında A ve B\'nin ikisi de <code>rapor()</code> metodu tanımlıyor (ortak atası object). <code>C().rapor()</code> hangisini çalıştırır?',
-      o: ['B\'ninkini, çünkü sonra yazılan üst sınıf öncekini ezer', 'A\'nınkini, çünkü MRO soldan sağa ilerler', 'İkisini de yazılış sırasıyla çalıştırır', 'Hiçbirini; TypeError: belirsiz metot adı'],
+      o: ['B\'ninkini, çünkü sonra yazılan üst sınıf öncekini ezer', 'A\'nınkini, çünkü MRO soldan sağa ilerler', 'İkisini de yazılış sırasıyla çalıştırır', 'Hiçbirini, TypeError: belirsiz metot adı'],
       a: 1,
       why: 'MRO C, A, B, object sırasıdır; arama ilk bulduğu yerde durur. Python ikisini birden çalıştırmaz; zincirleme ancak metotlar super() çağırırsa olur.'
     },
@@ -4813,7 +4813,7 @@ print("doğru :", "".join(ekran))</pre>
       q: '<code>tk.Button(pencere, text="Hesapla", command=hesapla())</code> yazıldı. Ne olur?',
       o: [
         'Düğmeye her basıldığında hesapla iki kez arka arkaya çalışır',
-        'Kurulumda bir kez çalışır; tıklama hiçbir şey yapmaz',
+        'Kurulumda bir kez çalışır, tıklama hiçbir şey yapmaz',
         'SyntaxError: command parametresi parantezli çağrı almaz',
         'Düğme ancak ikinci tıklamadan itibaren hesapla\'yı çalıştırır'
       ],
@@ -4837,7 +4837,7 @@ print("doğru :", "".join(ekran))</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Bir Frame içinde etiketi <code>pack()</code>, altındaki düğmeleri <code>grid()</code> ile yerleştirdin. Ne beklemelisin?',
-      o: ['Donma ya da TclError; ayrı Frame kullanmalısın', 'grid çağrıları otomatik olarak pack\'e dönüştürülür', 'İkisi aynı kapta sorunsuz birlikte çalışır', 'Yalnız ilk kullanılan yöntem geçerli olur, diğeri yok sayılır'],
+      o: ['Donma ya da TclError, ayrı Frame kullanmalısın', 'grid çağrıları otomatik olarak pack\'e dönüştürülür', 'İkisi aynı kapta sorunsuz birlikte çalışır', 'Yalnız ilk kullanılan yöntem geçerli olur, diğeri yok sayılır'],
       a: 0,
       why: 'Aynı kap içinde iki yerleşim yöneticisi boyut için birbiriyle yarışır; tkinter bunu hata ile engeller ya da donar. Farklı düzenler için her birini ayrı bir Frame\'e koy.'
     },
@@ -5912,7 +5912,7 @@ logging.getLogger(__name__).addHandler(logging.NullHandler())</pre>
         'Paket içe aktarılınca basicConfig(level=DEBUG) çağırmak',
         'Her modülde getLogger(__name__) kullanıp pakete NullHandler eklemek',
         'Kendi StreamHandler\'ını kök logger\'a eklemek',
-        'Logging yerine print kullanmak; uygulama stdout\'u istediği yere yönlendirebilir'
+        'Logging yerine print kullanmak, uygulama stdout\'u istediği yere yönlendirebilir'
       ],
       a: 1,
       why: 'Yapılandırma uygulamanın kararıdır. Kütüphane yalnız adlandırılmış logger\'larla kayıt üretir ve NullHandler ile "handler yok" uyarısını engeller; uygulama köke handler eklediğinde kayıtlar yayılımla oraya akar.'
@@ -9338,7 +9338,7 @@ print("Retry-After ile:", bekleme(0, retry_after="7"))</pre>
   ex: [
     { t: 'mc', stage: 'Isınma',
       q: 'Zaman aşımına uğrayan bir isteği, ek önlem almadan güvenle tekrar deneyebileceğin metot grubu hangisi?',
-      o: ['POST ve PATCH', 'GET, PUT ve DELETE', 'Yalnızca POST', 'Hiçbiri; HTTP\'de tekrar deneme yapılmaz'], a: 1,
+      o: ['POST ve PATCH', 'GET, PUT ve DELETE', 'Yalnızca POST', 'Hiçbiri, HTTP\'de tekrar deneme yapılmaz'], a: 1,
       why: 'GET, PUT ve DELETE idempotenttir: tekrar çağrılınca sunucudaki son durum değişmez. POST ve çoğu PATCH idempotent değildir; tekrar denemek çift kayıt ya da çift ödeme yaratabilir, bu yüzden Idempotency-Key gibi bir önlem gerekir.' },
     { t: 'mc', stage: 'Isınma',
       q: 'API geçerli token\'la geldiğin halde "bu raporu görme yetkin yok" diyor. Hangi durum kodunu beklersin?',
@@ -10073,7 +10073,7 @@ print("eklenen:", eklenen, "| silinen:", silinen, "| değişen:", degisen)</pre>
       stage: 'Isınma',
       q: 'Şirketin Gmail hesabından <code>smtplib</code> ile haftalık rapor göndereceksin. Kod bir git deposunda duruyor. En doğru yaklaşım hangisi?',
       o: [
-        'Hesap şifresini koda yaz; depo özel olduğu için kimse göremez',
+        'Hesap şifresini koda yaz, depo özel olduğu için kimse göremez',
         'Uygulama şifresi üret ve os.environ ile ortam değişkeninden oku',
         'Şifreyi base64 ile kodlayıp sabit olarak betiğe göm',
         'Şifreyi her çalıştırmada input() ile sor, cron da yazar'
@@ -10797,7 +10797,7 @@ schtasks /create /sc weekly /d MON /st 07:45 /tn HaftalikRapor /tr "C:\\rapor\\.
     { t: 'mc',
       stage: 'Isınma',
       q: 'Aynı günlük CSV klasöre yanlışlıkla iki kez kopyalandı ve tekrarlar ayıklanmadı. Raporda ne görülür?',
-      o: ['Program çöker ve rapor hiç üretilmez', 'Ciro ve adetler şişer; hata mesajı çıkmaz', 'pydantic tekrarları kendiliğinden atar', 'Yalnızca e-posta ekinde fark görülür'],
+      o: ['Program çöker ve rapor hiç üretilmez', 'Ciro ve adetler şişer, hata mesajı çıkmaz', 'pydantic tekrarları kendiliğinden atar', 'Yalnızca e-posta ekinde fark görülür'],
       a: 1,
       why: 'Tekrarlı satırlar geçerli satırlardır; doğrulamadan geçer ve toplamları büyütür. Bu yüzden (sipariş no, ürün) gibi bir anahtarla tekrar kontrolü ve tekrar sayısının loglanması gerekir.' },
     { t: 'mc',
@@ -11312,7 +11312,7 @@ print(ayar.smtp_port, ayar.dry_run, ayar.smtp_sifre)</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: 'pydantic v2\'de varsayılanı olmayan <code>iban: str | None</code> alanı için hangisi doğrudur?',
-      o: ['Alan opsiyoneldir; verilmezse None olur', 'Alan zorunludur ama değeri None olabilir', 'Alan yalnızca None değerini kabul eder', 'Bu yazım v2\'de sözdizimi hatasıdır'],
+      o: ['Alan opsiyoneldir, verilmezse None olur', 'Alan zorunludur ama değeri None olabilir', 'Alan yalnızca None değerini kabul eder', 'Bu yazım v2\'de sözdizimi hatasıdır'],
       a: 1,
       why: 'Tip ipucundaki None yalnızca "None değeri kabul edilir" demektir. Alanın verilmeyebilmesi için varsayılan gerekir: iban: str | None = None.' },
     { t: 'predict',
@@ -11754,10 +11754,10 @@ Path("cikti/haftalik.html").write_text(html, encoding="utf-8")</pre>
       stage: 'Isınma',
       q: '<code>string.Template</code> ile <code>substitute</code> ve <code>safe_substitute</code> arasındaki fark nedir?',
       o: [
-        'substitute eksik anahtarda KeyError verir; safe_substitute yer tutucuyu olduğu gibi bırakır',
+        'substitute eksik anahtarda KeyError verir, safe_substitute yer tutucuyu olduğu gibi bırakır',
         'substitute HTML özel karakterlerini kaçırır, safe_substitute ham metni olduğu gibi basar',
         'safe_substitute yalnızca sayı değerlerini değiştirir, metinleri şablonda bırakır',
-        'İkisi aynı işi yapar; safe_substitute yalnızca eski sürümlerden kalan bir addır'
+        'İkisi aynı işi yapar, safe_substitute yalnızca eski sürümlerden kalan bir addır'
       ],
       a: 0,
       why: 'Üretimde substitute tercih edilir: eksik veriyle mesaj gönderilmesin. safe_substitute taslak önizleme ya da aşamalı doldurma için uygundur. İkisi de HTML kaçışı yapmaz.' },
@@ -12071,7 +12071,7 @@ L.push(Object.assign({ id: 'proje-analist', lv: 'orta' }, {
    "stage": "Isınma",
    "q": "Yöneticiye \"akşam tamponu geç kalkışı düşürür\" diyeceksin. En dürüst cümle hangisi?",
    "o": [
-    "Varsayımla bu kadar düşerdi; küçük bir deneme öneririm",
+    "Varsayımla bu kadar düşerdi, küçük bir deneme öneririm",
     "Tampon koyarsak geç kalkış kesinlikle bu kadar düşer",
     "Veri bunu kanıtladı, ayrıca denemeye hiç gerek yok",
     "Sonuç belirsiz olduğu için hiçbir öneri yapamam"
@@ -12319,7 +12319,7 @@ L.push(Object.assign({ id: 'proje-mutabakat', lv: 'orta' }, {
    "q": "Kupon servisinden gelen dosyada 1.511 satır, senin hesabında 1.508 kupon var. Fark 3 satır. Ne dersin?",
    "o": [
     "Fark küçük olduğu için kabul eder, işi hemen kapatırım",
-    "Satır satır karşılaştırırım; hatalar birbirini götürebilir",
+    "Satır satır karşılaştırırım, hatalar birbirini götürebilir",
     "Dosyayı silip servis ekibinden hemen yenisini isterim",
     "Kendi hesabımı dosyadaki sayıya göre düzeltip geçerim"
    ],

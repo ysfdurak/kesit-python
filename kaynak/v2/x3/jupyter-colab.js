@@ -87,7 +87,7 @@ for sehir in ["İzmir", "Ankara"]:          # papermill döngüsünün karşıl�
         q: 'papermill şablon notebook\'a <code>parameters={"sehir": "Ankara"}</code> verdiğinde ne olur?',
         o: [
           'parameters hücresinin metni değiştirilir ve şablonun üzerine kaydedilir',
-          'Altına yeni hücre eklenir, değerler orada ezilir; çıktı ayrı kaydedilir',
+          'Altına yeni hücre eklenir, değerler orada ezilir, çıktı ayrı kaydedilir',
           'Tüm hücrelerdeki "sehir" kelimeleri metin olarak Ankara ile değiştirilir',
           'Çekirdekte SEHIR=Ankara ortam değişkeni ayarlanır ve kod onu okur'
         ],

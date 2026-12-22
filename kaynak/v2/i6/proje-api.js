@@ -371,7 +371,7 @@ PATCH /siparisler/{id}/durum      200  durum değiştir
     { t: 'mc',
       stage: 'Isınma',
       q: 'Token imzasını doğrularken neden <code>gelen == beklenen</code> yerine <code>hmac.compare_digest(gelen, beklenen)</code> kullanılır?',
-      o: ['compare_digest büyük/küçük harf farkını yok sayar', 'compare_digest her zaman sabit sürede karşılaştırır; zamanlama saldırısını önler', '== iki metni karşılaştıramaz, TypeError verir', 'compare_digest imzayı ayrıca şifreler ve böylece token\'ı daha kısa hâle getirir'],
+      o: ['compare_digest büyük/küçük harf farkını yok sayar', 'compare_digest her zaman sabit sürede karşılaştırır, zamanlama saldırısını önler', '== iki metni karşılaştıramaz, TypeError verir', 'compare_digest imzayı ayrıca şifreler ve böylece token\'ı daha kısa hâle getirir'],
       a: 1,
       why: '== ilk farklı karakterde durur; saldırgan cevap süresini ölçerek imzayı karakter karakter tahmin edebilir. compare_digest karşılaştırmayı girdiden bağımsız sürede yapar.' },
     { t: 'predict',

@@ -295,8 +295,8 @@ print(con.execute(sql).fetchall())</pre>
         stage: 'Isınma',
         q: '<code>customers LEFT JOIN orders</code> yazdın ve <code>WHERE o.order_date &gt;= \'2024-01-01\'</code> ekledin. 2024\'te hiç siparişi olmayan müşterilere ne olur?',
         o: [
-          'Listede kalırlar; sipariş sayıları 0, tarihleri NULL olarak görünür',
-          'Sonuçtan düşerler; LEFT JOIN fiilen INNER JOIN olur',
+          'Listede kalırlar, sipariş sayıları 0, tarihleri NULL olarak görünür',
+          'Sonuçtan düşerler, LEFT JOIN fiilen INNER JOIN olur',
           'Sorgu hata verir',
           'Tarihleri NULL, sayıları 1 görünür'
         ],

@@ -125,12 +125,12 @@ print(len(kayit))               # kullanılmayan nesne önbellekten düştü
   ex: [
     { t: 'mc', stage: 'Isınma', q: '<code>def f(lst): lst.append(1)</code> ve <code>def g(lst): lst = [1]</code> tanımlı. <code>a = []</code> için <code>f(a); g(a)</code> sonrasında <code>a</code> nedir ve neden?', o: [
         '[], çünkü Python argümanları her zaman kopyalar',
-        '[1]; f aynı nesneyi değiştirir, g yalnız yerel adı bağlar',
-        '[1, 1]; iki fonksiyon da listeye eleman ekler',
+        '[1], f aynı nesneyi değiştirir, g yalnız yerel adı bağlar',
+        '[1, 1], iki fonksiyon da listeye eleman ekler',
         '[1] ama yalnızca g tanımı f\'ten sonra geldiği için'
       ], a: 1, why: 'Parametre çağıranın nesnesine bağlanır. append nesneyi yerinde değiştirir, çağıran görür. lst = [1] ise yalnızca yerel adı yeni bir listeye bağlar; dışarıdaki a etkilenmez.' },
     { t: 'mc', stage: 'Isınma', q: '200 MB\'lık bir <code>bytes</code> tamponundan 50 parçayı işleyeceksin. <code>memoryview</code> kullanmanın kazancı nedir?', o: [
-        'Dilimler kopyalanmaz; her parça aynı belleğe açılan bir penceredir',
+        'Dilimler kopyalanmaz, her parça aynı belleğe açılan bir penceredir',
         'Veriyi otomatik olarak sıkıştırır ve diskte saklar',
         'bytes nesnesini değişebilir yapar, böylece yerinde düzenlenir',
         'Dilimleme paralel iş parçacıklarında çalıştırılır'

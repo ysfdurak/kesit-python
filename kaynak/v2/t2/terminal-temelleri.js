@@ -191,7 +191,7 @@ print("Çıkış kodu:", kod)
   ex: [{ t: 'mc',
       stage: 'Isınma',
       q: 'Terminalde <code>/home/ayse/proje</code> klasöründesin ve <code>cd ..</code> yazıyorsun. Ardından <code>pwd</code> ne gösterir?',
-      o: ['/home/ayse/proje/..', '/home/ayse', '/home', 'Hata verir; .. bir klasör adı değildir'],
+      o: ['/home/ayse/proje/..', '/home/ayse', '/home', 'Hata verir, .. bir klasör adı değildir'],
       a: 1,
       why: '<code>..</code> her klasörde bulunan "bir üst klasör" kısaltmasıdır. cd .. seni proje\'nin üstüne, /home/ayse\'ye taşır. pwd sadeleşmiş yolu yazar, ".." içeren hâli değil.' },
     { t: 'mc',

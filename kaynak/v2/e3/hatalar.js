@@ -124,7 +124,7 @@ for deneme in range(1, 4):
         q: 'Bir fonksiyonda önce <code>except Exception:</code>, altında <code>except ValueError:</code> bloğu var. <code>int("abc")</code> hata verince ne olur?',
         o: [
           'ValueError bloğu çalışır, çünkü Python en özel bloğu seçer',
-          'Exception bloğu çalışır; ValueError bloğuna hiç ulaşılmaz',
+          'Exception bloğu çalışır, ValueError bloğuna hiç ulaşılmaz',
           'Önce Exception, ardından ValueError bloğu sırayla çalışır',
           'Python SyntaxError verir'
         ],

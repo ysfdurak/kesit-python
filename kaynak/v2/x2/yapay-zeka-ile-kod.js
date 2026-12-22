@@ -39,7 +39,7 @@ print(list(TopologicalSorter(gorevler).static_order()))</pre><h3>Kurallar dosyas
       { t: 'mc',
         stage: 'Isınma',
         q: 'Kodlama ajanından büyük bir yeniden düzenleme (refactor) isteyeceksin. İlk adım olarak en verimli istek hangisi?',
-        o: ['"Tüm modülü baştan, en iyi uygulamalarla yeniden yaz ve bitince bana haber ver."', '"İlgili dosyaları oku, mevcut davranışı özetle ve adım adım plan öner; henüz kod değiştirme."', '"Testleri sonra yazarız; önce kodun tamamını tek seferde güncelle ki zaman kazanalım."', '"Ne yapacağına sen karar ver; değişiklikleri doğrudan ana dala gönderebilirsin."'],
+        o: ['"Tüm modülü baştan, en iyi uygulamalarla yeniden yaz ve bitince bana haber ver."', '"İlgili dosyaları oku, mevcut davranışı özetle ve adım adım plan öner, henüz kod değiştirme."', '"Testleri sonra yazarız, önce kodun tamamını tek seferde güncelle ki zaman kazanalım."', '"Ne yapacağına sen karar ver, değişiklikleri doğrudan ana dala gönderebilirsin."'],
         a: 1,
         why: 'Keşif ve plan aşaması yanlış varsayımları kod yazılmadan yakalar. Tek seferlik büyük değişiklik incelenemez; ana dala doğrudan yazma ise inceleme adımını ortadan kaldırır.' },
       { t: 'mc',

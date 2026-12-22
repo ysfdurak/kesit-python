@@ -234,9 +234,9 @@ print(bastan_calistir(hucreler[:3]))</pre>
       stage: 'Isınma',
       q: 'Notebook\'ta hücreler yukarıdan aşağı şu sayaçları gösteriyor: <code>[4]</code>, <code>[2]</code>, <code>[7]</code>. Bu ne anlama gelir ve ne yapmalısın?',
       o: [
-        'Hücreler karışık sırada çalışmış; sonuca güvenmeden önce Restart and Run All yap',
-        'Üç hücre aynı anda paralel çalışmış; sonuçlar bu yüzden daha hızlı gelmiş',
-        'Sayaçlar hücrenin kaç saniye sürdüğünü gösterir; en uzun süren 7 saniye',
+        'Hücreler karışık sırada çalışmış, sonuca güvenmeden önce Restart and Run All yap',
+        'Üç hücre aynı anda paralel çalışmış, sonuçlar bu yüzden daha hızlı gelmiş',
+        'Sayaçlar hücrenin kaç saniye sürdüğünü gösterir, en uzun süren 7 saniye',
         'Sayaçlar yalnızca bilgi amaçlıdır, notebook\'un doğruluğuyla ilgisi yoktur'
       ],
       a: 0,

@@ -223,7 +223,7 @@ for zaman, ad in olaylar:
       t: 'mc',
       stage: 'Isınma',
       q: 'Tüketici mesajı işleyip <b>sonra</b> offset\'i commit ediyor (en az bir kez). Commit\'ten hemen önce çökerse ne olur ve nasıl telafi edilir?',
-      o: ['Mesaj kaybolur; offset ilerlediği için telafisi yoktur', 'Kafka mesajı otomatik olarak siler; üreticinin yeniden göndermesi gerekir', 'Mesaj yeniden okunup ikinci kez işlenir; tüketiciyi idempotent yazmak gerekir', 'Tüketici grubu kalıcı olarak durur; offset\'leri elle sıfırlamak gerekir'],
+      o: ['Mesaj kaybolur, offset ilerlediği için telafisi yoktur', 'Kafka mesajı otomatik olarak siler, üreticinin yeniden göndermesi gerekir', 'Mesaj yeniden okunup ikinci kez işlenir, tüketiciyi idempotent yazmak gerekir', 'Tüketici grubu kalıcı olarak durur, offset\'leri elle sıfırlamak gerekir'],
       a: 2,
       why: 'Commit edilmemiş offset\'ten yeniden başlanacağı için aynı mesaj bir kez daha işlenir. Bu yüzden en az bir kez teslimat, işlenen kimlikleri tutan ya da upsert ile yazan idempotent bir tüketiciyle birleştirilir. Kayıp, önce commit edip sonra işlemede (en çok bir kez) olur.'
     },

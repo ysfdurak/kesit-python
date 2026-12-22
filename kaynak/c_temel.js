@@ -94,7 +94,7 @@ print("Kalan stok:", 250 - 31)</pre>
 `,
   ex: [
     { t: 'mc', q: "Bu uygulamada yazdığın Python kodu nerede çalışır?",
-      o: ["Kendi tarayıcının içinde, gerçek bir Python yorumlayıcısında", "Uzaktaki bir sunucuda; kodun oraya gönderilir, sonuç sayfaya geri gelir", "Hiç çalışmaz, yalnızca metin olarak denetlenir", "Bilgisayarına kurulan bir programda"], a: 0,
+      o: ["Kendi tarayıcının içinde, gerçek bir Python yorumlayıcısında", "Uzaktaki bir sunucuda, kodun oraya gönderilir, sonuç sayfaya geri gelir", "Hiç çalışmaz, yalnızca metin olarak denetlenir", "Bilgisayarına kurulan bir programda"], a: 0,
       why: "Motor (Pyodide) tarayıcıda çalışır; kodun bir sunucuya gitmez ve kurulum gerekmez." },
     { t: 'code', id: 'python-nedir-1',
       q: '<p>Ekrana tam olarak <code>Merhaba, Anadolu Market!</code> yazdır.</p>',
