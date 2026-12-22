@@ -40,7 +40,9 @@ const EXAMS = window.PY_EXAMS || [], XMAP = {}; EXAMS.forEach(x => XMAP[x.id] = 
 const lvName = id => (LEVELS.find(l => l.id === id) || {}).name || id;
 const fmtN = n => Number(n).toLocaleString('tr-TR');
 const lvBadge = id => '<span class="lv lv-' + esc(TIER(id)) + '">' + esc(lvName(TIER(id))) + '</span>';
-const today = () => new Date().toISOString().slice(0, 10);
+// Cihazın takvim günü: UTC günü gece 00.00–03.00'te bir gün geride kalıyor, seri kopuyordu (kural: ysfdurak.com/sablonlar/ortak-cati/zaman.mjs yerelGun)
+const gunAnahtari = d => d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0');
+const today = () => gunAnahtari(new Date());
 
 /* ---------- İlerleme ---------- */
 const KEY = 'pythonpatika.v1';
@@ -117,7 +119,7 @@ function checkBackup(o) {
   return { data: d };
 }
 function addXP(n) { P.xp = (P.xp || 0) + n; const d = today(); P.days[d] = (P.days[d] || 0) + n; save(); }
-function streak() { let n = 0; const d = new Date(); if (!P.days[today()]) d.setDate(d.getDate() - 1); for (;;) { const k = d.toISOString().slice(0, 10); if (!P.days[k]) break; n++; d.setDate(d.getDate() - 1); } return n; }
+function streak() { let n = 0; const d = new Date(); if (!P.days[today()]) d.setDate(d.getDate() - 1); for (;;) { const k = gunAnahtari(d); if (!P.days[k]) break; n++; d.setDate(d.getDate() - 1); } return n; }
 const DAILY_GOAL = 60;
 
 /* ---------- Vurgulama ---------- */
@@ -694,7 +696,7 @@ function curriculumHTML() {
 VIEWS.profile = { html() {
   const done = validDone(); const solved = Object.keys(P.ex).length; const bank = BANK.filter(t => P.ex['bank#' + t.id]).length; const exams = Object.values(P.exams).filter(r => r.best >= 70).length;
   const badges = [['İlk adım', 'İlk dersi bitir', done >= 1], ['Beş ders', '5 ders bitir', done >= 5], ['Temel tamam', 'Temel seviyenin tüm dersleri', levelPct('temel') === 100], ['Orta tamam', 'Orta seviyenin tüm dersleri', levelPct('orta') === 100], ['İleri tamam', 'İleri seviyenin tüm dersleri', levelPct('ileri') === 100], ['Pratik 25', '25 pratik görevi çöz', bank >= 25], ['Pratik 75', '75 pratik görevi çöz', bank >= 75], ['Sınav geçti', 'Bir sınavdan %70+ al', exams >= 1], ['Haftalık seri', '7 gün üst üste çalış', streak() >= 7], ['500 XP', '500 XP topla', P.xp >= 500], ['2000 XP', '2000 XP topla', P.xp >= 2000]];
-  const days = []; const d = new Date(); d.setDate(d.getDate() - 83); for (let i = 0; i < 84; i++) { const k = d.toISOString().slice(0, 10); days.push('<i title="' + k + ': ' + (P.days[k] || 0) + ' XP" class="' + (P.days[k] >= DAILY_GOAL * 2 ? 'h4' : P.days[k] >= DAILY_GOAL ? 'h3' : P.days[k] >= 25 ? 'h2' : P.days[k] ? 'h1' : '') + '"></i>'); d.setDate(d.getDate() + 1); }
+  const days = []; const d = new Date(); d.setDate(d.getDate() - 83); for (let i = 0; i < 84; i++) { const k = gunAnahtari(d); days.push('<i title="' + k + ': ' + (P.days[k] || 0) + ' XP" class="' + (P.days[k] >= DAILY_GOAL * 2 ? 'h4' : P.days[k] >= DAILY_GOAL ? 'h3' : P.days[k] >= 25 ? 'h2' : P.days[k] ? 'h1' : '') + '"></i>'); d.setDate(d.getDate() + 1); }
   return '<div class="sec-head"><div><h1>İlerlemem</h1>' + (P.name ? '<p class="muted" style="margin:2px 0 0">' + esc(P.name) + '</p>' : '') + '</div><div class="row"><input class="input" data-name placeholder="Adın" value="' + esc(P.name || '') + '" style="max-width:180px"><select class="input" data-theme style="max-width:140px"><option value="">Sistem teması</option><option value="light"' + (P.theme === 'light' ? ' selected' : '') + '>Açık</option><option value="dark"' + (P.theme === 'dark' ? ' selected' : '') + '>Koyu</option></select></div></div>' +
     '<div class="kpis kpis4"><div class="panel kpi"><b class="num">' + fmtN(P.xp) + '</b><span>XP</span></div><div class="panel kpi"><b class="num">' + done + '</b><span>ders bitti</span></div><div class="panel kpi"><b class="num">' + bank + '</b><span>pratik çözüldü</span></div><div class="panel kpi"><b class="num">' + streak() + '</b><span>gün seri</span></div></div>' +
     '<section class="lvl-block"><div class="sec-head"><h2>Seviye ve hedef</h2></div><div class="panel lvcard"><div class="row"><label>Seviyem: <select class="input" data-level style="max-width:160px"><option value="">Otomatik (' + lvName(myLevel()) + ')</option>' + LEVELS.map(l => '<option value="' + l.id + '"' + (P.level === l.id ? ' selected' : '') + '>' + l.name + '</option>').join('') + '</select></label><label>Hedef öğrenme yolu: <select class="input" data-goal style="max-width:220px"><option value="">Seçilmedi</option>' + PATHS.map(p => '<option value="' + p.id + '"' + (P.goal === p.id ? ' selected' : '') + '>' + esc(p.name) + '</option>').join('') + '</select></label></div><div class="climb" style="margin-top:12px">' + LEVELS.map(l => '<div><div class="row" style="justify-content:space-between"><span>' + lvBadge(l.id) + '</span><small class="muted">%' + levelPct(l.id) + '</small></div><div class="bar"><i style="width:' + levelPct(l.id) + '%"></i></div></div>').join('') + '</div></div></section>' +
