@@ -277,7 +277,7 @@ for adim in range(1, 11):
           'Her adımda hangi aracı çağıracağına kendisi karar veren serbest bir ajan kurmak',
           'Adımları kodda sabitlenmiş bir iş akışı (her adımda bir LLM çağrısı)',
           'Yönetici ve alt ajanlardan oluşan bir çoklu ajan sistemi kurmak gerekir',
-          'Hiç LLM kullanmamak; şikâyetler yalnızca düzenli ifadelerle işlenmeli'
+          'Hiç LLM kullanmamak, şikâyetler yalnızca düzenli ifadelerle işlenmeli'
         ],
         a: 1,
         why: 'Adımlar ve sırası belliyse iş akışı daha ucuz, hızlı ve test edilebilirdir. Ajan, adım sayısı ve sırası önceden bilinemeyen açık uçlu görevler içindir.' },

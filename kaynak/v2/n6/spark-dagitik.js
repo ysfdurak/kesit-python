@@ -229,7 +229,7 @@ trips.select(F.col("fare") * 1.2)      # en hızlı: hazır ifade, UDF yok</pre>
       t: 'mc',
       stage: 'Isınma',
       q: '300 milyon satırlık yolculuk tablosunu 62 satırlık istasyon tablosuyla birleştireceksin. En uygun join stratejisi hangisi?',
-      o: ['Sort-merge join: iki tabloyu da anahtara göre shuffle edip sırala', 'Önce iki tabloyu da sürücüye collect edip Python\'da birleştir', 'İstasyon tablosunu broadcast et; büyük tablo yerinde kalsın', 'Yolculuk tablosunu tek partition\'a indirip birleştir'],
+      o: ['Sort-merge join: iki tabloyu da anahtara göre shuffle edip sırala', 'Önce iki tabloyu da sürücüye collect edip Python\'da birleştir', 'İstasyon tablosunu broadcast et, büyük tablo yerinde kalsın', 'Yolculuk tablosunu tek partition\'a indirip birleştir'],
       a: 2,
       why: 'Küçük tablo her yürütücüye kopyalanınca büyük tablo hiç shuffle edilmez (broadcast hash join). Sort-merge iki büyük tablo için doğrudur; burada gereksiz yere 300 milyon satırı ağdan taşır. collect sürücünün belleğini patlatır, tek partition ise paralelliği öldürür.'
     },

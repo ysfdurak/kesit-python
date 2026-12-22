@@ -292,7 +292,7 @@ def izin_detay(request, pk):
       t: 'mc',
       stage: 'Isınma',
       q: 'Refresh token döndürme (rotation) kullanan bir sistemde, <b>zaten kullanılmış</b> bir refresh token yeniden geliyor. En doğru tepki hangisi?',
-      o: ['Yeni bir access token verip devam etmek', 'Yalnız o isteği reddetmek', 'Token çalınmış say; aynı ailedeki tüm tokenları iptal et', 'Kullanıcının parolasını kendiliğinden değiştirmek'],
+      o: ['Yeni bir access token verip devam etmek', 'Yalnız o isteği reddetmek', 'Token çalınmış say, aynı ailedeki tüm tokenları iptal et', 'Kullanıcının parolasını kendiliğinden değiştirmek'],
       a: 2,
       why: 'Kullanılmış bir refresh tokenın tekrar gelmesi, iki tarafın (gerçek kullanıcı ve saldırgan) aynı tokena sahip olduğunu gösterir. Hangisinin meşru olduğu bilinemediği için aile tümden iptal edilir ve kullanıcı yeniden giriş yapar. Yalnız isteği reddetmek saldırganın elindeki yeni tokenı geçerli bırakabilir.'
     },

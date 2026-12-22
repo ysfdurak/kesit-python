@@ -141,8 +141,8 @@ print({k: v for d in ayarlar for k, v in d.items()})</pre>
         q: 'Python 3.15\'te modülün başında <code>lazy import olmayan_paket</code> yazılı ve bu paket kurulu değil. <code>ModuleNotFoundError</code> hangi anda fırlatılır?',
         o: [
           'Modül yüklenirken, import satırında',
-          'Adın ilk kullanıldığı satırda; hata izinde import satırı da görünür',
-          'Hiç fırlatılmaz; ad None olarak kalır',
+          'Adın ilk kullanıldığı satırda, hata izinde import satırı da görünür',
+          'Hiç fırlatılmaz, ad None olarak kalır',
           'Program bittiğinde, bütün tembel importlar denetlenirken'
         ],
         a: 1,
@@ -190,7 +190,7 @@ print({k: v for d in ayarlar for k, v in d.items()})</pre>
         o: [
           '["elma", "armut", "elma"] ve {"elma", "armut"}',
           '[["elma", "armut"], [], ["elma"]] ve {"elma", "armut"}',
-          '["elma", "armut", "elma"] ve SyntaxError; küme comprehension\'ında yıldız olmaz',
+          '["elma", "armut", "elma"] ve SyntaxError, küme comprehension\'ında yıldız olmaz',
           '["elma", "armut", "", "elma"] ve {"elma", "armut", ""}'
         ],
         a: 0,

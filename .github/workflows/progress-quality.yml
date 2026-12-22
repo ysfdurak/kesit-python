@@ -13,6 +13,7 @@ jobs:
       - run: node tests/recovery.cjs kaynak/recovery.js
       - run: node tests/artifact.cjs
       - run: node tests/ortak-sozluk.cjs # beş Kesit'te aynı düğme ve ileti adları (karar 19 Aralık 2026)
+      - run: node tests/soru-denetimi.cjs # konuyu bilmeyen çözücü şıkların biçiminden cevabı bulamasın (22 Aralık 2026)
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

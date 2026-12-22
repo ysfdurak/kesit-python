@@ -224,10 +224,10 @@ print(con.execute("SELECT id, json_extract(ozellik, '$.garanti') FROM urun WHERE
       stage: 'Isınma',
       q: 'psycopg ile <code>cur.execute("SELECT * FROM customers WHERE city = %s", (sehir,))</code> yazıldı. <code>%s</code> burada ne işe yarar?',
       o: [
-        'Python\'un yüzde biçimlendirmesi; değer metne gömülür',
-        'Sürücünün yer tutucusu; değer ayrı ve güvenli gönderilir',
+        'Python\'un yüzde biçimlendirmesi, değer metne gömülür',
+        'Sürücünün yer tutucusu, değer ayrı ve güvenli gönderilir',
         'Yalnızca metin (str) değerler için kullanılan bir şablon',
-        'PostgreSQL\'in kendi değişken sözdizimi; Python karışmaz'
+        'PostgreSQL\'in kendi değişken sözdizimi, Python karışmaz'
       ],
       a: 1,
       why: 'psycopg %s\'yi bir yer tutucu (placeholder) olarak kullanır ve değeri SQL metninden ayrı, doğru tırnaklama ve türle iletir. Sayı, tarih, None için de %s yazılır. Metne kendin gömersen (f-string ya da %) SQL enjeksiyonuna açık olursun.' },
@@ -245,7 +245,7 @@ print(con.execute("SELECT id, json_extract(ozellik, '$.garanti') FROM urun WHERE
     { t: 'mc',
       stage: 'Isınma',
       q: 'Ürünlerin <code>ozellik jsonb</code> sütununda <code>ozellik @&gt; \'{"renk": "siyah"}\'</code> sorgusunu hızlandırmak için hangi indeks türü uygundur?',
-      o: ['B-tree', 'GIN', 'Hash', 'İndeks gerekmez; jsonb kendiliğinden hızlıdır'],
+      o: ['B-tree', 'GIN', 'Hash', 'İndeks gerekmez, jsonb kendiliğinden hızlıdır'],
       a: 1,
       why: 'GIN (generalized inverted index) bir değerin içindeki anahtar ve elemanları ayrı ayrı indeksler; jsonb içerme (@>), diziler ve tam metin arama için tasarlanmıştır. B-tree bütün değeri sıralar, içerik sorgusunda işe yaramaz.' },
     { t: 'predict',

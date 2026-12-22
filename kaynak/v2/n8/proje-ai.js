@@ -439,7 +439,7 @@ def destek(m: Mesaj):
           'Yalnızca eğitim verisindeki cümlelerin birebir aynısını, hızlı geçsin diye',
           'Mutlu yollarla birlikte zor vakaları: başkasının siparişi, bilinmeyen soru, saldırı',
           'Yalnızca gerçek modelin doğru cevapladığını önceden bildiğimiz kolay sorular',
-          'Her niyetten tek bir örnek; set küçük olursa hiç yanlış alarm vermez'
+          'Her niyetten tek bir örnek, set küçük olursa hiç yanlış alarm vermez'
         ],
         a: 1,
         why: 'Değerlendirme seti sistemin sözleşmesidir ve asıl değeri zor vakalardadır: güvenlik, sahiplik, "bilmiyorum" ve konu dışı istekler. Eğitim cümlelerini tekrar etmek ezberi ölçer.' },

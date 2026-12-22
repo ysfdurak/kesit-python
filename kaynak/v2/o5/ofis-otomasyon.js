@@ -270,7 +270,7 @@ print("eklenen:", eklenen, "| silinen:", silinen, "| değişen:", degisen)</pre>
       stage: 'Isınma',
       q: 'Şirketin Gmail hesabından <code>smtplib</code> ile haftalık rapor göndereceksin. Kod bir git deposunda duruyor. En doğru yaklaşım hangisi?',
       o: [
-        'Hesap şifresini koda yaz; depo özel olduğu için kimse göremez',
+        'Hesap şifresini koda yaz, depo özel olduğu için kimse göremez',
         'Uygulama şifresi üret ve os.environ ile ortam değişkeninden oku',
         'Şifreyi base64 ile kodlayıp sabit olarak betiğe göm',
         'Şifreyi her çalıştırmada input() ile sor, cron da yazar'

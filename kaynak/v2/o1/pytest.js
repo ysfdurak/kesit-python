@@ -262,7 +262,7 @@ except ConnectionError:
       why: 'Dosya adı test_*.py olduğu için dosya taranır, ama içindeki fonksiyonlardan yalnızca adı "test" ile BAŞLAYANLAR toplanır. kontrol_test sonda test içerir, _test_gizli alt çizgiyle başlar; ikisi de toplanmaz.' },
     { t: 'mc', stage: 'Isınma',
       q: 'pytest\'te başarısız <code>assert toplam == 120</code> satırı, unittest\'teki gibi özel bir metot kullanmadan sol ve sağ değerleri nasıl gösterebiliyor?',
-      o: ['Python 3.8\'den beri assert her başarısızlıkta değerleri kendisi yazdırıyor', 'pytest, test modüllerini yüklerken assert ifadelerini yeniden yazıyor', 'pytest her testi arka planda pdb hata ayıklayıcısında adım adım çalıştırıyor', 'Değerleri göstermiyor; yalnızca dosya adını ve satır numarasını gösteriyor'], a: 1,
+      o: ['Python 3.8\'den beri assert her başarısızlıkta değerleri kendisi yazdırıyor', 'pytest, test modüllerini yüklerken assert ifadelerini yeniden yazıyor', 'pytest her testi arka planda pdb hata ayıklayıcısında adım adım çalıştırıyor', 'Değerleri göstermiyor, yalnızca dosya adını ve satır numarasını gösteriyor'], a: 1,
       why: 'pytest, test dosyalarını yüklerken bir import kancasıyla assert ifadelerini ara değerleri kaydeden koda dönüştürür (assertion rewriting). Düz Python\'da assert yalnızca AssertionError fırlatır.' },
     { t: 'mc', stage: 'Isınma',
       q: 'Ürün kataloğunu dosyadan okuyan, okunması 3 saniye süren ve testlerde yalnızca okunan (değiştirilmeyen) bir fixture yazıyorsun. Hangi scope en uygun?',

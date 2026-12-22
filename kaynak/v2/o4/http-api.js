@@ -207,7 +207,7 @@ print("Retry-After ile:", bekleme(0, retry_after="7"))</pre>
   ex: [
     { t: 'mc', stage: 'Isınma',
       q: 'Zaman aşımına uğrayan bir isteği, ek önlem almadan güvenle tekrar deneyebileceğin metot grubu hangisi?',
-      o: ['POST ve PATCH', 'GET, PUT ve DELETE', 'Yalnızca POST', 'Hiçbiri; HTTP\'de tekrar deneme yapılmaz'], a: 1,
+      o: ['POST ve PATCH', 'GET, PUT ve DELETE', 'Yalnızca POST', 'Hiçbiri, HTTP\'de tekrar deneme yapılmaz'], a: 1,
       why: 'GET, PUT ve DELETE idempotenttir: tekrar çağrılınca sunucudaki son durum değişmez. POST ve çoğu PATCH idempotent değildir; tekrar denemek çift kayıt ya da çift ödeme yaratabilir, bu yüzden Idempotency-Key gibi bir önlem gerekir.' },
     { t: 'mc', stage: 'Isınma',
       q: 'API geçerli token\'la geldiğin halde "bu raporu görme yetkin yok" diyor. Hangi durum kodunu beklersin?',

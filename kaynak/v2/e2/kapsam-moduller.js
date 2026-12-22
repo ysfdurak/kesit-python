@@ -104,7 +104,7 @@ print(round(statistics.stdev(sureler), 2))</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: 'Projende <code>random.py</code> adlı bir dosya oluşturdun. Aynı klasördeki başka bir dosyada <code>import random</code> ve <code>random.randint(1, 6)</code> yazınca <code>AttributeError</code> alıyorsun. Sebep nedir?',
-      o: ['randint Python 3.12 sürümünde kaldırıldı, yerine choice gelmeli', 'Python önce kendi klasörüne bakar; senin random.py yüklendi', 'import random yalnızca bir fonksiyonun içinde yazılınca çalışır', 'randint için mutlaka from random import * yazmak gerekir'],
+      o: ['randint Python 3.12 sürümünde kaldırıldı, yerine choice gelmeli', 'Python önce kendi klasörüne bakar, senin random.py yüklendi', 'import random yalnızca bir fonksiyonun içinde yazılınca çalışır', 'randint için mutlaka from random import * yazmak gerekir'],
       a: 1,
       why: 'Modül arama yolunun (sys.path) başında çalıştırılan dosyanın klasörü vardır. Aynı adlı dosyan standart kütüphaneyi gölgeler. Dosyanı yeniden adlandır (ve oluşmuşsa __pycache__ klasörünü sil).' },
     { t: 'predict',

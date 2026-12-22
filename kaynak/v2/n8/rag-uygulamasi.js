@@ -441,7 +441,7 @@ print(yanit, [n.node.metadata for n in yanit.source_nodes])</pre>
         stage: 'Isınma',
         q: 'Yönetmelik güncellendi; "Hastalık izni" bölümü kısaldı ve artık 3 yerine 2 parça üretiyor. İndeksi güncellemenin doğru yolu hangisi?',
         o: [
-          'Yeni parçaları eklemek yeter; eski parçalar zamanla düşük skor alır',
+          'Yeni parçaları eklemek yeter, eski parçalar zamanla düşük skor alır',
           'Belgenin tüm eski parçalarını silmek, yenilerini eklemek, sürümü artırmak',
           'Yalnız aynı kimliğe sahip parçaların üzerine yazmak yeterli olur',
           'Artımlı güncelleme mümkün olmadığından her gece sıfırdan kurmak'

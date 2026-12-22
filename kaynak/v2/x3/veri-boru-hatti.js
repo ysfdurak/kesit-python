@@ -94,7 +94,7 @@ quality:
         o: [
           '12 satır sessizce atılır, kalan 9.988 satır hedef tabloya yüklenir',
           'Tüm parti reddedilir ve ertesi gün kaynaktan yeniden denenir',
-          '9.988 satır yüklenir; 12 satır ham hâli ve nedeniyle ayrı tabloya',
+          '9.988 satır yüklenir, 12 satır ham hâli ve nedeniyle ayrı tabloya',
           '12 satırdaki hatalı alanlar varsayılan değerlerle doldurulup yüklenir'
         ],
         a: 2,

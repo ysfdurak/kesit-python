@@ -220,7 +220,7 @@ print(musteriler)                          # orijinal aynı</pre>
   ex: [
     { t: 'mc', stage: 'Isınma',
       q: '<code>am_kampanya</code> modülünde <code>__all__ = ["uygula"]</code> tanımlı; modülde ayrıca <code>ORAN</code> ve <code>_log</code> adları var. <code>from am_kampanya import *</code> sonrası ad alanına hangileri girer?',
-      o: ['uygula, ORAN ve _log', 'Yalnızca uygula', 'uygula ve ORAN', 'Hiçbiri; __all__ yalnızca belgelemedir'], a: 1,
+      o: ['uygula, ORAN ve _log', 'Yalnızca uygula', 'uygula ve ORAN', 'Hiçbiri, __all__ yalnızca belgelemedir'], a: 1,
       why: '__all__ tanımlıysa yıldızlı import YALNIZCA o listeyi getirir. __all__ olmasaydı alt çizgisiz adlar (uygula, ORAN) gelirdi; _log her iki durumda da gelmez.' },
     { t: 'mc', stage: 'Isınma',
       q: 'Bir modülün en üstünde <code>print("yüklendi")</code> var. Aynı programda <code>import am_rapor</code> satırı üç farklı yerde çalışıyor. Ekranda kaç kez "yüklendi" görünür?',

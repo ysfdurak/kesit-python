@@ -346,7 +346,7 @@ gunicorn main:app -k uvicorn.workers.UvicornWorker -w 4 -b 0.0.0.0:8000</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: 'Bir ekip arkadaşın <code>async def</code> uç noktasının içinde <code>requests.get(...)</code> ile 2 saniyelik bir dış servis çağırıyor. Yük altında ne olur?',
-      o: ['Sorun yok; async def her isteği ayrı iş parçacığında çalıştırır', 'Olay döngüsü 2 saniye bloklanır, tüm diğer istekler de bekler', 'FastAPI çağrıyı otomatik olarak await edilebilir hâle getirir', 'requests async içinde çalışmaz, hemen hata verir'],
+      o: ['Sorun yok, async def her isteği ayrı iş parçacığında çalıştırır', 'Olay döngüsü 2 saniye bloklanır, tüm diğer istekler de bekler', 'FastAPI çağrıyı otomatik olarak await edilebilir hâle getirir', 'requests async içinde çalışmaz, hemen hata verir'],
       a: 1,
       why: 'async def uç noktalar olay döngüsünde çalışır; senkron requests.get döngüyü durdurur. Ya httpx.AsyncClient ile await et ya da uç noktayı düz def ile yaz (FastAPI onu iş parçacığı havuzunda çalıştırır).' },
     { t: 'predict',

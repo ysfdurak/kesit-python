@@ -223,7 +223,7 @@ ProfileReport(df, title="Uçuşlar", minimal=True).to_file("profil.html")</pre>
         stage: 'Isınma',
         q: 'Profil çıkarırken 62 uçuşta yolcu sayısının (<code>pax</code>) 0 olduğunu gördün. İlk adımın ne olmalı?',
         o: [
-          'Bu satırları hemen sil; sıfır yolculu uçuş olamaz, ortalamayı bozarlar',
+          'Bu satırları hemen sil, sıfır yolculu uçuş olamaz, ortalamayı bozarlar',
           'Önce pax = 0 satırlarını status ile çaprazlayıp nedenini anlamak',
           'Sıfırları uçak tipine göre ortalama yolcu sayısıyla doldurmak',
           'pax sütununu analizden tamamen çıkar'

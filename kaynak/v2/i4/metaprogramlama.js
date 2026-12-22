@@ -338,7 +338,7 @@ for kotu in ["__import__('os').getcwd()", "open('x.txt', 'w')"]:
     { t: 'mc',
       stage: 'Isınma',
       q: 'Bir sınıfa hem <code>__getattr__</code> hem normal bir <code>ad</code> özniteliği tanımlandı. <code>nesne.ad</code> okunduğunda <code>__getattr__</code> çağrılır mı?',
-      o: ['Evet, her öznitelik okumasında önce o çağrılır', 'Hayır; yalnız normal arama başarısız olduğunda çağrılır', 'Evet, ama sonucu yok sayılır', 'Yalnızca ad özel (_ile başlayan) ise çağrılır'],
+      o: ['Evet, her öznitelik okumasında önce o çağrılır', 'Hayır, yalnız normal arama başarısız olduğunda çağrılır', 'Evet, ama sonucu yok sayılır', 'Yalnızca ad özel (_ile başlayan) ise çağrılır'],
       a: 1,
       why: '__getattr__ bir "son çare" kancasıdır: nesnenin __dict__\'inde ve sınıfta bulunamayan adlar için çalışır. Her okumada çalışan kanca __getattribute__\'tur ve bu yüzden çok daha risklidir.' },
     { t: 'mc',

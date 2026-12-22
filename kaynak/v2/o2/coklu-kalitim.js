@@ -254,7 +254,7 @@ print("Toplam ek ücret:", toplam)</pre>
       t: 'mc',
       stage: 'Isınma',
       q: '<code>class C(A, B): pass</code> tanımında A ve B\'nin ikisi de <code>rapor()</code> metodu tanımlıyor (ortak atası object). <code>C().rapor()</code> hangisini çalıştırır?',
-      o: ['B\'ninkini, çünkü sonra yazılan üst sınıf öncekini ezer', 'A\'nınkini, çünkü MRO soldan sağa ilerler', 'İkisini de yazılış sırasıyla çalıştırır', 'Hiçbirini; TypeError: belirsiz metot adı'],
+      o: ['B\'ninkini, çünkü sonra yazılan üst sınıf öncekini ezer', 'A\'nınkini, çünkü MRO soldan sağa ilerler', 'İkisini de yazılış sırasıyla çalıştırır', 'Hiçbirini, TypeError: belirsiz metot adı'],
       a: 1,
       why: 'MRO C, A, B, object sırasıdır; arama ilk bulduğu yerde durur. Python ikisini birden çalıştırmaz; zincirleme ancak metotlar super() çağırırsa olur.'
     },

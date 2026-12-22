@@ -223,10 +223,10 @@ print("IsolationForest anomaliler:", tutarlar[tahmin == -1].tolist())</pre>
         stage: 'Isınma',
         q: 'Bir arkadaşın "k=2\'den k=10\'a kadar denedim, inertia en küçük k=10\'da çıktı, o hâlde k=10 en iyisi" diyor. Sorun ne?',
         o: [
-          'Inertia küme sayısı arttıkça hep azalır; en küçüğü seçmek her zaman en büyük k\'yi seçmek olur',
-          'Inertia büyüdükçe kümeler sıkılaşır; bu yüzden tablodaki en büyük inertia değeri seçilmeliydi',
+          'Inertia küme sayısı arttıkça hep azalır, en küçüğü seçmek her zaman en büyük k\'yi seçmek olur',
+          'Inertia büyüdükçe kümeler sıkılaşır, bu yüzden tablodaki en büyük inertia değeri seçilmeliydi',
           'Inertia yalnızca DBSCAN için anlamlıdır',
-          'Sorun yok; en küçük inertia her zaman en iyi küme sayısını gösteren doğru ölçüttür'
+          'Sorun yok, en küçük inertia her zaman en iyi küme sayısını gösteren doğru ölçüttür'
         ],
         a: 0,
         why: 'Her yeni merkez noktaları merkeze yaklaştırır; k = nokta sayısı olduğunda inertia 0 olur. Bu yüzden dirsek noktasına ya da silhouette skoruna bakılır.' },

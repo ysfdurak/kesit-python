@@ -56,7 +56,7 @@ for pid, s in enler.items():
       { t: 'mc',
         stage: 'Isınma',
         q: 'Kural listesine neden "en az destek" (min support) eşiği uygulanır?',
-        o: ['Lift değerlerini yapay olarak 1\'in üstüne çıkarıp kuralları daha güçlü göstermek için', 'Güven ölçüsünü yönden bağımsız, yani simetrik hâle getirip iki kuralı birleştirmek için', 'Tek sepette görülen nadir ikililer %100 güven ve dev lift alır; eşik bu gürültüyü ayıklar', 'crosstab bool matris döndürsün diye'],
+        o: ['Lift değerlerini yapay olarak 1\'in üstüne çıkarıp kuralları daha güçlü göstermek için', 'Güven ölçüsünü yönden bağımsız, yani simetrik hâle getirip iki kuralı birleştirmek için', 'Tek sepette görülen nadir ikililer %100 güven ve dev lift alır, eşik bu gürültüyü ayıklar', 'crosstab bool matris döndürsün diye'],
         a: 2,
         why: 'Yalnız bir sepette görülen iki nadir ürün için güven 1.0 ve lift çok büyük çıkar ama bu tesadüftür. En az destek, kuralın yeterince çok sepete dayanmasını şart koşar ve Apriori budamasının da temelidir.' },
       { t: 'predict',

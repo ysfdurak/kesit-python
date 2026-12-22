@@ -157,7 +157,7 @@ x = eski_fn()  # type: ignore[no-untyped-call]   # her zaman hata koduyla sustur
       ], a: 1, why: 'Fonksiyon list[float] alırsa listeye 3.5 ekleyebilir ve çağıranın tamsayı listesini bozar; bu yüzden list değişmezdir. Sequence ekleme metodu sunmaz, okuma güvenlidir; Sequence[int] bu yüzden Sequence[float] yerine geçer.' },
     { t: 'mc', stage: 'Isınma', q: '<code>Annotated[int, Aralik(0, 100)]</code> çalışma anında ne yapar?', o: [
         'Değeri otomatik olarak 0-100 aralığında doğrular',
-        'Hiçbir şey denetlemez; tipe okunabilir bir ek bilgi (metadata) iliştirir',
+        'Hiçbir şey denetlemez, tipe okunabilir bir ek bilgi (metadata) iliştirir',
         'int tipini Aralik tipine dönüştürür',
         'Yalnızca mypy çalıştırıldığında var olur, çalışma anında silinir'
       ], a: 1, why: 'Annotated yalnızca bilgi taşır; denetimi yapan ayrı bir koddur. pydantic ve FastAPI bu ek bilgiyi get_type_hints(include_extras=True) ile okuyup doğrulama uygular.' },

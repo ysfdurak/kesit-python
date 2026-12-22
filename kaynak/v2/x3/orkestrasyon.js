@@ -112,7 +112,7 @@ def gunluk_ozet(ham_siparis): ...           # bağımlılık parametre adından 
         o: [
           'Yalnız bugünün çalışması oluşur',
           'Zamanlayıcı geçmiş 90 dilimin hepsi için çalışma oluşturur',
-          'DAG hata verir; geçmiş tarihli start_date yasaktır',
+          'DAG hata verir, geçmiş tarihli start_date yasaktır',
           'Geçmiş dilimler için yalnız başarısız görevler yeniden denenir'
         ],
         a: 1,

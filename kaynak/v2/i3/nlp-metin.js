@@ -219,7 +219,7 @@ print(siniflandirici("Kargo çok geç geldi, hiç memnun değilim"))</pre>
         q: 'Eğitilmiş bir vektörleştiriciyle yeni bir yorumu sınıflandırırken hangisi doğrudur?',
         o: [
           'vec.fit_transform([yeni]) çağrılır ki yeni kelimeler de sözlüğe girsin',
-          'vec.transform([yeni]) çağrılır; sözlük eğitimde öğrenildiği gibi sabit kalır',
+          'vec.transform([yeni]) çağrılır, sözlük eğitimde öğrenildiği gibi sabit kalır',
           'Yeni yorum vektörleştirilmeden doğrudan model.predict\'e verilir',
           'Her tahminde vektörleştirici ve model tümüyle yeniden eğitilir'
         ],

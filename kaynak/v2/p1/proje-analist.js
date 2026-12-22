@@ -51,7 +51,7 @@ L.push(Object.assign({ id: 'proje-analist', lv: 'orta' }, {
    "stage": "Isınma",
    "q": "Yöneticiye \"akşam tamponu geç kalkışı düşürür\" diyeceksin. En dürüst cümle hangisi?",
    "o": [
-    "Varsayımla bu kadar düşerdi; küçük bir deneme öneririm",
+    "Varsayımla bu kadar düşerdi, küçük bir deneme öneririm",
     "Tampon koyarsak geç kalkış kesinlikle bu kadar düşer",
     "Veri bunu kanıtladı, ayrıca denemeye hiç gerek yok",
     "Sonuç belirsiz olduğu için hiçbir öneri yapamam"

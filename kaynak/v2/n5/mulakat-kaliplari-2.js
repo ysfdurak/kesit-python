@@ -285,10 +285,10 @@ for yazilan in ["Eskisehir", "Kayseeri", "Ankra", "İzmir"]:
         stage: 'Isınma',
         q: 'Bir ödül programında bazı aktarmalar mil kazandırıyor (negatif maliyet). En düşük maliyetli rotayı bulmak için Dijkstra kullanılabilir mi?',
         o: [
-          'Evet; Dijkstra her türlü kenar ağırlığıyla her zaman doğru çalışır',
-          'Hayır; negatif kenarda Dijkstra yanılabilir, Bellman-Ford gerekir',
-          'Evet; yeter ki öncelik kuyruğu yerine sıradan bir kuyruk kullanılsın',
-          'Hayır; en kısa yol kavramı yalnızca ağırlıksız graflarda tanımlıdır'
+          'Evet, Dijkstra her türlü kenar ağırlığıyla her zaman doğru çalışır',
+          'Hayır, negatif kenarda Dijkstra yanılabilir, Bellman-Ford gerekir',
+          'Evet, yeter ki öncelik kuyruğu yerine sıradan bir kuyruk kullanılsın',
+          'Hayır, en kısa yol kavramı yalnızca ağırlıksız graflarda tanımlıdır'
         ],
         a: 1,
         why: 'Dijkstra kuyruktan çıkan düğümün mesafesini kesinleşmiş sayar; negatif bir kenar bu varsayımı bozar. Bellman-Ford O(V·E) sürede negatif kenarları (ve negatif döngüyü) ele alır.' },

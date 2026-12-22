@@ -214,10 +214,10 @@ Path("cikti/haftalik.html").write_text(html, encoding="utf-8")</pre>
       stage: 'Isınma',
       q: '<code>string.Template</code> ile <code>substitute</code> ve <code>safe_substitute</code> arasındaki fark nedir?',
       o: [
-        'substitute eksik anahtarda KeyError verir; safe_substitute yer tutucuyu olduğu gibi bırakır',
+        'substitute eksik anahtarda KeyError verir, safe_substitute yer tutucuyu olduğu gibi bırakır',
         'substitute HTML özel karakterlerini kaçırır, safe_substitute ham metni olduğu gibi basar',
         'safe_substitute yalnızca sayı değerlerini değiştirir, metinleri şablonda bırakır',
-        'İkisi aynı işi yapar; safe_substitute yalnızca eski sürümlerden kalan bir addır'
+        'İkisi aynı işi yapar, safe_substitute yalnızca eski sürümlerden kalan bir addır'
       ],
       a: 0,
       why: 'Üretimde substitute tercih edilir: eksik veriyle mesaj gönderilmesin. safe_substitute taslak önizleme ya da aşamalı doldurma için uygundur. İkisi de HTML kaçışı yapmaz.' },

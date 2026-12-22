@@ -206,10 +206,10 @@ print("öğrenilen sınırlar:", model[0].sinir_.round(0))
       stage: 'Isınma',
       q: 'İşlem saatini (0–23) doğrusal bir modele tek sayı olarak verdin. Hangi sorun çıkar ve sin/cos kodlaması neyi çözer?',
       o: [
-        '23 ile 0 sayıca uzak görünür; sin/cos ikisini çemberde yan yana koyar',
-        'Saat tam sayı olduğu için model hata verir; sin/cos ondalığa çevirir',
+        '23 ile 0 sayıca uzak görünür, sin/cos ikisini çemberde yan yana koyar',
+        'Saat tam sayı olduğu için model hata verir, sin/cos ondalığa çevirir',
         'Saat sütunu kategoriktir, sin/cos one-hot kodlamanın kısa yoludur',
-        'Hiçbir sorun çıkmaz; sin/cos kodlaması yalnız ağaç tabanlı modellerde gerekir'
+        'Hiçbir sorun çıkmaz, sin/cos kodlaması yalnız ağaç tabanlı modellerde gerekir'
       ],
       a: 0,
       why: 'Döngüsel değişkenlerde uç değerler komşudur. sin(2π·saat/24) ve cos(2π·saat/24) çifti her saati çember üzerinde bir noktaya koyar; 23 ile 0 arasındaki uzaklık 1 ile 2 arasındaki kadar olur. Ağaç modelleri eşikle bölebildiği için buna daha az ihtiyaç duyar.'
@@ -220,7 +220,7 @@ print("öğrenilen sınırlar:", model[0].sinir_.round(0))
       q: '5 bin farklı işyeri kimliği olan bir sütunu hedef kodlama (target encoding) ile sayıya çevireceksin. Doğru yaklaşım hangisi?',
       o: [
         'Tüm veride işyeri başına hedef ortalamasını hesapla, sonra train/test böl',
-        'One-hot kodla; 5 bin sütun modern bilgisayar için sorun değil',
+        'One-hot kodla, 5 bin sütun modern bilgisayar için sorun değil',
         'Katlar dışı (out-of-fold) hesapla ve az gözlemli değerleri genel ortalamaya yumuşat',
         'Yalnız test setinde hesapla ki eğitim kirlenmesin'
       ],

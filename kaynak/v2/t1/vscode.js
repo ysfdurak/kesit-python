@@ -248,8 +248,8 @@ print("Sonuç:", sonuc)</pre>
       stage: 'Isınma',
       q: 'Kullanıcı ayarlarında <code>"editor.formatOnSave": false</code>, projenin <code>.vscode/settings.json</code> dosyasında <code>"editor.formatOnSave": true</code> yazıyor. O projede bir dosyayı kaydedince ne olur?',
       o: [
-        'Biçimlendirilmez; kullanıcı ayarı kişisel olduğu için her zaman kazanır',
-        'Biçimlendirilir; çalışma alanı ayarı kullanıcı ayarını ezer',
+        'Biçimlendirilmez, kullanıcı ayarı kişisel olduğu için her zaman kazanır',
+        'Biçimlendirilir, çalışma alanı ayarı kullanıcı ayarını ezer',
         'VS Code çakışma olduğunu söyleyip hangisini istediğini sorar',
         'İki ayar çeliştiği için ikisi de yok sayılır ve varsayılan kullanılır'
       ],

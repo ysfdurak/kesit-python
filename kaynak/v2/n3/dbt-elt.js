@@ -205,7 +205,7 @@ select * from {{ source('kanat', 'hv_passengers') }}
       q: 'ELT yaklaşımının ETL\'ye göre en belirgin avantajı hangisidir?',
       o: [
         'Ambara hiç ham veri yüklenmez, depolamadan tasarruf edilir',
-        'Ham veri ambarda kalır; dönüşüm yeniden çalıştırılabilir',
+        'Ham veri ambarda kalır, dönüşüm yeniden çalıştırılabilir',
         'Python bilmeyen hiç kimse veri hattına dokunamaz',
         'Dönüşümler ambarın dışında, ayrı sunucuda çalışır'
       ],
@@ -216,7 +216,7 @@ select * from {{ source('kanat', 'hv_passengers') }}
       q: 'Bir dbt modelinde <code>select * from analytics.stg_ucuslar</code> yazmak yerine <code>{{ ref(\'stg_ucuslar\') }}</code> kullanmanın temel nedeni nedir?',
       o: [
         'ref daha kısa yazılır ve okunması kolaylaşır',
-        'ref bağımlılığı kaydeder; sıra ve şema doğru belirlenir',
+        'ref bağımlılığı kaydeder, sıra ve şema doğru belirlenir',
         'Elle yazılan tablo adı SQL\'de her zaman hata verir',
         'ref sorgu sonucunu önbelleğe alıp modeli hızlandırır'
       ],
@@ -229,7 +229,7 @@ select * from {{ source('kanat', 'hv_passengers') }}
         'İlk çalıştırmada kaynaktan gelen tüm kayıtlar',
         'Watermark\'tan eski zaman damgasıyla geç gelenler',
         'Kaynakta zaman damgası en büyük olan son kayıt',
-        'Hiçbiri; watermark filtresi her zaman tam sonuç verir'
+        'Hiçbiri, watermark filtresi her zaman tam sonuç verir'
       ],
       a: 1,
       why: 'Kaynağa geç ulaşan (late-arriving) bir kayıt, watermark\'tan küçük bir zaman damgası taşıyorsa filtre onu sonsuza dek atlar. Çözüm: geri bakma payı (ör. son 3 gün) + unique_key ile upsert ve periyodik full-refresh.' },

@@ -208,8 +208,8 @@ with torch.no_grad():
       q: 'Bir ekip 5 katmanlı bir ağ kuruyor ama hiçbir katmanda aktivasyon fonksiyonu kullanmıyor. Bu ağın gücü hakkında ne söylenebilir?',
       o: [
         'Katman sayısı arttıkça her katman yeni bir soyutlama ekler ve daha karmaşık karar sınırları öğrenir',
-        'Tek bir doğrusal katmana eşdeğerdir; doğrusal olmayan desenleri öğrenemez',
-        'Yalnızca eğitimi yavaşlatır; yeterince uzun eğitilirse sonuç aktivasyonlu ağla aynı olur',
+        'Tek bir doğrusal katmana eşdeğerdir, doğrusal olmayan desenleri öğrenemez',
+        'Yalnızca eğitimi yavaşlatır, yeterince uzun eğitilirse sonuç aktivasyonlu ağla aynı olur',
         'Aşırı öğrenme riski ortadan kalkar ve daha iyi genelleşir'
       ],
       a: 1,
@@ -220,10 +220,10 @@ with torch.no_grad():
       stage: 'Isınma',
       q: 'Eğitim sırasında kayıp birkaç adımda hızla büyüyüp <code>nan</code> oluyor. En olası neden ve ilk yapılacak şey?',
       o: [
-        'Öğrenme oranı çok büyük; oranı düşür ve girdileri ölçekle',
-        'Epoch sayısı çok az; eğitimi birkaç kat daha uzun sürdürmek kaybı sabitler',
-        'Ağ problem için çok küçük; her gizli katmana nöron eklemek gerekir',
-        'Dropout oranı düşük; 0.9 yap'
+        'Öğrenme oranı çok büyük, oranı düşür ve girdileri ölçekle',
+        'Epoch sayısı çok az, eğitimi birkaç kat daha uzun sürdürmek kaybı sabitler',
+        'Ağ problem için çok küçük, her gizli katmana nöron eklemek gerekir',
+        'Dropout oranı düşük, 0.9 yap'
       ],
       a: 0,
       why: 'Büyük adımlar minimumun üzerinden atlayıp sapar; ağırlıklar büyür, exp taşar ve nan oluşur. Önce öğrenme oranını düşür, girdileri ölçekle. Daha uzun eğitmek ya da büyütmek sorunu büyütür.'
@@ -233,10 +233,10 @@ with torch.no_grad():
       stage: 'Isınma',
       q: 'Ilgaz Bank 50 bin müşterilik bir tabloyla (yaş, segment, işlem özetleri) churn tahmini yapacak. Hangi başlangıç en makuldür?',
       o: [
-        'Sıfırdan eğitilen derin bir transformer modeli; en yeni mimari en iyi sonucu verir',
+        'Sıfırdan eğitilen derin bir transformer modeli, en yeni mimari en iyi sonucu verir',
         'Önceden eğitilmiş bir görüntü modeliyle transfer öğrenme',
         'Gradient boosting ile güçlü bir temel çizgi, gerekirse MLP ile karşılaştırma',
-        'Tek gizli katmanlı bir ağ; tablo verisinde başka model türleri işe yaramaz'
+        'Tek gizli katmanlı bir ağ, tablo verisinde başka model türleri işe yaramaz'
       ],
       a: 2,
       why: 'Tablo verisinde gradient boosting çoğu zaman en iyi ya da eşit sonucu, daha az ayar ve daha hızlı eğitimle verir. Derin öğrenme yapısız veride (görüntü, metin, ses) öne çıkar. Karşılaştırma aynı doğrulama düzeninde yapılmalıdır.'

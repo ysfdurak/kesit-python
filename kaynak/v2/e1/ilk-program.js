@@ -55,7 +55,7 @@ NameError: name 'komisyn' is not defined. Did you mean: 'komisyon'?</pre><p>Okum
           '<code>NameError</code>, çünkü boşluklar bir değişken adı sayılır',
           '<code>IndentationError</code>, çünkü beklenmeyen bir girinti var',
           '<code>TypeError</code>, çünkü boşluk metinle toplanmaz',
-          'Hata olmaz; Python baştaki boşlukları her zaman yok sayar'
+          'Hata olmaz, Python baştaki boşlukları her zaman yok sayar'
         ],
         a: 1,
         why: 'Python\'da girinti söz diziminin parçasıdır; bir bloğun içinde olmayan satır sütun 0\'dan başlamalıdır. Gereksiz girinti "IndentationError: unexpected indent" verir ve program hiç çalışmaz.'
