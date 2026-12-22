@@ -594,21 +594,21 @@ print(list(df.select_dtypes("datetime64").columns))</pre>
         id: 'pandas-3-1',
         stage: 'Isınma',
         q: 'pandas 3.1 kurulu bir bilgisayarda <code>df.drop(columns=["not"], inplace=True)</code> çalıştırınca ne olur?',
-        o: ['Sütun silinir ama Pandas4Warning uyarısı çıkar; pandas 4.0\'da bu kullanım kalkacak', 'TypeError verir; inplace parametresi 3.1\'de silindi', 'Sütun silinmez, hata da çıkmaz', 'Yalnız Copy-on-Write kapalıysa çalışır'],
+        o: ['Sütun silinir ama Pandas4Warning uyarısı çıkar, pandas 4.0\'da bu kullanım kalkacak', 'TypeError verir, inplace parametresi 3.1\'de silindi', 'Sütun silinmez, hata da çıkmaz', 'Yalnız Copy-on-Write kapalıysa çalışır'],
         a: 0,
         why: 'pandas 3.1, inplace\'i 11 yöntemde kullanımdan kaldırdı (deprecation): kod hâlâ çalışır ama her çağrıda Pandas4Warning verir. Silinmesi 4.0\'da olacak. Düzeltme: df = df.drop(columns=["not"]). Copy-on-Write 3.0\'dan beri hep açıktır, kapatılamaz.' },
       { t: 'mc',
         id: 'pandas-3-2',
         stage: 'Isınma',
         q: 'pandas 3\'te <code>siparis[siparis["sehir"] == "İzmir"]["kargo"] = 0</code> satırından sonra <code>siparis</code> tablosunda ne değişir?',
-        o: ['İzmir satırlarının kargosu 0 olur', 'Tüm satırların kargosu 0 olur', 'Hiçbir şey; atama ara kopyaya yapılır ve pandas uyarı verir', 'KeyError verir'],
+        o: ['İzmir satırlarının kargosu 0 olur', 'Tüm satırların kargosu 0 olur', 'Hiçbir şey, atama ara kopyaya yapılır ve pandas uyarı verir', 'KeyError verir'],
         a: 2,
         why: 'Copy-on-Write ile ilk köşeli parantez yeni bir nesne üretir; ikinci atama o nesneye yazar ve asıl tablo değişmez. pandas bunun için ChainedAssignmentError uyarısı verir. Doğrusu: siparis.loc[siparis["sehir"] == "İzmir", "kargo"] = 0.' },
       { t: 'mc',
         id: 'pandas-3-3',
         stage: 'Isınma',
         q: 'Metin sütunlarını kırpan bir temizlik fonksiyonu her sütun için <code>if df[s].dtype == object:</code> kontrolü yapıyor. pandas 3\'te ne olur?',
-        o: ['Her şey eskisi gibi çalışır', 'Metin sütunları str türünde olduğu için koşul False olur; fonksiyon hata vermeden hiçbir sütunu temizlemez', 'dtype karşılaştırması pandas 3\'te TypeError verir', 'Sayısal sütunlar da yanlışlıkla temizlenir'],
+        o: ['Her şey eskisi gibi çalışır', 'Metin sütunları str türünde olduğu için koşul False olur, fonksiyon hata vermeden hiçbir sütunu temizlemez', 'dtype karşılaştırması pandas 3\'te TypeError verir', 'Sayısal sütunlar da yanlışlıkla temizlenir'],
         a: 1,
         why: 'pandas 3\'te metin sütunlarının varsayılan türü str\'dir, object değil; karşılaştırma False döner ve hata çıkmaz. Bu yüzden sessiz bir hatadır. İki sürümde de çalışan seçim: df.select_dtypes(include=["object", "string"]).' },
       { t: 'code',
@@ -645,14 +645,14 @@ print(list(df.select_dtypes("datetime64").columns))</pre>
         id: 'pandas-3-7',
         stage: 'Isınma',
         q: 'Bilgisayarında pandas 3.1 var. <code>pd.to_datetime(pd.Series(["2026-12-01 08:30"])).astype("int64")</code> ne verir?',
-        o: ['1796113800000000: 1970\'ten bu yana geçen mikrosaniye', '1796113800000000000: 1970\'ten bu yana geçen nanosaniye', '1796113800: 1970\'ten bu yana geçen saniye', 'TypeError; tarih tam sayıya çevrilemez'],
+        o: ['1796113800000000: 1970\'ten bu yana geçen mikrosaniye', '1796113800000000000: 1970\'ten bu yana geçen nanosaniye', '1796113800: 1970\'ten bu yana geçen saniye', 'TypeError, tarih tam sayıya çevrilemez'],
         a: 0,
         why: 'pandas 3.0\'dan beri metinden okunan tarihler datetime64[us] gelir; astype("int64") da o birimdeki sayıyı verir. pandas 2.2\'de aynı satır nanosaniye sayar ve 1000 kat büyük sonuç verir. Birimi sabitlemek için önce .dt.as_unit("s") ya da "ns" çağır.' },
       { t: 'mc',
         id: 'pandas-3-8',
         stage: 'Teşhis',
         q: 'Bir temizlik betiği tarih sütunlarını <code>df.select_dtypes("datetime64[ns]")</code> ile buluyor. pandas 3.1\'e geçince <code>teslim</code> sütunu artık hiç işlenmiyor, hata da yok. Neden ve doğrusu ne?',
-        o: ['3.1\'de "datetime64[ns]" yalnız nanosaniye sütunlarını seçer; teslim [us] olduğu için dışarıda kalır. Birimsiz "datetime64" yaz', 'select_dtypes 3.1\'de kaldırıldı; filter kullanılmalı', 'teslim sütunu str türüne döndü; to_datetime yeniden çağrılmalı', 'Copy-on-Write yüzünden seçim kopyaya yapılıyor; .loc kullanılmalı'],
+        o: ['3.1\'de "datetime64[ns]" yalnız nanosaniye sütunlarını seçer, teslim [us] olduğu için dışarıda kalır. Birimsiz "datetime64" yaz', 'select_dtypes 3.1\'de kaldırıldı, filter kullanılmalı', 'teslim sütunu str türüne döndü, to_datetime yeniden çağrılmalı', 'Copy-on-Write yüzünden seçim kopyaya yapılıyor, .loc kullanılmalı'],
         a: 0,
         why: 'pandas 3.1, "datetime64[ns]" yazımını yalnız ns çözünürlüğü olarak yorumlar. Metinden okunan tarihler [us] olduğu için seçime girmez ve sessizce atlanır. select_dtypes("datetime64") her çözünürlüğü seçer ve pandas 2.2\'de de aynı çalışır.' },
       { t: 'code',
@@ -1323,7 +1323,7 @@ print("trend başı-sonu:", round(ayrisim.trend.dropna().iloc[0], 1), "→", rou
         id: 'pandas-zaman-serisi-1',
         stage: 'Isınma',
         q: 'Aylık ciroyu <code>resample("MS").sum()</code> ve <code>resample("ME").sum()</code> ile ayrı ayrı topladın. İki sonuç arasındaki fark nedir?',
-        o: ['Toplamlar farklıdır; MS ayın ilk yarısını, ME ikinci yarısını toplar', 'Toplamlar aynıdır; yalnızca etiket ayın ilk ya da son günüdür', 'ME pandas 3\'te kaldırıldı; iki sürümde de yalnızca MS çalışır', 'MS haftalık kovalar üretir, ME ise aylık kovalar üretir'],
+        o: ['Toplamlar farklıdır, MS ayın ilk yarısını, ME ikinci yarısını toplar', 'Toplamlar aynıdır, yalnızca etiket ayın ilk ya da son günüdür', 'ME pandas 3\'te kaldırıldı, iki sürümde de yalnızca MS çalışır', 'MS haftalık kovalar üretir, ME ise aylık kovalar üretir'],
         a: 1,
         why: 'İkisi de aynı ay kovalarını kullanır; MS (month start) etiketi ayın 1\'i, ME (month end) ayın son günüdür. pandas 3\'te kaldırılan eski "M" takma adıdır, "ME" değil.' },
       { t: 'mc',
@@ -1750,7 +1750,7 @@ print("dürüst grafikte görünen:", gorunen_oran(b))</pre>
         id: 'seaborn-plotly-2',
         stage: 'Isınma',
         q: 'İki şubenin cirosu 1000 ve 1020 TL. Çubuk grafikte y ekseni 990\'dan başlatılmış. Sonuç ne olur?',
-        o: ['Hiçbir şey değişmez; eksen yalnızca görünümü etkiler', 'Fark gerçekte %2 iken görsel olarak 3 kat görünür', 'Grafik daha doğru olur çünkü fark netleşir', 'matplotlib çubuk grafikte bu ayara izin vermez'],
+        o: ['Hiçbir şey değişmez, eksen yalnızca görünümü etkiler', 'Fark gerçekte %2 iken görsel olarak 3 kat görünür', 'Grafik daha doğru olur çünkü fark netleşir', 'matplotlib çubuk grafikte bu ayara izin vermez'],
         a: 1,
         why: 'Çubuğun boyu değeri temsil eder; eksen 990\'dan başlarsa çubuklar 10 ve 30 birim boyunda görünür ve 1.02 oranı 3 kat gibi algılanır. Çubuk grafikte eksen 0\'dan başlamalı.' },
       { t: 'mc',
@@ -2783,7 +2783,7 @@ print(type(pickle.loads(veri)).__name__)
       o: [
         'StandardScaler lojistik regresyonla birlikte kullanılamaz',
         'cross_val_score ölçeklenmiş veriyi kabul etmez',
-        'Ölçekleyici doğrulama katlarını da gördü; skor iyimser (sızıntı)',
+        'Ölçekleyici doğrulama katlarını da gördü, skor iyimser (sızıntı)',
         'cv=5 dengesiz veride hata verir'
       ],
       a: 2,
@@ -3319,7 +3319,7 @@ print(beklenen.round(0), "toplam:", round(beklenen.sum()))
     { t: 'mc',
       stage: 'Isınma',
       q: 'Temerrüt oranı %4 olan portföyde bir model %96 doğruluk alıyor ama recall değeri 0.0. Bu ne anlama gelir?',
-      o: ['Model mükemmel; doğruluk yüksek', 'Model her başvuruya "temerrüt" diyor; %96 doğruluk bu yüzden yüksek çıkıyor', 'Model hiçbir temerrüdü yakalamıyor; herkese "öder" diyor', 'Precision da mutlaka 1.0 demektir'],
+      o: ['Model mükemmel, doğruluk yüksek', 'Model her başvuruya "temerrüt" diyor, %96 doğruluk bu yüzden yüksek çıkıyor', 'Model hiçbir temerrüdü yakalamıyor, herkese "öder" diyor', 'Precision da mutlaka 1.0 demektir'],
       a: 2,
       why: 'Recall = TP / (TP + FN); 0 ise hiçbir gerçek temerrüt yakalanmamış. Herkese "öder" demek %96 doğruluk getirir ama işe yaramaz. Herkese "temerrüt" deseydi recall 1.0 olurdu.' },
     { t: 'mc',
@@ -3836,7 +3836,7 @@ print(isaretli["sehir_ort"].to_list())
       q: '16 GB RAM\'li bir bilgisayarda 60 GB\'lık sipariş CSV\'sinden şehir bazlı ciro çıkarman gerekiyor. <code>pd.read_csv("siparisler.csv")</code> neden büyük olasılıkla başarısız olur?',
       o: [
         'pandas CSV dosyalarını yalnızca 2 GB\'a kadar açabilir',
-        'pandas tüm veriyi belleğe yükler; veri RAM\'den büyük olunca yetmez',
+        'pandas tüm veriyi belleğe yükler, veri RAM\'den büyük olunca yetmez',
         'pandas yalnızca tek çekirdek kullandığı için işlem zaman aşımına uğrar',
         'CSV biçimi 60 GB boyutunu desteklemez'
       ],
@@ -3848,8 +3848,8 @@ print(isaretli["sehir_ort"].to_list())
       o: [
         'Dosya okunur ve süzülmüş sonuç plan değişkenine yazılır',
         'Yalnızca ilk 1000 satır okunup önizleme hazırlanır',
-        'Hiçbir şey okunmaz; collect() çağrılınca optimize edilip çalışır',
-        'Hata verir; scan_csv sonrasında filter kullanılamaz'
+        'Hiçbir şey okunmaz, collect() çağrılınca optimize edilip çalışır',
+        'Hata verir, scan_csv sonrasında filter kullanılamaz'
       ],
       a: 2,
       why: 'scan_csv bir LazyFrame döndürür; zincir yalnızca sorgu planı kurar. collect() çağrıldığında polars planı optimize eder (süzmeyi okumaya iter, gereksiz sütunları atlar) ve çalıştırır.' },
@@ -3860,7 +3860,7 @@ print(isaretli["sehir_ort"].to_list())
         'Parquet dosyaları her zaman RAM\'de tutulur',
         'Parquet metin olduğu için daha kolay ayrıştırılır',
         'Parquet satırları sıralı sakladığından arama yapılabilir',
-        'Sütun tabanlıdır; yalnızca istenen iki sütunun verisi okunur'
+        'Sütun tabanlıdır, yalnızca istenen iki sütunun verisi okunur'
       ],
       a: 3,
       why: 'Parquet veriyi sütun sütun saklar; okuyucu yalnızca istenen sütunların bloklarını diskten çeker. CSV satır tabanlı metin olduğu için iki sütun için bile tüm dosya taranır. Parquet ikilidir, metin değildir.' },
@@ -4129,9 +4129,9 @@ print(isaretli["sehir_ort"].to_list())
       q: 'Aralık 2026. Ekibin rapor sunucusunda DuckDB 1.4.3 çalışıyor; beş betik her sabah <code>ozet.duckdb</code> dosyasını okuyor. Bir geliştirici bu dosyayı her gece <b>sıfırdan oluşturan</b> betiği DuckDB 2.0\'a geçirmek istiyor. En doğru yaklaşım hangisi?',
       o: [
         '1.4 LTS\'nin desteği 17 Kasım 2026\'da bitti, yükseltmek doğru. Ama 2.0\'ın oluşturduğu dosyayı 2.0\'dan eski sürümler okuyamaz: önce bir kopyada dene, okuyan beş betiği de aynı anda yükselt',
-        'Yalnız gece betiğini 2.0\'a geçir; dosya biçimi değişmediği için okuyan betikler etkilenmez',
-        '1.4 bir LTS sürümü olduğu için Ekim 2027\'ye kadar destekli; acele etmeye gerek yok',
-        'Tabloları VARIANT sütununa çevir; VARIANT her sürümde aynı biçimde saklandığı için eski sürümler de okur'
+        'Yalnız gece betiğini 2.0\'a geçir, dosya biçimi değişmediği için okuyan betikler etkilenmez',
+        '1.4 bir LTS sürümü olduğu için Ekim 2027\'ye kadar destekli, acele etmeye gerek yok',
+        'Tabloları VARIANT sütununa çevir, VARIANT her sürümde aynı biçimde saklandığı için eski sürümler de okur'
       ],
       a: 0,
       why: 'DuckDB 2.0.0 LTS (21 Ekim 2026) en az Ekim 2027\'ye kadar desteklidir; önceki LTS 1.4\'ün desteği 17 Kasım 2026\'da bitti, 1.5\'inki Mart 2027\'ye uzatıldı. 2.0 eski dosyaları okuyup yazabilir, ama kendi oluşturduğu dosya eski sürümlerde açılmaz. Gece betiği dosyayı sıfırdan oluşturduğu için yalnız onu yükseltmek sabah raporlarını kırar. VARIANT yarı yapılı veri türüdür, sürüm uyumluluğu sağlamaz.' }
@@ -4491,7 +4491,7 @@ print(f"isabet: {basarili}/{len(TEST_SETI)}")</pre>
         o: [
           'Kodun başında bir sabit olarak, ekip kolayca bulsun diye',
           'Git deposundaki config.json dosyasında',
-          'Ortam değişkeninde ya da gizli anahtar yöneticisinde; koda ve depoya girmeden',
+          'Ortam değişkeninde ya da gizli anahtar yöneticisinde, koda ve depoya girmeden',
           'Kullanıcıya gösterilen hata mesajında, hata ayıklama kolay olsun diye'
         ],
         a: 2,
@@ -4501,7 +4501,7 @@ print(f"isabet: {basarili}/{len(TEST_SETI)}")</pre>
         q: 'Bir sohbet botunda kullanıcı ikinci soruyu sorduğunda model ilk soruyu "hatırlamıyor". En olası neden?',
         o: [
           'Bağlam penceresi yalnızca tek bir mesaj alabilecek kadar küçük tutulmuştur',
-          'İkinci istekte önceki user/assistant mesajları gönderilmemiştir; API hafızasızdır',
+          'İkinci istekte önceki user/assistant mesajları gönderilmemiştir, API hafızasızdır',
           'Sıcaklık çok düşük ayarlandığı için model önceki soruyu yok saymıştır',
           'Sistem talimatı çok uzun olduğu için önceki mesajların yerini doldurmuştur'
         ],
@@ -4965,10 +4965,10 @@ print("IsolationForest anomaliler:", tutarlar[tahmin == -1].tolist())</pre>
         stage: 'Isınma',
         q: 'Bir arkadaşın "k=2\'den k=10\'a kadar denedim, inertia en küçük k=10\'da çıktı, o hâlde k=10 en iyisi" diyor. Sorun ne?',
         o: [
-          'Inertia küme sayısı arttıkça hep azalır; en küçüğü seçmek her zaman en büyük k\'yi seçmek olur',
-          'Inertia büyüdükçe kümeler sıkılaşır; bu yüzden tablodaki en büyük inertia değeri seçilmeliydi',
+          'Inertia küme sayısı arttıkça hep azalır, en küçüğü seçmek her zaman en büyük k\'yi seçmek olur',
+          'Inertia büyüdükçe kümeler sıkılaşır, bu yüzden tablodaki en büyük inertia değeri seçilmeliydi',
           'Inertia yalnızca DBSCAN için anlamlıdır',
-          'Sorun yok; en küçük inertia her zaman en iyi küme sayısını gösteren doğru ölçüttür'
+          'Sorun yok, en küçük inertia her zaman en iyi küme sayısını gösteren doğru ölçüttür'
         ],
         a: 0,
         why: 'Her yeni merkez noktaları merkeze yaklaştırır; k = nokta sayısı olduğunda inertia 0 olur. Bu yüzden dirsek noktasına ya da silhouette skoruna bakılır.' },
@@ -5436,7 +5436,7 @@ print(siniflandirici("Kargo çok geç geldi, hiç memnun değilim"))</pre>
         q: 'Eğitilmiş bir vektörleştiriciyle yeni bir yorumu sınıflandırırken hangisi doğrudur?',
         o: [
           'vec.fit_transform([yeni]) çağrılır ki yeni kelimeler de sözlüğe girsin',
-          'vec.transform([yeni]) çağrılır; sözlük eğitimde öğrenildiği gibi sabit kalır',
+          'vec.transform([yeni]) çağrılır, sözlük eğitimde öğrenildiği gibi sabit kalır',
           'Yeni yorum vektörleştirilmeden doğrudan model.predict\'e verilir',
           'Her tahminde vektörleştirici ve model tümüyle yeniden eğitilir'
         ],
@@ -6029,8 +6029,8 @@ print(rapor)</pre>
         o: [
           'Eşiği düşürmek: daha çok müşteriye teklif, daha az kaçırılan',
           'Eşiği yükseltmek: yalnızca çok emin olunanlara teklif',
-          'Eşiği 0.5\'te bırakmak; maliyetler eşiği etkilemez',
-          'Eşiği 1.0 yapmak; hiç teklif göndermemek en ucuzu'
+          'Eşiği 0.5\'te bırakmak, maliyetler eşiği etkilemez',
+          'Eşiği 1.0 yapmak, hiç teklif göndermemek en ucuzu'
         ],
         a: 0,
         why: 'FN, FP\'den 15 kat pahalıysa birkaç gereksiz teklif, tek bir kaçırılan müşteriden ucuzdur. Eşiği düşürmek FN\'yi azaltıp FP\'yi artırır; doğru nokta maliyet hesabıyla bulunur.' },
@@ -6592,7 +6592,7 @@ gunicorn main:app -k uvicorn.workers.UvicornWorker -w 4 -b 0.0.0.0:8000</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: 'Bir ekip arkadaşın <code>async def</code> uç noktasının içinde <code>requests.get(...)</code> ile 2 saniyelik bir dış servis çağırıyor. Yük altında ne olur?',
-      o: ['Sorun yok; async def her isteği ayrı iş parçacığında çalıştırır', 'Olay döngüsü 2 saniye bloklanır, tüm diğer istekler de bekler', 'FastAPI çağrıyı otomatik olarak await edilebilir hâle getirir', 'requests async içinde çalışmaz, hemen hata verir'],
+      o: ['Sorun yok, async def her isteği ayrı iş parçacığında çalıştırır', 'Olay döngüsü 2 saniye bloklanır, tüm diğer istekler de bekler', 'FastAPI çağrıyı otomatik olarak await edilebilir hâle getirir', 'requests async içinde çalışmaz, hemen hata verir'],
       a: 1,
       why: 'async def uç noktalar olay döngüsünde çalışır; senkron requests.get döngüyü durdurur. Ya httpx.AsyncClient ile await et ya da uç noktayı düz def ile yaz (FastAPI onu iş parçacığı havuzunda çalıştırır).' },
     { t: 'predict',
@@ -7145,7 +7145,7 @@ print(sahte_istek("/yok"))</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: 'Kural <code>@app.route("/urunler/&lt;int:urun_id&gt;")</code> tanımlı. Kullanıcı <code>/urunler/abc</code> adresine GET isteği atarsa ne olur?',
-      o: ['Fonksiyon urun_id="abc" ile çağrılır', 'Flask 404 döndürür; fonksiyon hiç çağrılmaz', 'Fonksiyon çağrılır ve ValueError fırlar, 500 döner', 'Flask 400 Bad Request döndürür'],
+      o: ['Fonksiyon urun_id="abc" ile çağrılır', 'Flask 404 döndürür, fonksiyon hiç çağrılmaz', 'Fonksiyon çağrılır ve ValueError fırlar, 500 döner', 'Flask 400 Bad Request döndürür'],
       a: 1,
       why: 'int dönüştürücüsü yalnız rakamlardan oluşan parçayla eşleşir. "abc" hiçbir kuralla eşleşmediği için Werkzeug yönlendiricisi 404 üretir; görünüm fonksiyonuna hiç gelinmez, dönüştürme hatası da oluşmaz.' },
     { t: 'mc',
@@ -7157,7 +7157,7 @@ print(sahte_istek("/yok"))</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: 'Flask şablonunda <code>{{ yorum|safe }}</code> kullanılıyor ve <code>yorum</code> müşterinin yazdığı metin. Sorun nedir?',
-      o: ['safe filtresi metni kırpar, uzun yorumlar kesilir', 'Otomatik kaçış kapanır; zararlı betik çalışabilir (XSS)', 'safe yalnızca sayılarla çalışır, metinde hata verir', 'Sorun yok; safe güvenli karakterleri seçer'],
+      o: ['safe filtresi metni kırpar, uzun yorumlar kesilir', 'Otomatik kaçış kapanır, zararlı betik çalışabilir (XSS)', 'safe yalnızca sayılarla çalışır, metinde hata verir', 'Sorun yok, safe güvenli karakterleri seçer'],
       a: 1,
       why: '|safe Jinja2\'ye "bu içerik zaten güvenli HTML, kaçışlama" der. Kullanıcı girdisinde bu, &lt;script&gt; etiketinin sayfada çalışması demektir. Kullanıcıdan gelen veriyi hiçbir zaman safe ile işaretleme.' },
     { t: 'predict',
@@ -7676,7 +7676,7 @@ for kotu in ["__import__('os').getcwd()", "open('x.txt', 'w')"]:
     { t: 'mc',
       stage: 'Isınma',
       q: 'Bir sınıfa hem <code>__getattr__</code> hem normal bir <code>ad</code> özniteliği tanımlandı. <code>nesne.ad</code> okunduğunda <code>__getattr__</code> çağrılır mı?',
-      o: ['Evet, her öznitelik okumasında önce o çağrılır', 'Hayır; yalnız normal arama başarısız olduğunda çağrılır', 'Evet, ama sonucu yok sayılır', 'Yalnızca ad özel (_ile başlayan) ise çağrılır'],
+      o: ['Evet, her öznitelik okumasında önce o çağrılır', 'Hayır, yalnız normal arama başarısız olduğunda çağrılır', 'Evet, ama sonucu yok sayılır', 'Yalnızca ad özel (_ile başlayan) ise çağrılır'],
       a: 1,
       why: '__getattr__ bir "son çare" kancasıdır: nesnenin __dict__\'inde ve sınıfta bulunamayan adlar için çalışır. Her okumada çalışan kanca __getattribute__\'tur ve bu yüzden çok daha risklidir.' },
     { t: 'mc',
@@ -8192,13 +8192,13 @@ def downgrade():
     { t: 'mc',
       stage: 'Isınma',
       q: 'Bir sayfa 50 siparişi listeliyor ve her siparişin müşteri adını gösteriyor. SQL günlüğünde 51 sorgu görüyorsun. Sorun ve çözüm nedir?',
-      o: ['Veritabanı yavaş; indeks eklemek yeter', 'N+1 problemi; ilişkiyi joinedload/selectinload ile istekli yükle', 'Session çok uzun açık kalmış; her siparişte yeni session aç', 'Bağlantı havuzu küçük; pool_size değerini artır'],
+      o: ['Veritabanı yavaş, indeks eklemek yeter', 'N+1 problemi, ilişkiyi joinedload/selectinload ile istekli yükle', 'Session çok uzun açık kalmış, her siparişte yeni session aç', 'Bağlantı havuzu küçük, pool_size değerini artır'],
       a: 1,
       why: '1 sorgu siparişleri, sonraki 50 sorgu her siparişin müşterisini tembel yüklüyor. Eager loading bunu 1-2 sorguya indirir. İndeks ya da havuz ayarı sorgu sayısını azaltmaz; her siparişte yeni session açmak durumu daha da kötüleştirir.' },
     { t: 'mc',
       stage: 'Isınma',
       q: '<code>with Session(engine) as s:</code> bloğunda <code>s.add(Musteri(ad="Ece"))</code> yaptın ama <code>commit()</code> çağırmadın. Blok bitince ne olur?',
-      o: ['Kayıt blok sonunda otomatik olarak kalıcı biçimde kaydedilir', 'Session kapanır, açık transaction geri alınır; kayıt kaydedilmez', 'Kaydedilmemiş nesne olduğu için IntegrityError fırlatılır', 'Kayıt bir sonraki session açıldığında veritabanına yazılır'],
+      o: ['Kayıt blok sonunda otomatik olarak kalıcı biçimde kaydedilir', 'Session kapanır, açık transaction geri alınır, kayıt kaydedilmez', 'Kaydedilmemiş nesne olduğu için IntegrityError fırlatılır', 'Kayıt bir sonraki session açıldığında veritabanına yazılır'],
       a: 1,
       why: 'Session\'ı with ile kapatmak commit yapmaz; açık transaction geri alınır. Otomatik commit isteniyorsa with Session(engine) as s, s.begin(): kalıbı kullanılır. Kaydetmemek bir hata değildir, bu yüzden istisna da fırlamaz.' },
     { t: 'predict',
@@ -9982,7 +9982,7 @@ print("hatalar:", hatalar)</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: 'Asistandan bir fonksiyon isteyeceksin. Hangi istem en iyi sonucu verir?',
-      o: ['"Python ile tarih işleyen, hızlı ve kullanışlı bir fonksiyon yaz; ne gerektiğini sen düşün."', '"Python 3.12, stdlib. is_gunu_ekle(tarih, n): hafta sonunu atla. Örnek: Cuma + 1 → Pazartesi. Önce testler."', '"Dünyanın en iyi ve en hızlı tarih fonksiyonunu yaz, kesinlikle hata yapma, testlere gerek yok."', '"Bir tarih fonksiyonu lazım; iş günleriyle ilgili, sen ne uygun görürsen onu yap."'],
+      o: ['"Python ile tarih işleyen, hızlı ve kullanışlı bir fonksiyon yaz, ne gerektiğini sen düşün."', '"Python 3.12, stdlib. is_gunu_ekle(tarih, n): hafta sonunu atla. Örnek: Cuma + 1 → Pazartesi. Önce testler."', '"Dünyanın en iyi ve en hızlı tarih fonksiyonunu yaz, kesinlikle hata yapma, testlere gerek yok."', '"Bir tarih fonksiyonu lazım, iş günleriyle ilgili, sen ne uygun görürsen onu yap."'],
       a: 1,
       why: 'İyi istem sürümü, kısıtı, fonksiyon imzasını, kuralı, somut girdi-çıktı örneğini ve çıktı biçimini (önce testler) içerir. "Hata yapma" gibi ifadeler bilgi taşımaz; belirsiz istem ortalama ve varsayımlarla dolu kod getirir.' },
     { t: 'mc',
@@ -10484,7 +10484,7 @@ gunicorn -k uvicorn.workers.UvicornWorker -w 4 market.main:app    # ikisi birlik
     { t: 'mc',
       stage: 'Isınma',
       q: '12-factor ilkelerine göre üretim veritabanı şifresi nerede durmalıdır?',
-      o: ['Dockerfile içinde ENV satırında', 'Çalışma anında verilen ortam değişkeninde ya da sır yöneticisinde', 'Kodun içinde, sürüm kontrolündeki ayarlar.py dosyasında sabit olarak; böylece her ortam aynı değeri görür', 'Git deposundaki .env dosyasında'],
+      o: ['Dockerfile içinde ENV satırında', 'Çalışma anında verilen ortam değişkeninde ya da sır yöneticisinde', 'Kodun içinde, sürüm kontrolündeki ayarlar.py dosyasında sabit olarak, böylece her ortam aynı değeri görür', 'Git deposundaki .env dosyasında'],
       a: 1,
       why: 'Ortama göre değişen yapılandırma, özellikle sırlar, imaja ve koda gömülmez. ENV satırı imajın katmanlarında kalır, git\'teki dosya ise depoya erişen herkese açıktır. Şifre çalışma anında ortam değişkeni ya da AWS Secrets Manager, Key Vault gibi bir sır yöneticisiyle verilir.' },
     { t: 'predict',
@@ -11051,7 +11051,7 @@ PATCH /siparisler/{id}/durum      200  durum değiştir
     { t: 'mc',
       stage: 'Isınma',
       q: 'Token imzasını doğrularken neden <code>gelen == beklenen</code> yerine <code>hmac.compare_digest(gelen, beklenen)</code> kullanılır?',
-      o: ['compare_digest büyük/küçük harf farkını yok sayar', 'compare_digest her zaman sabit sürede karşılaştırır; zamanlama saldırısını önler', '== iki metni karşılaştıramaz, TypeError verir', 'compare_digest imzayı ayrıca şifreler ve böylece token\'ı daha kısa hâle getirir'],
+      o: ['compare_digest büyük/küçük harf farkını yok sayar', 'compare_digest her zaman sabit sürede karşılaştırır, zamanlama saldırısını önler', '== iki metni karşılaştıramaz, TypeError verir', 'compare_digest imzayı ayrıca şifreler ve böylece token\'ı daha kısa hâle getirir'],
       a: 1,
       why: '== ilk farklı karakterde durur; saldırgan cevap süresini ölçerek imzayı karakter karakter tahmin edebilir. compare_digest karşılaştırmayı girdiden bağımsız sürede yapar.' },
     { t: 'predict',
@@ -11496,7 +11496,7 @@ print("Mutant hayatta kaldı: sınır değeri 500 hiç test edilmemiş!")</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: '<code>rapor.py</code> dosyası <code>from kur import kur_getir</code> ile fonksiyonu içe aktarıp kullanıyor. Testte <code>rapor.doviz_raporu</code>\'nun gerçek servisi çağırmaması için neyi yamalamalısın?',
-      o: ['patch("kur.kur_getir")', 'patch("rapor.kur_getir")', 'patch("kur_getir")', 'Hiçbirini; from-import edilen fonksiyonlar yamalanamaz'],
+      o: ['patch("kur.kur_getir")', 'patch("rapor.kur_getir")', 'patch("kur_getir")', 'Hiçbirini, from-import edilen fonksiyonlar yamalanamaz'],
       a: 1,
       why: 'from-import, rapor modülünde kur_getir adında yeni bir ad oluşturur. patch adı değiştirir; bu yüzden kullanıldığı yer olan rapor.kur_getir yamalanmalıdır. kur.kur_getir\'i yamalamak rapor\'daki kopyayı etkilemez.' },
     { t: 'mc',
@@ -11508,7 +11508,7 @@ print("Mutant hayatta kaldı: sınır değeri 500 hiç test edilmemiş!")</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: 'Test paketinin satır kapsamı %100. Mutasyon testi aracı <code>tutar &gt;= 500</code> ifadesini <code>tutar &gt; 500</code> yaptı ve tüm testler yine geçti. Bu ne anlama gelir?',
-      o: ['Mutasyon aracı hatalı çalışıyor', 'Sınır değeri 500 test edilmemiş; testlerde bir boşluk var', 'Kod yanlış, >= yerine > yazılmalı', 'Satır kapsamı %100 olduğu için sorun yok, mutant görmezden gelinebilir'],
+      o: ['Mutasyon aracı hatalı çalışıyor', 'Sınır değeri 500 test edilmemiş, testlerde bir boşluk var', 'Kod yanlış, >= yerine > yazılmalı', 'Satır kapsamı %100 olduğu için sorun yok, mutant görmezden gelinebilir'],
       a: 1,
       why: 'Hayatta kalan mutant, testlerin o değişikliği fark etmediğini gösterir. Satır kapsamı yalnızca satırın çalıştığını söyler; tutar == 500 durumu hiç denenmemiş. Çözüm: sınır değeri için test eklemek.' },
     { t: 'predict',
@@ -11933,7 +11933,7 @@ ProfileReport(df, title="Uçuşlar", minimal=True).to_file("profil.html")</pre>
         stage: 'Isınma',
         q: 'Profil çıkarırken 62 uçuşta yolcu sayısının (<code>pax</code>) 0 olduğunu gördün. İlk adımın ne olmalı?',
         o: [
-          'Bu satırları hemen sil; sıfır yolculu uçuş olamaz, ortalamayı bozarlar',
+          'Bu satırları hemen sil, sıfır yolculu uçuş olamaz, ortalamayı bozarlar',
           'Önce pax = 0 satırlarını status ile çaprazlayıp nedenini anlamak',
           'Sıfırları uçak tipine göre ortalama yolcu sayısıyla doldurmak',
           'pax sütununu analizden tamamen çıkar'
@@ -13105,8 +13105,8 @@ print(con.execute(sql).fetchall())</pre>
         stage: 'Isınma',
         q: '<code>customers LEFT JOIN orders</code> yazdın ve <code>WHERE o.order_date &gt;= \'2024-01-01\'</code> ekledin. 2024\'te hiç siparişi olmayan müşterilere ne olur?',
         o: [
-          'Listede kalırlar; sipariş sayıları 0, tarihleri NULL olarak görünür',
-          'Sonuçtan düşerler; LEFT JOIN fiilen INNER JOIN olur',
+          'Listede kalırlar, sipariş sayıları 0, tarihleri NULL olarak görünür',
+          'Sonuçtan düşerler, LEFT JOIN fiilen INNER JOIN olur',
           'Sorgu hata verir',
           'Tarihleri NULL, sayıları 1 görünür'
         ],
@@ -13651,9 +13651,9 @@ print("fark GA:", round(pb - pa - 1.96 * se, 4), "–", round(pb - pa + 1.96 * s
         q: '<code>WHERE customer_id NOT IN (SELECT customer_id FROM kara_liste)</code> sorgusu hiç satır döndürmüyor; kara listede bir satırın customer_id\'si NULL. Neden?',
         o: [
           'NOT IN alt sorguda yalnız tek bir sütun ve en fazla 1000 değer kabul eder',
-          'x NOT IN (..., NULL) hiçbir zaman TRUE olmaz; sonuç UNKNOWN',
+          'x NOT IN (..., NULL) hiçbir zaman TRUE olmaz, sonuç UNKNOWN',
           'NULL değerler alt sorguda otomatik silinir, sorgu boş liste görür',
-          'SQLite NOT IN\'i desteklemez; NOT EXISTS zorunludur'
+          'SQLite NOT IN\'i desteklemez, NOT EXISTS zorunludur'
         ],
         a: 1,
         why: '<code>x &lt;&gt; NULL</code> UNKNOWN döner; NOT IN bunların VE\'si olduğu için hiçbir satır TRUE olmaz. Güvenli kalıp <code>NOT EXISTS</code> ya da alt sorguya <code>WHERE customer_id IS NOT NULL</code> eklemektir.'
@@ -14208,8 +14208,8 @@ with torch.no_grad():
       q: 'Bir ekip 5 katmanlı bir ağ kuruyor ama hiçbir katmanda aktivasyon fonksiyonu kullanmıyor. Bu ağın gücü hakkında ne söylenebilir?',
       o: [
         'Katman sayısı arttıkça her katman yeni bir soyutlama ekler ve daha karmaşık karar sınırları öğrenir',
-        'Tek bir doğrusal katmana eşdeğerdir; doğrusal olmayan desenleri öğrenemez',
-        'Yalnızca eğitimi yavaşlatır; yeterince uzun eğitilirse sonuç aktivasyonlu ağla aynı olur',
+        'Tek bir doğrusal katmana eşdeğerdir, doğrusal olmayan desenleri öğrenemez',
+        'Yalnızca eğitimi yavaşlatır, yeterince uzun eğitilirse sonuç aktivasyonlu ağla aynı olur',
         'Aşırı öğrenme riski ortadan kalkar ve daha iyi genelleşir'
       ],
       a: 1,
@@ -14220,10 +14220,10 @@ with torch.no_grad():
       stage: 'Isınma',
       q: 'Eğitim sırasında kayıp birkaç adımda hızla büyüyüp <code>nan</code> oluyor. En olası neden ve ilk yapılacak şey?',
       o: [
-        'Öğrenme oranı çok büyük; oranı düşür ve girdileri ölçekle',
-        'Epoch sayısı çok az; eğitimi birkaç kat daha uzun sürdürmek kaybı sabitler',
-        'Ağ problem için çok küçük; her gizli katmana nöron eklemek gerekir',
-        'Dropout oranı düşük; 0.9 yap'
+        'Öğrenme oranı çok büyük, oranı düşür ve girdileri ölçekle',
+        'Epoch sayısı çok az, eğitimi birkaç kat daha uzun sürdürmek kaybı sabitler',
+        'Ağ problem için çok küçük, her gizli katmana nöron eklemek gerekir',
+        'Dropout oranı düşük, 0.9 yap'
       ],
       a: 0,
       why: 'Büyük adımlar minimumun üzerinden atlayıp sapar; ağırlıklar büyür, exp taşar ve nan oluşur. Önce öğrenme oranını düşür, girdileri ölçekle. Daha uzun eğitmek ya da büyütmek sorunu büyütür.'
@@ -14233,10 +14233,10 @@ with torch.no_grad():
       stage: 'Isınma',
       q: 'Ilgaz Bank 50 bin müşterilik bir tabloyla (yaş, segment, işlem özetleri) churn tahmini yapacak. Hangi başlangıç en makuldür?',
       o: [
-        'Sıfırdan eğitilen derin bir transformer modeli; en yeni mimari en iyi sonucu verir',
+        'Sıfırdan eğitilen derin bir transformer modeli, en yeni mimari en iyi sonucu verir',
         'Önceden eğitilmiş bir görüntü modeliyle transfer öğrenme',
         'Gradient boosting ile güçlü bir temel çizgi, gerekirse MLP ile karşılaştırma',
-        'Tek gizli katmanlı bir ağ; tablo verisinde başka model türleri işe yaramaz'
+        'Tek gizli katmanlı bir ağ, tablo verisinde başka model türleri işe yaramaz'
       ],
       a: 2,
       why: 'Tablo verisinde gradient boosting çoğu zaman en iyi ya da eşit sonucu, daha az ayar ve daha hızlı eğitimle verir. Derin öğrenme yapısız veride (görüntü, metin, ses) öne çıkar. Karşılaştırma aynı doğrulama düzeninde yapılmalıdır.'
@@ -14767,7 +14767,7 @@ assert oran == 1.0, "yön testi başarısız"
         'Kavram kayması: hedef ile girdi arasındaki ilişki değişti',
         'Etiket kayması: hedefin tanımı değişti',
         'Veri (girdi) kayması: özelliklerin dağılımı değişti',
-        'Kayma yoktur; mevsimsellik kayma sayılmaz'
+        'Kayma yoktur, mevsimsellik kayma sayılmaz'
       ],
       a: 2,
       why: 'Girdi dağılımı (P(X)) değişti, ilişki (P(y|X)) aynı: bu veri ya da kovaryat kaymasıdır. Kavram kaymasında aynı girdi farklı hedefe götürür. Mevsimsellik de kaymadır; model o mevsimi eğitimde görmediyse risklidir.'
@@ -14777,9 +14777,9 @@ assert oran == 1.0, "yön testi başarısız"
       stage: 'Isınma',
       q: 'Haftalık izleme raporunda bir özelliğin PSI değeri 0.31 çıktı. En uygun yorum hangisi?',
       o: [
-        'Kararlı; 1\'in altındaki her PSI normaldir',
-        'Büyük kayma; nedenini incele, gerekirse yeniden eğitimi değerlendir',
-        'Model kesin bozulmuştur; önceki sürüme hemen geri dönülmeli ve trafik kesilmeli',
+        'Kararlı, 1\'in altındaki her PSI normaldir',
+        'Büyük kayma, nedenini incele, gerekirse yeniden eğitimi değerlendir',
+        'Model kesin bozulmuştur, önceki sürüme hemen geri dönülmeli ve trafik kesilmeli',
         'PSI yalnız hedef değişken için anlamlıdır'
       ],
       a: 1,
@@ -15336,10 +15336,10 @@ print("öğrenilen sınırlar:", model[0].sinir_.round(0))
       stage: 'Isınma',
       q: 'İşlem saatini (0–23) doğrusal bir modele tek sayı olarak verdin. Hangi sorun çıkar ve sin/cos kodlaması neyi çözer?',
       o: [
-        '23 ile 0 sayıca uzak görünür; sin/cos ikisini çemberde yan yana koyar',
-        'Saat tam sayı olduğu için model hata verir; sin/cos ondalığa çevirir',
+        '23 ile 0 sayıca uzak görünür, sin/cos ikisini çemberde yan yana koyar',
+        'Saat tam sayı olduğu için model hata verir, sin/cos ondalığa çevirir',
         'Saat sütunu kategoriktir, sin/cos one-hot kodlamanın kısa yoludur',
-        'Hiçbir sorun çıkmaz; sin/cos kodlaması yalnız ağaç tabanlı modellerde gerekir'
+        'Hiçbir sorun çıkmaz, sin/cos kodlaması yalnız ağaç tabanlı modellerde gerekir'
       ],
       a: 0,
       why: 'Döngüsel değişkenlerde uç değerler komşudur. sin(2π·saat/24) ve cos(2π·saat/24) çifti her saati çember üzerinde bir noktaya koyar; 23 ile 0 arasındaki uzaklık 1 ile 2 arasındaki kadar olur. Ağaç modelleri eşikle bölebildiği için buna daha az ihtiyaç duyar.'
@@ -15350,7 +15350,7 @@ print("öğrenilen sınırlar:", model[0].sinir_.round(0))
       q: '5 bin farklı işyeri kimliği olan bir sütunu hedef kodlama (target encoding) ile sayıya çevireceksin. Doğru yaklaşım hangisi?',
       o: [
         'Tüm veride işyeri başına hedef ortalamasını hesapla, sonra train/test böl',
-        'One-hot kodla; 5 bin sütun modern bilgisayar için sorun değil',
+        'One-hot kodla, 5 bin sütun modern bilgisayar için sorun değil',
         'Katlar dışı (out-of-fold) hesapla ve az gözlemli değerleri genel ortalamaya yumuşat',
         'Yalnız test setinde hesapla ki eğitim kirlenmesin'
       ],
@@ -15859,7 +15859,7 @@ for i, (egt, tst) in enumerate(TimeSeriesSplit(n_splits=3, test_size=168).split(
       stage: 'Isınma',
       q: 'Saatlik talep modelini <code>KFold(5, shuffle=True)</code> ile çapraz doğruladın; skor harika, canlıda kötü. Neden?',
       o: [
-        'Saatlik veri için 5 kat azdır; 20 kat gerekir',
+        'Saatlik veri için 5 kat azdır, 20 kat gerekir',
         'Rastgele bölmede model komşu saatleri (gelecek dahil) eğitimde görür: sızıntı',
         'Ridge gibi doğrusal modeller zaman serisinde hiçbir koşulda kullanılamaz',
         'shuffle=True verildiğinde ölçekleme adımı sütun sırasını bozar ve skor şişer'
@@ -15886,9 +15886,9 @@ for i, (egt, tst) in enumerate(TimeSeriesSplit(n_splits=3, test_size=168).split(
       q: 'Bir modelin test MASE değeri (mevsimsel naive ölçekli) 0.8 çıktı. Bu ne anlama gelir?',
       o: [
         'Model test tahminlerinin %80\'inde gerçek değeri tam olarak tutturuyor',
-        'Modelin MAE\'si, eğitimdeki mevsimsel naive hatasının %80\'i kadar; temel çizgiden iyi',
+        'Modelin MAE\'si, eğitimdeki mevsimsel naive hatasının %80\'i kadar, temel çizgiden iyi',
         'Model mevsimsel naive\'den %80 daha kötü',
-        'Modelin açıkladığı varyans oranı (R²) 0.8 demektir; MASE ile R² aynı ölçüdür'
+        'Modelin açıkladığı varyans oranı (R²) 0.8 demektir, MASE ile R² aynı ölçüdür'
       ],
       a: 1,
       why: 'MASE = MAE / (eğitim döneminde mevsimsel naive\'in MAE\'si). 1\'in altı, modelin basit mevsimsel tekrar stratejisinden daha az hata yaptığını gösterir. Ölçekten bağımsız olduğu için farklı istasyonları karşılaştırmaya da yarar.'
@@ -16488,8 +16488,8 @@ def test_rapor_mart_katmanina_yazilir():
       stage: 'Isınma',
       q: 'S3 konsolunda <code>ham/kanat/ucuslar/</code> bir klasör gibi görünüyor. Gerçekte nedir?',
       o: [
-        'Diskte gerçekten ayrı bir dizin; içine dosya taşınır ve yetkisi ayrı verilir',
-        'Anahtarların ortak öneki; ayrı bir nesne olması gerekmez',
+        'Diskte gerçekten ayrı bir dizin, içine dosya taşınır ve yetkisi ayrı verilir',
+        'Anahtarların ortak öneki, ayrı bir nesne olması gerekmez',
         'Ayrı bir alt kova (sub-bucket)',
         'Yalnızca konsolun tuttuğu bir etiket (tag)'
       ],
@@ -16510,9 +16510,9 @@ def test_rapor_mart_katmanina_yazilir():
       stage: 'Isınma',
       q: 'Bir ekip her dakika birkaç KB\'lık JSON dosyasını S3\'e yazıyor ve Athena sorguları çok yavaş. En olası neden ve çözüm nedir?',
       o: [
-        'Depolama sınıfı yanlış; Glacier\'a taşınmalı',
-        'Küçük dosya sorunu; dosyalar büyük parçalarda birleştirilmeli',
-        'Bölge yanlış; veri başka bölgeye kopyalanmalı',
+        'Depolama sınıfı yanlış, Glacier\'a taşınmalı',
+        'Küçük dosya sorunu, dosyalar büyük parçalarda birleştirilmeli',
+        'Bölge yanlış, veri başka bölgeye kopyalanmalı',
         'JSON yerine CSV kullanılırsa sorun kendiliğinden kalkar'
       ],
       a: 1,
@@ -17010,7 +17010,7 @@ select * from {{ source('kanat', 'hv_passengers') }}
       q: 'ELT yaklaşımının ETL\'ye göre en belirgin avantajı hangisidir?',
       o: [
         'Ambara hiç ham veri yüklenmez, depolamadan tasarruf edilir',
-        'Ham veri ambarda kalır; dönüşüm yeniden çalıştırılabilir',
+        'Ham veri ambarda kalır, dönüşüm yeniden çalıştırılabilir',
         'Python bilmeyen hiç kimse veri hattına dokunamaz',
         'Dönüşümler ambarın dışında, ayrı sunucuda çalışır'
       ],
@@ -17021,7 +17021,7 @@ select * from {{ source('kanat', 'hv_passengers') }}
       q: 'Bir dbt modelinde <code>select * from analytics.stg_ucuslar</code> yazmak yerine <code>{{ ref(\'stg_ucuslar\') }}</code> kullanmanın temel nedeni nedir?',
       o: [
         'ref daha kısa yazılır ve okunması kolaylaşır',
-        'ref bağımlılığı kaydeder; sıra ve şema doğru belirlenir',
+        'ref bağımlılığı kaydeder, sıra ve şema doğru belirlenir',
         'Elle yazılan tablo adı SQL\'de her zaman hata verir',
         'ref sorgu sonucunu önbelleğe alıp modeli hızlandırır'
       ],
@@ -17034,7 +17034,7 @@ select * from {{ source('kanat', 'hv_passengers') }}
         'İlk çalıştırmada kaynaktan gelen tüm kayıtlar',
         'Watermark\'tan eski zaman damgasıyla geç gelenler',
         'Kaynakta zaman damgası en büyük olan son kayıt',
-        'Hiçbiri; watermark filtresi her zaman tam sonuç verir'
+        'Hiçbiri, watermark filtresi her zaman tam sonuç verir'
       ],
       a: 1,
       why: 'Kaynağa geç ulaşan (late-arriving) bir kayıt, watermark\'tan küçük bir zaman damgası taşıyorsa filtre onu sonsuza dek atlar. Çözüm: geri bakma payı (ör. son 3 gün) + unique_key ile upsert ve periyodik full-refresh.' },
@@ -17567,10 +17567,10 @@ print(con.execute("SELECT id, json_extract(ozellik, '$.garanti') FROM urun WHERE
       stage: 'Isınma',
       q: 'psycopg ile <code>cur.execute("SELECT * FROM customers WHERE city = %s", (sehir,))</code> yazıldı. <code>%s</code> burada ne işe yarar?',
       o: [
-        'Python\'un yüzde biçimlendirmesi; değer metne gömülür',
-        'Sürücünün yer tutucusu; değer ayrı ve güvenli gönderilir',
+        'Python\'un yüzde biçimlendirmesi, değer metne gömülür',
+        'Sürücünün yer tutucusu, değer ayrı ve güvenli gönderilir',
         'Yalnızca metin (str) değerler için kullanılan bir şablon',
-        'PostgreSQL\'in kendi değişken sözdizimi; Python karışmaz'
+        'PostgreSQL\'in kendi değişken sözdizimi, Python karışmaz'
       ],
       a: 1,
       why: 'psycopg %s\'yi bir yer tutucu (placeholder) olarak kullanır ve değeri SQL metninden ayrı, doğru tırnaklama ve türle iletir. Sayı, tarih, None için de %s yazılır. Metne kendin gömersen (f-string ya da %) SQL enjeksiyonuna açık olursun.' },
@@ -17588,7 +17588,7 @@ print(con.execute("SELECT id, json_extract(ozellik, '$.garanti') FROM urun WHERE
     { t: 'mc',
       stage: 'Isınma',
       q: 'Ürünlerin <code>ozellik jsonb</code> sütununda <code>ozellik @&gt; \'{"renk": "siyah"}\'</code> sorgusunu hızlandırmak için hangi indeks türü uygundur?',
-      o: ['B-tree', 'GIN', 'Hash', 'İndeks gerekmez; jsonb kendiliğinden hızlıdır'],
+      o: ['B-tree', 'GIN', 'Hash', 'İndeks gerekmez, jsonb kendiliğinden hızlıdır'],
       a: 1,
       why: 'GIN (generalized inverted index) bir değerin içindeki anahtar ve elemanları ayrı ayrı indeksler; jsonb içerme (@>), diziler ve tam metin arama için tasarlanmıştır. B-tree bütün değeri sıralar, içerik sorgusunda işe yaramaz.' },
     { t: 'predict',
@@ -18095,7 +18095,7 @@ print(con.execute("""
       o: [
         'Satış satırının tutarı',
         'Ay sonu banka hesap bakiyesi',
-        'Ürünün birim fiyatı; satırlar arasında toplanamaz',
+        'Ürünün birim fiyatı, satırlar arasında toplanamaz',
         'Satılan adet'
       ],
       a: 1,
@@ -19827,7 +19827,7 @@ def izin_detay(request, pk):
       t: 'mc',
       stage: 'Isınma',
       q: 'Refresh token döndürme (rotation) kullanan bir sistemde, <b>zaten kullanılmış</b> bir refresh token yeniden geliyor. En doğru tepki hangisi?',
-      o: ['Yeni bir access token verip devam etmek', 'Yalnız o isteği reddetmek', 'Token çalınmış say; aynı ailedeki tüm tokenları iptal et', 'Kullanıcının parolasını kendiliğinden değiştirmek'],
+      o: ['Yeni bir access token verip devam etmek', 'Yalnız o isteği reddetmek', 'Token çalınmış say, aynı ailedeki tüm tokenları iptal et', 'Kullanıcının parolasını kendiliğinden değiştirmek'],
       a: 2,
       why: 'Kullanılmış bir refresh tokenın tekrar gelmesi, iki tarafın (gerçek kullanıcı ve saldırgan) aynı tokena sahip olduğunu gösterir. Hangisinin meşru olduğu bilinemediği için aile tümden iptal edilir ve kullanıcı yeniden giriş yapar. Yalnız isteği reddetmek saldırganın elindeki yeni tokenı geçerli bırakabilir.'
     },
@@ -20349,7 +20349,7 @@ print("tam jitter :", bekleme_plani(8, jitter=True))</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Kurye paneli sipariş durumlarını Redis pub/sub ile alıyor. Panel 2 dakika bağlantısız kaldıktan sonra o aralıkta yayınlanan mesajlara ne olur?',
-      o: ['Redis onları kanal başına saklar ve panel bağlanınca sırayla iletir', 'Kaybolur; o an bağlı olmayan aboneye teslim edilmez', 'PUBLISH komutu yayıncıya hata olarak geri döner', 'Mesajlar kanala abone olan bir sonraki istemciye aktarılır'],
+      o: ['Redis onları kanal başına saklar ve panel bağlanınca sırayla iletir', 'Kaybolur, o an bağlı olmayan aboneye teslim edilmez', 'PUBLISH komutu yayıncıya hata olarak geri döner', 'Mesajlar kanala abone olan bir sonraki istemciye aktarılır'],
       a: 1,
       why: 'Redis pub/sub "ateşle ve unut" modelidir (at-most-once): mesaj yalnız o anda bağlı abonelere gider, hiçbir yerde saklanmaz. Kaçırılmaması gereken olaylar için Redis Streams (XADD/XREADGROUP) ya da kalıcı bir kuyruk kullanılır.'
     },
@@ -20843,10 +20843,10 @@ for yeni in ["Biraz geç geldi", "Ambalaj yırtıktı", "Kurye kapıyı çarptı
         stage: 'Isınma',
         q: 'Kosinüs benzerliği iki vektörün neyini karşılaştırır?',
         o: [
-          'Uzunluklarını; uzun metinler her zaman daha benzer çıkar',
-          'Yönlerini; uzunluktan bağımsız olarak aradaki açıyı ölçer',
-          'Ortak kelime sayısını; vektörleri kelime listesine çevirir',
-          'Bellekteki adreslerini; aynı nesne mi diye bakar'
+          'Uzunluklarını, uzun metinler her zaman daha benzer çıkar',
+          'Yönlerini, uzunluktan bağımsız olarak aradaki açıyı ölçer',
+          'Ortak kelime sayısını, vektörleri kelime listesine çevirir',
+          'Bellekteki adreslerini, aynı nesne mi diye bakar'
         ],
         a: 1,
         why: 'cos = a·b / (‖a‖‖b‖): normlara bölündüğü için uzunluk etkisi kalkar, yalnız açı kalır. Vektörler önceden normalize edilmişse nokta çarpımı kosinüsle aynıdır.' },
@@ -20869,7 +20869,7 @@ for yeni in ["Biraz geç geldi", "Ambalaj yırtıktı", "Kurye kapıyı çarptı
         o: [
           'Önce ilk k sonucu al, sonra yetkisiz olanları listeden at',
           'Sıralamadan önce: yalnız kullanıcının görebildiği belgeler arasında ara',
-          'Filtreye gerek yok; LLM istemde yetkisiz belgeyi kullanmamasını söyler',
+          'Filtreye gerek yok, LLM istemde yetkisiz belgeyi kullanmamasını söyler',
           'Yalnız LLM\'in ürettiği cevap metninde kişisel veri maskelenmeli'
         ],
         a: 1,
@@ -21405,7 +21405,7 @@ for adim in range(1, 11):
           'Her adımda hangi aracı çağıracağına kendisi karar veren serbest bir ajan kurmak',
           'Adımları kodda sabitlenmiş bir iş akışı (her adımda bir LLM çağrısı)',
           'Yönetici ve alt ajanlardan oluşan bir çoklu ajan sistemi kurmak gerekir',
-          'Hiç LLM kullanmamak; şikâyetler yalnızca düzenli ifadelerle işlenmeli'
+          'Hiç LLM kullanmamak, şikâyetler yalnızca düzenli ifadelerle işlenmeli'
         ],
         a: 1,
         why: 'Adımlar ve sırası belliyse iş akışı daha ucuz, hızlı ve test edilebilirdir. Ajan, adım sayısı ve sırası önceden bilinemeyen açık uçlu görevler içindir.' },
@@ -21959,8 +21959,8 @@ for sayi in [61, 62, 125, 3_521_614_606_207]:
         q: 'Sipariş API\'sini 3 kopyaya çıkardın ama kullanıcılar zaman zaman sepetlerinin boşaldığını söylüyor. En olası neden?',
         o: [
           'Yük dengeleyici round robin yerine least connections stratejisini kullanmalıydı',
-          'Sepet sunucunun belleğinde tutuluyor; istek başka kopyaya gidince görünmüyor',
-          'Üç kopya fazla geliyor; onun yerine sunucu dikey olarak ölçeklenmeliydi',
+          'Sepet sunucunun belleğinde tutuluyor, istek başka kopyaya gidince görünmüyor',
+          'Üç kopya fazla geliyor, onun yerine sunucu dikey olarak ölçeklenmeliydi',
           'Veritabanı replikasyonu açık olduğu için sepet kayıtları arada siliniyor'
         ],
         a: 1,
@@ -21970,9 +21970,9 @@ for sayi in [61, 62, 125, 3_521_614_606_207]:
         stage: 'Isınma',
         q: 'Ağ bölünmesi sırasında Lezzet Kurye cüzdan bakiyesi için hangi davranış doğrudur?',
         o: [
-          'Her iki tarafta da harcamaya izin ver; bölünme bitince farkı kapatırsın',
+          'Her iki tarafta da harcamaya izin ver, bölünme bitince farkı kapatırsın',
           'Bakiyenin kesin bilinemediği tarafta harcamayı reddet ya da beklet (tutarlılığı seç)',
-          'Bakiyeyi önbellekten oku; önbellek her zaman erişilebilirdir',
+          'Bakiyeyi önbellekten oku, önbellek her zaman erişilebilirdir',
           'CAP teoremi yalnızca NoSQL veritabanlarında geçerlidir, burada önemsizdir'
         ],
         a: 1,
@@ -22459,7 +22459,7 @@ for zaman, ad in olaylar:
       t: 'mc',
       stage: 'Isınma',
       q: 'Tüketici mesajı işleyip <b>sonra</b> offset\'i commit ediyor (en az bir kez). Commit\'ten hemen önce çökerse ne olur ve nasıl telafi edilir?',
-      o: ['Mesaj kaybolur; offset ilerlediği için telafisi yoktur', 'Kafka mesajı otomatik olarak siler; üreticinin yeniden göndermesi gerekir', 'Mesaj yeniden okunup ikinci kez işlenir; tüketiciyi idempotent yazmak gerekir', 'Tüketici grubu kalıcı olarak durur; offset\'leri elle sıfırlamak gerekir'],
+      o: ['Mesaj kaybolur, offset ilerlediği için telafisi yoktur', 'Kafka mesajı otomatik olarak siler, üreticinin yeniden göndermesi gerekir', 'Mesaj yeniden okunup ikinci kez işlenir, tüketiciyi idempotent yazmak gerekir', 'Tüketici grubu kalıcı olarak durur, offset\'leri elle sıfırlamak gerekir'],
       a: 2,
       why: 'Commit edilmemiş offset\'ten yeniden başlanacağı için aynı mesaj bir kez daha işlenir. Bu yüzden en az bir kez teslimat, işlenen kimlikleri tutan ya da upsert ile yazan idempotent bir tüketiciyle birleştirilir. Kayıp, önce commit edip sonra işlemede (en çok bir kez) olur.'
     },
@@ -22953,7 +22953,7 @@ trips.select(F.col("fare") * 1.2)      # en hızlı: hazır ifade, UDF yok</pre>
       t: 'mc',
       stage: 'Isınma',
       q: '300 milyon satırlık yolculuk tablosunu 62 satırlık istasyon tablosuyla birleştireceksin. En uygun join stratejisi hangisi?',
-      o: ['Sort-merge join: iki tabloyu da anahtara göre shuffle edip sırala', 'Önce iki tabloyu da sürücüye collect edip Python\'da birleştir', 'İstasyon tablosunu broadcast et; büyük tablo yerinde kalsın', 'Yolculuk tablosunu tek partition\'a indirip birleştir'],
+      o: ['Sort-merge join: iki tabloyu da anahtara göre shuffle edip sırala', 'Önce iki tabloyu da sürücüye collect edip Python\'da birleştir', 'İstasyon tablosunu broadcast et, büyük tablo yerinde kalsın', 'Yolculuk tablosunu tek partition\'a indirip birleştir'],
       a: 2,
       why: 'Küçük tablo her yürütücüye kopyalanınca büyük tablo hiç shuffle edilmez (broadcast hash join). Sort-merge iki büyük tablo için doğrudur; burada gereksiz yere 300 milyon satırı ağdan taşır. collect sürücünün belleğini patlatır, tek partition ise paralelliği öldürür.'
     },
@@ -23550,7 +23550,7 @@ print(len(satirlar), "olay;", [s["adim"] for s in satirlar], "| hepsi aynı iz:"
           'Yalnızca modelin doğru bildiği kolay örnekleri koymak',
           'Gerçek dağılımdan örnek almak, zor ve sınır durumları eklemek',
           'Altın örnekleri istemde few-shot örnek olarak da kullanmak',
-          'Seti hiç sürümlememek; her hafta baştan yeniden yazmak'
+          'Seti hiç sürümlememek, her hafta baştan yeniden yazmak'
         ],
         a: 1,
         why: 'Altın set gerçek trafiği temsil etmeli ve modelin zorlanacağı sınır durumları içermeli. İstemde kullanılan örnekler ölçümü şişirir; sürümsüz set ise iki çalıştırmayı karşılaştırılamaz kılar.'
@@ -23573,10 +23573,10 @@ print(len(satirlar), "olay;", [s["adim"] for s in satirlar], "| hepsi aynı iz:"
         stage: 'Isınma',
         q: 'Bir RAG asistanında getirme ölçütleri çok iyi (recall@5 = 0.95), ama kullanıcılar uydurma fiyatlardan şikâyet ediyor. Önce hangi ölçüte bakmalısın?',
         o: [
-          'MRR; doğru belge ilk sırada değilse fiyat uydurulur',
+          'MRR, doğru belge ilk sırada değilse fiyat uydurulur',
           'Sadakat: cevaptaki iddiaların getirilen kaynaklarda geçip geçmediği',
-          'Gecikme yüzdelikleri; yavaş cevaplar uydurma bilgiye yol açar',
-          'Parça boyutu; parçalar küçüldükçe uydurma kendiliğinden azalır'
+          'Gecikme yüzdelikleri, yavaş cevaplar uydurma bilgiye yol açar',
+          'Parça boyutu, parçalar küçüldükçe uydurma kendiliğinden azalır'
         ],
         a: 1,
         why: 'Getirme doğru belgeleri buluyorsa sorun üretim katmanındadır. Sadakat (faithfulness) ve atıf denetimi, cevaptaki sayı ve iddiaların kaynaklarda bulunup bulunmadığını ölçer.'
@@ -24339,7 +24339,7 @@ def destek(m: Mesaj):
           'Yalnızca eğitim verisindeki cümlelerin birebir aynısını, hızlı geçsin diye',
           'Mutlu yollarla birlikte zor vakaları: başkasının siparişi, bilinmeyen soru, saldırı',
           'Yalnızca gerçek modelin doğru cevapladığını önceden bildiğimiz kolay sorular',
-          'Her niyetten tek bir örnek; set küçük olursa hiç yanlış alarm vermez'
+          'Her niyetten tek bir örnek, set küçük olursa hiç yanlış alarm vermez'
         ],
         a: 1,
         why: 'Değerlendirme seti sistemin sözleşmesidir ve asıl değeri zor vakalardadır: güvenlik, sahiplik, "bilmiyorum" ve konu dışı istekler. Eğitim cümlelerini tekrar etmek ezberi ölçer.' },
@@ -25074,7 +25074,7 @@ print(yanit, [n.node.metadata for n in yanit.source_nodes])</pre>
         stage: 'Isınma',
         q: 'Yönetmelik güncellendi; "Hastalık izni" bölümü kısaldı ve artık 3 yerine 2 parça üretiyor. İndeksi güncellemenin doğru yolu hangisi?',
         o: [
-          'Yeni parçaları eklemek yeter; eski parçalar zamanla düşük skor alır',
+          'Yeni parçaları eklemek yeter, eski parçalar zamanla düşük skor alır',
           'Belgenin tüm eski parçalarını silmek, yenilerini eklemek, sürümü artırmak',
           'Yalnız aynı kimliğe sahip parçaların üzerine yazmak yeterli olur',
           'Artımlı güncelleme mümkün olmadığından her gece sıfırdan kurmak'
@@ -25651,10 +25651,10 @@ print(model.named_steps["tfidfvectorizer"].transform(yeni).nnz, "bilinen kelime"
         stage: 'Isınma',
         q: 'Hugging Face\'te Türkçe yorum sınıflandırmada çok başarılı bir model buldun; model kartında lisans <b>CC BY-NC 4.0</b> yazıyor. Lezzet Kurye\'nin ücretli müşteri destek ürününde kullanabilir misin?',
         o: [
-          'Evet; Hub\'da herkese açık olan her model ticari amaçla kullanılabilir',
-          'Hayır; NC (NonCommercial) ticari kullanımı yasaklar, izin ya da başka model gerekir',
-          'Evet; model kendi sunucunda çalışıyorsa lisans koşulları geçerli olmaz',
-          'Evet; yalnızca model adını ürünün hakkında sayfasında belirtmek yeterlidir'
+          'Evet, Hub\'da herkese açık olan her model ticari amaçla kullanılabilir',
+          'Hayır, NC (NonCommercial) ticari kullanımı yasaklar, izin ya da başka model gerekir',
+          'Evet, model kendi sunucunda çalışıyorsa lisans koşulları geçerli olmaz',
+          'Evet, yalnızca model adını ürünün hakkında sayfasında belirtmek yeterlidir'
         ],
         a: 1,
         why: '"Açık ağırlıklı" olmak "her amaçla serbest" demek değildir. NC lisansı ticari kullanımı yasaklar; model nerede çalışırsa çalışsın lisans geçerlidir. Ticari ürün için Apache-2.0, MIT gibi izin veren lisanslar ya da sahibinden yazılı izin gerekir.' },
@@ -26859,7 +26859,7 @@ L.push(Object.assign({ id: 'llm-async-arac', lv: 'ileri' }, {
     "40 saniye bekleyip sorgunun sonucunu <code>tool_result</code> bloğuyla göndermek",
     "İş kimliğiyle <code>status: \"running\"</code> olan sonuç",
     "Kullanıcıya \"lütfen bekleyin\" diyen bir text bloğu, tool_result olmadan",
-    "Hiç cevap vermemek; Claude sonuç gelene kadar kendiliğinden bekler"
+    "Hiç cevap vermemek, Claude sonuç gelene kadar kendiliğinden bekler"
    ],
    "a": 1,
    "why": "İlk sonuç hemen gider ve çağrıyı açık bırakır. Text bloğu tool_result yerine geçmez; cevapsız bırakılan çağrı da sonraki istekte 400 hatası verir."
@@ -26872,8 +26872,8 @@ L.push(Object.assign({ id: 'llm-async-arac', lv: 'ileri' }, {
    "o": [
     "Messages API, süre dolunca kendisi cevap üretir",
     "Claude, kendi saatini sayarak beklemeyi kendisi keser",
-    "Senin uygulaman; API değeri yalnız Claude'a söyler",
-    "Kimse; sınır yalnız bilgi amaçlıdır"
+    "Senin uygulaman, API değeri yalnız Claude'a söyler",
+    "Kimse, sınır yalnız bilgi amaçlıdır"
    ],
    "a": 2,
    "why": "API bekleme sırasında bağlantı tutmaz ve süre ölçmez. Beklemeyi yapan da sınırı uygulayan da uygulamadır."
