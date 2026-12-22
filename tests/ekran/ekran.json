@@ -78,7 +78,9 @@
   },
   {
    "ad": "Ders",
-   "sayfa": "#/lesson/kurulum-windows"
+   "sayfa": "#/lesson/kurulum-windows",
+   "haric": ".ed",
+   "_haric_neden": "Editörün renklendirme katmanı (pre, overflow hidden) yazılanı bilerek kırpar; yazı alanı kendi içinde kayar."
   },
   {
    "ad": "Pratik",
@@ -114,8 +116,12 @@
   }
  ],
  "artik_izin": [
-  "NaN"
+  "#NAME?",
+  "NaN",
+  "null"
  ],
- "_artik_izin_neden": "pandas dersleri ve görev açıklamaları NaN'ı konu olarak anlatır.",
- "kayma": {"bekle": "#main > .wrap"}
+ "_artik_izin_neden": "pandas dersleri ve görev açıklamaları NaN'ı konu olarak anlatır. JSON dersinde null, Excel otomasyonu dersinde #NAME? konunun kendisidir.",
+ "kayma": {
+  "bekle": "#main > .wrap"
+ }
 }

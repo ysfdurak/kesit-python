@@ -66,7 +66,7 @@ VIEWS.arena = { html() {
   return h;
 }, mount(m) {
   m.addEventListener('click', ev => { if (ev.target.closest('[data-act="af-role"]')) { AF.role = ''; render(); return; } const b = ev.target.closest('[data-af] button'); if (!b) return; AF[b.closest('[data-af]').dataset.af] = b.dataset.v; render(); });
-  const q = $('input[data-af="q"]', m); q.addEventListener('input', () => { AF.q = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const pos = q.selectionStart; render(); const nq = $('input[data-af="q"]'); nq.focus(); nq.setSelectionRange(pos, pos); }, 350); });
+  const q = $('input[data-af="q"]', m); q.addEventListener('input', () => { AF.q = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const pos = q.selectionStart; render(); const nq = $('input[data-af="q"]'); if (nq) { nq.focus(); nq.setSelectionRange(pos, pos); } }, 350); });
 } };
 
 /* Test çalıştırma: üretilen girdiler ve beklenen çıktılar tarayıcıda bir kez hesaplanır */
@@ -226,7 +226,7 @@ VIEWS.interview = { html() {
     const f = ev.target.closest('[data-if] button'); if (f) { IF[f.closest('[data-if]').dataset.if] = f.dataset.v; render(); return; }
     const b = ev.target.closest('.ivrate button'); if (b) { const id = b.closest('[data-iv]').dataset.iv; rateIv(id, +b.dataset.r); if ((V.id || 'bank') === 'kart') render(); else { const s = b.closest('[data-iv]').querySelector('.ivst'); s.className = 'ivst s' + b.dataset.r; s.textContent = ['Tekrar', 'Kısmen', 'Bildim'][+b.dataset.r]; toast('Kaydedildi'); } }
   });
-  const q = $('input[data-if="q"]', m); if (q) q.addEventListener('input', () => { IF.q = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const pos = q.selectionStart; render(); const nq = $('input[data-if="q"]'); nq.focus(); nq.setSelectionRange(pos, pos); }, 350); });
+  const q = $('input[data-if="q"]', m); if (q) q.addEventListener('input', () => { IF.q = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const pos = q.selectionStart; render(); const nq = $('input[data-if="q"]'); if (nq) { nq.focus(); nq.setSelectionRange(pos, pos); } }, 350); });
 } };
 const ivRole = pid => pid === 'sertifika' ? 'genel' : pid;
 C.C_LINKS.counts = pid => ({ iv: IV.filter(q => q.roles.includes(ivRole(pid))).length, ar: ARENA.filter(a => (ROLE_TRACKS[pid] || []).includes(a.track)).length });
@@ -331,7 +331,7 @@ VIEWS.mistakes = { html() {
   return h;
 }, mount(m) {
   m.addEventListener('click', ev => { const f = ev.target.closest('[data-mf] button'); if (f) { MF[f.closest('[data-mf]').dataset.mf] = f.dataset.v; if (f.closest('[data-mf]').dataset.mf === 'src') MF.topic = 'all'; render(); } });
-  const q = $('input[data-mf="q"]', m); if (q) q.addEventListener('input', () => { MF.q = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const pos = q.selectionStart; render(); const nq = $('input[data-mf="q"]'); nq.focus(); nq.setSelectionRange(pos, pos); }, 350); });
+  const q = $('input[data-mf="q"]', m); if (q) q.addEventListener('input', () => { MF.q = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const pos = q.selectionStart; render(); const nq = $('input[data-mf="q"]'); if (nq) { nq.focus(); nq.setSelectionRange(pos, pos); } }, 350); });
 } };
 
 /* ================= VERİ SETLERİ ================= */

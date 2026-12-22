@@ -84,13 +84,22 @@ def main():
         kayit = json.loads(b.evaluate('(k) => localStorage.getItem(k)', ANAHTAR) or '{}')
         if not (kayit.get('read') or {}).get('fonksiyonlar'):
             sorun.append('dev taslaktan sonra ilerleme kaydedilemiyor')
+        # 5) Python motoru inerken bağlantı koparsa ekran "yükleniyor"da kalmaz (22 Aralık 2026). Sahte motor, gerçeği gibi kesilen
+        # indirmeyi yutar ve hiç dönmez.
+        ctx5 = tarayici.new_context(service_workers='block'); c = ctx5.new_page()
+        ctx5.route('**/cdn.jsdelivr.net/**', lambda r: r.fulfill(content_type='text/javascript', body="""self.loadPyodide = () => new Promise(ok =>
+          fetch('https://cdn.jsdelivr.net/pyodide.asm.wasm').then(ok, () => {}))""") if r.request.url.endswith('/pyodide.js') else r.abort())
+        c.goto(adres); c.wait_for_timeout(1000)
+        c.evaluate("() => { PY_ENGINE.boot().catch(() => {}) }"); c.wait_for_timeout(3000)
+        if c.evaluate("() => PY_ENGINE.state()") != 'yok':
+            sorun.append('motor indirmesi kesilince ekran "' + c.evaluate("() => PY_ENGINE.state()") + '" durumunda kaldı')
         tarayici.close()
     srv.shutdown()
     if hatalar:
         sorun.append('sayfa hatası: ' + hatalar[0][:200])
     if sorun:
         print('TARAYICI ÖN TEST: KIRMIZI\n- ' + '\n- '.join(sorun)); sys.exit(1)
-    print('TARAYICI ÖN TEST: TEMİZ (iki sekme, Sıfırla, bozuk yedek, dev taslak)')
+    print('TARAYICI ÖN TEST: TEMİZ (iki sekme, Sıfırla, bozuk yedek, dev taslak, kesilen motor)')
 
 
 if __name__ == '__main__':
