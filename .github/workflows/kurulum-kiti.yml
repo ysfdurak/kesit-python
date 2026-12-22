@@ -14,3 +14,6 @@ jobs:
     with:
       ad: "Kesit Python"
       klasor: "."
+      # Kapalı ağ: Python motoru ve kütüphaneler pakete girer (sitede CDN kalır)
+      derle: python3 tools/motor-paketle.py
+      en_buyuk_mb: 250

@@ -29,6 +29,10 @@ sha256sum -c SHA256SUMS.txt --ignore-missing
 **HTTPS gerekir:** uygulama telefona kurulabilir (PWA) ve çevrimdışı çalışır; tarayıcılar bunu yalnız HTTPS'te
 (ya da `localhost`'ta) açar. Kurumun iç sertifikası yeterlidir.
 
+**İnternet gerekmez:** Python motoru ve derslerin kullandığı kütüphaneler (pandas, matplotlib, scikit-learn, DuckDB …) paketin
+içindedir (`pyodide/`, yaklaşık 145 MB). Kullanıcının tarayıcısı yalnız dersin gerektirdiği dosyaları indirir ve saklar.
+**22 Aralık 2026 ve öncesi paketlerde** motor cdn.jsdelivr.net'ten geliyordu; kapalı ağda `v2026.12.22.2` ya da yenisini kullanın.
+
 ## 3. BT için: veri nerede, dışarıya ne gider?
 
 | Soru | Cevap |
