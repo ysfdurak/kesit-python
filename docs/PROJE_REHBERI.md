@@ -99,3 +99,4 @@ Sunucu yok. `python3 tools/ghpack.py` → `gh/kesit-python/` → `main` dalına 
 | 2026-11-27 | Ders gövdeleri modül modül (açılış 3,5 → 0,6 MB gzip), statik ders sayfaları derlemede (156), kurulum derslerine 15 kod görevi, bu rehber |
 | 2026-12-10 | Yeni ders `llm-async-arac` (Claude async tools: running sonucu, wait aracı, Models API desteği, async/senkron kararı, riskli araç kilidi), 5 kod görevi; `llm-api` dersinden bağlantı |
 | 2026-12-21 | Güncellik: yeni ders `python-315` (Python 3.15: lazy import, frozendict, sentinel, comprehension içinde yıldız; 5 seçmeli, 3 kod görevi 3.12 karşılığıyla); `polars-duckdb` dersine Polars 2 (akış motoru, satır sırası, diske taşma, Map, collect_schema) ve DuckDB 2.0 LTS (VARIANT, 1.4 desteğinin sonu) bölümleri, 3 seçmeli ve 2 kod görevi |
+| 2026-12-22 | Seri ve sertifika tarihi cihazın gününe göre: gece 00.00–03.00 arası çalışma bir önceki güne yazılıyordu. |
