@@ -28,7 +28,7 @@ L.push(Object.assign({ id: 'proje-analist', lv: 'orta' }, {
     "Boşlara 0 yazarım, sefer zamanında kalkmış sayılır",
     "İptalleri ayrı sayar, hesaptan çıkarır, sayısını yazarım",
     "Tablonun ortalamasını olduğu gibi alırım, pandas boşları halleder",
-    "İptalleri sessizce silerim, raporda hiç anmam, tablo temiz görünür"
+    "İptalleri silerim, raporda anmam, tablo temiz görünür"
    ],
    "a": 1,
    "why": "İptal bir gecikme değil, ayrı bir sonuçtur. 0 yazmak ortalamayı iyi gösterir, sessizce silmek de okura yalan söyler. Çıkardığın satır sayısını yazmak raporu denetlenebilir kılar."
@@ -54,7 +54,7 @@ L.push(Object.assign({ id: 'proje-analist', lv: 'orta' }, {
     "Varsayımla bu kadar düşerdi, küçük bir deneme öneririm",
     "Tampon koyarsak geç kalkış kesinlikle bu kadar düşer",
     "Veri bunu kanıtladı, ayrıca denemeye hiç gerek yok",
-    "Sonuç belirsiz olduğu için hiçbir öneri yapamam"
+    "Sonuç belirsiz olduğu için öneri yapamam"
    ],
    "a": 0,
    "why": "Hesap bir senaryodur, ölçüm değildir. Varsayımı söyleyip küçük denemeyle ölçmeyi önermek hem karar verdirir hem güveni korur."

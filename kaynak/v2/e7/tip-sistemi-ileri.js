@@ -156,7 +156,7 @@ x = eski_fn()  # type: ignore[no-untyped-call]   # her zaman hata koduyla sustur
         'list[int] çalışma anında hata verdiği için mypy önceden uyarır'
       ], a: 1, why: 'Fonksiyon list[float] alırsa listeye 3.5 ekleyebilir ve çağıranın tamsayı listesini bozar; bu yüzden list değişmezdir. Sequence ekleme metodu sunmaz, okuma güvenlidir; Sequence[int] bu yüzden Sequence[float] yerine geçer.' },
     { t: 'mc', stage: 'Isınma', q: '<code>Annotated[int, Aralik(0, 100)]</code> çalışma anında ne yapar?', o: [
-        'Değeri otomatik olarak 0-100 aralığında doğrular',
+        'Değeri 0-100 aralığında doğrular',
         'Hiçbir şey denetlemez, tipe okunabilir bir ek bilgi (metadata) iliştirir',
         'int tipini Aralik tipine dönüştürür',
         'Yalnızca mypy çalıştırıldığında var olur, çalışma anında silinir'

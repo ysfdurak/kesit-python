@@ -1635,7 +1635,7 @@ except TypeError as e:
 `,
     ex: [
       { t: 'mc', q: 'Alt sınıfta <code>__init__</code> tanımlanırsa üst sınıfın <code>__init__</code> metodu ne olur?',
-        o: ['Otomatik olarak önce çalışır, alt sınıfın __init__ metodu onun ardından gelir', 'Otomatik olarak sonra çalışır', 'Çağrılmaz, super().__init__ ile açıkça çağrılmalıdır', 'SyntaxError oluşur'],
+        o: ['Önce çalışır, alt sınıfın __init__ metodu onun ardından gelir', 'Sonra çalışır, alt sınıfın __init__ metodu ondan önce gelir', 'Çağrılmaz, super().__init__ ile açıkça çağrılmalıdır', 'SyntaxError oluşur'],
         a: 2, why: 'Python üst sınıf kurucusunu örtük çağırmaz; alt sınıf kurucu yazıyorsa ortak nitelikler için super().__init__(...) çağırmak alt sınıfın sorumluluğudur.' },
       { t: 'code', id: 'kalitim-polimorfizm-1',
         q: '<p>Verilen <code>Hesap</code> sınıfından türeyen <code>Kredili</code> sınıfını yaz: <code>Kredili(no, bakiye=0.0, limit=1000.0)</code>; kurucu ortak alanlar için <code>super().__init__</code> kullansın ve <code>limit</code> niteliğini eklesin. <code>cek(tutar)</code> metodunu ez: <code>tutar &gt; bakiye + limit</code> ise <code>ValueError</code> yükseltsin, değilse bakiyeden düşsün (eksiye inebilir).</p>',
@@ -3483,7 +3483,7 @@ print("5000 havale:", havale("TR01", "TR02", 5000.0), bakiyeler())</pre>
       why: 'Bağlantı bağlam yöneticisi olarak kullanılınca hatasız çıkışta commit, istisnada rollback yapar; CHECK kısıtı eksi bakiyeyi veritabanı seviyesinde engeller.' },
 
     { t: 'mc', q: '<code>with con:</code> bloğu bittiğinde sqlite3 bağlantısına ne olur?',
-      o: ['Bağlantı kapanır', 'Transaction commit edilir, bağlantı açık kalır', 'Tablolar silinir', 'Hiçbir şey, with yalnızca dosyalar içindir'],
+      o: ['Bağlantı kapanır', 'Transaction commit edilir, bağlantı açık kalır', 'Tablolar silinir', 'İkisi de olmaz, with yalnızca dosyalar içindir'],
       a: 1,
       why: 'sqlite3.Connection\'ın bağlam yöneticisi transaction\'ı yönetir: hatasız çıkışta commit, istisnada rollback. Bağlantıyı kapatmak için ayrıca close() gerekir.' },
 
@@ -4144,7 +4144,7 @@ except RuntimeError as e:
       a: 1,
       why: 'Yeni dal açmak (switch -c) işi ana koddan izole eder. stash yarım işi geçici kaldırır, wip commit geçmişi kirletir, main\'e push ise tam da kaçınılması gereken şeydir.' },
     { t: 'mc', q: 'Bir ekip arkadaşın yanlışlıkla <code>.env</code> dosyasını commit edip push etti ve sonra sildi. Şimdi ne yapılmalı?',
-      o: ['Hiçbir şey, dosya silindiği için sorun kalmadı', '.env\'i .gitignore\'a eklemek yeterli', 'İçindeki anahtarları derhal iptal edip yenilemek ve .gitignore\'a eklemek', 'Depoyu silip temiz geçmişle yeniden oluşturmak, anahtarlar böylece güvende kalır'],
+      o: ['Bir şey yapmak gerekmez, dosya silindiği için sorun kalmadı', '.env\'i .gitignore\'a eklemek yeterli', 'İçindeki anahtarları derhal iptal edip yenilemek ve .gitignore\'a eklemek', 'Depoyu silip temiz geçmişle yeniden oluşturmak, anahtarlar böylece güvende kalır'],
       a: 2,
       why: 'Push edilen içerik Git geçmişinde ve uzak sunucuda kalır; silmek geçmişi temizlemez. Sızan anahtar artık sızmış sayılır ve iptal edilir. .gitignore tekrarını önler ama olanı geri almaz.' },
     { t: 'mc', q: 'Kod incelemesinde (code review) aşağıdaki yorumlardan hangisi iyi örnektir?',
@@ -4462,7 +4462,7 @@ print("başarılı:", sonuc.wasSuccessful())</pre>
       why: 'Her kural için pozitif, negatif ve sınır testi yazılır; fabrika fonksiyonu test verisini kısa tutar. Bozulmuş kurala karşı testin düşmesi, testin gerçekten çalıştığını gösterir.' },
 
     { t: 'mc', q: 'Raporda tutarları JSON\'a <code>"8500.00"</code> metni olarak yazdık, <code>8500.0</code> sayısı olarak değil. Bunun nedeni nedir?',
-      o: ['JSON sayı tipini desteklemez', 'Metin daha az yer kaplar', 'Alıcı taraf metni kayıpsız Decimal\'e çevirebilir, float yuvarlama hatası taşıyabilir', 'json.dumps Decimal\'i kendiliğinden metne çevirir, bu yüzden başka bir biçimde yazmak mümkün olmaz'],
+      o: ['JSON sayı tipini desteklemez', 'Metin daha az yer kaplar', 'Alıcı taraf metni kayıpsız Decimal\'e çevirebilir, float yuvarlama hatası taşıyabilir', 'json.dumps Decimal\'i metne çevirir, başka bir biçimde yazmak mümkün olmaz'],
       a: 2,
       why: 'JSON sayıları çoğu dilde float olarak okunur ve para hassasiyeti kaybolabilir; metin ise Decimal("8500.00") ile birebir geri döner. json.dumps Decimal\'i tanımaz, default ile biz çeviririz.' }
   ],

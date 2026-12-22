@@ -74,9 +74,9 @@ print(supheliler(akis))</pre>
         stage: 'Isınma',
         q: 'Canlı kodlamada problemi okudun ve hemen bir çözüm aklına geldi. İlk ne yapmalısın?',
         o: [
-          'Görüşmeciyi bekletmemek için hemen kodlamaya başlamak',
+          'Görüşmeciyi bekletmemek için kodlamaya başlamak',
           'Girdi ve kenar durumları sorup örnekle yaklaşımı anlatmak',
-          'Önce en iyi çözümü bulana kadar uzun süre sessizce düşünmek',
+          'En iyi çözümü bulana kadar konuşmadan düşünmek',
           'Benzer bir LeetCode sorusunun numarasını söylemek'
         ],
         a: 1,

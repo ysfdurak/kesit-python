@@ -113,7 +113,7 @@ print(temizle("  Anadolu Market Rapor "))
         stage: 'Isınma',
         q: '<code>key=itemgetter("sehir", "tutar")</code> her eleman için ne döndürür?',
         o: [
-          'Yalnızca "sehir" değerini döndürür, ikinci argüman tamamen yok sayılır',
+          'Yalnızca "sehir" değerini döndürür, ikinci argüman yok sayılır',
           '("sehir", "tutar") metinlerinden oluşan sabit bir demet',
           '(k["sehir"], k["tutar"]) demeti döndürür',
           'İki alanı içeren yeni bir sözlük: {"sehir": ..., "tutar": ...}'
@@ -127,7 +127,7 @@ print(temizle("  Anadolu Market Rapor "))
           'Aynı girdiyle her çalıştırmada aynı sürede biter',
           'Eşit anahtarlıların girdideki sırası korunur',
           'Sıralama sırasında girdi listesi değiştirilmez',
-          'Karşılaştırılamayan türlerde bile hiçbir koşulda hata fırlatmaz'
+          'Karşılaştırılamayan türlerde hata fırlatmaz'
         ],
         a: 1,
         why: 'Kararlılık, eşit anahtarlı elemanların önceki sırasının bozulmaması demektir. Bu sayede önce ikincil, sonra birincil ölçüte göre sıralayarak karışık yönlü çok ölçütlü sıralama yapılabilir.' },

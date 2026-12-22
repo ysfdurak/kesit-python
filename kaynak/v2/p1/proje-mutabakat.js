@@ -24,9 +24,9 @@ L.push(Object.assign({ id: 'proje-mutabakat', lv: 'orta' }, {
    "stage": "Isınma",
    "q": "Kupon servisinden gelen dosyada 1.511 satır, senin hesabında 1.508 kupon var. Fark 3 satır. Ne dersin?",
    "o": [
-    "Fark küçük olduğu için kabul eder, işi hemen kapatırım",
+    "Fark küçük olduğu için kabul eder, işi kapatırım",
     "Satır satır karşılaştırırım, hatalar birbirini götürebilir",
-    "Dosyayı silip servis ekibinden hemen yenisini isterim",
+    "Dosyayı silip servis ekibinden yenisini isterim",
     "Kendi hesabımı dosyadaki sayıya göre düzeltip geçerim"
    ],
    "a": 1,

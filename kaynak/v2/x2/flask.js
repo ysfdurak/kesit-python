@@ -61,7 +61,7 @@ def sepet_api():
       { t: 'mc',
         stage: 'Isınma',
         q: 'Aynı <code>/urunler</code> adresi bazen tam sayfa, bazen yalnız tablo satırlarını döndürüyor. Flask görünümü hangisini döndüreceğine nasıl karar verir?',
-        o: ['URL\'nin sonuna HTMX kendiliğinden ?partial=1 ekler', 'HTMX isteğe HX-Request: true başlığını ekler, görünüm bu başlığa bakar', 'İstek POST ise parça, GET ise tam sayfa döndürülür', 'Flask, isteğin tarayıcıdan mı JavaScript\'ten mi geldiğini kendisi bilir'],
+        o: ['HTMX adresin sonuna ?partial=1 ekler, görünüm bu değere bakar', 'İstekteki HX-Request başlığına bakar', 'İsteğin POST mu GET mi olduğuna bakar', 'Tarayıcının gönderdiği User-Agent başlığına bakar'],
         a: 1,
         why: 'HTMX her isteğe HX-Request başlığı koyar. Başlık yoksa istek normal gezinmedir (adres çubuğu, arama motoru) ve tam sayfa döner; böylece sayfa JavaScript olmadan da çalışır.' },
       { t: 'mc',

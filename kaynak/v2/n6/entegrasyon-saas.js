@@ -240,7 +240,7 @@ async def odeme(request: Request, x_imza: str = Header(...)):
       t: 'mc',
       stage: 'Isınma',
       q: 'Bir tedarikçinin sistemi webhook sunmuyor, yalnız <code>GET /orders?since=...</code> uç noktası var. Siparişleri en fazla 10 dakika gecikmeyle almak istiyorsun. Doğru kalıp hangisi?',
-      o: ['10 dakikada bir çalışan betik, son updated_at imleç olarak saklanır', 'Bir webhook alıcısı yazıp tedarikçinin bize kendiliğinden istek göndermesini beklemek', 'Her çalıştırmada bütün siparişleri baştan çekip tabloya yeniden eklemek', 'Sorgu aralığını 1 saniyeye indirip imleç tutmadan hep son sayfayı okumak'],
+      o: ['10 dakikada bir çalışan betik, son updated_at imleç olarak saklanır', 'Bir webhook alıcısı yazıp tedarikçinin istek göndermesini beklemek', 'Her çalıştırmada bütün siparişleri baştan çekip tabloya yeniden eklemek', 'Sorgu aralığını 1 saniyeye indirip imleç tutmadan hep son sayfayı okumak'],
       a: 0,
       why: 'Webhook sunmayan sistemde çekme (polling) tek seçenektir. İmleç yalnız yeni kayıtları istemeni sağlar; bütün veriyi her seferinde çekmek kotayı yer ve tekrar yaratır, imleçsiz sık sorgu ise hem israf hem tekrar demektir.'
     },
@@ -256,7 +256,7 @@ async def odeme(request: Request, x_imza: str = Header(...)):
       t: 'mc',
       stage: 'Isınma',
       q: 'Sheets\'e bayi satışlarını yazan betik zamanlayıcı yüzünden aynı sabah iki kez çalıştı ve satırlar ikiye katlandı. Kalıcı çözüm hangisi?',
-      o: ['Betiğin başına bekleme (sleep) koymak', 'Satırları her çalıştırmada append_row ile eklemeye devam edip haftada bir elle temizlemek', 'Anahtar sütununa göre upsert yapmak: varsa güncelle, yoksa ekle', 'Tabloyu her çalıştırmada tamamen silip baştan yazmak'],
+      o: ['Betiğin başına bekleme (sleep) koymak', 'Satır eklemeyi sürdürüp haftada bir elle temizlemek', 'Kaydı anahtarından bulup varsa güncellemek', 'Tabloyu her çalıştırmada silip baştan yazmak'],
       a: 2,
       why: 'Upsert betiği idempotent yapar: kaç kez çalışırsa çalışsın sonuç aynıdır. Tamamen silip yazmak da tekrar etmez ama başkalarının elle eklediği sütunları ve biçimi siler, yazma sırasında tabloyu boş gösterir ve kotayı gereksiz harcar.'
     },

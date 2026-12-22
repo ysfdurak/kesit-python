@@ -283,7 +283,7 @@ def test_rapor_mart_katmanina_yazilir():
         'Depolama sınıfı yanlış, Glacier\'a taşınmalı',
         'Küçük dosya sorunu, dosyalar büyük parçalarda birleştirilmeli',
         'Bölge yanlış, veri başka bölgeye kopyalanmalı',
-        'JSON yerine CSV kullanılırsa sorun kendiliğinden kalkar'
+        'JSON yerine CSV kullanılırsa sorun kalkar'
       ],
       a: 1,
       why: 'Sorgu motoru her dosya için ayrı istek ve açma maliyeti öder; milyonlarca küçük dosya hem yavaş hem pahalıdır. Periyodik birleştirme (compaction) ve sütun tabanlı biçim (Parquet) standart çözümdür.' },

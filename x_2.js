@@ -224,7 +224,7 @@ print(olgu[["TarihKey", "tutar"]].head(3))</pre><div class="tbl-wrap"><table><tr
       { t: 'mc',
         stage: 'Isınma',
         q: 'Neden Power BI\'a tek bir dev düz tablo yerine yıldız şeması (olgu + boyutlar) vermek tercih edilir?',
-        o: ['Power BI düz tabloları hiçbir şekilde içe aktaramadığı için yıldız şeması zorunludur', 'Boyut bilgisi her satırda tekrarlanmaz, model küçülür, filtreler öngörülebilir çalışır', 'Yıldız şeması verinin ilk kez ve tamamen Excel\'de açılmasını sağlar', 'Olgu tablosunda yalnız metin sütunlar bulunduğu için sıkıştırma çok artar'],
+        o: ['Power BI düz tabloları içe aktaramadığı için yıldız şeması zorunludur', 'Boyut bilgisi her satırda tekrarlanmaz, model küçülür, filtreler öngörülebilir çalışır', 'Yıldız şeması verinin ilk kez Excel\'de açılmasını sağlar', 'Olgu tablosunda yalnız metin sütunlar bulunduğu için sıkıştırma çok artar'],
         a: 1,
         why: 'Düz tablo da yüklenebilir ama ürün adı, kategori, şehir gibi metinler her satırda tekrarlanır. Yıldız şemasında boyut bir kez tutulur, ilişkiler üzerinden filtrelenir; aynı Tarih boyutu Satışlar ve Hedefler gibi birden çok olguyu birlikte filtreleyebilir.' },
       { t: 'predict',
@@ -440,7 +440,7 @@ async def siparis(sid: int, oturum: Oturum):
       { t: 'mc',
         stage: 'Isınma',
         q: 'Mobil uygulamada siparişler offset sayfalamayla (<code>LIMIT 20 OFFSET 20</code>) en yeniden eskiye listeleniyor. Kullanıcı 1. sayfayı okurken 3 yeni sipariş geldi. 2. sayfada ne olur?',
-        o: ['Hiçbir şey, veritabanı ilk sorgunun anlık görüntüsünü saklar ve 2. sayfa ona göre gelir', '1. sayfanın son 3 siparişi 2. sayfanın başında tekrar görünür', '2. sayfa boş döner çünkü OFFSET değeri artık geçersiz olur', 'Yeni 3 sipariş 2. sayfanın sonuna eklenir'],
+        o: ['Bir şey değişmez, veritabanı ilk sorgunun anlık görüntüsünü saklar', '1. sayfanın son 3 siparişi 2. sayfanın başında tekrar görünür', '2. sayfa boş döner çünkü OFFSET değeri artık geçersiz olur', 'Yeni 3 sipariş 2. sayfanın sonuna eklenir'],
         a: 1,
         why: 'Yeni kayıtlar listenin başına girince her şey 3 sıra kayar; OFFSET 20 artık eski 18. sıradan başlar. Cursor sayfalama "şu anahtardan sonrası" dediği için bu kaymadan etkilenmez.' },
       { t: 'mc',
@@ -611,7 +611,7 @@ def sepet_api():
       { t: 'mc',
         stage: 'Isınma',
         q: 'Aynı <code>/urunler</code> adresi bazen tam sayfa, bazen yalnız tablo satırlarını döndürüyor. Flask görünümü hangisini döndüreceğine nasıl karar verir?',
-        o: ['URL\'nin sonuna HTMX kendiliğinden ?partial=1 ekler', 'HTMX isteğe HX-Request: true başlığını ekler, görünüm bu başlığa bakar', 'İstek POST ise parça, GET ise tam sayfa döndürülür', 'Flask, isteğin tarayıcıdan mı JavaScript\'ten mi geldiğini kendisi bilir'],
+        o: ['HTMX adresin sonuna ?partial=1 ekler, görünüm bu değere bakar', 'İstekteki HX-Request başlığına bakar', 'İsteğin POST mu GET mi olduğuna bakar', 'Tarayıcının gönderdiği User-Agent başlığına bakar'],
         a: 1,
         why: 'HTMX her isteğe HX-Request başlığı koyar. Başlık yoksa istek normal gezinmedir (adres çubuğu, arama motoru) ve tam sayfa döner; böylece sayfa JavaScript olmadan da çalışır.' },
       { t: 'mc',
@@ -1314,13 +1314,13 @@ print(lgbm.best_iteration_)</pre><div class="warn"><b>Erken durdurmada test sız
       { t: 'mc',
         stage: 'Isınma',
         q: 'Boosting modelinde <code>learning_rate</code>\'i 0.1\'den 0.02\'ye düşürdün, diğer her şey aynı. Ne beklersin?',
-        o: ['Aynı başarı için yaklaşık 5 kat daha çok tur gerekir, erken durdurma daha geç tetiklenir', 'Model daha hızlı eğitilir çünkü her ağaç daha küçük ve daha sığ kurulur', 'Ağaçların yaprak sayısı öğrenme hızıyla orantılı olarak kendiliğinden azalır', 'Hiçbir fark olmaz, learning_rate yalnız sınıflandırmada kullanılır'],
+        o: ['Aynı başarı için yaklaşık 5 kat daha çok tur gerekir, erken durdurma daha geç tetiklenir', 'Model daha hızlı eğitilir çünkü her ağaç daha küçük ve daha sığ kurulur', 'Ağaçların yaprak sayısı öğrenme hızıyla orantılı azalır', 'Fark olmaz, learning_rate yalnız sınıflandırmada kullanılır'],
         a: 0,
         why: 'learning_rate her ağacın katkısını ölçekler. Küçük adımlarla aynı yola gitmek daha çok adım ister; karşılığında genelleme çoğu zaman iyileşir. Ağaç yapısı max_leaf_nodes ile belirlenir.' },
       { t: 'mc',
         stage: 'Isınma',
         q: 'Lezzet Kurye verisinde 30 değerli <code>restoran</code> sütununu HistGradientBoosting\'e nasıl vermek en uygunudur?',
-        o: ['Restoran numarasını tamsayı olarak vermek, ağaç zaten uygun bölmeyi kendisi bulur', 'category tipine çevirip categorical_features ile belirtmek, ağaç kategorileri gruplar', 'One-hot ile 30 sütuna açmak zorunludur, boosting kategorik veri kabul etmez', 'Sütunu tamamen atmak, 30 farklı değer ağaç modelleri için çok fazladır'],
+        o: ['Restoran numarasını tamsayı olarak vermek, ağaç zaten uygun bölmeyi kendisi bulur', 'category tipine çevirip categorical_features ile belirtmek, ağaç kategorileri gruplar', 'One-hot ile 30 sütuna açmak zorunludur, boosting kategorik veri kabul etmez', 'Sütunu atmak, 30 farklı değer ağaç modelleri için çok fazladır'],
         a: 1,
         why: 'Tamsayı kodlama yapay bir sıra (7 &lt; 12) varsayar. One-hot çalışır ama her bölmede tek kategoriyi ayırabildiği için verimsizdir. Doğal kategorik destek, kategori kümelerini tek bölmede ayırabilir. 255\'ten az kategori sınırı vardır.' },
       { t: 'predict',
@@ -1762,15 +1762,15 @@ X.push(
 { id: 'gui-tkinter', ex: [ K('tkinter-yerel', 'Gerçek bir pencere aç. Tarayıcıda çalışmaz; tkinter Python\'la birlikte gelir (Linux\'ta <code>python3-tk</code> paketi gerekebilir).', ['Kodu <code>pencere.py</code> olarak kaydet.', 'Çalıştır; pencere açılır.', 'Düğmeye bas: etiket değişmeli.'], { file: 'import tkinter as tk\n\npencere = tk.Tk()\npencere.title("Sayaç")\nsayi = tk.IntVar(value=0)\ntk.Label(pencere, textvariable=sayi).pack(padx=40, pady=10)\ntk.Button(pencere, text="Artır", command=lambda: sayi.set(sayi.get() + 1)).pack(pady=10)\npencere.mainloop()\n', fname: 'pencere.py', cmd: 'python pencere.py' }) ] },
 { id: 'orkestrasyon', ex: [ K('orkestrasyon-yerel', 'Airflow kurmadan önce zamanlamanın temelini dene: bir betiği her dakika çalıştır.', ['Kodu <code>/tam/yol/is.py</code> olarak kaydet.', 'macOS/Linux: <code>crontab -e</code> ile aşağıdaki satırı ekle. Windows: Görev Zamanlayıcı\'da aynı işi tanımla.', 'İki dakika bekle, <code>is.log</code> dosyasına bak.', 'Bittiğinde satırı sil.'], { file: 'from datetime import datetime\n\nwith open("/tam/yol/is.log", "a", encoding="utf-8") as f:\n    f.write(datetime.now().isoformat(timespec="seconds") + " çalıştı\\n")\n', fname: 'is.py', cmd: '* * * * * /usr/bin/python3 /tam/yol/is.py', expect: '2026-11-02T10:15:00 çalıştı\n2026-11-02T10:16:00 çalıştı' }) ] },
 { id: 'kurulum-araclar', ex: [
-  M('kurulum-araclar-1', 'Yeni başlıyorsun ve Kasım 2026\'da bilgisayarına Python kuracaksın. En mantıklı seçim hangisi?', ['En yeni sürümün bir öncesi (3.14): tam destekte, paketlerin hazır derlemeleri de var', 'Destek süresi bitmiş eski bir sürüm', 'Henüz çıkmamış ön sürüm (3.16)', 'Tarayıcıdaki motorla aynı kalsın diye mutlaka 3.12, başka sürümde dersler hiç çalışmaz'], 0, 'Yeni çıkan sürümde bazı paketlerin hazır derlemesi gecikebilir. Tarayıcı motorunun 3.12 olması bilgisayarındaki seçimi bağlamaz; temel dil aynıdır.'),
-  M('kurulum-araclar-2', '<code>python --version</code> 3.14 diyor ama <code>pip install requests</code> sonrası <code>import requests</code> hata veriyor. İlk bakacağın şey?', ['pip başka bir Python\'a kuruyor olabilir: <code>python -m pip install requests</code> ile dene', 'Bilgisayarı yeniden başlat', 'requests paketi Python 3.14 ile kaldırıldı; yerine standart kütüphanedeki <code>urllib</code> kullanılır', 'Dosyayı .txt olarak kaydet'], 0, '<code>python -m pip</code> paketi tam olarak o Python\'a kurar.'),
+  M('kurulum-araclar-1', 'Yeni başlıyorsun ve Kasım 2026\'da bilgisayarına Python kuracaksın. En mantıklı seçim hangisi?', ['3.14: tam destekte, paketlerin hazır derlemeleri de var', '3.9: en uzun denenmiş sürüm, paketler ona göre yazılmış', '3.16: ön sürüm ama yeni özellikler önce onda', '3.12: tarayıcıdaki motorla aynı, başka sürümde dersler çalışmaz'], 0, 'Yeni çıkan sürümde bazı paketlerin hazır derlemesi gecikebilir. Tarayıcı motorunun 3.12 olması bilgisayarındaki seçimi bağlamaz; temel dil aynıdır.'),
+  M('kurulum-araclar-2', '<code>python --version</code> 3.14 diyor ama <code>pip install requests</code> sonrası <code>import requests</code> hata veriyor. İlk bakacağın şey?', ['pip başka bir Python\'a kuruyor olabilir, <code>python -m pip</code> ile dene', 'Terminal eski yolu hatırlıyor olabilir, bilgisayarı yeniden başlat', 'requests 3.14\'te kaldırılmış olabilir, <code>urllib</code> kullan', 'Dosyanın adı requests ile çakışıyor olabilir, uzantısını değiştir'], 0, '<code>python -m pip</code> paketi tam olarak o Python\'a kurar.'),
   O('kurulum-araclar-3', 'Sıfırdan bir projeye başlarken adımları sırala.', ['Python\'ı kur ve python --version ile doğrula', 'Proje klasörünü aç', 'python -m venv .venv ile sanal ortam kur', 'Sanal ortamı etkinleştir', 'python -m pip install ile paketleri kur', 'Kodu yaz ve çalıştır'], 'Sanal ortam paket kurmadan önce etkin olmalı; yoksa paketler genel Python\'a gider.'),
-  M('kurulum-araclar-x3', 'Tarayıcıda çalışan kod bilgisayarında neden farklı davranabilir?', ['Thread, süreç ve ağ burada kısıtlı, paket sürümleri de farklı olabilir', 'Tarayıcıda farklı bir dil çalışır', 'Python her bilgisayarda farklı sonuç üretir', 'Fark olmaz, aynı CPython olduğu için paketler ve thread\'ler birebir aynı çalışır'], 0, 'Temel dil aynıdır; farklar çalışma ortamından gelir.'),
+  M('kurulum-araclar-x3', 'Tarayıcıda çalışan kod bilgisayarında neden farklı davranabilir?', ['Tarayıcıda thread ve ağ kısıtlıdır', 'Tarayıcıda Python yerine JavaScript çalışır', 'Python bilgisayara göre farklı sonuç üretir', 'Tarayıcıda ondalık sayılar yuvarlanır'], 0, 'Temel dil aynıdır; farklar çalışma ortamından gelir.'),
   K('kurulum-araclar-x4', 'Kurulum kontrol listesi: bilgisayarında tek tek dene.', ['Terminal aç ve <code>python --version</code> (macOS/Linux: <code>python3 --version</code>) yaz.', '<code>python -m pip --version</code> yaz.', 'Masaüstünde <code>merhaba.py</code> oluştur, aşağıdaki kodu yaz.', '<code>python merhaba.py</code> ile çalıştır.'], { file: 'import sys\nprint("Merhaba, Python", sys.version_info.major)\n', fname: 'merhaba.py', cmd: 'python merhaba.py', expect: 'Merhaba, Python 3' })
 ] },
 { id: 'kurulum-windows', ex: [
   M('kurulum-windows-1', 'PowerShell\'de <code>python</code> yazınca Microsoft Store açılıyor. Neden?', ['Windows\'un "uygulama yürütme takma adı" gerçek Python\'un önüne geçiyor', 'Python yalnız Store\'dan kurulabilir', 'İnternet bağlantın yok', 'PowerShell Python çalıştıramaz, bu yüzden Windows komutu mağazaya yönlendirir'], 0, 'Ayarlar → Uygulamalar → Uygulama yürütme takma adları bölümünden kapatılır ya da PATH düzeltilir.'),
-  M('kurulum-windows-2', '<code>\'python\' is not recognized</code> hatası alıyorsun, kurulum bitmişti. En olası neden?', ['Python PATH\'te değil ya da terminal kurulumdan önce açıktı', 'Python 32 bit kurulmuş, Windows 11 bu sürümün komutunu tanımıyor', 'Dosya adı yanlış', 'pip eski'], 0, 'Terminali kapatıp aç; sürmezse <code>py</code> dene ya da PATH\'i düzelt.'),
+  M('kurulum-windows-2', '<code>\'python\' is not recognized</code> hatası alıyorsun, kurulum bitmişti. En olası neden?', ['Python PATH\'e eklenmemiş', 'Python 32 bit kurulmuş, Windows 11 bu sürümün komutunu tanımıyor', 'Dosya adı yanlış', 'pip eski'], 0, 'Terminali kapatıp aç; sürmezse <code>py</code> dene ya da PATH\'i düzelt.'),
   M('kurulum-windows-3', 'python.org Windows için bugün hangisini öne çıkarıyor?', ['Python install manager (yükleme yöneticisi); klasik yükleyici de sunuluyor', 'Yalnız Microsoft Store; python.org artık indirilebilir yükleyici sunmuyor ve her sürümü mağazaya yönlendiriyor', 'Yalnız kaynak koddan derleme', 'Windows desteği kalktı'], 0, 'Yönetici birden çok sürümü kurup seçmeyi kolaylaştırır; klasik yükleyiciyle de çalışırsın.'),
   O('kurulum-windows-4', 'Windows\'ta sanal ortam kurma adımlarını sırala.', ['py -3.14 -m venv .venv', '.venv\\Scripts\\Activate.ps1', 'python -m pip install pandas', 'python rapor.py', 'deactivate'], 'Önce ortam, sonra etkinleştir, sonra kur ve çalıştır. İş bitince deactivate.'),
   M('kurulum-windows-5', 'Türkçe karakterli CSV\'yi <code>open(yol)</code> ile okurken <code>UnicodeDecodeError</code> alıyorsun (Python 3.14). Doğru düzeltme?', ['<code>open(yol, encoding="utf-8")</code> yaz', 'Dosya adını İngilizce yap', 'Python\'ı yeniden kur', 'errors="ignore" ekleyip harfleri kaybet'], 0, 'Windows\'ta 3.14 ve öncesinde varsayılan kodlama sistem kod sayfasıdır; 3.15 ile UTF-8 oldu. Kodlamayı her zaman açıkça yaz.'),
@@ -1780,22 +1780,22 @@ X.push(
   M('kurulum-macos-linux-1', 'macOS\'ta <code>python</code> "command not found" diyor, <code>python3</code> çalışıyor. Ne yapmalısın?', ['<code>python3</code> kullan; sanal ortam etkinken <code>python</code> da çalışır', 'Sistem dosyalarını sil', 'Linux kur', 'Python 2 kur; macOS <code>python</code> komutunu yalnız bu eski sürüme ayırır'], 0, 'macOS ve çoğu Linux\'ta komut adı python3\'tür.'),
   M('kurulum-macos-linux-2', 'Sistem Python\'una <code>sudo pip install</code> ile paket kurmak neden kötü fikir?', ['İşletim sisteminin kullandığı paketleri bozabilir, sanal ortam kullan', 'pip sudo ile çalışmaz', 'Paketler yönetici hakkıyla daha yavaş iner ve sonraki güncellemeler durur', 'Lisansa aykırıdır'], 0, 'Yeni Linux sürümleri bu yüzden externally-managed-environment hatası verir.'),
   O('kurulum-macos-linux-3', 'macOS\'ta Homebrew ile proje başlatma adımlarını sırala.', ['brew install python@3.14', 'python3.14 --version', 'python3.14 -m venv .venv', 'source .venv/bin/activate', 'python -m pip install requests'], 'Önce kur ve doğrula, sonra sanal ortam; etkinleştirince python doğru yeri gösterir.'),
-  M('kurulum-macos-linux-4', '<code>which python</code> <code>/usr/bin/python3</code> gösteriyor, sanal ortam etkinleştirdiğini sanıyorsun. Sorun ne?', ['Ortam etkin değil, etkin olsaydı .venv/bin/python görünürdü', 'Sanal ortam bozuk olamaz, her şey doğru, which her zaman sistem yolunu gösterir', 'which yanlış çalışır', 'Python silinmiş'], 0, '<code>source .venv/bin/activate</code> çalıştır ve yeniden bak.'),
+  M('kurulum-macos-linux-4', '<code>which python</code> <code>/usr/bin/python3</code> gösteriyor, sanal ortam etkinleştirdiğini sanıyorsun. Sorun ne?', ['Ortam etkin değil, yoksa .venv/bin/python görünürdü', 'Sorun yok, which etkin ortamda da sistem yolunu gösterir', 'which eski yolu hatırlıyor, terminali yeniden açmak yeter', 'Ortamın Python\'u silinmiş, sistemdekine düşülmüş'], 0, '<code>source .venv/bin/activate</code> çalıştır ve yeniden bak.'),
   K('kurulum-macos-linux-5', 'macOS / Linux kontrol listesi.', ['<code>python3 --version</code> yaz; yoksa Homebrew (<code>brew install python@3.14</code>) ya da paket yöneticisiyle kur.', 'Bir klasörde <code>python3 -m venv .venv</code> çalıştır.', '<code>source .venv/bin/activate</code> yaz; satır başında (.venv) görünür.', '<code>which python</code> çıktısı .venv içini göstermeli.'], { cmd: 'which python', expect: '/home/sen/proje/.venv/bin/python' })
 ] },
 { id: 'vscode', ex: [
   M('vscode-1', 'VS Code altta yanlış Python\'u gösteriyor, <code>import pandas</code> sarı çiziliyor. Çözüm?', ['Komut paletinde "Python: Select Interpreter" ile .venv\'i seç', 'pandas\'ı silip yeniden yaz', 'VS Code\'u kaldır', 'Dosyayı proje dışındaki bir klasöre taşı, eklenti orada pandas\'ı yeniden tarar'], 0, 'Editör hangi yorumlayıcıyı kullandığını bilmelidir.'),
-  M('vscode-2', 'Hata ayıklayıcıda bir satırın solunu tıkladın. Ne oldu?', ['Kesme noktası (breakpoint) koydun: kod orada durur, değişkenlere bakarsın', 'Satırı sildin', 'Satırı yorum satırına çevirdin, çalıştırırken atlanır ve değişkenler görünmez', 'Dosya kaydedildi'], 0, 'F5 ile başlat, F10 ile adım adım ilerle.'),
+  M('vscode-2', 'Hata ayıklayıcıda bir satırın solunu tıkladın. Ne oldu?', ['Kesme noktası koydun, kod orada durur', 'Satırı yorum satırına çevirdin, kod onu atlar', 'Satırı sabitledin, kaydırınca ekranda kalır', 'Satırı seçtin, yalnız o satır çalışır'], 0, 'F5 ile başlat, F10 ile adım adım ilerle.'),
   O('vscode-3', 'Yeni projede VS Code hazırlığını sırala.', ['Klasörü VS Code ile aç', 'Python eklentisini kur', 'Terminalde .venv oluştur', 'Python: Select Interpreter ile .venv\'i seç', 'Kaydederken biçimlendirme için Ruff ya da Black ayarla'], 'Yorumlayıcı seçimi ortam kurulduktan sonra yapılır.'),
   M('vscode-4', 'Proje ayarlarını ekip arkadaşlarınla paylaşmak istiyorsun. Nereye yazarsın?', ['Proje klasöründeki <code>.vscode/settings.json</code>', 'Kullanıcı ayarlarına (<code>%APPDATA%</code> altındaki <code>settings.json</code>)', '<code>.env</code> dosyasına', '<code>requirements.txt</code>\'e'], 0, 'Proje ayarı kullanıcı ayarını geçersiz kılar ve depoyla paylaşılır.'),
   K('vscode-5', 'VS Code kontrol listesi.', ['VS Code ve Python eklentisini kur.', 'Bir klasör aç, <code>rapor.py</code> oluştur, <code>print("ok")</code> yaz.', 'Sağ alttan .venv yorumlayıcısını seç.', 'Üç satırlı kodda bir kesme noktası koy, F5 ile dur, değişkene bak.'])
 ] },
 { id: 'jupyter-colab', ex: [
   M('jupyter-colab-1', 'Hücreleri rastgele sırada çalıştırdın, sonuç tutmuyor. Kesin çözüm?', ['"Restart and run all" ile baştan sırayla çalıştır', 'Hücreleri silip unut', 'Bilgisayarı kapat', 'Hücre numaralarını elle düzeltip kaydet, sıra yerine oturur'], 0, 'Defter sırası değil çalışma sırası geçerlidir; temiz çalışma bunu doğrular.'),
-  M('jupyter-colab-2', 'Colab\'de dün yüklediğin dosya bugün yok. Neden?', ['Oturum geçicidir, dosyaları Drive\'a kaydet ya da yeniden yükle', 'Colab dosyaları 24 saatte sıkıştırır, önce arşivden açman gerekir', 'Google hesabın kapandı', 'pandas siler'], 0, 'Colab çalışma ortamı oturum bitince sıfırlanır.'),
+  M('jupyter-colab-2', 'Colab\'de dün yüklediğin dosya bugün yok. Neden?', ['Oturum geçicidir, dosyayı Drive\'a kaydetmek gerekir', 'Colab dosyaları 24 saatte arşivler, açmak gerekir', 'Oturum başka bir Google hesabıyla açılmıştır', 'Defter kaydedilmeden kapatılmıştır'], 0, 'Colab çalışma ortamı oturum bitince sıfırlanır.'),
   O('jupyter-colab-3', 'Temiz bir analiz defteri akışını sırala.', ['Sanal ortamda jupyter kur', 'Defteri aç, ilk hücreye import\'ları yaz', 'Veriyi oku ve incele', 'Analizi hücrelere böl', 'Restart and run all ile doğrula', 'HTML olarak dışa aktar'], 'Paylaşmadan önce temiz çalıştırma şart.'),
-  M('jupyter-colab-4', 'Defterdeki <code>!pip install x</code> neden bazen başka ortama kurar?', ['! kabukta çalışır, çekirdeğin Python\'u olmayabilir; <code>%pip install x</code> kullan', 'Defter pip\'i kendi önbelleğinden çalıştırır; önbelleği temizleyip komutu aynen yinele', 'x paketi yoktur', 'Hücre uzun'], 0, '%pip çekirdeğin ortamına kurar.'),
-  M('jupyter-colab-5', 'conda ne zaman işine yarar?', ['C kütüphanesi ağırlıklı bilimsel paketleri ve Python sürümünü birlikte yönetmek istediğinde', 'Her projede zorunludur, pip ile kurulan paketler Jupyter defterinde hiçbir zaman açılamadığında', 'Yalnız Windows\'ta', 'Python yazmak için'], 0, 'Çoğu proje için venv ve pip yeter; ağır bağımlılıklarda conda kolaylık sağlar.'),
+  M('jupyter-colab-4', 'Defterdeki <code>!pip install x</code> neden bazen başka ortama kurar?', ['! kabuktaki pip\'i çağırır, o da başka Python\'un olabilir', '! defterin eski önbelleğinden kurar, önbelleği temizlemek gerekir', '! yalnız o hücre için kurar, sonraki hücrede paket kaybolur', '! paketi bulamazsa benzer adlı bir başkasını kurar'], 0, '<code>%pip install x</code> çekirdeğin ortamına kurar.'),
+  M('jupyter-colab-5', 'conda ne zaman işine yarar?', ['Python dışında C kütüphanelerini de yönetmek istediğinde', 'Paketi yalnız Jupyter defterinde kullanacağında', 'Yalnız Windows\'ta çalışacağında', 'Betiği tek dosya olarak dağıtacağında'], 0, 'Çoğu proje için venv ve pip yeter; ağır bağımlılıklarda conda kolaylık sağlar.'),
   K('jupyter-colab-6', 'Bilgisayarında dene.', ['Sanal ortamda <code>python -m pip install notebook</code> yaz.', '<code>jupyter notebook</code> ile aç, yeni defter oluştur.', 'Bir hücreye <code>2 + 2</code> yaz, Shift+Enter ile çalıştır.', 'İstersen aynı şeyi colab.research.google.com üzerinde dene.'], { expect: '4' })
 ] },
 { id: 'terminal-temelleri', ex: [
@@ -1942,7 +1942,7 @@ for c in dep["spec"]["template"]["spec"]["containers"]:
         id: 'docker-deploy-y1',
         stage: 'Isınma',
         q: 'Bir podun <b>readinessProbe</b>\'u başarısız olmaya başladı, livenessProbe ise geçiyor. Kubernetes ne yapar?',
-        o: ['Podu hemen yeniden başlatır', 'Podu Service\'in trafik listesinden çıkarır, yeniden başlatmaz', 'Deployment\'ı bir önceki sürüme geri alır', 'Hiçbir şey, readiness yalnız ilk açılışta denetlenir'],
+        o: ['Podu yeniden başlatır', 'Podu Service\'in trafik listesinden çıkarır, yeniden başlatmaz', 'Deployment\'ı bir önceki sürüme geri alır', 'Bir şey yapmaz, readiness yalnız ilk açılışta denetlenir'],
         a: 1,
         why: 'Readiness "trafik almaya hazır mısın?" sorusudur; başarısızsa pod Service uç noktalarından çıkarılır ama çalışmaya devam eder (ör. veritabanı geçici olarak yok). Yeniden başlatma liveness başarısız olduğunda yapılır. Geri alma otomatik değildir, kubectl rollout undo ile sen yaparsın.'
       },
@@ -2623,9 +2623,9 @@ print(supheliler(akis))</pre>
         stage: 'Isınma',
         q: 'Canlı kodlamada problemi okudun ve hemen bir çözüm aklına geldi. İlk ne yapmalısın?',
         o: [
-          'Görüşmeciyi bekletmemek için hemen kodlamaya başlamak',
+          'Görüşmeciyi bekletmemek için kodlamaya başlamak',
           'Girdi ve kenar durumları sorup örnekle yaklaşımı anlatmak',
-          'Önce en iyi çözümü bulana kadar uzun süre sessizce düşünmek',
+          'En iyi çözümü bulana kadar konuşmadan düşünmek',
           'Benzer bir LeetCode sorusunun numarasını söylemek'
         ],
         a: 1,
@@ -2818,10 +2818,10 @@ schtasks /run /tn "AnadoluRapor"                   # şimdi dene</pre>
         stage: 'Isınma',
         q: 'Her 15 dakikada çalışan bir otomasyon için hangi bildirim politikası doğrudur?',
         o: [
-          'Her çalıştırmanın sonunda kanala kısa bir başarı mesajı göndermek',
-          'Durum değişince ya da hatada bildirmek, tekrarı susturmak',
-          'Tüm sonuçları biriktirip yalnız haftalık bir özet e-postası göndermek',
-          'Bildirim göndermeyip her şeyi yalnızca log dosyasına yazmak'
+          'Her çalıştırmanın sonunda bildirmek',
+          'Yalnız durum değişince bildirmek',
+          'Sonuçları biriktirip haftada bir bildirmek',
+          'Bildirmeyip yalnız log dosyasına yazmak'
         ],
         a: 1,
         why: 'Günde 96 başarı mesajı kanalı gürültüye çevirir ve insanlar onu sessize alır; o zaman gerçek hata da görülmez. Haftalık özet ya da yalnız log ise hatayı geç fark ettirir.'
@@ -3652,7 +3652,7 @@ for t in [0, 0, 0, 0, 0.5, 1.2, 5]:
         stage: 'Isınma',
         q: 'Sabit pencereli hız sınırı (dakikada 100 istek) için hangisi doğru bir eleştiridir?',
         o: [
-          'Redis olmadan hiçbir şekilde uygulanamaz, bellekte çalışmaz',
+          'Redis olmadan uygulanamaz, bellekte çalışmaz',
           'Pencere sınırında iki saniyede 200 istek geçebilir',
           'Her istek için tüm zaman damgası geçmişini saklamak gerekir',
           'Kullanıcı başına değil yalnızca tüm sistem için uygulanabilir'
@@ -3864,7 +3864,7 @@ async def tablolari_kur():
         o: [
           'Tek bir <code>op.alter_column(..., new_column_name=...)</code> satırı',
           '<code>ad</code> sütununu silen ve <code>tam_ad</code> ekleyen iki işlem',
-          'Hiçbir işlem, autogenerate ad değişikliğini görmez',
+          'İşlem üretilmez, autogenerate ad değişikliğini görmez',
           'Tabloyu silip yeniden oluşturan tek bir <code>op.drop_table</code>'
         ],
         a: 1,
@@ -4427,7 +4427,7 @@ quality:
         stage: 'Isınma',
         q: '10.000 satırlık günlük partide 12 satır şemaya uymuyor. Karantina yaklaşımında ne yapılır?',
         o: [
-          '12 satır sessizce atılır, kalan 9.988 satır hedef tabloya yüklenir',
+          '12 satır atılır, kalan 9.988 satır hedef tabloya yüklenir',
           'Tüm parti reddedilir ve ertesi gün kaynaktan yeniden denenir',
           '9.988 satır yüklenir, 12 satır ham hâli ve nedeniyle ayrı tabloya',
           '12 satırdaki hatalı alanlar varsayılan değerlerle doldurulup yüklenir'

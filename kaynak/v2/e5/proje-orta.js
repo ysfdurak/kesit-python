@@ -117,7 +117,7 @@ python -m unittest discover -s tests</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Günlük işlem dosyasında 10.000 satırdan 3\'ü bozuk (tarih biçimi yanlış). Operasyon raporu için en uygun davranış hangisidir?',
-      o: ['İlk bozuk satırda programı durdurup hiç rapor üretmemek', 'Bozuk satırları sessizce atlayıp hiçbir yere yazmamak', 'Geçerli satırları işleyip bozukları satır numarasıyla raporlamak', 'Bozuk tarihleri o günün tarihiyle doldurmak'],
+      o: ['İlk bozuk satırda programı durdurup hiç rapor üretmemek', 'Bozuk satırları atlayıp raporda anmamak', 'Geçerli satırları işleyip bozukları satır numarasıyla raporlamak', 'Bozuk tarihleri o günün tarihiyle doldurmak'],
       a: 2,
       why: 'Hata toplama stratejisi işi durdurmadan sorunları görünür kılar; satır numarası kaynağın düzeltilmesini sağlar. Sessizce atlamak veri kaybını gizler, uydurma değer ise raporu yanlış yapar. Bozuk oranı bir eşiği aşarsa dosyanın tamamını reddetmek de bu stratejinin parçasıdır.'
     },

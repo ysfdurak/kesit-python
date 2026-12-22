@@ -92,7 +92,7 @@ quality:
         stage: 'Isınma',
         q: '10.000 satırlık günlük partide 12 satır şemaya uymuyor. Karantina yaklaşımında ne yapılır?',
         o: [
-          '12 satır sessizce atılır, kalan 9.988 satır hedef tabloya yüklenir',
+          '12 satır atılır, kalan 9.988 satır hedef tabloya yüklenir',
           'Tüm parti reddedilir ve ertesi gün kaynaktan yeniden denenir',
           '9.988 satır yüklenir, 12 satır ham hâli ve nedeniyle ayrı tabloya',
           '12 satırdaki hatalı alanlar varsayılan değerlerle doldurulup yüklenir'

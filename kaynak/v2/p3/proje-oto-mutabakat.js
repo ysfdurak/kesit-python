@@ -57,7 +57,7 @@ L.push(Object.assign({ id: 'proje-oto-mutabakat', lv: 'ileri' }, {
     "Yeni rapor yazmalı",
     "Hata verip durmalı",
     "İçerik özetiyle atlamalı",
-    "Önceki raporu tamamen silmeli"
+    "Önceki raporu silmeli"
    ],
    "a": 2,
    "why": "Dosya adı kimlik değildir."

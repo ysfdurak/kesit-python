@@ -42,7 +42,7 @@ L.push(Object.assign({ id: 'mcp-protokolu', lv: 'ileri' }, {
    "o": [
     "JSON-RPC -32602 hatası",
     "isError: true ile sonuç",
-    "Sessizce bugünü kullanmak",
+    "Boş tarih yerine bugünü kullanmak",
     "Bağlantıyı kapatmak"
    ],
    "a": 1,
@@ -56,7 +56,7 @@ L.push(Object.assign({ id: 'mcp-protokolu', lv: 'ileri' }, {
    "o": [
     "İstemci bozuk ileti alır",
     "Çıktı log dosyasına gider",
-    "Hiçbir etkisi olmaz",
+    "Etkisi olmaz, istemci satırı atlar",
     "Sunucu daha hızlı çalışır"
    ],
    "a": 0,

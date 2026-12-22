@@ -37,10 +37,10 @@ L.push(Object.assign({ id: 'proje-oto-onay', lv: 'ileri' }, {
    "stage": "Isınma",
    "q": "Süreç gönderimden sonra, kayıttan önce öldü. Yeniden çalışınca ne olur?",
    "o": [
-    "Sipariş tamamen kaybolur",
+    "Sipariş kaybolur",
     "Olay kaydı bozulur",
     "Tekrar gönderilir",
-    "Talep kendiliğinden silinir"
+    "Talep silinir"
    ],
    "a": 2,
    "why": "Tekrar gönderilir. Karşı taraf numarayı anahtar sayıyorsa zarar yoktur."

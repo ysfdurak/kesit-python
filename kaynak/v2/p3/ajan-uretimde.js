@@ -69,7 +69,7 @@ L.push(Object.assign({ id: 'ajan-uretimde', lv: 'ileri' }, {
    "q": "Ödeme aracı zaman aşımına uğradı. Doğru davranış hangisi?",
    "o": [
     "Aynı anahtarla tekrar dene",
-    "Yeni anahtarla hemen tekrar dene",
+    "Yeni anahtarla tekrar dene",
     "Modelden kararını sor",
     "Kullanıcıya başarılı de"
    ],

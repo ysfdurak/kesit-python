@@ -131,7 +131,7 @@ print(len(kayit))               # kullanılmayan nesne önbellekten düştü
       ], a: 1, why: 'Parametre çağıranın nesnesine bağlanır. append nesneyi yerinde değiştirir, çağıran görür. lst = [1] ise yalnızca yerel adı yeni bir listeye bağlar; dışarıdaki a etkilenmez.' },
     { t: 'mc', stage: 'Isınma', q: '200 MB\'lık bir <code>bytes</code> tamponundan 50 parçayı işleyeceksin. <code>memoryview</code> kullanmanın kazancı nedir?', o: [
         'Dilimler kopyalanmaz, her parça aynı belleğe açılan bir penceredir',
-        'Veriyi otomatik olarak sıkıştırır ve diskte saklar',
+        'Veriyi sıkıştırır ve diskte saklar',
         'bytes nesnesini değişebilir yapar, böylece yerinde düzenlenir',
         'Dilimleme paralel iş parçacıklarında çalıştırılır'
       ], a: 0, why: 'bytes[a:b] her seferinde yeni bir bytes kopyası üretir; memoryview dilimi ise kaynağın aynı belleğine bakar. Değişebilirlik kaynağa bağlıdır: bytes üzerindeki görünüm salt okunurdur.' },

@@ -255,7 +255,7 @@ print(Hesap._sayac)</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Hesap sınıfının <code>__init__</code> metodunda <code>self.__pin = "1234"</code> yazılmış. Sınıf dışından bu değere hangi adla erişilir?',
-      o: ['<code>h.__pin</code>', '<code>h._Hesap__pin</code>', '<code>h._pin</code>', 'Hiçbir şekilde erişilemez'],
+      o: ['<code>h.__pin</code>', '<code>h._Hesap__pin</code>', '<code>h._pin</code>', 'Dışarıdan erişilemez'],
       a: 1,
       why: 'Sınıf gövdesinde yazılan __ad biçimli adlar _SinifAdi__ad olarak yeniden adlandırılır (name mangling). h.__pin AttributeError verir. Erişim mümkündür ama sözleşmeyi bozar; Python gerçek gizlilik sağlamaz.'
     },
@@ -271,7 +271,7 @@ print(Hesap._sayac)</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Yalnız getter\'ı olan (setter tanımlanmamış) bir property\'ye <code>nesne.alan = 5</code> ile değer atamaya çalışırsan ne olur?',
-      o: ['Değer sessizce yok sayılır', 'AttributeError fırlatılır', 'Getter yeni değeri döndürmeye başlar', 'Nesnenin __dict__\'ine alan eklenir'],
+      o: ['Değer yok sayılır', 'AttributeError fırlatılır', 'Getter yeni değeri döndürmeye başlar', 'Nesnenin __dict__\'ine alan eklenir'],
       a: 1,
       why: 'Setter\'ı olmayan property salt okunurdur; Python atamayı AttributeError ile reddeder. Sessizce yok sayma ya da __dict__\'e yazma olmaz, çünkü property sınıf düzeyinde tanımlıdır ve nesne sözlüğünden önce gelir.'
     },

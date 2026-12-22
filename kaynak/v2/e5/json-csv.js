@@ -112,7 +112,7 @@ python -m json.tool --json-lines log.jsonl  # her satırı ayrı doğrula</pre>
       t: 'mc',
       stage: 'Isınma',
       q: '<code>csv.DictWriter(f, fieldnames=["ad", "sehir"])</code> ile yazarken bir kayıtta <code>"parola"</code> anahtarı da varsa varsayılan davranış nedir?',
-      o: ['parola sütunu otomatik eklenir', 'Fazla anahtar sessizce atlanır', 'ValueError fırlatılır', 'Satır tamamen boş yazılır'],
+      o: ['parola sütunu otomatik eklenir', 'Fazla anahtar atlanır', 'ValueError fırlatılır', 'Satır boş yazılır'],
       a: 2,
       why: 'extrasaction varsayılanı "raise"\'dır: fieldnames\'te olmayan anahtar ValueError verir. Bu, gizli bir alanın yanlışlıkla dışa aktarılmasını engelleyen bilinçli bir güvenlik önlemidir; atlamak istiyorsan extrasaction="ignore" yazarsın.'
     },

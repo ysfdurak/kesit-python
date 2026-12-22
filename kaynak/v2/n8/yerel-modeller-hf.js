@@ -278,7 +278,7 @@ print(model.named_steps["tfidfvectorizer"].transform(yeni).nnz, "bilinen kelime"
         q: 'Hugging Face\'te Türkçe yorum sınıflandırmada çok başarılı bir model buldun; model kartında lisans <b>CC BY-NC 4.0</b> yazıyor. Lezzet Kurye\'nin ücretli müşteri destek ürününde kullanabilir misin?',
         o: [
           'Evet, Hub\'da herkese açık olan her model ticari amaçla kullanılabilir',
-          'Hayır, NC (NonCommercial) ticari kullanımı yasaklar, izin ya da başka model gerekir',
+          'Hayır, NC (NonCommercial) ticari kullanımı yasaklar',
           'Evet, model kendi sunucunda çalışıyorsa lisans koşulları geçerli olmaz',
           'Evet, yalnızca model adını ürünün hakkında sayfasında belirtmek yeterlidir'
         ],

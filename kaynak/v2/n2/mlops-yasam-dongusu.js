@@ -224,7 +224,7 @@ assert oran == 1.0, "yön testi başarısız"
       o: [
         'Kararlı, 1\'in altındaki her PSI normaldir',
         'Büyük kayma, nedenini incele, gerekirse yeniden eğitimi değerlendir',
-        'Model kesin bozulmuştur, önceki sürüme hemen geri dönülmeli ve trafik kesilmeli',
+        'Model bozulmuştur, önceki sürüme dönülmeli ve trafik kesilmeli',
         'PSI yalnız hedef değişken için anlamlıdır'
       ],
       a: 1,

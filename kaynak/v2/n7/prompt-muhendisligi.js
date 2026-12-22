@@ -339,7 +339,7 @@ print(s.ad, "v" + str(s.surum), s.parmak_izi, "|", s.aciklama)</pre>
           'Önce tüm olumlu, sonra tüm olumsuz örnekleri art arda koymak',
           'Her etiketten örnek koymak, etiketleri karıştırmak, sınır durum eklemek',
           'Değerlendirme setindeki soruların aynısını örnek olarak kullanmak',
-          'Tek bir uzun örnek yeterlidir, sayının hiçbir etkisi yoktur'
+          'Tek bir uzun örnek yeterlidir, sayının etkisi yoktur'
         ],
         a: 1,
         why: 'Model son gördüğü örneklere ve sık gördüğü etikete kayabilir; dengeli ve karışık örnekler bunu azaltır. Değerlendirme sorularını örnek yapmak ölçümü şişirir (veri sızıntısı).'

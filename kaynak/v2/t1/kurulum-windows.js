@@ -208,7 +208,7 @@ print(shlex.split(r"TargetDir=C:\\Python312"))   # tırnaksız: ters bölü kayb
       q: '<code>where.exe python</code> komutu şu iki satırı yazdırıyor:<br><code>C:\\Users\\ayse\\AppData\\Local\\Microsoft\\WindowsApps\\python.exe</code><br><code>C:\\Users\\ayse\\AppData\\Local\\Programs\\Python\\Python312\\python.exe</code><br>Terminale <code>python</code> yazınca ne olur?',
       o: [
         'Gerçek kurulum her zaman takma addan önce geldiği için Python 3.12 açılır',
-        'İlk satırdaki Store takma adı çalışır, Store açılır ya da "not found" yazar',
+        'İlk satırdaki Store takma adı çalışır, Store açılır',
         'Windows iki eşleşmeyi görünce hangisini istediğini soran bir menü açar',
         'Komut belirsiz olduğu için hiçbiri çalışmaz ve terminal hata kodu döner'
       ],

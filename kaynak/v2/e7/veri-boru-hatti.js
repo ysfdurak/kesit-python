@@ -111,7 +111,7 @@ print(sorted(p.name for p in klasor.iterdir()))
 `,
   ex: [
     { t: 'mc', stage: 'Isınma', q: 'Artımlı yüklemede watermark değerini ne zaman ilerletmelisin?', o: [
-        'Kaynaktan veriyi çekmeden hemen önce, şimdiki saate',
+        'Kaynaktan veriyi çekmeden önce, şimdiki saate',
         'Yükleme başarıyla bitince, yüklenen en büyük değere',
         'Veri çekilir çekilmez, yükleme daha başlamadan önce',
         'Her gece sabit saatte, yüklemenin sonucundan bağımsız'

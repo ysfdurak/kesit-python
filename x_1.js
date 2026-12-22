@@ -485,7 +485,7 @@ uv run main.py                # projenin ortamında çalıştır</pre><p>Ekibin 
         o: [
           'Her yıl Ekim\'de yeni bir 3.x çıkar ve bir sürüm toplam yaklaşık 5 yıl desteklenir',
           'Yeni sürümler düzensiz çıkar, her sürüm sonsuza dek güvenlik yaması almaya devam eder',
-          'Her ay yeni bir 3.x çıkar, eski sürümler yeni çıkanla birlikte hemen kaldırılır',
+          'Her ay yeni bir 3.x çıkar, eski sürümler yeni çıkanla birlikte kaldırılır',
           'Yalnızca sondaki sayı (3.12.4\'teki 4) yeni dil özellikleri ve söz dizimi getirir'
         ],
         a: 0,
@@ -499,7 +499,7 @@ uv run main.py                # projenin ortamında çalıştır</pre><p>Ekibin 
         o: [
           'İkinci yazım paketi daha hızlı indirir ve sıkıştırılmış biçimde kurar',
           'Paket, tam olarak o <code>python</code> komutunun çalıştırdığı yorumlayıcıya kurulur',
-          'pip artık tek başına bir komut olarak hiçbir işletim sisteminde bulunmuyor',
+          'pip komutu artık işletim sistemlerinde bulunmuyor',
           'İkinci yazım sanal ortama gerek kalmadan tüm projeleri birbirinden yalıtır'
         ],
         a: 1,
@@ -3823,7 +3823,7 @@ print(temizle("  Anadolu Market Rapor "))
         stage: 'Isınma',
         q: '<code>key=itemgetter("sehir", "tutar")</code> her eleman için ne döndürür?',
         o: [
-          'Yalnızca "sehir" değerini döndürür, ikinci argüman tamamen yok sayılır',
+          'Yalnızca "sehir" değerini döndürür, ikinci argüman yok sayılır',
           '("sehir", "tutar") metinlerinden oluşan sabit bir demet',
           '(k["sehir"], k["tutar"]) demeti döndürür',
           'İki alanı içeren yeni bir sözlük: {"sehir": ..., "tutar": ...}'
@@ -3837,7 +3837,7 @@ print(temizle("  Anadolu Market Rapor "))
           'Aynı girdiyle her çalıştırmada aynı sürede biter',
           'Eşit anahtarlıların girdideki sırası korunur',
           'Sıralama sırasında girdi listesi değiştirilmez',
-          'Karşılaştırılamayan türlerde bile hiçbir koşulda hata fırlatmaz'
+          'Karşılaştırılamayan türlerde hata fırlatmaz'
         ],
         a: 1,
         why: 'Kararlılık, eşit anahtarlı elemanların önceki sırasının bozulmaması demektir. Bu sayede önce ikincil, sonra birincil ölçüte göre sıralayarak karışık yönlü çok ölçütlü sıralama yapılabilir.' },
@@ -5915,7 +5915,7 @@ except TypeError as e:
 <div class="note"><b>Gerçek işte</b>Django'nun sınıf tabanlı görünümleri (class-based views), unittest'in <code>TestCase</code>'i ve scikit-learn'ün tahminleyicileri (<code>fit</code>/<code>predict</code>) şablon metot ve sınıf niteliği ezme üzerine kuruludur: sen yalnız <code>template_name = "..."</code> ya da <code>setUp</code> yazarsın, iskeleti çerçeve çalıştırır. Bir kütüphanenin sınıfından türetmeden önce belgesinde "hangi metotları ezmen bekleniyor" kısmını oku; dokümante edilmemiş iç metotları ezmek sürüm yükseltmede kırılır.</div>
 `,
   ex: [
-    { t: 'mc', stage: 'Isınma', q: 'Soyut metodu <code>raise NotImplementedError</code> ile yazmak yerine <code>ABC</code> + <code>@abstractmethod</code> kullanmanın temel faydası nedir?', o: ['Kod belirgin biçimde daha hızlı çalışır', 'Eksik alt sınıf, örneklenirken yakalanır', 'Alt sınıflar super() çağırmak zorunda kalmaz', 'Soyut metotlar otomatik olarak statik olur'], a: 1, why: 'NotImplementedError ancak metot çağrıldığında ortaya çıkar. ABC ise soyut metodu tanımlamayan sınıfın örneklenmesini engeller; hata çok daha erken fark edilir.' },
+    { t: 'mc', stage: 'Isınma', q: 'Soyut metodu <code>raise NotImplementedError</code> ile yazmak yerine <code>ABC</code> + <code>@abstractmethod</code> kullanmanın temel faydası nedir?', o: ['Kod belirgin biçimde daha hızlı çalışır', 'Eksik alt sınıf, örneklenirken yakalanır', 'Alt sınıflar super() çağırmak zorunda kalmaz', 'Soyut metotlar statik olur'], a: 1, why: 'NotImplementedError ancak metot çağrıldığında ortaya çıkar. ABC ise soyut metodu tanımlamayan sınıfın örneklenmesini engeller; hata çok daha erken fark edilir.' },
     { t: 'mc', stage: 'Isınma', q: '<code>Hesap.cek(tutar)</code> yetersiz bakiyede <code>ValueError</code> fırlatıyor. Hangi alt sınıf tasarımı Liskov ilkesini <b>bozar</b>?', o: ['Kredili.cek, limit aşılırsa ValueError fırlatır', 'Vadeli.cek, vade dolmadıysa ValueError fırlatır', 'Kilitli.cek(tutar, sifre): zorunlu ek parametre ister', 'Vip.cek, işlemi ayrıca loglar ve super().cek çağırır'], a: 2, why: 'Hesap bekleyen kod cek(tutar) diye çağırır; zorunlu yeni parametre isteyen alt sınıf bu çağrıyı TypeError ile kırar. Aynı hata türünü farklı kurala göre fırlatmak ya da ek iş yapmak sözleşmeyi bozmaz.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Üst sınıf metodu <code>self.tur()</code> çağırıyor. Çıktı ne olur?', code: 'class Hesap:\n    def tur(self):\n        return "genel"\n    def rapor(self):\n        return "Hesap: " + self.tur()\n\nclass Vadeli(Hesap):\n    def tur(self):\n        return "vadeli"\n\nprint(Vadeli().rapor())\nprint(Hesap().rapor())\n', o: ['Hesap: genel\nHesap: genel', 'Hesap: vadeli\nHesap: genel', 'Hesap: vadeli\nHesap: vadeli', 'AttributeError hatası verir'], a: 1, why: 'rapor üst sınıfta tanımlı olsa da self bir Vadeli nesnesidir; self.tur() araması Vadeli\'den başlar (dinamik bağlama). Hesap nesnesinde ise kendi tur metodu çalışır.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Sınıf niteliği alt sınıfta eziliyor. Çıktı ne olur?', code: 'class Kargo:\n    UCRET = 50\n    def fiyat(self, desi):\n        return self.UCRET + desi * 10\n    def fiyat_sabit(self, desi):\n        return Kargo.UCRET + desi * 10\n\nclass Hizli(Kargo):\n    UCRET = 90\n\nh = Hizli()\nprint(h.fiyat(2), h.fiyat_sabit(2))\n', o: ['70 70', '110 110', '110 70', '70 110'], a: 2, why: 'self.UCRET aramaya Hizli\'den başlar ve 90 bulur: 90 + 20 = 110. Kargo.UCRET ise sınıf adını sabit yazdığı için her zaman 50 okur: 70. Ezilebilir sabitleri self üzerinden oku.' },
@@ -6615,7 +6615,7 @@ python -m json.tool --json-lines log.jsonl  # her satırı ayrı doğrula</pre>
       t: 'mc',
       stage: 'Isınma',
       q: '<code>csv.DictWriter(f, fieldnames=["ad", "sehir"])</code> ile yazarken bir kayıtta <code>"parola"</code> anahtarı da varsa varsayılan davranış nedir?',
-      o: ['parola sütunu otomatik eklenir', 'Fazla anahtar sessizce atlanır', 'ValueError fırlatılır', 'Satır tamamen boş yazılır'],
+      o: ['parola sütunu otomatik eklenir', 'Fazla anahtar atlanır', 'ValueError fırlatılır', 'Satır boş yazılır'],
       a: 2,
       why: 'extrasaction varsayılanı "raise"\'dır: fieldnames\'te olmayan anahtar ValueError verir. Bu, gizli bir alanın yanlışlıkla dışa aktarılmasını engelleyen bilinçli bir güvenlik önlemidir; atlamak istiyorsan extrasaction="ignore" yazarsın.'
     },
@@ -6903,7 +6903,7 @@ python -m unittest discover -s tests</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Günlük işlem dosyasında 10.000 satırdan 3\'ü bozuk (tarih biçimi yanlış). Operasyon raporu için en uygun davranış hangisidir?',
-      o: ['İlk bozuk satırda programı durdurup hiç rapor üretmemek', 'Bozuk satırları sessizce atlayıp hiçbir yere yazmamak', 'Geçerli satırları işleyip bozukları satır numarasıyla raporlamak', 'Bozuk tarihleri o günün tarihiyle doldurmak'],
+      o: ['İlk bozuk satırda programı durdurup hiç rapor üretmemek', 'Bozuk satırları atlayıp raporda anmamak', 'Geçerli satırları işleyip bozukları satır numarasıyla raporlamak', 'Bozuk tarihleri o günün tarihiyle doldurmak'],
       a: 2,
       why: 'Hata toplama stratejisi işi durdurmadan sorunları görünür kılar; satır numarası kaynağın düzeltilmesini sağlar. Sessizce atlamak veri kaybını gizler, uydurma değer ise raporu yanlış yapar. Bozuk oranı bir eşiği aşarsa dosyanın tamamını reddetmek de bu stratejinin parçasıdır.'
     },
@@ -8431,7 +8431,7 @@ loop.close()
       { t: 'mc',
         stage: 'Isınma',
         q: '<code>TaskGroup</code> içinde üç görev var; biri <code>ValueError</code> fırlatıyor. Ne olur?',
-        o: ['Diğer iki görev çalışmaya devam eder, hata yalnızca loglanır', 'Diğerleri iptal edilir, blok sonunda <code>ExceptionGroup</code> fırlatılır', 'Olay döngüsü durur ve program anında kapanır', 'Hata veren görev otomatik olarak bir kez daha denenir'],
+        o: ['Diğer iki görev çalışmaya devam eder, hata yalnızca loglanır', 'Diğerleri iptal edilir, blok sonunda <code>ExceptionGroup</code> fırlatılır', 'Olay döngüsü durur ve program anında kapanır', 'Hata veren görev bir kez daha denenir'],
         a: 1,
         why: 'TaskGroup yapılandırılmış eşzamanlılık sağlar: bir görev başarısız olunca kardeşleri iptal edilir ve tüm hatalar ExceptionGroup içinde toplanıp blok çıkışında fırlatılır; except* ValueError ile yakalanır.' },
       { t: 'predict',
@@ -10292,7 +10292,7 @@ print(len(kayit))               # kullanılmayan nesne önbellekten düştü
       ], a: 1, why: 'Parametre çağıranın nesnesine bağlanır. append nesneyi yerinde değiştirir, çağıran görür. lst = [1] ise yalnızca yerel adı yeni bir listeye bağlar; dışarıdaki a etkilenmez.' },
     { t: 'mc', stage: 'Isınma', q: '200 MB\'lık bir <code>bytes</code> tamponundan 50 parçayı işleyeceksin. <code>memoryview</code> kullanmanın kazancı nedir?', o: [
         'Dilimler kopyalanmaz, her parça aynı belleğe açılan bir penceredir',
-        'Veriyi otomatik olarak sıkıştırır ve diskte saklar',
+        'Veriyi sıkıştırır ve diskte saklar',
         'bytes nesnesini değişebilir yapar, böylece yerinde düzenlenir',
         'Dilimleme paralel iş parçacıklarında çalıştırılır'
       ], a: 0, why: 'bytes[a:b] her seferinde yeni bir bytes kopyası üretir; memoryview dilimi ise kaynağın aynı belleğine bakar. Değişebilirlik kaynağa bağlıdır: bytes üzerindeki görünüm salt okunurdur.' },
@@ -10958,7 +10958,7 @@ print(depo.veri)
         'Kod daha hızlı çalışır, çünkü bağlantı yeniden kullanılır',
         'Testte gerçek veritabanı yerine bellek içi depo verilebilir',
         'Python sınıfın tipini daha iyi denetler ve hataları yakalar',
-        'Depo nesnesi otomatik olarak tekil (singleton) olur'
+        'Depo nesnesi tekil (singleton) olur'
       ], a: 1, why: 'Servis hangi depoyu kullanacağını bilmez, ona verileni kullanır. Böylece birim testte sahte/bellek içi depo, üretimde SQL deposu verilir; iş kuralı hiç değişmez.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?', code: 'def tutar_kontrol(s, sonraki):\n    if s["tutar"] <= 0:\n        return "red: tutar"\n    return sonraki(s)\n\ndef stok_kontrol(s, sonraki):\n    if s["adet"] > 5:\n        return "red: stok"\n    return sonraki(s)\n\ndef onayla(s):\n    return "onay"\n\ndef calistir(s):\n    return tutar_kontrol(s, lambda x: stok_kontrol(x, onayla))\n\nprint(calistir({"tutar": 100, "adet": 9}), calistir({"tutar": 0, "adet": 9}), calistir({"tutar": 5, "adet": 1}))\n', o: ['red: stok red: tutar onay', 'red: stok red: stok onay', 'red: tutar red: tutar onay', 'onay red: tutar onay'], a: 0, why: 'Zincirde ilk reddeden katman cevabı belirler. İkinci siparişte tutar kontrolü önce geldiği için stok kontrolüne hiç ulaşılmaz.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?', code: 'GECIS = {"taslak": {"gonder": "incelemede"}, "incelemede": {"onayla": "onayli", "reddet": "taslak"}}\n\ndurum = "taslak"\nfor olay in ["gonder", "reddet", "onayla", "gonder", "onayla"]:\n    durum = GECIS.get(durum, {}).get(olay, durum)\nprint(durum)\n', o: ['onayli', 'taslak', 'incelemede', 'KeyError'], a: 0, why: 'taslak →gonder→ incelemede →reddet→ taslak; "onayla" taslakta tanımsız, durum aynı kalır; →gonder→ incelemede →onayla→ onayli.' },
@@ -11194,7 +11194,7 @@ x = eski_fn()  # type: ignore[no-untyped-call]   # her zaman hata koduyla sustur
         'list[int] çalışma anında hata verdiği için mypy önceden uyarır'
       ], a: 1, why: 'Fonksiyon list[float] alırsa listeye 3.5 ekleyebilir ve çağıranın tamsayı listesini bozar; bu yüzden list değişmezdir. Sequence ekleme metodu sunmaz, okuma güvenlidir; Sequence[int] bu yüzden Sequence[float] yerine geçer.' },
     { t: 'mc', stage: 'Isınma', q: '<code>Annotated[int, Aralik(0, 100)]</code> çalışma anında ne yapar?', o: [
-        'Değeri otomatik olarak 0-100 aralığında doğrular',
+        'Değeri 0-100 aralığında doğrular',
         'Hiçbir şey denetlemez, tipe okunabilir bir ek bilgi (metadata) iliştirir',
         'int tipini Aralik tipine dönüştürür',
         'Yalnızca mypy çalıştırıldığında var olur, çalışma anında silinir'
@@ -11388,7 +11388,7 @@ print(sorted(p.name for p in klasor.iterdir()))
 `,
   ex: [
     { t: 'mc', stage: 'Isınma', q: 'Artımlı yüklemede watermark değerini ne zaman ilerletmelisin?', o: [
-        'Kaynaktan veriyi çekmeden hemen önce, şimdiki saate',
+        'Kaynaktan veriyi çekmeden önce, şimdiki saate',
         'Yükleme başarıyla bitince, yüklenen en büyük değere',
         'Veri çekilir çekilmez, yükleme daha başlamadan önce',
         'Her gece sabit saatte, yüklemenin sonucundan bağımsız'
@@ -11625,7 +11625,7 @@ def lint(session):
 <div class="note"><b>Gerçek işte</b>Yeni katıldığın bir ekipte ilk haftanın tipik görevi: CI'ın neden 20 dakika sürdüğünü bulmak ya da "flaky" (bazen geçen bazen düşen) bir testi ayıklamak. İlk bakacağın yerler: pip önbelleği açık mı, lint ve test ayrı işlerde paralel mi, <code>concurrency</code> ile eski koşular iptal ediliyor mu, yavaş entegrasyon testleri <code>-m "not slow"</code> ile PR'dan ayrılmış mı. Bir de PR açıklamasına "CI yeşil, kapsam %82 → %84" yazmak, inceleyenin işini ciddi biçimde kolaylaştırır.</div>`,
   ex: [
     { t: 'mc', stage: 'Isınma', q: 'Bir satırın sonunda <code># noqa: F401</code> yazıyor. Bu ne anlama gelir?', o: ['Linter bu satırdaki tüm uyarıları, kural ayırt etmeden gizler', 'Yalnız bu satırdaki F401 uyarısı bilinçli olarak susturulur', 'F401 kuralı pyproject ayarı olmadan bütün projede kapatılır', 'Bu satır CI\'da atlanır, yerelde çalıştırılır'], a: 1, why: 'noqa: KOD yalnız o satırda, yalnız belirtilen kuralı susturur. Kural kodu olmayan çıplak # noqa her uyarıyı gizler; proje çapında kapatma ise pyproject.toml\'daki ignore/per-file-ignores ile yapılır.' },
-    { t: 'mc', stage: 'Isınma', q: 'GitHub Actions\'ta <code>test</code> işine <code>needs: lint</code> eklersen ne olur?', o: ['test ve lint aynı makinede, aynı ortamda sırayla çalışır', 'lint başarısız olsa bile test hemen paralel olarak başlar', 'test, lint başarıyla bitmeden başlamaz', 'lint, test bittikten sonra ve yalnız başarılıysa çalışır'], a: 2, why: 'İşler varsayılan olarak paralel ve ayrı makinelerde koşar. needs bir bağımlılık kurar: test yalnız lint başarılı biterse başlar. Böylece biçim hatası olan PR için uzun test süresi harcanmaz.' },
+    { t: 'mc', stage: 'Isınma', q: 'GitHub Actions\'ta <code>test</code> işine <code>needs: lint</code> eklersen ne olur?', o: ['test ve lint aynı makinede, aynı ortamda sırayla çalışır', 'lint başarısız olsa bile test paralel başlar', 'test, lint başarıyla bitmeden başlamaz', 'lint, test bittikten sonra ve yalnız başarılıysa çalışır'], a: 2, why: 'İşler varsayılan olarak paralel ve ayrı makinelerde koşar. needs bir bağımlılık kurar: test yalnız lint başarılı biterse başlar. Böylece biçim hatası olan PR için uzun test süresi harcanmaz.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Matrisi genişleten bu kod ne yazdırır?', code: 'from itertools import product\npythonlar = ["3.11", "3.12", "3.13"]\nsistemler = ["ubuntu", "windows"]\nharic = {("3.11", "windows"), ("3.13", "windows")}\nisler = [k for k in product(pythonlar, sistemler) if k not in haric]\nprint(len(isler), isler[-1])\n', o: ['6 (\'3.13\', \'windows\')', '4 (\'3.13\', \'ubuntu\')', '4 (\'3.12\', \'windows\')', '5 (\'3.13\', \'ubuntu\')'], a: 1, why: '3 × 2 = 6 kombinasyondan 2\'si çıkarılır, 4 kalır. product son listeyi en hızlı döndürür: ... ("3.13", "ubuntu"), ("3.13", "windows"); ikincisi hariç olduğu için son eleman ("3.13", "ubuntu").' },
     { t: 'predict', stage: 'Kodu oku', q: '<code>elif</code> içeren bu kodda kaç tane <code>ast.If</code> düğümü vardır?', code: 'import ast\nkod = """\nif tutar > 1000:\n    seviye = "yüksek"\nelif tutar > 100:\n    seviye = "orta"\nelse:\n    seviye = "düşük"\n"""\nagac = ast.parse(kod.strip())\nprint(sum(isinstance(d, ast.If) for d in ast.walk(agac)))\n', o: ['1', '2', '3', '0'], a: 1, why: 'ast\'te elif diye ayrı düğüm yoktur: elif, dıştaki If düğümünün orelse listesinde ikinci bir If olarak durur. else ise yalnızca bu iç If\'in orelse gövdesidir, yeni düğüm eklemez. Toplam 2.' },
     { t: 'predict', stage: 'Kodu oku', q: 'CI adımlarını taklit eden bu döngü hangi adımları çalıştırır? (Üçüncü alan <code>continue-on-error</code> karşılığıdır.)', code: 'adimlar = [("ruff", 0, False), ("mypy", 1, True), ("pytest", 1, False), ("rapor", 0, False)]\ncalisan = []\nfor ad, kod, devam in adimlar:\n    calisan.append(ad)\n    if kod != 0 and not devam:\n        break\nprint(calisan)\n', o: ['[\'ruff\', \'mypy\']', '[\'ruff\', \'mypy\', \'pytest\', \'rapor\']', '[\'ruff\']', '[\'ruff\', \'mypy\', \'pytest\']'], a: 3, why: 'mypy başarısız (1) ama continue-on-error True olduğu için iş sürer. pytest de başarısız ve devam izni yok; listeye eklendikten sonra döngü kırılır, rapor çalışmaz. GitHub Actions\'ta da başarısız bir adım sonraki adımları atlatır.' },
@@ -11782,7 +11782,7 @@ print(alt_kumeler(["çay", "simit", "peynir"]))</pre>
 <div class="note"><b>Gerçek işte</b>Bu kalıplar yalnız mülakat için değil: monoton yığın borsa/fiyat verisinde "bir sonraki zirve" hesabında, heap öncelikli iş kuyruklarında ve "en çok satan 10 ürün" raporlarında, önek toplamı kümülatif ciro ve tarih aralığı sorgularında, aralık birleştirme vardiya ve toplantı odası planlamada, LRU önbellek ise API yanıtlarını önbelleğe alırken doğrudan karşına çıkar.</div>`,
   ex: [
     { t: 'mc', stage: 'Isınma', q: 'Soru: "Bir kargo şirketi farklı değerlerde paketleri birleştirerek tam olarak X kg\'a en az paketle ulaşmak istiyor." Alt problemler tekrar ediyor. Hangi kalıp uygundur?', o: ['Kayan pencere: ardışık paketleri topla', 'Dinamik programlama: dp[x] = en az paket', 'İkili arama: paket ağırlıklarında ara', 'Açgözlü: her seferinde en ağırı al'], a: 1, why: '"En az kaç" + örtüşen alt problemler dinamik programlamanın işaretidir (para üstü problemiyle aynı yapı). Açgözlü yaklaşım bazı ağırlık setlerinde yanlış sonuç verir; kayan pencere ardışıklık gerektirir.' },
-    { t: 'mc', stage: 'Isınma', q: '1 milyon siparişten en yüksek tutarlı 10 tanesini istiyorsun. <code>heapq.nlargest(10, ...)</code> ile <code>sorted(...)[-10:]</code> arasındaki fark nedir?', o: ['İkisi de O(n log n) çalışır; fark yalnız kodun okunabilirliğindedir', 'sorted her zaman daha hızlıdır çünkü tamamen C ile yazılmıştır', 'nlargest k boyutlu heap ile O(n log k); sorted O(n log n)', 'nlargest yalnız tam sayılarla çalışır, sözlüklerde key kabul etmez'], a: 2, why: 'nlargest yalnız k elemanlık bir heap tutar; k çok küçükken n log k, n log n\'den belirgin biçimde küçüktür ve ek bellek O(k) olur. sorted tüm listeyi kopyalayıp sıralar. İkisi de C ile yazılmıştır ve key ile her türde çalışır.' },
+    { t: 'mc', stage: 'Isınma', q: '1 milyon siparişten en yüksek tutarlı 10 tanesini istiyorsun. <code>heapq.nlargest(10, ...)</code> ile <code>sorted(...)[-10:]</code> arasındaki fark nedir?', o: ['İkisi de O(n log n) çalışır; fark yalnız kodun okunabilirliğindedir', 'sorted daha hızlıdır çünkü C ile yazılmıştır', 'nlargest k boyutlu heap ile O(n log k); sorted O(n log n)', 'nlargest yalnız tam sayılarla çalışır, sözlüklerde key kabul etmez'], a: 2, why: 'nlargest yalnız k elemanlık bir heap tutar; k çok küçükken n log k, n log n\'den belirgin biçimde küçüktür ve ek bellek O(k) olur. sorted tüm listeyi kopyalayıp sıralar. İkisi de C ile yazılmıştır ve key ile her türde çalışır.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu heap kodu ne yazdırır?', code: 'import heapq\nh = [5, 1, 8, 3, 9]\nheapq.heapify(h)\nheapq.heappush(h, 0)\nprint(h[0], heapq.nlargest(2, h), len(h))\n', o: ['5 [9, 8] 6', '0 [9, 8] 6', '0 [8, 9] 6', '1 [9, 8] 5'], a: 1, why: 'heapify listeyi min-heap yapar; 0 eklenince en küçük eleman h[0] = 0 olur. nlargest büyükten küçüğe sıralı döndürür: [9, 8]. Liste 6 elemanlıdır.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Önbellekli Fibonacci\'de fonksiyon gövdesi kaç kez çalışır?', code: 'from functools import lru_cache\ncagri = 0\n\n@lru_cache(maxsize=None)\ndef fib(n):\n    global cagri\n    cagri += 1\n    return n if n < 2 else fib(n - 1) + fib(n - 2)\n\nprint(fib(10), cagri)\n', o: ['55 177', '55 10', '89 11', '55 11'], a: 3, why: 'Önbellekle her n (0\'dan 10\'a, 11 değer) için gövde yalnız bir kez çalışır; sonraki çağrılar önbellekten döner. Önbelleksiz sürümde gövde 177 kez çalışırdı. fib(10) = 55.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Parantez denetleyicisi bu girdide ne yazdırır?', code: 'yigin = []\nes = {")": "(", "]": "["}\nfor c in "([)]":\n    if c in "([":\n        yigin.append(c)\n    elif yigin and es[c] == yigin[-1]:\n        yigin.pop()\n    else:\n        print("hata:", c)\n        break\nprint(yigin)\n', o: ['[]', 'hata: ]\n[\'(\']', 'hata: )\n[\'(\', \'[\']', 'hata: )\n[\'(\']'], a: 2, why: '"(" ve "[" yığına girer. ")" geldiğinde tepe "[" olduğu için eşleşmez, hata yazılır ve döngü kırılır; yığın hiç boşalmamıştır. Sayım tabanlı (her türden açılan = kapanan) bir denetleyici bu girdiyi yanlışlıkla geçerli sayardı.' },
@@ -12126,7 +12126,7 @@ print(open("rapor.md", encoding="utf-8").read())</pre>
 <div class="note"><b>Gerçek işte</b>Portföy projeni değerlendiren kişi önce README'ye bakar: tek komutla kurulum (<code>pip install -e ".[dev]"</code>), örnek komut ve örnek çıktı, mimari çizim ya da modül tablosu, "bilinen sınırlar" bölümü. Ardından testlerin ve CI rozetinin yeşil olup olmadığına, commit geçmişinin anlamlı olup olmadığına ("fix", "update" değil "rfm: eşit frequency için rank(first) eklendi") bakar. Bu bölümdeki katmanlar, projeyi bir ödevden bir iş örneğine dönüştüren farktır.</div>`,
   ex: [
     { t: 'mc', stage: 'Isınma', q: 'Ayar <code>q</code> koddaki varsayılanda 4, <code>analitik.toml</code>\'da 5 ve ortam değişkeni <code>ANALITIK_Q=3</code> olarak tanımlı. Yaygın öncelik geleneğine göre hangi değer kullanılır?', o: ['4, çünkü koddaki değer her zaman esastır', '3, çünkü ortam değişkeni dosyayı ezer', '5, çünkü dosya ortamdan daha kalıcıdır', 'Çakışma olduğu için program hata vermelidir'], a: 1, why: 'Gelenek: varsayılan &lt; dosya &lt; ortam değişkeni &lt; CLI argümanı. Böylece aynı kod ve aynı dosya, sunucuda yalnız ortam değişkeniyle farklı davranabilir. Çakışma hata değil, tasarlanmış bir katmanlamadır.' },
-    { t: 'mc', stage: 'Isınma', q: 'Gece çalışan rapor işinin "idempotent" olması ne demektir?', o: ['İş girdi boyutundan bağımsız, her zaman aynı sürede biter', 'İş yalnız bir kez çalıştırılabilir, ikinci çağrı reddedilir', 'Kaç kez çalışırsa çalışsın aynı sonucu bırakır', 'İş hiçbir koşulda hata vermez, hataları kendisi yutar'], a: 2, why: 'İdempotent iş yeniden çalıştırıldığında kopya satır üretmez, yarım dosya bırakmaz. Bu sayede yarıda kesilen işi gönül rahatlığıyla yeniden başlatabilirsin. "a" kipiyle dosyaya eklemek tipik idempotentlik ihlalidir.' },
+    { t: 'mc', stage: 'Isınma', q: 'Gece çalışan rapor işinin "idempotent" olması ne demektir?', o: ['İş girdi boyutundan bağımsız, her zaman aynı sürede biter', 'İş yalnız bir kez çalıştırılabilir, ikinci çağrı reddedilir', 'Kaç kez çalışırsa çalışsın aynı sonucu bırakır', 'İş hata vermez, hataları kendisi yutar'], a: 2, why: 'İdempotent iş yeniden çalıştırıldığında kopya satır üretmez, yarım dosya bırakmaz. Bu sayede yarıda kesilen işi gönül rahatlığıyla yeniden başlatabilirsin. "a" kipiyle dosyaya eklemek tipik idempotentlik ihlalidir.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Üstel geri çekilme (exponential backoff) süreleri ne olur?', code: 'taban, tavan = 0.5, 4.0\nprint([min(taban * 2 ** i, tavan) for i in range(5)])\n', o: ['[0.5, 1.0, 2.0, 4.0, 8.0]', '[0.5, 1.0, 2.0, 3.0, 4.0]', '[0.5, 1.0, 2.0, 4.0, 4.0]', '[1.0, 2.0, 4.0, 4.0, 4.0]'], a: 2, why: 'Bekleme her denemede ikiye katlanır: 0.5, 1.0, 2.0, 4.0, 8.0. Tavan 4.0 olduğu için son değer 4.0\'a sınırlanır. Tavan, çok uzun beklemeleri önler; i 0\'dan başladığı için ilk bekleme tabanın kendisidir.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Loglayıcı seviyesi WARNING iken ne yazdırılır?', code: 'import logging, sys\nlog = logging.getLogger("analitik.test")\nlog.handlers.clear()\nh = logging.StreamHandler(sys.stdout)\nh.setFormatter(logging.Formatter("%(levelname)s:%(message)s"))\nlog.addHandler(h)\nlog.propagate = False\nlog.setLevel(logging.WARNING)\nlog.debug("veri okundu")\nlog.info("812 kayıt")\nlog.warning("3 geçersiz kayıt")\nlog.error("rapor yazılamadı")\n', o: ['WARNING:3 geçersiz kayıt\nERROR:rapor yazılamadı', 'INFO:812 kayıt\nWARNING:3 geçersiz kayıt\nERROR:rapor yazılamadı', 'ERROR:rapor yazılamadı', 'DEBUG:veri okundu\nINFO:812 kayıt\nWARNING:3 geçersiz kayıt\nERROR:rapor yazılamadı'], a: 0, why: 'Seviye WARNING ise yalnız WARNING ve üstü (ERROR, CRITICAL) işlenir; DEBUG ve INFO filtrelenir. propagate = False, mesajın kök loglayıcıya da gidip iki kez yazılmasını engeller.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Dondurulmuş (frozen) dataclass\'a atama yapılınca ne olur?', raises: true, code: 'from dataclasses import dataclass, replace\n\n@dataclass(frozen=True)\nclass Ayar:\n    q: int = 4\n    cikti: str = "rapor.md"\n\na = Ayar()\nb = replace(a, q=5)\nprint(a.q, b.q)\na.q = 6\n', o: ['4 5 yazar, sonra hata vermeden a.q 6 olur', 'TypeError hatası verir', 'FrozenInstanceError hatası verir', 'AttributeError: replace bulunamadı'], a: 2, why: 'replace yeni bir nesne üretir (4 5 yazılır); ama frozen nesneye doğrudan atama dataclasses.FrozenInstanceError fırlatır (AttributeError\'ın alt sınıfı). Ayarları dondurmak, çalışma sırasında yanlışlıkla değiştirilmelerini engeller.' },
@@ -12172,13 +12172,13 @@ X.push({
 <p>Çakışma (merge conflict) en çok iki kişi aynı satırı değiştirince çıkar. Sık <code>git pull</code>, küçük değişiklik ve işi önceden konuşmak çakışmayı azaltır. Çıktığında iki tarafın niyetini oku, gerekiyorsa arkadaşına sor, sonra testleri yeniden çalıştır.</p>`,
   ex: [
     { t: 'mc', stage: 'Teşhis', id: 'git-proje-yapisi-o1', q: '<p>Hata kaydı açacaksın. Hangisi en kullanışlı issue metnidir?</p>',
-      o: ['Rapor yine bozuk çıkıyor, bugün içinde acil bakılması gerekiyor lütfen', 'Sürüm 1.4: --ay 2024-12 ile toplam 0 çıkıyor, 1.450 bekleniyordu, adımlar ekte', 'Dün çalışıyordu, bugün açınca çalışmıyor, neden olduğunu anlamadım', 'Kod çok kötü yazılmış, bence tamamen baştan yazılması gerekiyor'], a: 1,
+      o: ['Rapor yine bozuk çıkıyor, bugün içinde acil bakılması gerekiyor lütfen', 'Sürüm 1.4: --ay 2024-12 ile toplam 0 çıkıyor, 1.450 bekleniyordu, adımlar ekte', 'Dün çalışıyordu, bugün açınca çalışmıyor, neden olduğunu anlamadım', 'Kod kötü yazılmış, bence baştan yazılması gerekiyor'], a: 1,
       why: 'İyi kayıt, başka birinin sorunu tekrar üretmesini sağlar: sürüm, adımlar, beklenen ve gerçek sonuç.' },
     { t: 'mc', stage: 'Teşhis', id: 'git-proje-yapisi-o2', q: '<p>Pull request\'te inceleyen onay verdi, ama CI\'daki iki test kırmızı. Ne yaparsın?</p>',
-      o: ['Birleştirmem, önce testlerin neden düştüğünü çözerim', 'Onay verildiği için hiç bekletmeden hemen birleştiririm', 'Kırmızı testleri kapatıp ardından birleştiririm', 'Yerelde geçiyorsa CI önemsizdir, birleştiririm'], a: 0,
+      o: ['Birleştirmem, önce testlerin neden düştüğünü çözerim', 'Onay verildiği için birleştiririm', 'Kırmızı testleri kapatıp ardından birleştiririm', 'Yerelde geçiyorsa CI önemsizdir, birleştiririm'], a: 0,
       why: 'Onay ve otomatik testler ayrı sorulara cevap verir. Testler düşerken birleştirmek hatayı herkesin dalına taşır.' },
     { t: 'mc', stage: 'Teşhis', id: 'git-proje-yapisi-o3', q: '<p>İki geliştirici aynı fonksiyonun aynı satırını farklı dallarda değiştirdi. Birleştirmede ne beklersin?</p>',
-      o: ['Git en son yazılan satırı otomatik olarak seçer', 'İki satır da dosyaya otomatik olarak eklenir', 'Git çakışma bildirir, kararı kişi verir', 'Dallardan biri kendiliğinden silinip gider'], a: 2,
+      o: ['Git en son yazılan satırı seçer', 'İki satır da dosyaya eklenir', 'Git çakışma bildirir, kararı kişi verir', 'Dallardan biri silinir'], a: 2,
       why: 'Aynı satırda hangi niyetin doğru olduğunu Git bilemez. İnsan karar verir, testler sonucu doğrular.' }
   ]
 });
@@ -13838,7 +13838,7 @@ con.close()
         t: 'mc',
         stage: 'Isınma',
         q: '<code>veri.oku("anadolu_market", "orders")</code> ile okunan tabloda <code>order_date</code> sütunu için hangisi doğrudur?',
-        o: ['Otomatik olarak datetime türüne çevrilir, .dt hemen kullanılabilir', 'Metin gelir, .dt için parse_dates ya da pd.to_datetime gerekir', 'Tamsayı (Unix zaman damgası) olarak gelir', 'Sütun okunmaz, ayrıca yüklenmesi gerekir'],
+        o: ['datetime gelir, .dt doğrudan kullanılabilir', 'Metin gelir, .dt için pd.to_datetime gerekir', 'Tamsayı (Unix zaman damgası) olarak gelir', 'Sütun okunmaz, ayrıca yüklenmesi gerekir'],
         a: 1,
         why: 'CSV dosyasında tarih yalnızca metindir. pandas, sen <code>parse_dates=["order_date"]</code> demezsen onu metin bırakır; <code>.dt.year</code> gibi işlemler o zaman hata verir.'
       },

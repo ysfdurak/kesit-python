@@ -284,7 +284,7 @@ def izin_detay(request, pk):
       t: 'mc',
       stage: 'Isınma',
       q: 'İzin API\'sine geçerli bir tokenla gelen çalışan, başka bir çalışanın izin kaydını onaylamaya çalışıyor. Sunucu hangi durum koduyla yanıt vermeli?',
-      o: ['401 Unauthorized, çünkü kullanıcı yetkisiz', '403 Forbidden (ya da kaydı gizlemek için 404)', '400 Bad Request', '500 Internal Server Error'],
+      o: ['401 Unauthorized', '403 Forbidden', '400 Bad Request', '500 Internal Server Error'],
       a: 1,
       why: 'Kimliği doğrulanmış (token geçerli) ama bu işleme izni yok: bu yetkilendirme hatasıdır, 403. Kaydın varlığını sızdırmamak için 404 de seçilebilir. 401 yalnız kimlik doğrulanamadığında (token yok, bozuk, süresi dolmuş) kullanılır.'
     },
@@ -292,7 +292,7 @@ def izin_detay(request, pk):
       t: 'mc',
       stage: 'Isınma',
       q: 'Refresh token döndürme (rotation) kullanan bir sistemde, <b>zaten kullanılmış</b> bir refresh token yeniden geliyor. En doğru tepki hangisi?',
-      o: ['Yeni bir access token verip devam etmek', 'Yalnız o isteği reddetmek', 'Token çalınmış say, aynı ailedeki tüm tokenları iptal et', 'Kullanıcının parolasını kendiliğinden değiştirmek'],
+      o: ['Yeni bir access token verip devam etmek', 'Yalnız o isteği reddetmek', 'Token çalınmış say, aynı ailedeki tüm tokenları iptal et', 'Kullanıcının parolasını değiştirmek'],
       a: 2,
       why: 'Kullanılmış bir refresh tokenın tekrar gelmesi, iki tarafın (gerçek kullanıcı ve saldırgan) aynı tokena sahip olduğunu gösterir. Hangisinin meşru olduğu bilinemediği için aile tümden iptal edilir ve kullanıcı yeniden giriş yapar. Yalnız isteği reddetmek saldırganın elindeki yeni tokenı geçerli bırakabilir.'
     },

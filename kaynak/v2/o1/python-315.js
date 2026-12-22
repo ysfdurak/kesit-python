@@ -164,10 +164,10 @@ print({k: v for d in ayarlar for k, v in d.items()})</pre>
         stage: 'Isınma',
         q: 'Python 3.15\'te <code>a = frozendict(x=1, y=2)</code> ve <code>b = frozendict(y=2, x=1)</code> tanımlı. Hangisi <b>doğrudur</b>?',
         o: [
-          'a == b True ve hash(a) == hash(b); ikisi de sözlük anahtarı ya da küme elemanı olabilir',
+          'hash(a) == hash(b) True; ikisi aynı sözlük anahtarı olur',
           'a == b False; frozendict anahtarların sırasını da karşılaştırır',
           'isinstance(a, dict) True; frozendict dict\'in alt sınıfıdır',
-          'a["z"] = 3 çalışır: yeni anahtar eklenebilir, yalnız var olan değer değiştirilemez'
+          'a["z"] = 3 çalışır; yalnız var olan değer değişmez'
         ],
         a: 0,
         why: 'frozendict ekleme sırasını korur ama karşılaştırmada sıraya bakmaz; içindekiler hash\'lenebilir olduğu için kendisi de hash\'lenebilir. dict\'in alt sınıfı değildir, doğrudan object\'ten türer; isinstance(a, dict) False döner. Hiçbir değişikliğe izin vermez: a["z"] = 3 TypeError verir.' },

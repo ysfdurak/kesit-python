@@ -681,7 +681,7 @@ print(df)
         hints: ['set_index("tarih")["tutar"].resample("ME").sum() ay sonu kovalarına toplar.', 'Anahtar için ts.strftime("%Y-%m"). Boş aylar 0 gelir; istersen atla.'],
         why: 'resample tarih index\'ini düzenli aralıklara böler. "ME" ay sonu anlamına gelir; pandas 2.2 ve 3 bunu destekler.' },
       { t: 'mc', q: '<code>df.apply(f, axis=1)</code> yerine ne zaman alternatif aramalısın?',
-        o: ['Her zaman, apply hiçbir koşulda kullanılmaz', 'Satır sayısı büyük ve f sütun aritmetiğiyle yazılabiliyorsa', 'Yalnızca string sütunlarda', 'f birden fazla sütun okuyorsa apply tek seçenektir'], a: 1,
+        o: ['Her zaman, apply yalnız eski kodlarda kalmıştır', 'Satır sayısı büyük ve f sütun aritmetiğiyle yazılabiliyorsa', 'Yalnızca string sütunlarda', 'f birden fazla sütun okuyorsa apply tek seçenektir'], a: 1,
         why: 'apply satır başına Python çağrısı yapar; vektörleştirilmiş sütun işlemleri, map, np.where/np.select çok daha hızlıdır. Birden fazla sütun okumak da vektörel yazılabilir.' }
     ],
     faq: [
@@ -1030,7 +1030,7 @@ loop.close()
         o: ['Fonksiyon normal çalışır', 'Coroutine nesnesi oluşur, gövde çalışmaz', 'SyntaxError', 'Olay döngüsü otomatik başlar ve fonksiyon arka planda biter'], a: 1,
         why: 'Coroutine çağrısı yalnızca bir nesne üretir; gövde await ya da create_task ile zamanlanınca çalışır. Python "coroutine was never awaited" uyarısı verir.' },
       { t: 'mc', q: 'Olay döngüsü içinde <code>time.sleep(1)</code> çağırmanın etkisi nedir?',
-        o: ['Yalnızca o görev 1 sn bekler, diğerleri akar', 'Tüm görevler 1 sn donar', 'Hata fırlatılır', 'Döngü otomatik olarak to_thread kullanır'], a: 1,
+        o: ['Yalnızca o görev 1 sn bekler, diğerleri akar', 'Tüm görevler 1 sn donar', 'Hata fırlatılır', 'Döngü to_thread kullanır'], a: 1,
         why: 'time.sleep senkron ve bloklayıcıdır; tek iş parçacığındaki döngü başka göreve geçemez. Beklemek için asyncio.sleep, bloklayan iş için asyncio.to_thread kullanılır.' },
       { t: 'code', id: 'async-4',
         q: '<p>Async üreteç <code>sayfalar(toplam, boyut)</code>: her sayfadan önce <code>asyncio.sleep(0.01)</code> bekleyip <code>boyut</code> elemanlık sayı listeleri üretsin (0..toplam-1 aralığını kapsayan, son sayfa kısa olabilir). <code>hepsini_topla(toplam, boyut)</code> coroutine\'i <code>async for</code> ile sayfaları gezip tüm sayıları tek listede, ayrıca sayfa sayısını döndürsün: <code>(liste, sayfa_sayisi)</code>.</p>',
@@ -1877,7 +1877,7 @@ print(type(Eklenti), type(type))
         hints: ['__eq__ içinde önce isinstance kontrolü yap; değilse NotImplemented döndür.', '__hash__ için hash((self.kurus, self.birim)) yeterli.', '__add__ aynı birimde Tutar(self.kurus + other.kurus, self.birim) döndürsün.'],
         why: 'NotImplemented döndürmek Python\'a "karşı tarafın metodunu dene" der; ikisi de bilmiyorsa TypeError oluşur. Hash, eşitlikte kullanılan alanlardan üretildiği için küme doğru çalışır.' },
       { t: 'mc', q: 'Bir sınıfa yalnızca <code>__eq__</code> yazdın, <code>__hash__</code> yazmadın. Ne olur?',
-        o: ['Hiçbir şey değişmez, varsayılan hash kullanılır', 'Nesne hashlenemez olur, kümeye konamaz', 'Python otomatik olarak __eq__ alanlarından hash üretir', 'Sınıf tanımı SyntaxError verir'],
+        o: ['Bir şey değişmez, varsayılan hash kullanılır', 'Nesne hashlenemez olur, kümeye konamaz', 'Python __eq__ alanlarından hash üretir', 'Sınıf tanımı SyntaxError verir'],
         a: 1, why: '__eq__ tanımlanıp __hash__ tanımlanmazsa Python __hash__ = None atar; nesne set/dict anahtarı olarak kullanılınca TypeError: unhashable type alırsın. Otomatik üretim yalnızca frozen dataclass gibi yapılarda vardır.' },
       { t: 'code', id: 'ileri-oop-3',
         q: '<p>Anadolu Market için <code>Katalog</code> sınıfı yaz. Kurucu <code>Katalog(urunler: dict[str, float])</code> (ürün adı -> fiyat). Şunları destekle: <code>len(k)</code> ürün sayısı, <code>k[\'kahve\']</code> fiyat (yoksa KeyError), <code>\'kahve\' in k</code>, <code>for ad in k</code> ürün adları üzerinde döner (alfabetik), <code>k(oran)</code> çağrısı tüm fiyatları oran ile çarpılmış yeni bir Katalog döndürür.</p>',
@@ -1894,7 +1894,7 @@ print(type(Eklenti), type(type))
         hints: ['class Bildirim(ABC): ve metodun üstüne @abstractmethod.', 'Somut etiketle metodu ABC içinde normal şekilde tanımlanır.'],
         why: 'ABC, alt sınıfın sözleşmeyi erken (örnekleme anında) ihlal ettiğini söyler; somut metotlar ise ortak davranışı paylaşır.' },
       { t: 'mc', q: '<code>__slots__</code> kullanmanın doğru gerekçesi hangisi?',
-        o: ['Nesneye dinamik öznitelik ekleyebilmek', 'Çok sayıda küçük nesnede bellek ve erişim hızı kazanmak', 'Sınıfı otomatik olarak hashlenebilir yapmak', 'Alt sınıf oluşturmayı ve kalıtımı tümüyle engellemek, sınıfı kapatmak'],
+        o: ['Nesneye dinamik öznitelik ekleyebilmek', 'Çok sayıda küçük nesnede bellek ve erişim hızı kazanmak', 'Sınıfı hashlenebilir yapmak', 'Alt sınıf oluşturmayı ve kalıtımı tümüyle engellemek, sınıfı kapatmak'],
         a: 1, why: '__slots__ nesne başına __dict__ sözlüğünü kaldırır; bellek düşer, öznitelik erişimi hızlanır. Dinamik öznitelik eklemeyi engeller, hash ya da kalıtımla ilgisi yoktur.' },
       { t: 'code', id: 'ileri-oop-6',
         q: '<p><code>Aralik</code> adlı descriptor yaz: <code>Aralik(alt, ust)</code>. <code>__set_name__</code> ile alan adını öğrensin, <code>__get__</code> değeri döndürsün, <code>__set__</code> değer <code>alt &lt;= deger &lt;= ust</code> değilse <code>ValueError</code> fırlatsın (mesajda alan adı geçsin). Sonra <code>Kampanya</code> sınıfında <code>indirim = Aralik(0, 70)</code> ve <code>stok = Aralik(0, 10_000)</code> alanlarını kullan; kurucu <code>Kampanya(indirim, stok)</code>.</p>',
@@ -2603,7 +2603,7 @@ print(r.status_code, r.json(), 'beklemeler:', bekleme)
 </section>`,
     ex: [
       { t: 'mc', q: 'Bir POST isteği 503 ile başarısız oldu. En doğru davranış hangisi?',
-        o: ['Beklemeden hemen tekrar dene, başarılı olana kadar en fazla 100 deneme yap', 'Üstel geri çekilme ve Idempotency-Key ile sınırlı sayıda yeniden dene', 'Hiç yeniden deneme, 5xx kalıcıdır', 'Yöntemi GET\'e çevirip dene'],
+        o: ['Beklemeden tekrar dene, en fazla 100 deneme yap', 'Üstel geri çekilme ve Idempotency-Key ile sınırlı sayıda yeniden dene', 'Hiç yeniden deneme, 5xx kalıcıdır', 'Yöntemi GET\'e çevirip dene'],
         a: 1, why: '503 geçici bir hatadır; geri çekilme ile yeniden denemek doğrudur. POST idempotent olmadığından çift kayıt riskini Idempotency-Key ile önlersin. Anında ve sınırsız tekrar sunucuyu daha da zorlar.' },
       { t: 'code', id: 'api-web-2',
         q: '<p>Sahte yanıt sınıfı verildi. <code>yanit_isle(yanit)</code> fonksiyonu yaz: 2xx ise <code>yanit.json()</code> döndürsün (204 ise <code>None</code>); 404 ise <code>None</code>; 429 ve 5xx ise <code>GeciciHata</code> (özel istisna) fırlatsın; diğer 4xx için <code>KaliciHata</code> fırlatsın. İstisnalar <code>kod</code> özniteliği taşısın.</p>',
@@ -2844,7 +2844,7 @@ print(akis.getvalue().strip())
         hints: ['enumerate(..., start=2) ile başlığı say.', 'Yalnızca ValueError yakala; programlama hataları yayılmalı.'],
         why: 'Bozuk satırı kuyruğa ayırıp devam etmek işi durdurmaz; satır numarası ve ham veri ile hata sabah kolayca bulunur.' },
       { t: 'mc', q: 'ETL yüklemesinin idempotent olması ne demektir?',
-        o: ['Yükleme her zaman çok hızlı tamamlanır', 'Aynı girdiyle tekrar çalıştırmak sonucu değiştirmez', 'Yükleme hiçbir zaman hata vermez', 'Yükleme sırayla tek iş parçacığında yapılır'],
+        o: ['Yükleme her zaman çok hızlı tamamlanır', 'Aynı girdiyle tekrar çalıştırmak sonucu değiştirmez', 'Yükleme yarıda kesilirse hata vermez', 'Yükleme sırayla tek iş parçacığında yapılır'],
         a: 1, why: 'İdempotent yükleme, aynı dosyanın iki kez işlenmesinin mükerrer kayıt üretmemesi demektir; upsert ve yükleme kaydı tablosu ile sağlanır. Hız, hatasızlık ve iş parçacığı sayısıyla ilgisi yoktur.' },
       { t: 'code', id: 'veri-boru-hatti-4',
         q: '<p>İdempotent yükleme. <code>semayi_kur(con)</code>: <code>satis(siparis_no INTEGER PRIMARY KEY, sehir TEXT, tutar_kurus INTEGER, adet INTEGER)</code> tablosunu oluştursun (IF NOT EXISTS). <code>load(con, satirlar: list[dict]) -> int</code>: satırları <code>INSERT ... ON CONFLICT(siparis_no) DO UPDATE</code> ile tek işlemde yüklesin ve tablodaki toplam satır sayısını döndürsün. Satır sözlükleri <code>siparis_no, sehir, tutar_kurus, adet</code> anahtarlarını taşır.</p>',
@@ -2868,7 +2868,7 @@ print(akis.getvalue().strip())
         hints: ['JSONL: her satır bir JSON nesnesi, dosya \'a\' modunda açılır.', 'logging.getLogger(\'etl\') aynı nesneyi döndürür; handlers.clear() ile birikmeyi önle.'],
         why: 'JSONL hata kuyruğu hem insan hem makine tarafından okunur; dedicated logger ile ETL\'in kaydı uygulamanın diğer loglarından ayrışır.' },
       { t: 'mc', q: 'Yüklenen dosyayı <code>islenen/</code> klasörüne taşımak için en doğru an hangisi?',
-        o: ['Dosya okunur okunmaz', 'Dönüştürme adımı bittiğinde, yani yükleme başlamadan hemen önce', 'Veritabanı işlemi (commit) başarıyla tamamlandıktan sonra', 'Hata kuyruğu yazıldığında'],
+        o: ['Dosya okunur okunmaz', 'Dönüştürme adımı bittiğinde, yükleme başlamadan önce', 'Veritabanı işlemi (commit) başarıyla tamamlandıktan sonra', 'Hata kuyruğu yazıldığında'],
         a: 2, why: 'Dosya ancak verisi kalıcı olarak veritabanına girdikten sonra işlenmiş sayılır. Daha erken taşırsan rollback durumunda dosya "işlendi" görünür ama veri yoktur.' }
     ],
     faq: [

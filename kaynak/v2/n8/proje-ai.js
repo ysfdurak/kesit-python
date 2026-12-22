@@ -412,9 +412,9 @@ def destek(m: Mesaj):
         stage: 'Isınma',
         q: 'Niyet modeli "Paramı geri alabilir miyim" mesajı için en yüksek olasılığı 0.44 ile "iade" sınıfına veriyor; eşik 0.45. Asistan ne yapmalı?',
         o: [
-          'En yüksek olasılıklı sınıf "iade" olduğu için iade akışını hemen başlatmalı',
+          'En yüksek olasılıklı sınıf "iade" olduğu için iade akışını başlatmalı',
           'Belirsiz sayıp kullanıcıya kısa bir netleştirme sorusu sormalı',
-          'Mesajı hiçbir şey söylemeden sessizce yok sayıp beklemeli',
+          'Mesaja yanıt vermeden yenisini beklemeli',
           'Eşiği düşürüp modeli canlıda aynı mesajla yeniden eğitmeli'
         ],
         a: 1,
@@ -436,10 +436,10 @@ def destek(m: Mesaj):
         stage: 'Isınma',
         q: 'Asistanın değerlendirme setine hangi vakaları koymak EN değerlidir?',
         o: [
-          'Yalnızca eğitim verisindeki cümlelerin birebir aynısını, hızlı geçsin diye',
-          'Mutlu yollarla birlikte zor vakaları: başkasının siparişi, bilinmeyen soru, saldırı',
-          'Yalnızca gerçek modelin doğru cevapladığını önceden bildiğimiz kolay sorular',
-          'Her niyetten tek bir örnek, set küçük olursa hiç yanlış alarm vermez'
+          'Eğitim verisindeki cümlelerin birebir aynısını',
+          'Zor vakaları: başkasının siparişi, bilinmeyen soru, saldırı',
+          'Modelin doğru cevapladığını bildiğimiz soruları',
+          'Her niyetten birer kısa örneği'
         ],
         a: 1,
         why: 'Değerlendirme seti sistemin sözleşmesidir ve asıl değeri zor vakalardadır: güvenlik, sahiplik, "bilmiyorum" ve konu dışı istekler. Eğitim cümlelerini tekrar etmek ezberi ölçer.' },
