@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-12-19",
+  "date": "2026-12-24",
   "baseCommit": "25300248a1490c38ebc484547e7cd1fe056974b1",
   "scope": "Bu iyileştirme paketinde değişen dosyalar; tüm ürün için uzman onayı değildir.",
   "checks": [
@@ -14,14 +14,15 @@
     "tests/artifact.cjs": "1ab82740817f37d2934e90f25997c4a6e7d07d50138d538c70de82f27fa0ddfc",
     "tests/recovery.cjs": "9990ef25ded436773fef0d4659d287bdbb3a3caa94817eb768a0b4ac129a31f8",
     "belgeler/AUDIT.md": "f336741624ad00d157d3208781fa4f9f5b58dcb8bf02a9d973a0a5ecbc43819e",
-    "kaynak/app.js": "aa93c12e4d075b5726740668931cf638519e4170b9a58083043f3dbec3f34472",
-    "kaynak/index.html": "f4621a84ceaa061af566164e560f6300b901bbb4ae2860496a5fb2707fb812af",
+    "kaynak/app.js": "f50617f1576f738dd7b9b7f84acc84b8e69140721e274d67101b12eb6384bc4c",
+    "kaynak/index.html": "e82a5778b343cf852ab60b1743c6010b3fa6c4e054a97a0d28a7ae163b5cb600",
     "kaynak/sync.js": "ddb04af7b67ed2a3f3f126002742f94c7d2ff44583df6760b7b3b91be8588f4b",
-    "tools/build.py": "7f39c35e6776c247187103630275b59ff7f407d0217c548c869b89a9925524f6",
+    "tools/build.py": "dc35ec8787a2742c0de4a06ddb19aec6db03f8723ce8a6cd4e515ad492e46fcd",
     "vaka/depo/index.html": "5ebe73303844bcf60641bca07aaa94bf77852a6b065f03935715c23538141a51",
     "vaka/depo/beklenen.json": "491c33107a7dc22aaa897c1b219a012510b2e224e889e257b2be7a6342a426f3",
     "tests/vaka_depo.py": "0f92c75629101d2b0900776e83742c0a5bc5d0dca438bbf26a8c5fe182d9421d",
-    "kaynak/v2/i1/pandas-3.js": "75ce9a9375fb57e1ed014b3f0b03b4d52afc6c949e03b2d2c8b8018585f93664"
+    "kaynak/v2/i1/pandas-3.js": "75ce9a9375fb57e1ed014b3f0b03b4d52afc6c949e03b2d2c8b8018585f93664",
+    "kaynak/ortak-gezinme.js": "0f51430964d2d4c3db9a02a06dc3404f5f255e8bf95490d99d79e2fa0b10b78b"
   },
   "patches": [
     {
@@ -91,6 +92,16 @@
         "tools/gloss_onayli.json"
       ],
       "note": "Güncellik Radarı 21.12: polars-duckdb dersine Polars 2 (akış motoru varsayılan, join/group_by/unpivot satır sırası, diske taşma, Map, collect_schema) ve DuckDB 2.0 LTS (VARIANT, 1.4 LTS desteğinin 17 Kasım 2026'da bitmesi, dosya uyumluluğu) bölümleri, 3 seçmeli ve 2 kod görevi (polars-duckdb-12..16); Pythonic kod modülüne yeni okuma dersi python-315 (PEP 810, 814, 661, 798), 5 seçmeli ve 3 kod görevi (3.12 karşılığıyla)."
+    },
+    {
+      "date": "2026-12-24",
+      "files": [
+        "kaynak/app.js",
+        "kaynak/index.html",
+        "kaynak/ortak-gezinme.js",
+        "tools/build.py"
+      ],
+      "note": "Ortak gezinme (kullanıcı kararı, 24 Aralık 2026): sol üstte \"‹ Kesit\", alt menünün ilk adı uygulamanın adı, her dersin sonunda Önceki/Sonraki (ders bitmese de), kaldığın ders `kesit.son.*` anahtarına yazılır ve Kesit ana sayfasındaki kart doğrudan o dersi açar. Uygulamanın ana sayfası da aynı dersi önerir."
     }
   ]
 }

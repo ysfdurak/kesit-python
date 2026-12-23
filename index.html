@@ -307,8 +307,6 @@ button.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink);
 .netbar p{margin:0; flex:1; min-width:0}
 .pilotbox{width:100%; min-height:120px; font-family:var(--f-mono); font-size:.78rem; resize:vertical}
 details.more>summary{cursor:pointer; font-weight:600}
-.lnav .btn{white-space:normal; text-align:left; min-width:0}
-@media (max-width:640px){.lnav{flex-direction:column; align-items:stretch}}
 
 /* Ana sayfa seviye haritası */
 .climb6{display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px}
@@ -676,6 +674,18 @@ button.chip.lk{text-decoration:none; padding:2px 8px; border:1px solid var(--lin
 
 /* Açılış iletisi dururken alt bilgi ekranın altında bekler; içerik gelince aşağı itilip sayfayı kaydırmasın (CLS). */
 #main:has(> #boot){min-height:100vh;min-height:100svh}
+
+/* Ortak gezinme (beş Kesit'te aynı): "‹ Kesit" ve dersler arası geçiş */
+body{margin:0} /* üst çubuk ekranın kenarına otursun */
+.kesit-don{display:inline-flex; align-items:center; flex:none; min-height:44px; margin-block:-6px; padding:0 8px 0 0; font-weight:700; font-size:.92rem; color:var(--ink); text-decoration:none; white-space:nowrap}
+.kesit-don:hover{text-decoration:underline} .kesit-don[hidden]{display:none}
+.side .kesit-don{margin:0 8px; padding:0; align-self:flex-start; color:var(--muted); font-size:.86rem}
+.topbar .kesit-don{border-right:1px solid var(--line)}
+.topbar .kesit-don:not([hidden])~.brand .kd{display:none} .topbar .brand b span{margin-left:0} .topbar .brand{min-width:0; margin-right:auto}
+.ders-gecis{display:grid; grid-template-columns:1fr 1fr; gap:10px}
+.ders-gecis .btn{flex-direction:column; gap:2px; align-items:flex-start; text-align:left; white-space:normal; line-height:1.3; min-width:0; min-height:44px}
+.ders-gecis .btn.ileri{align-items:flex-end; text-align:right; grid-column:2} .ders-gecis small{font-weight:500; opacity:.8}
+@media print{.kesit-don,.ders-gecis{display:none!important}}
 </style>
 </head>
 <body>
@@ -683,12 +693,12 @@ button.chip.lk{text-decoration:none; padding:2px 8px; border:1px solid var(--lin
 <div id="live" class="sr-only" role="status" aria-live="polite"></div>
 <div class="app">
   <aside class="side" aria-label="Ana menü">
-    <a class="brand" href="#" data-go="home"><span class="marker k" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26"><rect x="0.5" y="0.5" width="25" height="25" rx="7" fill="var(--accent)"/><path d="M0.5 15.5 L15.5 0.5 H20.5 L0.5 20.5 Z" fill="var(--bg)"/><path d="M12.6 12.6 L16.2 15.6 L12.6 18.6" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="17.6" width="5.2" height="2" rx="1" fill="var(--accent-ink)"/></svg></span><b>Kesit <span>Python</span></b></a>
+    <a class="kesit-don" href="https://kesit.ysfdurak.com/" aria-label="Kesit ana sayfası">‹ Kesit</a><a class="brand" href="#" data-go="home"><span class="marker k" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26"><rect x="0.5" y="0.5" width="25" height="25" rx="7" fill="var(--accent)"/><path d="M0.5 15.5 L15.5 0.5 H20.5 L0.5 20.5 Z" fill="var(--bg)"/><path d="M12.6 12.6 L16.2 15.6 L12.6 18.6" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="17.6" width="5.2" height="2" rx="1" fill="var(--accent-ink)"/></svg></span><b>Kesit <span>Python</span></b></a>
     <nav class="nav" id="nav"></nav>
     <div class="side-stats" id="sideStats"></div>
   </aside>
   <div class="grow" style="min-width:0">
-    <header class="topbar"><a class="brand" href="#" data-go="home" style="padding:0"><span class="marker k" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26"><rect x="0.5" y="0.5" width="25" height="25" rx="7" fill="var(--accent)"/><path d="M0.5 15.5 L15.5 0.5 H20.5 L0.5 20.5 Z" fill="var(--bg)"/><path d="M12.6 12.6 L16.2 15.6 L12.6 18.6" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="17.6" width="5.2" height="2" rx="1" fill="var(--accent-ink)"/></svg></span><b>Kesit <span>Python</span></b></a><div class="mini"><span id="miniStats"></span></div></header>
+    <header class="topbar"><a class="kesit-don" href="https://kesit.ysfdurak.com/" aria-label="Kesit ana sayfası">‹ Kesit</a><a class="brand" href="#" data-go="home" style="padding:0"><span class="marker k" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26"><rect x="0.5" y="0.5" width="25" height="25" rx="7" fill="var(--accent)"/><path d="M0.5 15.5 L15.5 0.5 H20.5 L0.5 20.5 Z" fill="var(--bg)"/><path d="M12.6 12.6 L16.2 15.6 L12.6 18.6" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="17.6" width="5.2" height="2" rx="1" fill="var(--accent-ink)"/></svg></span><b><span class="kd">Kesit </span><span>Python</span></b></a><div class="mini"><span id="miniStats"></span></div></header>
     <main id="main" tabindex="-1"><div class="boot" id="boot"><b>Kesit Python yükleniyor</b><div class="boot-bar"><i id="bootBar"></i></div><span class="muted">İlk açılışta site dosyaları iner; yavaş bağlantıda yarım dakikayı bulabilir, sonraki açılışlar daha hızlıdır.</span></div></main>
     <footer class="legal sitefoot"><p><b>Kesit Python</b> bağımsız bir eğitim uygulamasıdır; Python Software Foundation ya da Python Institute ile bağlantılı değildir. Python, PCEP ve PCAP adları ilgili kuruluşların ticari markalarıdır. Tarayıcıdaki Python motoru Pyodide (CPython/WebAssembly) ile çalışır; ilk kod çalıştırmada internetten (jsDelivr) indirilir.</p><p>Sınav ve alıştırma soruları özgün olarak yazılmıştır; gerçek sınav sorusu değildir. Veri setlerindeki tüm şirketler, kişiler ve kayıtlar kurgusaldır. İlerlemen bu tarayıcıda saklanır; İlerlemem sayfasından yedeğini indirebilir ya da silebilirsin. <a href="#/hakkinda" data-go="hakkinda">Hakkında ve gizlilik</a></p></footer>
   </div>
@@ -710,6 +720,7 @@ button.chip.lk{text-decoration:none; padding:2px 8px; border:1px solid var(--lin
 
 <script charset="utf-8" src="ex_anahtar.js"></script>
 <script charset="utf-8" src="bilinen-sinirlar.js"></script>
+<script charset="utf-8" src="ortak-gezinme.js"></script>
 <script charset="utf-8" src="engine.js"></script>
 <script charset="utf-8" src="app.js"></script>
 <script charset="utf-8" src="app2.js"></script>
