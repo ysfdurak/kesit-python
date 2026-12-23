@@ -239,7 +239,7 @@ print(kvkk_maskele("İletişim: irem.celik@ornek.com, 0532 123 45 67, IBAN TR33 
       stage: 'Kodu oku',
       q: 'Ekstre satırından tutarlar ayıklanıyor. Çıktı nedir?',
       code: 'import re\n\nsatir = "Tutar: 1.250,50 TL, iade -80,00 TL, adet 3"\nprint(re.findall(r"-?[\\d.]+,\\d{2}", satir))\n',
-      o: ['[\'1.250,50\', \'-80,00\']', '[\'1.250,50\', \'80,00\']', '[\'1.250,50\', \'-80,00\', \'3\']', '[\'250,50\', \'-80,00\']'],
+      o: ['[\'1.250,50\', \'-80,00\']', '[\'1.250,50\', \'80,00\']', '[\'250,50\', \'80,00\']', '[\'250,50\', \'-80,00\']'],
       a: 0,
       why: 'Kalıp isteğe bağlı eksi, ardından rakam ve nokta dizisi, virgül ve iki rakam ister. \'3\' virgül içermediği için eşleşmez; eksi işareti kalıba dahil olduğu için \'-80,00\' bütün olarak gelir.'
     },

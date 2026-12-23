@@ -119,7 +119,7 @@ B.push(
     title: 'Sınıf özniteliği mi, örnek özniteliği mi?',
     q: '<p>Ürün sınıfında KDV oranı sınıf özniteliği olarak tanımlanmış. Bu kod ne yazdırır?</p>',
     code: 'class Urun:\n    kdv = 0.20\n    def __init__(self, fiyat):\n        self.fiyat = fiyat\n\na = Urun(100)\nb = Urun(50)\na.kdv = 0.10\nUrun.kdv = 0.01\nprint(a.kdv, b.kdv)\n',
-    o: ['0.1 0.2', '0.01 0.01', '0.1 0.01', '0.1 0.1'],
+    o: ['0.1 0.2', '0.01 0.01', '0.1 0.01', '0.01 0.2'],
     a: 2,
     hints: ['<code>a.kdv = 0.10</code> sınıfı mı değiştirir, yoksa yalnızca <code>a</code>\'ya yeni bir öznitelik mi ekler?', 'Öznitelik araması önce örnekte, sonra sınıfta yapılır.'],
     why: '<code>a.kdv = 0.10</code> sınıfı değiştirmez; <code>a</code> nesnesine kendi <code>kdv</code> özniteliğini ekler ve sınıftakini gölgeler. <code>Urun.kdv = 0.01</code> sınıf özniteliğini değiştirir; kendi özniteliği olmayan <code>b</code> bunu görür. Arama sırası: örneğin <code>__dict__</code>\'i, sonra sınıf. Ortak sabitleri sınıfta tutmak normaldir, ama örnek üzerinden atama yapmak bu kafa karışıklığını doğurur.',

@@ -86,7 +86,7 @@ B.push(
     title: 'train_test_split kaç satır ayırır?',
     q: '<p>10 satırlık veriyi %25 test olacak şekilde bölen bu kod ne yazdırır?</p>',
     code: 'from sklearn.model_selection import train_test_split\n\nX = [[i] for i in range(10)]\ny = [0, 1] * 5\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, random_state=0)\nprint(len(X_tr), len(X_te))\nprint(type(X_te).__name__)\n',
-    o: ['7.5 2.5\nlist', '7 3\nlist', '8 2\nlist', '7 3\nndarray'],
+    o: ['7.5 2.5\nlist', '7 3\nlist', '7.5 2.5\nndarray', '7 3\nndarray'],
     a: 1,
     hints: ['Test kümesi boyutu kesirli çıkarsa yukarı yuvarlanır (ceil).', 'Girdi Python listesi ise çıktılar da liste olarak döner.'],
     why: 'test_size=0.25 × 10 = 2.5 → test için yukarı yuvarlanır (3), eğitim kalan 7 olur. scikit-learn girdinin türünü korur: liste verirsen liste, DataFrame verirsen DataFrame döner. Sınıf oranlarını korumak için stratify=y eklenir; zaman serisinde rastgele bölme yerine TimeSeriesSplit ya da tarihe göre kesme yapılır, yoksa gelecek bilgisi eğitime sızar.',

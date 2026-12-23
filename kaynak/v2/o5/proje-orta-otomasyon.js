@@ -492,7 +492,7 @@ schtasks /create /sc weekly /d MON /st 07:45 /tn HaftalikRapor /tr "C:\\rapor\\.
     { t: 'mc',
       stage: 'Isınma',
       q: '<code>p.add_argument("--alici", action="append", default=[], dest="alicilar")</code> tanımıyla <code>--alici a@x.com --alici b@x.com</code> verildiğinde <code>args.alicilar</code> nedir?',
-      o: ['"b@x.com"', '["a@x.com", "b@x.com"]', '"a@x.com b@x.com"', 'argparse hata verir: aynı bayrak iki kez kullanılamaz'],
+      o: ['"b@x.com"', '["a@x.com", "b@x.com"]', '["b@x.com"]', '"a@x.com b@x.com"'],
       a: 1,
       why: 'action="append" her kullanımda değeri listeye ekler. Varsayılan "store" olsaydı son değer (b@x.com) kalırdı.' },
     { t: 'predict',

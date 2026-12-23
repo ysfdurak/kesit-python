@@ -67,7 +67,7 @@ L.push(Object.assign({ id: 'proje-etl', lv: 'ileri' }, {
     "3 2",
     "6 2",
     "6 6",
-    "2 2"
+    "3 6"
    ],
    "a": 1,
    "why": "a tablosunda kısıt yok: iki turda 6 satır birikir. b tablosunda UNIQUE kısıtı ve ON CONFLICT DO NOTHING var: yinelenenler sessizce atlanır, 2 satır kalır.",
@@ -97,7 +97,7 @@ L.push(Object.assign({ id: 'proje-etl', lv: 'ileri' }, {
    "o": [
     "10-03 1\n115",
     "10-03 -1\n115",
-    "115",
+    "10-02 -1\n115",
     "10-02 1\n115"
    ],
    "a": 0,

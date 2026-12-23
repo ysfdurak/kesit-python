@@ -265,7 +265,7 @@ async def odeme(request: Request, x_imza: str = Header(...)):
       stage: 'Kodu oku',
       q: 'İki gövdenin imzası karşılaştırılıyor. Çıktı nedir?',
       code: 'import hashlib\nimport hmac\n\nk = b"gizli"\na = hmac.new(k, b\'{"a":1}\', hashlib.sha256).hexdigest()\nb = hmac.new(k, b\'{"a": 1}\', hashlib.sha256).hexdigest()\nprint(len(a), a == b)\n',
-      o: ['64 False', '32 False', '64 True', '256 False'],
+      o: ['64 False', '256 True', '64 True', '256 False'],
       a: 0,
       why: 'SHA-256 32 baytlık özet üretir; hexdigest her baytı iki onaltılık karakterle yazar: 64 karakter. Tek bir boşluk farkı bile bambaşka bir imza verir; bu yüzden imza ham gövde baytları üzerinden doğrulanır.'
     },

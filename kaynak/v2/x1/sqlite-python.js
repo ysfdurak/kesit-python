@@ -90,7 +90,7 @@ print(con.execute(SQL).fetchall())
         q: 'Bir müşterinin ilk dört siparişinde kümülatif sayım yapılıyor. Bu kod ne yazdırır?',
         needs: ['sqlite3'],
         code: 'import veri\ncon = veri.baglan("anadolu_market", tablolar=["orders"])\nsql = """\nWITH s AS (SELECT order_id, order_date FROM orders WHERE customer_id = 4 ORDER BY order_date LIMIT 4)\nSELECT order_id, COUNT(*) OVER (ORDER BY order_date), COUNT(*) OVER () FROM s\n"""\nprint(con.execute(sql).fetchall())\n',
-        o: ['[(25, 1, 4), (26, 2, 4), (27, 3, 4), (28, 4, 4)]', '[(25, 4, 4), (26, 4, 4), (27, 4, 4), (28, 4, 4)]', '[(25, 1, 1), (26, 2, 2), (27, 3, 3), (28, 4, 4)]', '[(25, 1, 4)]'],
+        o: ['[(25, 1, 4), (26, 2, 4), (27, 3, 4), (28, 4, 4)]', '[(25, 4, 4), (26, 4, 4), (27, 4, 4), (28, 4, 4)]', '[(25, 1, 1), (26, 2, 2), (27, 3, 3), (28, 4, 4)]', '[(25, 4, 1), (26, 4, 2), (27, 4, 3), (28, 4, 4)]'],
         a: 0,
         why: 'ORDER BY içeren pencere varsayılan olarak "baştan bu satıra kadar" çerçevesini kullanır: kümülatif sayım. Boş OVER () tüm pencereyi görür: her satırda 4. GROUP BY olmadığı için satırlar daralmaz.'
       },

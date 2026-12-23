@@ -60,7 +60,7 @@ B.push(
     title: 'get ve setdefault',
     q: '<p>Fiyat sözlüğü güncellenirken şu satırlar çalışıyor. Çıktı nedir?</p>',
     code: 'fiyat = {"çay": 65, "kahve": 190}\nfiyat.setdefault("şeker", 42)\nfiyat.setdefault("çay", 70)\nprint(fiyat.get("süt", 0), fiyat["çay"], len(fiyat))\nprint(list(fiyat)[-1])\n',
-    o: ['0 70 3\nşeker', 'None 65 3\nşeker', '0 65 3\nşeker', '0 65 3\nkahve'],
+    o: ['0 70 3\nşeker', 'None 65 3\nşeker', '0 65 3\nşeker', 'None 70 3\nşeker'],
     a: 2,
     hints: ['setdefault anahtar zaten varsa değeri değiştirmez.', 'Sözlükler ekleme sırasını korur (Python 3.7+).'],
     why: 'setdefault(k, v) anahtar yoksa ekler, varsa dokunmaz ve mevcut değeri döndürür; bu yüzden çay 65 kalır, şeker eklenir. get("süt", 0) olmayan anahtar için hata yerine varsayılanı (0) verir. Sözlükler ekleme sırasını korur; list(fiyat) anahtarları verir ve son eklenen "şeker"dir. Değeri koşulsuz güncellemek için fiyat["çay"] = 70 yazılır.',

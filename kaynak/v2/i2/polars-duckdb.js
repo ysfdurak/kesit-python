@@ -290,10 +290,10 @@ print(isaretli["sehir_ort"].to_list())
       stage: 'Isınma',
       q: '<code>plan = pl.scan_csv("s.csv").filter(pl.col("iade") == 0).group_by("gun").agg(pl.col("tutar").sum())</code> satırı çalıştığında ne olur?',
       o: [
-        'Dosya okunur ve süzülmüş sonuç plan değişkenine yazılır',
-        'Yalnızca ilk 1000 satır okunup önizleme hazırlanır',
-        'Hiçbir şey okunmaz, collect() çağrılınca optimize edilip çalışır',
-        'Hata verir, scan_csv sonrasında filter kullanılamaz'
+        'Dosya okunur, süzülen sonuç plan\'a yazılır',
+        'Dosyanın ilk satırları okunur, önizleme hazırlanır',
+        'Dosya okunmaz, collect() çağrılınca çalışır',
+        'Dosya okunur, collect() çağrılınca belleğe alınır'
       ],
       a: 2,
       why: 'scan_csv bir LazyFrame döndürür; zincir yalnızca sorgu planı kurar. collect() çağrıldığında polars planı optimize eder (süzmeyi okumaya iter, gereksiz sütunları atlar) ve çalıştırır.' },

@@ -273,7 +273,7 @@ print(ayar.smtp_port, ayar.dry_run, ayar.smtp_sifre)</pre>
       stage: 'Kodu oku',
       q: 'Üç alanı da hatalı veride pydantic ne raporlar?',
       code: 'from pydantic import BaseModel, Field, ValidationError\n\nclass Urun(BaseModel):\n    ad: str = Field(min_length=2)\n    fiyat: float = Field(gt=0)\n    stok: int = 0\n\ntry:\n    Urun(ad="X", fiyat=-5, stok="çok")\nexcept ValidationError as e:\n    print(e.error_count())\n    for h in e.errors():\n        print(h["loc"][0], h["type"])\n',
-      o: ['1\nad string_too_short', '3\nad string_too_short\nfiyat greater_than\nstok int_parsing', '2\nad string_too_short\nfiyat greater_than', '3\nad value_error\nfiyat value_error\nstok value_error'],
+      o: ['5\nad string_too_short\nfiyat greater_than\nstok int_parsing', '3\nad string_too_short\nfiyat greater_than\nstok int_parsing', '5\nad value_error\nfiyat value_error\nstok value_error', '3\nad value_error\nfiyat value_error\nstok value_error'],
       a: 1,
       why: 'pydantic ilk hatada durmaz, tüm alanları dener ve her hatayı kendi tipiyle listeler. value_error yalnızca senin validator\'ın ValueError fırlattığında görülür.' },
     { t: 'predict',

@@ -63,7 +63,7 @@ con.close()
         stage: 'Kodu oku',
         q: 'pandas\'sız okuma. Bu kod ne yazdırır?',
         code: 'import veri\nhesaplar = veri.kayitlar("ilgaz_bank", "bank_accounts")\nilk = hesaplar[0]\nprint(type(hesaplar).__name__, len(hesaplar))\nprint(ilk["account_id"] + 1, ilk["closed_date"])\n',
-        o: ['list 849\n100002 None', 'DataFrame 849\n100002 NaN', 'list 849\n100002 ', 'list 850\n100002 None'],
+        o: ['list 849\n100002 None', 'DataFrame 849\n100002 NaN', 'DataFrame 850\n100002 NaN', 'list 850\n100002 None'],
         a: 0,
         why: 'kayitlar sözlük listesi döndürür ve sayıları int/float\'a çevirir; bu yüzden account_id + 1 çalışır. Boş hücreler None olur (pandas\'taki NaN değil).'
       },

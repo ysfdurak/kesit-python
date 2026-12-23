@@ -151,7 +151,7 @@ print("yakalandı:", tampon.getvalue().strip())
       { t: 'mc',
         stage: 'Isınma',
         q: 'Bir modülde <code>@rapor("ciro")</code> ile işaretli fonksiyonun dekoratör gövdesi (sarıcı değil, dış kısım) ne zaman çalışır?',
-        o: ['Fonksiyon ilk kez çağrıldığında', 'Modül yüklenirken, fonksiyon tanımlandığı anda bir kez', 'Fonksiyon her çağrıldığında, asıl koddan önce', 'Program sonlanırken'],
+        o: ['Fonksiyon ilk çağrıldığında, bir kez', 'Modül yüklenirken, bir kez', 'Fonksiyon her çağrıldığında, koddan önce', 'Modül her içe aktarıldığında, koddan sonra'],
         a: 1,
         why: '@ satırı, def tamamlanır tamamlanmaz dekoratörü fonksiyonla çağırır. Bu, import anında olur. Her çağrıda çalışan kısım yalnız sarıcı (wrapper) fonksiyondur.' },
       { t: 'mc',

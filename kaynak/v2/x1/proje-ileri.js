@@ -85,7 +85,7 @@ for ad, kume in [("tüm siparişler", o), ("iptal hariç", o[o["status"] != "can
         q: 'Veri katmanı gerçek tablolarla kuruluyor (<code>siparis_tablosu</code> derstekiyle aynı). Bu kod ne yazdırır?',
         needs: ['pandas'],
         code: 'import veri\nimport pandas as pd\n\ndef siparis_tablosu():\n    o = veri.oku("anadolu_market", "orders", parse_dates=["order_date"])\n    oi = veri.oku("anadolu_market", "order_items")\n    oi["tutar"] = oi["quantity"] * oi["unit_price"] * (1 - oi["discount"])\n    return o.join(oi.groupby("order_id")["tutar"].sum(), on="order_id")\n\ns = siparis_tablosu()\nd = s[s["status"] == "delivered"]\nprint(len(s), len(d), d["customer_id"].nunique())\n',
-        o: ['910 712 135', '1620 712 135', '910 712 150', '910 910 136'],
+        o: ['910 712 135', '1620 712 135', '910 712 150', '1620 712 150'],
         a: 0,
         why: 'siparis_tablosu sipariş düzeyindedir (910 satır). 712 teslim edilmiş sipariş 135 farklı müşteriye ait; 150 müşterinin 15\'inin teslim edilmiş siparişi yok.'
       },

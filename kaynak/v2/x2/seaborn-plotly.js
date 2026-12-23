@@ -97,7 +97,7 @@ print(len(rapor), "karakter; görsel gömülü:", "data:image/png;base64," in ra
         stage: 'Kodu oku',
         q: 'KPI kartı için değişim metni biçimlendiriliyor. Bu kod ne yazdırır?',
         code: 'def degisim(bu, onceki):\n    if not onceki:\n        return "—"\n    o = (bu - onceki) / onceki\n    ok = "▲" if o > 0 else "▼" if o < 0 else "="\n    return f"{ok} {abs(o):.1%}"\n\nprint(degisim(54312, 50100), degisim(900, 1000), degisim(5, 0), degisim(7, 7))\n',
-        o: ['▲ 8.4% ▼ 10.0% — = 0.0%', '▲ 8.4% ▼ -10.0% — = 0.0%', '▲ 0.1% ▼ 0.1% — = 0.0%', '▲ 8.4% ▼ 10.0% ZeroDivisionError'],
+        o: ['▲ 8.4% ▼ 10.0% — = 0.0%', '▲ 0.1% ▼ 0.1% ZeroDivisionError', '▲ 0.1% ▼ 0.1% — = 0.0%', '▲ 8.4% ▼ 10.0% ZeroDivisionError'],
         a: 0,
         why: '(54312 − 50100) / 50100 ≈ 0.084 → %8.4; 900\'ün 1000\'e göre değişimi −%10, abs ile işaretsiz yazılır ve yönü ok verir. Önceki değer 0 ise bölme yapılmaz ve "—" döner.' },
       { t: 'code',

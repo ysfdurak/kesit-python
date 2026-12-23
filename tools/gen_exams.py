@@ -18,56 +18,56 @@ L = {l['id']: l for l in D['L']}
 TITLE = lambda i: D['TITLE'].get(i) or L[i]['title']
 LV = lambda i: D['LV'].get(i) or L[i]['lv']
 KAVRAM = {
- 'genel': [('Bir değişkeni neden "etiket" diye düşünmek doğrudur?', ['a = b yeni kopya üretmez; iki ad aynı nesneyi gösterir', 'Her atama belleği kopyalar', 'Değişkenler yalnız sayı tutar', 'Değişken adı değer değiştirince silinir'], 'Atama ad bağlar; değişebilir nesnede bu fark önem kazanır.'),
-   ('Fonksiyon sonucu ekrana yazıp döndürmüyorsa ne olur?', ['Çağıran None alır', 'Çağıran yazılan metni alır', 'Program hata verir', 'Fonksiyon iki kez çalışır'], 'return yoksa dönen değer None olur.'),
-   ('Dosyayı neden with ile açarız?', ['Hata olsa da dosya kapanır', 'Dosya daha hızlı okunur', 'Kodlama gerekmez', 'Yalnız with ile yazılabilir'], 'with kapanışı garanti eder.'),
-   ('Hangi hata türü yakalanmalı?', ['Beklediğin belirli hata, örneğin ValueError', 'Her zaman çıplak except:', 'Hiçbir hata', 'Yalnız SyntaxError'], 'Çıplak except gerçek hataları da gizler.'),
-   ('Listeyi döngüde dolaşırken eleman silmek neden riskli?', ['Konumlar kayar, bazı elemanlar atlanır', 'Python bunu yasaklar ve hep hata verir', 'Liste kopyalanır', 'Bellek taşar'], 'Yeni liste kurmak ya da kopya üzerinde dönmek güvenlidir.')],
- 'analist': [('Satış tablosunda 3 sipariş ile müşteri tablosunu birleştirince satır sayısı artıyor. İlk şüphe?', ['Anahtar müşteri tablosunda tekil değil', 'pandas hatası', 'Tarih sütunu', 'Boş değerler satır ekler'], 'merge çoka çok olursa satır çoğalır; validate parametresiyle denetle.'),
-   ('Aylık büyümeyi hesaplarken ilk bakılacak şey?', ['Karşılaştırılan ayların tam olup olmadığı', 'Grafik rengi', 'Sütun adının uzunluğu', 'Satır numarası'], 'Yarım ay büyümeyi yanıltır.'),
-   ('A/B testinde p değeri 0,03 çıktı. Doğru yorum?', ['Fark yoksa bu kadar uç sonuç %3 olasılıkla görülürdü', 'B\'nin kazanma olasılığı %97', 'Etki %3', 'Test %3 hatalı'], 'p değeri, sıfır hipotezi altında veri olasılığıdır.'),
-   ('Ortalama yerine medyan ne zaman daha uygun?', ['Dağılım çarpık ya da uç değer varsa', 'Her zaman', 'Veri azsa asla', 'Yalnız metinde'], 'Medyan uç değerden az etkilenir.'),
-   ('Kohort analizinde kohort nedir?', ['Aynı dönemde başlayan müşteri grubu', 'En çok harcayanlar', 'Şehirler', 'Rastgele örnek'], 'Örneğin ilk siparişi aynı ayda olanlar.')],
- 'bilimci': [('Eğitim skoru çok yüksek, test skoru düşük. Bu ne?', ['Aşırı öğrenme (overfitting)', 'Az veri sızıntısı', 'Yetersiz öğrenme', 'Normal'], 'Model eğitim verisini ezberlemiştir.'),
-   ('Ölçekleyiciyi tüm veriye fit edip sonra bölmek neden yanlış?', ['Test bilgisi eğitime sızar', 'Daha yavaştır', 'Sütun sırası bozulur', 'Hata verir'], 'Pipeline ile yalnız eğitim katında fit et.'),
-   ('Dengesiz sınıflarda accuracy neden yanıltır?', ['Hep çoğunluğu demek de yüksek skor verir', 'Hesaplanamaz', 'Her zaman düşüktür', 'Yalnız regresyonda geçerlidir'], 'Precision, recall, PR-AUC bak.'),
-   ('Zaman serisinde rastgele k-katlı doğrulama neden uygun değil?', ['Gelecekten geçmişe bilgi sızar', 'Yavaştır', 'Model eğitilemez', 'Sınıf sayısı azalır'], 'TimeSeriesSplit kullan.'),
-   ('Güven aralığı neyi anlatır?', ['Tahminin belirsizliğini, yöntemin uzun vadeli tutma oranıyla', 'Verinin %95\'inin aralıkta olduğunu', 'Modelin doğruluğunu', 'p değerini'], 'Tek bir aralık için "%95 olasılık" demek yanlıştır.')],
- 'muhendis': [('Boru hattı idempotent ise ne demek?', ['Aynı işi iki kez çalıştırmak sonucu değiştirmez', 'Hiç hata vermez', 'Tek makinede çalışır', 'Sırası önemsizdir'], 'Yeniden çalıştırma güvenli olmalı.'),
-   ('Parquet neden analitikte CSV\'den iyidir?', ['Kolon tabanlı ve sıkıştırılmış, tür bilgisi taşır', 'Elle düzenlenir', 'Her zaman küçük harflidir', 'Şema tutmaz'], 'Yalnız gereken kolonlar okunur.'),
-   ('Artımlı yüklemede watermark ne işe yarar?', ['Son işlenen noktayı tutar, yalnız yeniyi çeker', 'Veriyi şifreler', 'Tabloyu siler', 'Grafik çizer'], 'Tam yükleme maliyetini önler.'),
-   ('SCD2 boyut tablosu neyi saklar?', ['Bir kaydın zaman içindeki sürümlerini', 'Yalnız son hâli', 'Yalnız silinenleri', 'Toplamları'], 'Geçerlilik tarihleriyle geçmiş korunur.'),
-   ('Kafka\'da "en az bir kez" teslim ne gerektirir?', ['Tüketicinin yinelenen mesaja dayanıklı olması', 'Hiçbir şey', 'Tek partition', 'Mesajların silinmesi'], 'İşleme idempotent olmalı.')],
- 'backend': [('401 ile 403 farkı?', ['401 kimlik yok ya da geçersiz, 403 kimlik var yetki yok', 'Aynıdır', '403 sunucu hatasıdır', '401 bulunamadı demektir'], 'Kimlik doğrulama ve yetkilendirme ayrı adımlardır.'),
-   ('N+1 sorgu problemi nasıl çözülür?', ['İlişkileri tek seferde yükleyerek (selectinload, prefetch_related)', 'Daha çok indeks', 'Daha büyük sunucu', 'Önbelleği kapatarak'], 'ORM ilişkisini baştan yüklemek gerekir.'),
-   ('Parola nasıl saklanır?', ['Tuzlu, yavaş özetle (bcrypt, argon2)', 'MD5 ile', 'Şifreli metin olarak', 'Düz metin'], 'Yavaş özet kaba kuvveti zorlaştırır.'),
-   ('asyncio\'da CPU ağır iş ne yapar?', ['Olay döngüsünü bloklar, herkes bekler', 'Otomatik paralel olur', 'Hızlanır', 'Hata verir'], 'Ayrı süreçte çalıştır.'),
-   ('Ödeme API\'sinde yeniden deneme için ne gerekir?', ['Idempotency anahtarı', 'Daha uzun zaman aşımı', 'İstemci önbelleği', 'GET kullanmak'], 'Aynı istek iki kez işlenmesin.')],
- 'ml': [('Model canlıda bozuluyor ama kod değişmedi. İlk şüphe?', ['Veri kayması (data drift)', 'Python sürümü', 'Log düzeyi', 'Disk'], 'Girdi dağılımını izle.'),
-   ('Pipeline kullanmanın ana faydası?', ['Ön işleme yalnız eğitim katında fit edilir, üretimde aynısı çalışır', 'Daha iyi doğruluk garantisi', 'GPU kullanımı', 'Daha az veri'], 'Sızıntıyı ve eğitim-servis farkını önler.'),
-   ('MLflow\'da yeni sürüme nasıl geçilir?', ['Takma adı (champion) yeni sürüme taşıyarak', 'Kodda sürüm numarasını değiştirerek', 'Eski modeli silerek', 'Sunucuyu yeniden kurarak'], 'Servis takma adı okur; geri dönüş de aynı yolla olur.'),
-   ('Gradient boosting neden tablo verisinde sık seçilir?', ['Karma veri türlerinde az ayarla güçlü sonuç verir', 'Hep en hızlısıdır', 'Özellik gerektirmez', 'Sinir ağıdır'], 'HistGradientBoosting gibi modeller iyi başlangıçtır.'),
-   ('Toplu ve anlık tahmin farkı?', ['Toplu zamanlanmış, anlık istek başına düşük gecikmeyle', 'Aynıdır', 'Toplu daha doğrudur', 'Anlık GPU ister'], 'Gecikme ihtiyacı belirler.')],
- 'web': [('CSRF saldırısına karşı temel önlem?', ['Form belirteci ve SameSite çerez', 'HTTPS tek başına', 'Parola uzatmak', 'GET kullanmak'], 'Tarayıcı çerezi otomatik gönderir; belirteç istek sahibini doğrular.'),
-   ('Flask\'ta <code>@app.get("/x")</code> nedir?', ['Fonksiyonu adrese bağlayan dekoratör', 'Veritabanı sorgusu', 'Şablon', 'Test'], 'Dekoratör fonksiyonu yönlendirme tablosuna kaydeder.'),
-   ('Django\'da model değişince ne yaparsın?', ['makemigrations ve migrate', 'Tabloyu elle silerim', 'Sunucuyu kapatırım', 'Hiçbir şey'], 'Migrasyon şema geçmişini tutar.'),
-   ('XSS\'e karşı şablonlarda ne yapılır?', ['Otomatik kaçış açık kalır, kullanıcı girdisi ham basılmaz', 'Girdi veritabanına yazılmaz', 'JavaScript kapatılır', 'Çerez silinir'], 'Jinja2 ve Django şablonları varsayılan kaçış yapar.'),
-   ('FastAPI\'de istek gövdesi nasıl doğrulanır?', ['pydantic modeliyle', 'Elle if yazarak zorunlu', 'Şablonla', 'Doğrulanmaz'], 'Tür ipucu ve BaseModel 422 yanıtını üretir.')],
- 'ai': [('RAG\'de chunk boyutu çok büyükse ne olur?', ['Alakasız metin bağlama girer, maliyet artar', 'Arama hızlanır', 'Halüsinasyon biter', 'Etkisi yok'], 'Parça, soruya yetecek kadar küçük olmalı.'),
-   ('LLM çıktısını neden pydantic ile doğrularız?', ['Model geçersiz JSON ya da alan üretebilir', 'Model daha akıllı olur', 'Daha ucuz olur', 'Zorunlu API kuralıdır'], 'Doğrula, hatada yeniden dene.'),
-   ('Prompt injection nedir?', ['Veri içine gizlenen talimatın modeli yönlendirmesi', 'SQL açığı', 'Parola kırma', 'Token sınırı'], 'Veriyi talimattan ayır, araç yetkisini sınırla.'),
-   ('Bir değişikliğin LLM uygulamasını iyileştirdiğini nasıl anlarsın?', ['Sabit değerlendirme kümesiyle öncesi-sonrası ölçerek', 'Birkaç örnek deneyerek', 'Yanıt uzadıysa', 'Daha pahalı modelle'], 'Regresyon için ölçüm şart.'),
-   ('Model adını neden koda gömmemeliyiz?', ['Sürümler değişir; ayardan okunmalı', 'Yasaktır', 'Yavaşlatır', 'Token harcar'], 'Değişiklik tek yerden yapılır.')],
- 'otomasyon': [('Bir betiği zamanlayıcıya vermeden önce ne gerekir?', ['Mutlak yollar, kayıt (log) ve anlamlı çıkış kodu', 'Renkli çıktı', 'input() ile onay', 'GUI'], 'Zamanlayıcıda kimse ekrana bakmaz.'),
-   ('Excel\'de "1.430" değerini sayıya çevirirken dikkat?', ['Türkçe binlik ayırıcıyı temizle, ondalık virgülü noktaya çevir', 'float() yeter', 'Değiştirmeden topla', 'Metin bırak'], 'float("1.430") 1,43 verir.'),
-   ('Dosya işlerinde neden pathlib?', ['Yollar işletim sisteminden bağımsız ve okunur', 'Daha az bellek', 'Zorunlu', 'Dosyaları şifreler'], 'Path("a") / "b" her yerde çalışır.'),
-   ('E-posta gönderen betiği test ederken?', ['Önce kuru çalıştırma (dry-run): göndermeden listele', 'Herkese gönder', 'Parolayı koda yaz', 'Hataları yut'], 'Yanlış toplu gönderim geri alınmaz.'),
-   ('Yarım kalmış rapor dosyası riski nasıl önlenir?', ['Geçici dosyaya yaz, bitince taşı (atomik)', 'Dosyayı açık bırak', 'Daha küçük yaz', 'Dosya adını değiştirme'], 'os.replace aynı diskte atomiktir.')],
- 'sertifika': [('<code>is</code> ile <code>==</code> farkı?', ['is kimliği, == değeri karşılaştırır', 'Aynıdır', 'is yalnız sayılar için', '== daha hızlıdır her zaman'], 'None için is kullanılır.'),
-   ('Değişebilir varsayılan argüman neden tehlikeli?', ['Tanımda bir kez oluşur, çağrılar arasında paylaşılır', 'Sözdizimi hatası', 'Yavaştır', 'Liste kopyalanır'], 'None kullanıp içeride oluştur.'),
-   ('MRO neyi belirler?', ['Metot arama sırasını', 'Bellek düzenini', 'Modül içe aktarmayı', 'Çıkış kodunu'], 'C3 doğrusallaştırma; Sinif.__mro__.'),
-   ('Üreteç fonksiyonu çağrılınca ne olur?', ['Gövde çalışmaz, üreteç nesnesi döner', 'Tüm değerler üretilir', 'Hata verir', 'Liste döner'], 'next ile ilerler.'),
-   ('LEGB sırası neyi anlatır?', ['Ad arama: yerel, kapsayan, genel, yerleşik', 'Kalıtım', 'Sıralama', 'İçe aktarma'], 'nonlocal ve global bu sırayı değiştirir.')]}
+ 'genel': [("Bir değişkeni neden \"etiket\" diye düşünmek doğrudur?", ["a = b kopya üretmez, iki ad aynı nesneyi gösterir", "a = b kopya üretir, iki ad ayrı nesneyi gösterir", "a = b değeri taşır, eski ad boşalır", "a = b tipi kopyalar, değer sonradan bağlanır"], "Atama ad bağlar; değişebilir nesnede bu fark önem kazanır."),
+   ("Fonksiyon sonucu ekrana yazıp döndürmüyorsa ne olur?", ["Çağıran None alır", "Çağıran yazılan metni alır", "Çağıran boş metin alır", "Çağıran True alır"], "return yoksa dönen değer None olur."),
+   ("Dosyayı neden with ile açarız?", ["Hata olsa da dosya kapanır", "Hata olsa da dosya yazılmış olur", "Hata olunca dosya eski hâline döner", "Hata olunca dosya yeniden açılır"], "with kapanışı garanti eder."),
+   ("Hangi hata türü yakalanmalı?", ["Beklediğin hata, örneğin ValueError", "Bütün hatalar, çıplak except ile", "En genel hata, yani BaseException", "Son oluşan hata, yani sys.last_value"], "Çıplak except gerçek hataları da gizler."),
+   ("Listeyi döngüde dolaşırken eleman silmek neden riskli?", ["Konumlar kayar, bazı elemanlar atlanır", "Konumlar kayar, bazı elemanlar iki kez gelir", "Döngü ilk silmede RuntimeError verir", "Silinen eleman döngü bitene kadar listede kalır"], "Yeni liste kurmak ya da kopya üzerinde dönmek güvenlidir.")],
+ 'analist': [("Satış tablosunda 3 sipariş ile müşteri tablosunu birleştirince satır sayısı artıyor. İlk şüphe?", ["Anahtar müşteri tablosunda tekrar ediyor", "Anahtar sipariş tablosunda boş", "Bazı siparişlerin müşterisi yok", "İki tablonun sütun adları çakışıyor"], "merge çoka çok olursa satır çoğalır; validate parametresiyle denetle."),
+   ("Aylık büyümeyi hesaplarken ilk bakılacak şey?", ["Karşılaştırılan ayların tam olup olmadığı", "Karşılaştırılan ayların kaç gün çektiği", "Büyümenin yüzde mi tutar mı yazıldığı", "Ortalamanın mı medyanın mı alındığı"], "Yarım ay büyümeyi yanıltır."),
+   ("A/B testinde p değeri 0,03 çıktı. Doğru yorum?", ["Fark yoksa bu kadar uç sonuç %3 olasılıkla görülürdü", "B'nin gerçekten iyi olma olasılığı %97'dir", "Fark yoksa testin yanılma payı %97'dir", "B'nin getirdiği artış %3'tür"], "p değeri, sıfır hipotezi altında veri olasılığıdır."),
+   ("Ortalama yerine medyan ne zaman daha uygun?", ["Dağılım çarpıksa", "Dağılım simetrikse", "Gözlem sayısı çoksa", "Değerler tam sayıysa"], "Medyan uç değerden az etkilenir."),
+   ("Kohort analizinde kohort nedir?", ["Aynı dönemde başlayan müşteri grubu", "Aynı şehirde oturan müşteri grubu", "Aynı tutarda harcayan müşteri grubu", "Aynı kampanyayı gören müşteri grubu"], "Örneğin ilk siparişi aynı ayda olanlar.")],
+ 'bilimci': [("Eğitim skoru çok yüksek, test skoru düşük. Bu ne?", ["Aşırı öğrenme (overfitting)", "Yetersiz öğrenme (underfitting)", "Veri sızıntısı (leakage)", "Sınıf dengesizliği (imbalance)"], "Model eğitim verisini ezberlemiştir."),
+   ("Ölçekleyiciyi tüm veriye fit edip sonra bölmek neden yanlış?", ["Test bilgisi eğitime sızar", "Eğitim bilgisi teste sızar", "Test satırları farklı birimle ölçeklenir", "Eğitim ortalaması test için fazla büyür"], "Pipeline ile yalnız eğitim katında fit et."),
+   ("Dengesiz sınıflarda accuracy neden yanıltır?", ["Hep çoğunluğu demek de yüksek skor verir", "Hep azınlığı demek de yüksek skor verir", "Çoğunluk sınıfı skora hiç girmez", "Skor iki sınıfın ortalaması alınıp hesaplanır"], "Precision, recall, PR-AUC bak."),
+   ("Zaman serisinde rastgele k-katlı doğrulama neden uygun değil?", ["Gelecekten geçmişe bilgi sızar", "Geçmişten geleceğe bilgi sızar", "Her kata eşit gün düşmez", "Aynı gün iki katta birden yer alır"], "TimeSeriesSplit kullan."),
+   ("Güven aralığı neyi anlatır?", ["Tahmin yönteminin uzun vadede ne sıklıkla tuttuğunu", "Verinin ne kadarının aralığa düştüğünü", "Gerçek değerin aralıkta olma olasılığını", "Modelin ne sıklıkla doğru bildiğini"], "Tek bir aralık için \"%95 olasılık\" demek yanlıştır.")],
+ 'muhendis': [("Boru hattı idempotent ise ne demek?", ["Aynı işi iki kez çalıştırmak sonucu değiştirmez", "Aynı işi iki kez çalıştırmak hata verir", "Farklı sırada çalıştırmak sonucu değiştirmez", "Farklı makinede çalıştırmak sonucu değiştirmez"], "Yeniden çalıştırma güvenli olmalı."),
+   ("Parquet neden analitikte CSV'den iyidir?", ["Yalnız gereken sütunlar okunur, dosya küçüktür", "Metin düzenleyicide açılıp düzeltilebilir", "Satır eklemek CSV'ye göre daha kolaydır", "Şema tutmadığı için sütun eklemek serbesttir"], "Yalnız gereken kolonlar okunur."),
+   ("Artımlı yüklemede watermark ne işe yarar?", ["Son işlenen noktayı tutar, yalnız yeniyi çeker", "Son hatalı noktayı tutar, yalnız onu yeniden çeker", "İlk kaydın zamanını tutar, eskiyi siler", "Çekilen satır sayısını tutar, fazlasını keser"], "Tam yükleme maliyetini önler."),
+   ("SCD2 boyut tablosu neyi saklar?", ["Bir kaydın zaman içindeki sürümlerini", "Bir kaydın yalnız son sürümünü", "Bir kaydın yalnız önceki değerini", "Bir kaydın her gün alınan toplamını"], "Geçerlilik tarihleriyle geçmiş korunur."),
+   ("Kafka'da \"en az bir kez\" teslim ne gerektirir?", ["Tüketicinin yinelenen mesaja dayanıklı olmasını", "Üreticinin her mesajı tek kez göndermesini", "Tüketicinin mesajı okumadan onaylamasını", "Üreticinin tek partition'a yazmasını"], "İşleme idempotent olmalı.")],
+ 'backend': [("401 ile 403 farkı?", ["401 kimlik doğrulanmadı, 403 yetki yok", "401 yetki yok, 403 kimlik doğrulanmadı", "401 oturum süresi doldu, 403 adres bulunamadı", "401 istek hatalı, 403 çok fazla istek"], "Kimlik doğrulama ve yetkilendirme ayrı adımlardır."),
+   ("N+1 sorgu problemi nasıl çözülür?", ["İlişkili kayıtları tek seferde yükleyerek", "Yabancı anahtar sütununa indeks ekleyerek", "Bağlantı havuzunu büyüterek", "Her sorgunun sonucunu önbelleğe alarak"], "ORM ilişkisini baştan yüklemek gerekir."),
+   ("Parola nasıl saklanır?", ["Tuzlu, yavaş özetle (bcrypt, argon2)", "Tuzsuz, hızlı özetle (SHA-256, MD5)", "Tuzlu, hızlı özetle (SHA-256, SHA-512)", "Anahtarla şifreleyerek (AES, RSA)"], "Yavaş özet kaba kuvveti zorlaştırır."),
+   ("asyncio'da CPU ağır iş ne yapar?", ["Olay döngüsünü durdurur, bütün istekler bekler", "Yalnız kendi görevini durdurur, öteki istekler akar", "Ayrı çekirdekte çalışır, öteki istekler akar", "Zaman aşımına düşer, yeniden başlatılır"], "Ayrı süreçte çalıştır."),
+   ("Ödeme API'sinde yeniden deneme için ne gerekir?", ["Idempotency anahtarı", "Daha uzun zaman aşımı", "Sabit yeniden deneme aralığı", "İsteğin GET'e çevrilmesi"], "Aynı istek iki kez işlenmesin.")],
+ 'ml': [("Model canlıda bozuluyor ama kod değişmedi. İlk şüphe?", ["Veri kayması (data drift)", "Bağımlılık çakışması (dependency conflict)", "Veri sızıntısı (data leakage)", "Aşırı öğrenme (overfitting)"], "Girdi dağılımını izle."),
+   ("Pipeline kullanmanın ana faydası?", ["Ön işleme test verisini görmeden öğrenir", "Ön işleme test verisinden de öğrenir", "Model daha az satırla eğitilir", "Model kendi ayarını kendisi seçer"], "Sızıntıyı ve eğitim-servis farkını önler."),
+   ("MLflow'da yeni sürüme nasıl geçilir?", ["Takma adı (champion) yeni sürüme taşıyarak", "Kodda sürüm numarasını değiştirerek", "Eski modeli silerek", "Sunucuyu yeniden kurarak"], "Servis takma adı okur; geri dönüş de aynı yolla olur."),
+   ("Gradient boosting neden tablo verisinde sık seçilir?", ["Karma veri türlerinde az ayarla güçlü sonuç verir", "Karma veri türlerinde ölçekleme ve kodlama ister", "Az satırda sinir ağından daha derin öğrenir", "Eksik değer olunca satırı kendisi siler"], "HistGradientBoosting gibi modeller iyi başlangıçtır."),
+   ("Toplu ve anlık tahmin farkı?", ["Toplu belirli aralıkla, anlık istek gelince çalışır", "Toplu istek gelince, anlık belirli aralıkla çalışır", "Toplu eğitimde, anlık yalnız testte çalışır", "Toplu tek satırla, anlık bütün tabloyla çalışır"], "Gecikme ihtiyacı belirler.")],
+ 'web': [("CSRF saldırısına karşı temel önlem?", ["Form belirteci ve SameSite çerez", "İçerik güvenlik politikası (CSP)", "Parolada özet ve tuz", "HTTPS ve HSTS başlığı"], "Tarayıcı çerezi otomatik gönderir; belirteç istek sahibini doğrular."),
+   ("Flask'ta <code>@app.get(\"/x\")</code> nedir?", ["Fonksiyonu adrese bağlayan dekoratör", "Fonksiyonu veritabanı tablosuna bağlayan dekoratör", "Fonksiyonun sonucunu önbelleğe alan dekoratör", "Adresten gelen veriyi doğrulayan dekoratör"], "Dekoratör fonksiyonu yönlendirme tablosuna kaydeder."),
+   ("Django'da model değişince ne yaparsın?", ["makemigrations ve migrate", "migrate ve collectstatic", "flush ve makemigrations", "inspectdb ve migrate"], "Migrasyon şema geçmişini tutar."),
+   ("XSS'e karşı şablonlarda ne yapılır?", ["Otomatik kaçışı açık bırakıp girdiyi ham basmamak", "Otomatik kaçışı kapatıp girdiyi safe ile basmak", "Girdiyi parametreli sorguyla kaydetmek", "Girdiyi formdaki CSRF belirteciyle doğrulamak"], "Jinja2 ve Django şablonları varsayılan kaçış yapar."),
+   ("FastAPI'de istek gövdesi nasıl doğrulanır?", ["pydantic modeliyle", "dataclass alanlarıyla", "Jinja2 şablonuyla", "response_model parametresiyle"], "Tür ipucu ve BaseModel 422 yanıtını üretir.")],
+ 'ai': [("RAG'de chunk boyutu çok büyükse ne olur?", ["Alakasız metin bağlama girer, maliyet artar", "Alakalı metin parçalara bölünür, bağlam kopar", "Arama daha çok parça döndürür, sıralama uzar", "Gömme vektörünün boyutu büyür, indeks bozulur"], "Parça, soruya yetecek kadar küçük olmalı."),
+   ("LLM çıktısını neden pydantic ile doğrularız?", ["Model geçersiz JSON üretebilir", "Model aynı girdiye farklı yanıt verebilir", "Model yanıtı yarıda kesip faturalayabilir", "Model alan adlarını şifreleyip gönderebilir"], "Doğrula, hatada yeniden dene."),
+   ("Prompt injection nedir?", ["Veri içine gizlenen talimatın modeli yönlendirmesi", "Kullanıcının sistem talimatını dışarı sızdırması", "Modelin bağlamı dolunca talimatı unutması", "Talimatın içine çok sayıda örnek konması"], "Veriyi talimattan ayır, araç yetkisini sınırla."),
+   ("Bir değişikliğin LLM uygulamasını iyileştirdiğini nasıl anlarsın?", ["Sabit değerlendirme kümesiyle öncesi-sonrası ölçerek", "Birkaç örnekte yanıtları okuyup beğenerek", "Yanıt süresini öncesi-sonrası ölçerek", "Aynı soruyu değişiklikten sonra birkaç kez sorarak"], "Regresyon için ölçüm şart."),
+   ("Model adını neden koda gömmemeliyiz?", ["Sürümler değişir, ad ayardan okunmalı", "Sürümler değişmez, ad şifrelenmeli", "Ad uzarsa istek daha çok token harcar", "Ad koddaysa istemci onu önbelleğe alır"], "Değişiklik tek yerden yapılır.")],
+ 'otomasyon': [("Bir betiği zamanlayıcıya vermeden önce ne gerekir?", ["Mutlak yol, log ve anlamlı çıkış kodu", "Göreli yol, ekran çıktısı ve input() ile onay", "Sabit bekleme süresi, print ve sonsuz döngü", "Yönetici yetkisi, açık terminal ve renkli çıktı"], "Zamanlayıcıda kimse ekrana bakmaz."),
+   ("Excel'de \"1.430\" değerini sayıya çevirirken dikkat?", ["Noktayı kaldır, virgülü noktaya çevir", "Virgülü kaldır, noktayı olduğu gibi bırak", "Noktayı virgüle çevir, sonra float() çağır", "Doğrudan float() çağır, sonucu yuvarla"], "float(\"1.430\") 1,43 verir."),
+   ("Dosya işlerinde neden pathlib?", ["Yollar işletim sisteminden bağımsız ve okunur", "Yollar kısa ve küçük harfe çevrilmiş", "Dosyalar okunurken kendiliğinden kapanır", "Dosyalar bellekte tutulur, disk az okunur"], "Path(\"a\") / \"b\" her yerde çalışır."),
+   ("E-posta gönderen betiği test ederken?", ["Önce kuru çalıştır: göndermeden listele", "Önce kendine gönder, sonra listeyi ekle", "Önce listenin ilk yarısına gönder, sonra kalanına", "Önce gece gönder, sabah geri dönenlere bak"], "Yanlış toplu gönderim geri alınmaz."),
+   ("Yarım kalmış rapor dosyası riski nasıl önlenir?", ["Geçici dosyaya yazıp bitince taşıyarak", "Eski dosyayı silip yenisini yazarak", "Dosyanın sonuna ekleyerek yazıp kapatarak", "Dosyayı parça parça yazıp flush çağırarak"], "os.replace aynı diskte atomiktir.")],
+ 'sertifika': [("<code>is</code> ile <code>==</code> farkı?", ["is kimliği, == değeri karşılaştırır", "is değeri, == kimliği karşılaştırır", "is türü, == değeri karşılaştırır", "is kimliği, == türü karşılaştırır"], "None için is kullanılır."),
+   ("Değişebilir varsayılan argüman neden tehlikeli?", ["Tanımda bir kez oluşur, çağrılar arasında paylaşılır", "Her çağrıda yeniden oluşur, belleği doldurur", "Tanımda bir kez oluşur, sonradan değiştirilemez", "Çağrıdan sonra silinir, ikinci çağrı None alır"], "None kullanıp içeride oluştur."),
+   ("MRO neyi belirler?", ["Metot arama sırasını", "Öznitelik oluşturma sırasını", "Modül içe aktarma sırasını", "Nesne silinme sırasını"], "C3 doğrusallaştırma; Sinif.__mro__."),
+   ("Üreteç fonksiyonu çağrılınca ne olur?", ["Gövde çalışmaz, üreteç nesnesi döner", "Gövde ilk yield'e kadar çalışır, değer döner", "Gövde sonuna kadar çalışır, liste döner", "Gövde çalışmaz, None döner"], "next ile ilerler."),
+   ("LEGB sırası neyi anlatır?", ["Python'un bir adı hangi sırayla aradığını", "Alt sınıfın metodu hangi üst sınıftan aldığını", "İşleçlerin hangi öncelikle hesaplandığını", "Modüllerin hangi klasörlerden yüklendiğini"], "nonlocal ve global bu sırayı değiştirir.")]}
 PATHOS = {'PYTHONDONTWRITEBYTECODE': '1'}
 def runpy(code, timeout=20):
     with tempfile.TemporaryDirectory() as td:
@@ -87,22 +87,28 @@ def mutate(code, r):
     m = Mut(r); t2 = m.visit(t)
     return ast.unparse(t2) + '\n' if m.n else None
 def perturb(out, r):
-    """Doğru çıktıdan inandırıcı yanlışlar türetir."""
-    res = []
-    nums = list(re.finditer(r'\d+', out))
-    for _ in range(12):
-        if nums:
-            m = r.choice(nums); v = int(m.group(0)); d = r.choice([1, -1, 2, 10])
-            c = out[:m.start()] + str(abs(v + d)) + out[m.end():]
-        else:
-            ls = out.strip().split('\n'); w = out.split()
-            if len(ls) > 1: r.shuffle(ls); c = '\n'.join(ls)
-            elif len(w) > 1: r.shuffle(w); c = ' '.join(w)
-            else: c = out.strip().upper() if r.random() < .5 else out.strip()[::-1]
-        c = c.strip()
-        if c != out.strip() and c not in res: res.append(c)
-        if len(res) >= 3: break
-    return res if len(res) == 3 else None
+    """Doğru çıktıdan üç yanlış türetir. Yanlışlar ikişerli karşıt düzendedir: iki parça (A, B) seçilir, şıklar AB, A'B, AB', A'B' olur.
+    Eskiden her yanlışta tek bir sayı değişiyordu; en çok tekrar eden sayıları seçen, kodu okumadan doğruyu buluyordu (Aralık 2026)."""
+    out = out.strip()
+    par = [m for m in re.finditer(r'\d+|\bTrue\b|\bFalse\b', out)]
+    if not par: return None  # sayı ya da mantıksal değer yoksa inandırıcı yanlış elle yazılmalı
+    def yeni(m, yasak=()):
+        t = m.group(0)
+        if t in ('True', 'False'): return 'False' if t == 'True' else 'True'
+        ad = [str(int(t) + d).zfill(len(t)) for d in (1, -1, 2, 3, 10) if int(t) + d >= 0]
+        return r.choice([x for x in ad if x not in yasak])
+    def koy(*dg):
+        s = out
+        for m, y in sorted(dg, key=lambda z: -z[0].start()): s = s[:m.start()] + y + s[m.end():]
+        return s
+    if len(par) == 1:  # tek parça: karşılaştıracak ikinci parça yok, üç ayrı değer
+        m = par[0]; y = []
+        if m.group(0) in ('True', 'False'): return None
+        while len(y) < 3: y.append(yeni(m, y))
+        return [koy((m, x)) for x in y]
+    a, b = r.sample(par, 2); ya, yb = yeni(a), yeni(b)
+    res = [koy((a, ya)), koy((b, yb)), koy((a, ya), (b, yb))]
+    return res if len(set(res + [out])) == 4 else None
 BADMOD = re.compile(r'\b(random|time|datetime|uuid|os\.|sys\.|id\(|hash\(|threading|asyncio|veri\b|sklearn|pandas|numpy|polars|duckdb|matplotlib|seaborn|plotly|pydantic|sqlalchemy|set\(|\{[^:}]*\}|__file__|input\()')
 def predict_variant(e, r):
     if BADMOD.search(e.get('code') or ''): return None

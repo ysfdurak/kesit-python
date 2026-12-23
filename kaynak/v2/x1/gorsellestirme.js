@@ -55,7 +55,7 @@ plt.close(fig)
         q: 'Uçuş durumları ve gecikmeler sayılıyor. Bu kod ne yazdırır?',
         needs: ['pandas'],
         code: 'import veri\nf = veri.oku("kanat_havayollari", "hv_flights", parse_dates=["sched_dep", "actual_dep"])\ng = (f["actual_dep"] - f["sched_dep"]).dt.total_seconds() / 60\nprint(f["status"].value_counts().to_dict())\nprint(int(g.isna().sum()), g.median())\n',
-        o: ['{\'landed\': 3102, \'cancelled\': 62, \'diverted\': 9}\n62 7.0', '{\'landed\': 3102, \'cancelled\': 62, \'diverted\': 9}\n0 7.0', '{\'landed\': 3102, \'cancelled\': 62, \'diverted\': 9}\n62 24.97', '{\'landed\': 3111, \'cancelled\': 62}\n62 7.0'],
+        o: ['{\'landed\': 3102, \'cancelled\': 62, \'diverted\': 9}\n62 7.0', '{\'landed\': 3102, \'cancelled\': 62, \'diverted\': 9}\n0 7.0', '{\'landed\': 3102, \'cancelled\': 62, \'diverted\': 9}\n62 24.97', '{\'landed\': 3102, \'cancelled\': 62, \'diverted\': 9}\n0 24.97'],
         a: 0,
         why: 'İptal edilen 62 uçuşun gerçek kalkışı yok; farkları NaN olur. Yön değiştiren (diverted) uçuşlar kalkmıştır, gecikmeleri hesaplanır. Medyan 7 dakika; 24.97 ortalamadır.'
       },
@@ -65,7 +65,7 @@ plt.close(fig)
         q: 'Rötar nedenleri yatay çubukla çiziliyor. Bu kod ne yazdırır?',
         needs: ['pandas', 'matplotlib'],
         code: 'import veri\nimport matplotlib.pyplot as plt\nd = veri.oku("kanat_havayollari", "hv_delays")\ntoplam = d.groupby("reason")["minutes"].sum().sort_values()\nfig, ax = plt.subplots()\nax.barh(toplam.index, toplam.values)\nprint(len(ax.patches), toplam.index[-1])\nplt.close(fig)\n',
-        o: ['5 hava', '5 yer_hizmetleri', '1350 hava', '1 hava'],
+        o: ['5 hava', '5 yer_hizmetleri', '1350 hava', '1350 yer_hizmetleri'],
         a: 0,
         why: 'Beş neden var, her biri bir çubuk (patch). Artan sıralamada en büyük değer (hava, 23.534 dk) sonda; barh onu en üste çizer.'
       },

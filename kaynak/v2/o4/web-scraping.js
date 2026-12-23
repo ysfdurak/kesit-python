@@ -224,7 +224,7 @@ with sync_playwright() as p:
     { t: 'predict', stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'from bs4 import BeautifulSoup\nhtml = \'<ul><li class="urun stok">A</li><li class="urun">B</li><li class="stok urun yeni">C</li></ul>\'\nsoup = BeautifulSoup(html, "html.parser")\nprint(len(soup.select("li.stok")), soup.select_one("li.urun.yeni").text)\n',
-      o: ['1 C', '2 B', '0 C', '2 C'], a: 3,
+      o: ['0 B', '2 B', '0 C', '2 C'], a: 3,
       why: 'class çok değerlidir: "urun stok" ve "stok urun yeni" ikisi de stok sınıfını içerir, sıra önemsizdir. li.urun.yeni her iki sınıfı birden isteyen seçicidir ve yalnız C\'ye uyar.' },
     { t: 'order', stage: 'Kodu oku',
       q: '<p>Stok tablosunu kazıyıp her şehrin stokunu iki katına çıkararak yazdıran kodu sırala.</p>',

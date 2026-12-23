@@ -121,7 +121,7 @@ print(uygula([-3, 4], abs))</pre>
       stage: 'Kodu oku',
       q: 'Çağrıda açma: bu kod ne yazdırır?',
       code: 'def fiyat(tutar, kdv=0.2, indirim=0):\n    return round(tutar * (1 + kdv) - indirim, 2)\n\nayar = {"kdv": 0.1, "indirim": 5}\nargs = [100]\nprint(fiyat(*args, **ayar), fiyat(200, **{"indirim": 10}))\n',
-      o: ['115.0 230.0', '105.0 230.0', '105.0 220.0', 'TypeError'],
+      o: ['115.0 230.0', '105.0 230.0', '105.0 220.0', '115.0 220.0'],
       a: 1,
       why: 'İlk çağrı fiyat(100, kdv=0.1, indirim=5) = 110 - 5 = 105.0. İkincisinde kdv varsayılan 0.2 kalır: 240 - 10 = 230.0.' },
     { t: 'predict',

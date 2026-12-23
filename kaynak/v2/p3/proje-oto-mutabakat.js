@@ -70,7 +70,7 @@ L.push(Object.assign({ id: 'proje-oto-mutabakat', lv: 'ileri' }, {
    "code": "g = {\"a\": [10.0], \"b\": []}\nd = {\"a\": 10.0, \"b\": 5.0, \"c\": 7.0}\nfor k in sorted(set(d) | set(g)):\n    print(k, len(g.get(k, [])), end=\" \")",
    "o": [
     "a 1 b 0 c 0 ",
-    "a 1 b 0 ",
+    "a 0 b 1 c 1 ",
     "a 1 b 1 c 1 ",
     "a 0 b 0 c 0 "
    ],

@@ -100,7 +100,7 @@ def gunluk_ozet(ham_siparis): ...           # bağımlılık parametre adından 
         id: 'orkestrasyon-y1',
         stage: 'Isınma',
         q: '<code>schedule="@daily"</code>, <code>start_date=2024-10-01</code> olan bir DAG\'ın ilk çalışması ne zaman başlar ve hangi veriyi işler?',
-        o: ['1 Ekim 00:00\'da başlar, 1 Ekim verisini işler', '2 Ekim 00:00 sonrası başlar, 1 Ekim verisini işler', '2 Ekim 00:00 sonrası başlar, 2 Ekim verisini işler', '1 Ekim 00:00\'da başlar, 30 Eylül verisini işler'],
+        o: ['1 Ekim 00:00\'da başlar, 1 Ekim verisini işler', '2 Ekim 00:00 sonrası başlar, 1 Ekim verisini işler', '2 Ekim 00:00 sonrası başlar, 2 Ekim verisini işler', '1 Ekim 00:00\'da başlar, 2 Ekim verisini işler'],
         a: 1,
         why: 'Airflow bir dilimi o dilim bittikten sonra çalıştırır: [1 Ekim 00:00, 2 Ekim 00:00) diliminin çalışması 2 Ekim 00:00\'dan sonra başlar ve ds = 2024-10-01 olur. Bu yüzden görevler "bugün"e değil data_interval_start/ds değerine bakmalıdır.'
       },

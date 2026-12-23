@@ -327,7 +327,7 @@ def izin_detay(request, pk):
       stage: 'Kodu oku',
       q: 'Rol kalıtımlı RBAC: bu kod ne yazdırır?',
       code: 'ROLLER = {\n    "calisan": {"izin": {"izin:iste", "izin:oku"}, "ust": None},\n    "yonetici": {"izin": {"izin:onayla"}, "ust": "calisan"},\n    "ik": {"izin": {"rapor:oku"}, "ust": "yonetici"},\n}\n\ndef izinler(rol):\n    toplam = set()\n    while rol:\n        toplam |= ROLLER[rol]["izin"]\n        rol = ROLLER[rol]["ust"]\n    return toplam\n\nprint(len(izinler("calisan")), len(izinler("ik")), "izin:onayla" in izinler("calisan"))\n',
-      o: ['2 1 False', '2 4 True', '2 4 False', '3 4 False'],
+      o: ['2 1 False', '3 1 False', '2 4 False', '3 4 False'],
       a: 2,
       why: 'Döngü rolden başlayıp üst rollere çıkarak izinleri birleştirir. ik → yonetici → calisan zinciriyle 1 + 1 + 2 = 4 izin toplanır. Kalıtım yalnız yukarı doğrudur: calisan yöneticinin onay iznini almaz.'
     },

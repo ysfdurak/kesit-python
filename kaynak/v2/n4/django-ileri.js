@@ -344,7 +344,7 @@ def test_baskasi_onaylayamaz():
       stage: 'Kodu oku',
       q: 'Sayfa numaralı sayfalama: 30 restoranlık Lezzet Kurye listesinde bu kod ne yazdırır?',
       code: 'import math\ntoplam, boyut = 30, 8\nfor sayfa in (1, 4, 5):\n    son = math.ceil(toplam / boyut)\n    if sayfa > son:\n        print(sayfa, "404")\n        continue\n    ofset = (sayfa - 1) * boyut\n    adet = min(boyut, toplam - ofset)\n    print(sayfa, ofset, adet, sayfa < son)\n',
-      o: ['1 0 8 True\n4 24 6 False\n5 404', '1 0 8 True\n4 24 8 True\n5 32 0 False', '1 8 8 True\n4 32 6 False\n5 404', '1 0 8 True\n4 24 6 True\n5 404'],
+      o: ['1 0 8 True\n4 24 6 False\n5 404', '1 8 8 True\n4 32 6 True\n5 404', '1 8 8 True\n4 32 6 False\n5 404', '1 0 8 True\n4 24 6 True\n5 404'],
       a: 0,
       why: 'ceil(30 / 8) = 4 sayfa. 4. sayfanın ofseti (4 - 1) × 8 = 24 ve kalan 6 kayıt vardır; son sayfa olduğu için next yoktur (False). 5. sayfa aralık dışıdır; DRF PageNumberPagination bu durumda 404 "Invalid page" döner.'
     },

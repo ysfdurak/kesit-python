@@ -199,8 +199,8 @@ print(con.execute("""
       o: [
         'Satış satırının tutarı',
         'Ay sonu banka hesap bakiyesi',
-        'Ürünün birim fiyatı, satırlar arasında toplanamaz',
-        'Satılan adet'
+        'Siparişte satılan adet',
+        'Satış satırının kâr marjı yüzdesi'
       ],
       a: 1,
       why: 'Bakiye ve stok, hesaplar veya ürünler arasında toplanır ama zaman boyunca toplanmaz (ocak + şubat bakiyesi anlamsızdır). Tutar ve adet tamamen toplanabilir, birim fiyat ise hiç toplanmaz.' },
@@ -237,7 +237,7 @@ print(con.execute("""
         '(11, \'Bireysel\') (12, \'Premium\')',
         '(11, \'Bireysel\') (11, \'Bireysel\')',
         '(12, \'Premium\') (12, \'Premium\')',
-        '(11, \'Bireysel\') None'
+        '(12, \'Premium\') (11, \'Bireysel\')'
       ],
       a: 0,
       why: 'Aralık yarı açıktır: başlangıç dahil, bitiş hariç. 2024-02-29 ilk sürüme, tam 2024-03-01 ikinci sürüme düşer. Uçlarda çakışma olmaması için bitiş = yeni sürümün başlangıcı ve "&lt;" kullanılır; açık sürümün bitişi uzak bir tarihtir (9999-12-31).' },

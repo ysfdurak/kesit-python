@@ -74,7 +74,7 @@ print(f"Değişim: %{(yeni - eski) / eski * 100:.1f}")</pre><p>Son iki satır, i
         stage: 'Kodu oku',
         q: 'Bu kod ne yazdırır?',
         code: 'print(0x1F, 0b101, 1e3, 1_000)\n',
-        o: ['31 5 1000.0 1000', '0x1F 0b101 1e3 1_000', '31 5 1000 1000', '1F 101 1000.0 1000'],
+        o: ['31 5 1000.0 1000', '31 3 1000.0 1000', '31 5 1000 1000', '31 3 1000 1000'],
         a: 0,
         why: 'Onaltılık 1F = 31, ikilik 101 = 5. Bilimsel gösterim her zaman float üretir (1000.0). Alt çizgi yalnızca okunurluk içindir, değer 1000\'dir.'
       },

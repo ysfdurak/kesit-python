@@ -150,7 +150,7 @@ for ad, yeni in [("Aralık", veri_seti(["2024-12-01"])), ("Mart (eksik pencere)"
         q: 'Etiket tablosu 1 Temmuz kesimiyle kuruluyor (<code>etiket_tablosu</code> derstekiyle aynı). Bu kod ne yazdırır?',
         needs: ['pandas'],
         code: 'import veri\nimport numpy as np\nimport pandas as pd\n\nA = veri.oku("ilgaz_bank", "bank_accounts", parse_dates=["opened_date", "closed_date"])\nC = veri.oku("ilgaz_bank", "bank_customers", parse_dates=["joined_date"])\nTX = veri.oku("ilgaz_bank", "bank_txns", usecols=["account_id", "txn_time", "amount", "txn_type"],\n              parse_dates=["txn_time"]).merge(A[["account_id", "customer_id"]], on="account_id")\n\ndef etiket_tablosu(snap, ufuk=60):\n    s = pd.Timestamp(snap)\n    acik = A[(A["opened_date"] <= s) & (A["closed_date"].isna() | (A["closed_date"] > s))]\n    kapanan = acik[(acik["closed_date"] > s) & (acik["closed_date"] <= s + pd.Timedelta(days=ufuk))]\n    e = pd.DataFrame({"customer_id": sorted(acik["customer_id"].unique())})\n    e["churn"] = e["customer_id"].isin(kapanan["customer_id"]).astype(int)\n    e["snap"] = s\n    return e\n\ne = etiket_tablosu("2024-07-01")\nprint(len(e), int(e["churn"].sum()), e.loc[e["churn"] == 1, "customer_id"].tolist()[:2])\n',
-        o: ['481 6 [41, 97]', '500 6 [41, 97]', '481 42 [37, 41]', '481 18 [41, 97]'],
+        o: ['481 6 [41, 97]', '500 6 [41, 97]', '481 42 [37, 41]', '500 42 [37, 41]'],
         a: 0,
         why: 'Kesimde açık hesabı olan 481 müşteri var. Yalnızca 1 Temmuz – 30 Ağustos arasında hesap kapatan 6 müşteri churn = 1 alır; yıl boyunca kapatan 42 müşterinin hepsi değil.'
       },

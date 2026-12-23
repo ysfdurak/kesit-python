@@ -73,7 +73,7 @@ print("müşteri başına sipariş:", round(len(o) / c["customer_id"].nunique(),
         q: 'Sipariş başına kalem sayısına bakılıyor. Bu kod ne yazdırır?',
         needs: ['pandas'],
         code: 'import veri\noi = veri.oku("anadolu_market", "order_items")\nkalem = oi.groupby("order_id").size()\nprint(kalem.max(), int((kalem >= 3).sum()))\n',
-        o: ['4 127', '4 67', '1620 127', '3 127'],
+        o: ['4 127', '4 67', '1620 127', '1620 67'],
         a: 0,
         why: 'En kalabalık siparişte 4 kalem var. 3 kalemli 67 ve 4 kalemli 60 sipariş toplam 127 eder.'
       },

@@ -250,7 +250,7 @@ print("öğrenilen sınırlar:", model[0].sinir_.round(0))
       stage: 'Kodu oku',
       q: 'Frekans kodlaması ne yazdırır?',
       code: 'import pandas as pd\n\negitim = pd.Series(["İzmir", "Ankara", "İzmir", "Bursa", "İzmir", "Ankara"])\ntest = pd.Series(["Ankara", "Van", "İzmir"])\nfrek = egitim.value_counts(normalize=True)\nprint(test.map(frek).fillna(0).round(2).tolist())\n',
-      o: ['[0.33, 0.0, 0.5]', '[2, 0, 3]', '[0.33, nan, 0.5]', '[0.67, 0.0, 0.5]'],
+      o: ['[0.33, 0.0, 0.5]', '[0.67, nan, 0.5]', '[0.33, nan, 0.5]', '[0.67, 0.0, 0.5]'],
       a: 0,
       why: 'normalize=True oranları verir: İzmir 3/6=0.5, Ankara 2/6≈0.33. Eğitimde olmayan Van map ile NaN olur, fillna(0) onu 0.0 yapar. normalize olmasaydı sayılar (2, 3) gelirdi.'
     },

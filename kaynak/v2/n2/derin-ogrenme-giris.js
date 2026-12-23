@@ -220,10 +220,10 @@ with torch.no_grad():
       stage: 'Isınma',
       q: 'Eğitim sırasında kayıp birkaç adımda hızla büyüyüp <code>nan</code> oluyor. En olası neden ve ilk yapılacak şey?',
       o: [
-        'Öğrenme oranı çok büyük, oranı düşür ve girdileri ölçekle',
-        'Epoch sayısı çok az, eğitimi birkaç kat daha uzun sürdürmek kaybı sabitler',
-        'Ağ problem için çok küçük, her gizli katmana nöron eklemek gerekir',
-        'Dropout oranı düşük, 0.9 yap'
+        'Öğrenme oranı çok büyük, düşür ve girdileri ölçekle',
+        'Öğrenme oranı çok küçük, büyüt ve daha uzun eğit',
+        'Epoch sayısı az, artır ve dropout\'u yükselt',
+        'Ağ küçük, her katmana nöron ekle'
       ],
       a: 0,
       why: 'Büyük adımlar minimumun üzerinden atlayıp sapar; ağırlıklar büyür, exp taşar ve nan oluşur. Önce öğrenme oranını düşür, girdileri ölçekle. Daha uzun eğitmek ya da büyütmek sorunu büyütür.'

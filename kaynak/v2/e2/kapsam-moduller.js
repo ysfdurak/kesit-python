@@ -119,7 +119,7 @@ print(round(statistics.stdev(sureler), 2))</pre>
       stage: 'Kodu oku',
       q: 'Döngü ve comprehension kapsamı: bu kod ne yazdırır?',
       code: 'for i in range(3):\n    pass\nkareler = [j * j for j in range(3)]\nprint(i, "j" in globals())\n',
-      o: ['2 False', '3 False', '2 True', 'NameError verir'],
+      o: ['2 False', '3 False', '2 True', '3 True'],
       a: 0,
       why: 'for döngüsü kapsam açmaz; i son değeri olan 2\'yi korur. Comprehension kendi kapsamına sahiptir; j dışarı sızmaz.' },
     { t: 'predict',

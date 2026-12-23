@@ -112,7 +112,7 @@ B.push(
     title: 'Demet açma ve tek elemanlı demet',
     q: '<p>Bu kod ne yazdırır?</p>',
     code: 'a, b = 3, 5\na, b = b, a + b\nprint(a, b)\nx = (7,)\ny = (7)\nprint(type(x).__name__, type(y).__name__)\n',
-    o: ['5 8\ntuple tuple', '5 10\ntuple int', '5 8\ntuple int', '5 8\nint int'],
+    o: ['5 10\nint int', '5 10\ntuple int', '5 8\ntuple int', '5 8\nint int'],
     a: 2,
     hints: ['Sağ taraf önce tamamen hesaplanır, sonra atama yapılır.', 'Demeti oluşturan parantez değil virgüldür.'],
     why: 'a, b = b, a + b satırında sağ taraf eski değerlerle (5, 3 + 5) hesaplanır, sonra atanır: a = 5, b = 8. Bu yüzden geçici değişkene gerek kalmadan takas yapılabilir. (7,) virgül içerdiği için demettir; (7) ise sadece parantez içindeki tam sayıdır. Tek elemanlı demet yazarken sondaki virgülü unutmak yaygın bir hatadır.',

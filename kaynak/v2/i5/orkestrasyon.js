@@ -270,7 +270,7 @@ calistir_ve_logla("rapor", lambda t: 1 / 0, "2025-03-01")</pre>
       stage: 'Kodu oku',
       q: 'Yeniden deneme döngüsü: bu kod ne yazdırır?',
       code: 'denemeler = []\nbekleme = 1\nfor i in range(1, 5):\n    denemeler.append(i)\n    if i >= 3:\n        break\n    bekleme *= 2\nprint(denemeler, bekleme)\n',
-      o: ['[1, 2, 3] 4', '[1, 2, 3] 8', '[1, 2, 3, 4] 8', '[1, 2] 4'],
+      o: ['[1, 2, 3] 4', '[1, 2, 3] 8', '[1, 2, 13] 4', '[1, 2, 13] 8'],
       a: 0,
       why: 'Üçüncü denemede başarı olur (break). İlk iki başarısız denemeden sonra bekleme 1 → 2 → 4 olmuştur; üçüncüde break, çarpmadan önce geldiği için bekleme 4 kalır. Üstel geri çekilme böyle katlanır.' },
     { t: 'predict',

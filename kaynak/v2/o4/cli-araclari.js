@@ -286,7 +286,7 @@ for dosya in track(["ocak.csv", "subat.csv", "mart.csv"], description="İşleniy
     { t: 'predict', stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'import argparse\np = argparse.ArgumentParser()\np.add_argument("dosya")\np.add_argument("--limit", type=int, default=10)\np.add_argument("--ozet", action="store_true")\na = p.parse_args(["satis.csv", "--limit", "5"])\nprint(a.dosya, a.limit * 2, a.ozet)\n',
-      o: ['satis.csv 55 False', 'satis.csv 10 None', 'satis.csv 20 False', 'satis.csv 10 False'], a: 3,
+      o: ['satis.csv 20 None', 'satis.csv 10 None', 'satis.csv 20 False', 'satis.csv 10 False'], a: 3,
       why: 'type=int sayesinde "5" sayıya döner; 5 * 2 = 10 (type olmasaydı "55" olurdu). store_true bayrağı verilmediğinde varsayılan olarak False\'tur, None değil.' },
     { t: 'predict', stage: 'Kodu oku', raises: true,
       q: 'Bu kod çalışınca ne olur?',

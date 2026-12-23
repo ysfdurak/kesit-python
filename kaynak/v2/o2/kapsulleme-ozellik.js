@@ -289,7 +289,7 @@ print(Hesap._sayac)</pre>
       stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'class Kur:\n    oran = 30\n\nk1 = Kur()\nk2 = Kur()\nk1.oran = 35\nKur.oran = 40\nprint(k1.oran, k2.oran, Kur.oran)\n',
-      o: ['35 35 40', '40 40 40', '35 40 40', '35 30 40'],
+      o: ['40 30 40', '40 40 40', '35 40 40', '35 30 40'],
       a: 2,
       why: 'k1.oran = 35 k1\'e özel gölge nitelik yaratır. Kur.oran = 40 sınıfı değiştirir; gölgesi olmayan k2 bunu görür, k1 kendi 35\'ini görür.'
     },

@@ -227,10 +227,10 @@ select = ["E", "F", "I", "N", "B"]   # pycodestyle, pyflakes, import, adlandırm
       stage: 'Isınma',
       q: 'PEP 8\'e göre import grupları dosyanın başında hangi sırayla yazılır?',
       o: [
-        'Yerel modüller, üçüncü taraf, standart kütüphane',
+        'Yerel modüller, standart kütüphane, üçüncü taraf',
         'Standart kütüphane, üçüncü taraf, yerel modüller',
-        'Alfabetik, gruplamaya gerek yok',
-        'Üçüncü taraf, standart kütüphane, yerel modüller'
+        'Üçüncü taraf, standart kütüphane, yerel modüller',
+        'Standart kütüphane, yerel modüller, üçüncü taraf'
       ],
       a: 1,
       why: 'Önce standart kütüphane (csv, json), sonra pip ile kurulan üçüncü taraf paketler (pandas), en son projenin kendi modülleri gelir; gruplar arasında birer boş satır bulunur ve her grup kendi içinde alfabetiktir.' },
@@ -249,7 +249,7 @@ select = ["E", "F", "I", "N", "B"]   # pycodestyle, pyflakes, import, adlandırm
       stage: 'Kodu oku',
       q: 'Docstring Python tarafından saklanır. Bu kod ne yazdırır?',
       code: 'def kdv_ekle(tutar, oran=0.20):\n    """KDV dahil tutarı döndürür.\n\n    Args:\n        tutar: KDV hariç tutar (TL).\n        oran: KDV oranı, 0-1 arası.\n    """\n    return round(tutar * (1 + oran), 2)\n\nprint(kdv_ekle.__doc__.splitlines()[0])\nprint(kdv_ekle(100))\n',
-      o: ['KDV dahil tutarı döndürür.\n120.0', 'None\n120.0', '"""KDV dahil tutarı döndürür.\n120.0', 'KDV dahil tutarı döndürür.\n120'],
+      o: ['KDV dahil tutarı döndürür.\n120.0', '"""KDV dahil tutarı döndürür.\n120', '"""KDV dahil tutarı döndürür.\n120.0', 'KDV dahil tutarı döndürür.\n120'],
       a: 0,
       why: 'Fonksiyonun ilk ifadesi olan metin __doc__ niteliğinde saklanır (tırnaklar olmadan). splitlines()[0] özet satırını verir. 100 * 1.2 float çarpımı olduğu için sonuç 120.0\'dır.' },
     { t: 'predict',

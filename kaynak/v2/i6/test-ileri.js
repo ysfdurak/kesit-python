@@ -243,7 +243,7 @@ print("Mutant hayatta kaldı: sınır değeri 500 hiç test edilmemiş!")</pre>
     { t: 'mc',
       stage: 'Isınma',
       q: '<code>rapor.py</code> dosyası <code>from kur import kur_getir</code> ile fonksiyonu içe aktarıp kullanıyor. Testte <code>rapor.doviz_raporu</code>\'nun gerçek servisi çağırmaması için neyi yamalamalısın?',
-      o: ['patch("kur.kur_getir")', 'patch("rapor.kur_getir")', 'patch("kur_getir")', 'Hiçbirini, from-import edilen fonksiyonlar yamalanamaz'],
+      o: ['patch("kur.kur_getir")', 'patch("rapor.kur_getir")', 'patch("kur_getir")', 'patch("rapor.doviz_raporu.kur_getir")'],
       a: 1,
       why: 'from-import, rapor modülünde kur_getir adında yeni bir ad oluşturur. patch adı değiştirir; bu yüzden kullanıldığı yer olan rapor.kur_getir yamalanmalıdır. kur.kur_getir\'i yamalamak rapor\'daki kopyayı etkilemez.' },
     { t: 'mc',

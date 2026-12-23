@@ -89,7 +89,7 @@ print(tutar.mask(tutar &gt; 1000, 1000).tolist())     # üst sınır
         needs: ['pandas'],
         q: 'pd.cut aralıkları varsayılan olarak nasıl kapatır? Ne yazdırır?',
         code: 'import pandas as pd\ng = pd.cut([18, 19, 30], bins=[0, 18, 30], labels=["genç", "yetişkin"])\nprint(list(g))\n',
-        o: ['[\'yetişkin\', \'yetişkin\', \'yetişkin\']', '[\'genç\', \'yetişkin\', \'yetişkin\']', '[\'genç\', \'genç\', \'yetişkin\']', '[\'genç\', \'yetişkin\', nan]'],
+        o: ['[\'genç\', \'genç\', nan]', '[\'genç\', \'yetişkin\', \'yetişkin\']', '[\'genç\', \'genç\', \'yetişkin\']', '[\'genç\', \'yetişkin\', nan]'],
         a: 1,
         why: 'Aralıklar (0, 18] ve (18, 30]: sağ uç dahil, sol uç hariç. 18 ilk aralığa, 19 ve 30 ikinci aralığa düşer. right=False verseydin [0, 18) ve [18, 30) olur, 30 dışarıda kalıp NaN olurdu.' },
       { t: 'predict',

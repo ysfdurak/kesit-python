@@ -87,7 +87,7 @@ print(supheliler(akis))</pre>
         id: 'mulakat-hazirlik-y3',
         stage: 'Kodu oku',
         q: 'Deneme mülakatındaki çözüm: bu akış için ne yazdırır?',
-        o: ['{7: 55}', '{7: 61}', '{7: 62}', '{7: 55, 9: 70}'],
+        o: ['{7: 55}', '{7: 61}', '{6: 55}', '{6: 61}'],
         a: 0,
         code: 'from collections import defaultdict, deque\n\ndef supheliler(siparisler, pencere=60, sinir=3):\n    son = defaultdict(deque)\n    bulunan = {}\n    for musteri, t in siparisler:\n        q = son[musteri]\n        q.append(t)\n        while q[0] <= t - pencere:\n            q.popleft()\n        if len(q) > sinir and musteri not in bulunan:\n            bulunan[musteri] = t\n    return bulunan\n\nprint(supheliler([(7, 0), (7, 10), (9, 12), (7, 30), (7, 55), (9, 70), (7, 61), (7, 62)]))\n',
         why: '55. saniyede müşteri 7\'nin penceresinde 0, 10, 30, 55 vardır (55 - 60 = -5 ve 0 > -5): dört sipariş, sınır 3 aşılır. 61\'de 0 pencereden çıkar ama müşteri zaten bulunmuştur. Müşteri 9\'un yalnız iki siparişi vardır.'

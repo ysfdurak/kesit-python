@@ -123,10 +123,10 @@ for deneme in range(1, 4):
         stage: 'Isınma',
         q: 'Bir fonksiyonda önce <code>except Exception:</code>, altında <code>except ValueError:</code> bloğu var. <code>int("abc")</code> hata verince ne olur?',
         o: [
-          'ValueError bloğu çalışır, çünkü Python en özel bloğu seçer',
-          'Exception bloğu çalışır, ValueError bloğuna hiç ulaşılmaz',
-          'Önce Exception, ardından ValueError bloğu sırayla çalışır',
-          'Python SyntaxError verir'
+          'ValueError bloğu çalışır, daha özel olan seçilir',
+          'Exception bloğu çalışır, ValueError bloğuna sıra gelmez',
+          'Önce Exception, sonra ValueError bloğu çalışır',
+          'Önce ValueError, sonra Exception bloğu çalışır'
         ],
         a: 1,
         why: 'except blokları yukarıdan aşağıya denenir ve ilk uyan çalışır. ValueError bir Exception olduğu için ilk blok yakalar. Python bunu hata saymaz; özel türleri her zaman önce yazmalısın.' },

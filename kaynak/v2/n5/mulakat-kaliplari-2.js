@@ -297,7 +297,7 @@ for yazilan in ["Eskisehir", "Kayseeri", "Ankra", "İzmir"]:
         stage: 'Kodu oku',
         q: 'Kernighan bit sayma yöntemi. Bu kod ne yazdırır?',
         code: 'x = 13\nadim = 0\nwhile x:\n    x &= x - 1\n    adim += 1\nprint(adim, bin(13), (13).bit_count())\n',
-        o: ['3 0b1101 3', '4 0b1101 3', '13 0b1101 3', '3 0b1011 3'],
+        o: ['3 0b1101 3', '13 0b1011 3', '13 0b1101 3', '3 0b1011 3'],
         a: 0,
         why: '13 = 0b1101; x &= x - 1 her turda en sağdaki 1 bitini siler: 1101 → 1100 → 1000 → 0, yani 3 tur. Döngü bit uzunluğu kadar değil, 1 biti kadar döner.' },
       {

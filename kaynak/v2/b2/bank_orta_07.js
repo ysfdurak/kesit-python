@@ -85,7 +85,7 @@ B.push(
     title: 'JSON gidiş-dönüşünde ne değişir?',
     q: '<p>Bir sözlük önbelleğe JSON olarak yazılıp geri okunuyor. Bu kod ne yazdırır?</p>',
     code: 'import json\n\nveri = {1: ("a", "b"), "ok": True, "yok": None}\ngeri = json.loads(json.dumps(veri))\nprint(geri)\nprint(geri == veri)\n',
-    o: ['{1: (\'a\', \'b\'), \'ok\': True, \'yok\': None}\nTrue', '{\'1\': [\'a\', \'b\'], \'ok\': True, \'yok\': None}\nFalse', '{\'1\': [\'a\', \'b\'], \'ok\': \'true\', \'yok\': \'null\'}\nFalse', '{1: [\'a\', \'b\'], \'ok\': True, \'yok\': None}\nFalse'],
+    o: ['{\'1\': [\'a\', \'b\'], \'ok\': True, \'yok\': None}\nTrue', '{\'1\': [\'a\', \'b\'], \'ok\': True, \'yok\': None}\nFalse', '{1: [\'a\', \'b\'], \'ok\': True, \'yok\': None}\nTrue', '{1: [\'a\', \'b\'], \'ok\': True, \'yok\': None}\nFalse'],
     a: 1,
     hints: ['JSON\'da nesne anahtarları yalnızca metin olabilir.', 'JSON\'da demet (tuple) türü yoktur; yalnızca dizi vardır.'],
     why: 'JSON\'un tür sistemi Python\'dan dardır: anahtarlar metne çevrilir (1 → "1"), demetler diziye, oradan listeye döner. <code>true</code>/<code>null</code> ise doğru biçimde <code>True</code>/<code>None</code>\'a çevrilir. Sonuç orijinale eşit değildir. Önbellek ya da API\'de sayısal anahtar kullanıyorsan okurken geri çevirmen (<code>{int(k): v ...}</code>) ya da baştan metin anahtar kullanman gerekir.',

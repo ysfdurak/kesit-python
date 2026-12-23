@@ -243,7 +243,7 @@ assert oran == 1.0, "yön testi başarısız"
       stage: 'Kodu oku',
       q: 'Deney kaydından en iyi koşuyu seçen kod ne yazdırır?',
       code: 'kosular = [\n    {"id": "a1", "params": {"alpha": 0.1}, "mae": 15.9},\n    {"id": "a2", "params": {"alpha": 1.0}, "mae": 15.3},\n    {"id": "a3", "params": {"alpha": 10.0}, "mae": 16.4},\n]\nen_iyi = min(kosular, key=lambda k: k["mae"])\nprint(en_iyi["id"], en_iyi["params"]["alpha"])\nprint([k["id"] for k in kosular if k["mae"] < 16])\n',
-      o: ['a3 10.0\n[\'a1\', \'a2\']', 'a2 1.0\n[\'a1\', \'a2\']', 'a2 1.0\n[\'a2\']', 'a1 0.1\n[\'a1\', \'a2\']'],
+      o: ['a2 1.0\n[\'a1\', \'a4\']', 'a2 1.0\n[\'a1\', \'a2\']', 'a1 0.1\n[\'a1\', \'a4\']', 'a1 0.1\n[\'a1\', \'a2\']'],
       a: 1,
       why: 'MAE bir hatadır: küçük olan iyidir, bu yüzden min kullanılır ve a2 (15.3) seçilir. 16\'nın altındaki iki koşu a1 (15.9) ve a2\'dir. max kullansaydın en kötü koşu (a3) seçilirdi: deney karşılaştırmasında sık yapılan hata.'
     },

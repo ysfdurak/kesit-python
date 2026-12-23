@@ -258,10 +258,10 @@ def test_rapor_mart_katmanina_yazilir():
       stage: 'Isınma',
       q: 'S3 konsolunda <code>ham/kanat/ucuslar/</code> bir klasör gibi görünüyor. Gerçekte nedir?',
       o: [
-        'Diskte gerçekten ayrı bir dizin, içine dosya taşınır ve yetkisi ayrı verilir',
+        'Ayrı bir dizin, yetkisi kovadan bağımsız verilir',
         'Anahtarların ortak öneki, ayrı bir nesne olması gerekmez',
-        'Ayrı bir alt kova (sub-bucket)',
-        'Yalnızca konsolun tuttuğu bir etiket (tag)'
+        'Kovanın içinde ayrı bir alt kova, kendi bölgesi vardır',
+        'Nesnelere eklenmiş bir etiket, konsol etikete göre gruplar'
       ],
       a: 1,
       why: 'Nesne depolama düz bir anahtar-değer deposudur. "Klasör", anahtarların / ile ayrılmış öneklerinden türetilen bir görünümdür; listeleme Prefix ve Delimiter ile yapılır. Bu yüzden "klasörü yeniden adlandırmak" aslında tüm nesneleri kopyalayıp silmek demektir.' },

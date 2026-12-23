@@ -283,7 +283,7 @@ with tempfile.TemporaryDirectory() as d:
         '3\nb\'LU\'',
         '3\nb\'DOLU\'',
         '2\nb\'LU\'',
-        '3\nLU'
+        '2\nb\'DOLU\''
       ],
       a: 0,
       why: 'read(3) imleci 3. bayta taşır, tell() 3 verir. seek(-2, 2) sondan 2 bayt geri gider; read() kalan b\'LU\' baytlarını döndürür. İkili modda sonuç bytes olduğu için çıktıda b\'...\' görünür.'
