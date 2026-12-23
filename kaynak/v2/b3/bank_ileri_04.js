@@ -120,7 +120,7 @@ B.push(
     title: 'COUNT(*) ve COUNT(sütun) farkı',
     q: '<p>DuckDB ile bellek içi bir tabloda yapılan bu sorgu ne yazdırır?</p>',
     code: 'import duckdb\n\ncon = duckdb.connect()\ncon.execute("CREATE TABLE s (sehir VARCHAR, tutar INTEGER)")\ncon.execute("INSERT INTO s VALUES (\'Ankara\', 100), (\'İzmir\', 50), (\'Ankara\', 70), (\'Bursa\', NULL)")\nprint(con.execute("SELECT COUNT(*), COUNT(tutar), SUM(tutar) FROM s").fetchall())\n',
-    o: ['[(4, 3, None)]', '[(4, 3, 220)]', '[(4, 4, 220)]', '[(3, 3, 220)]'],
+    o: ['[(4, 3, None)]', '[(4, 3, 220)]', '[(3, 3, None)]', '[(3, 3, 220)]'],
     a: 1,
     hints: ['COUNT(*) satır sayar, COUNT(sütun) NULL olmayan değerleri sayar.', 'SUM NULL değerleri atlar; tümü NULL olmadıkça sonuç NULL olmaz.'],
     why: 'SQL standardında COUNT(*) tüm satırları (4), COUNT(tutar) yalnız NULL olmayanları (3) sayar; SUM ve AVG NULL’ları yok sayar (AVG = 220/3, 220/4 değil!). fetchall() satırları demet listesi olarak döndürür. Pandas’ta karşılıkları len(df), df.tutar.count(), df.tutar.sum(). Eksik veriyi 0 saymak istiyorsan SUM(COALESCE(tutar, 0)) ya da AVG’de bunu bilinçli seç.',

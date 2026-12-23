@@ -1384,7 +1384,7 @@ print(len(h.islemler), "işlem;", [t for _, t, _ in h.islemler])</pre>
         hints: ['Listeyi __init__ içinde self.kalemler = [] olarak kur', '__len__ tanımlanınca len(s) çalışır; __str__ içinde len(self) kullanabilirsin', 'toplam için üreteç ifadesi ile sum'],
         why: 'Özel metotlar (__len__, __str__) nesneni yerleşik fonksiyonlarla uyumlu yapar; property toplamı her seferinde güncel hesaplar.' },
       { t: 'mc', q: 'Hem <code>__repr__</code> hem <code>__str__</code> tanımlanan bir nesne liste içinde yazdırıldığında (<code>print([h])</code>) hangisi kullanılır?',
-        o: ['__str__', '__repr__', 'İkisi birden', 'Hiçbiri, bellek adresi görünür'],
+        o: ['__str__', '__repr__', 'Önce __str__, boşsa __repr__', 'İkisi de değil, bellek adresi görünür'],
         a: 1, why: 'Kapsayıcılar (liste, sözlük) öğeleri repr ile gösterir; __str__ yalnızca doğrudan print(h) ve str(h) çağrılarında kullanılır.' }
     ],
     faq: [
@@ -1635,7 +1635,7 @@ except TypeError as e:
 `,
     ex: [
       { t: 'mc', q: 'Alt sınıfta <code>__init__</code> tanımlanırsa üst sınıfın <code>__init__</code> metodu ne olur?',
-        o: ['Önce çalışır, alt sınıfın __init__ metodu onun ardından gelir', 'Sonra çalışır, alt sınıfın __init__ metodu ondan önce gelir', 'Çağrılmaz, super().__init__ ile açıkça çağrılmalıdır', 'SyntaxError oluşur'],
+        o: ['Çalışır, alt sınıfınkinden önce', 'Çalışır, alt sınıfınkinden sonra', 'Çağrılmaz, super().__init__ ile açıkça çağrılmalıdır', 'Çağrılmaz, üst sınıfa ait alanlar None olur'],
         a: 2, why: 'Python üst sınıf kurucusunu örtük çağırmaz; alt sınıf kurucu yazıyorsa ortak nitelikler için super().__init__(...) çağırmak alt sınıfın sorumluluğudur.' },
       { t: 'code', id: 'kalitim-polimorfizm-1',
         q: '<p>Verilen <code>Hesap</code> sınıfından türeyen <code>Kredili</code> sınıfını yaz: <code>Kredili(no, bakiye=0.0, limit=1000.0)</code>; kurucu ortak alanlar için <code>super().__init__</code> kullansın ve <code>limit</code> niteliğini eklesin. <code>cek(tutar)</code> metodunu ez: <code>tutar &gt; bakiye + limit</code> ise <code>ValueError</code> yükseltsin, değilse bakiyeden düşsün (eksiye inebilir).</p>',
@@ -1669,7 +1669,7 @@ except TypeError as e:
         hints: ['__init__ içinde super().__init__(no, bakiye) sonra self.kilitli = kilitli', 'cek içinde kilit kontrolünden sonra super().cek(tutar) çağır'],
         why: 'Alt sınıf yalnızca ek kuralı yazar, gerisini super() ile üst sınıfa bırakır; kayıt tutma mantığı tek yerde kalır.' },
       { t: 'mc', q: 'Kodda <code>if isinstance(h, Vadeli): ... elif isinstance(h, Kredili): ...</code> zinciri görmek genellikle neye işaret eder?',
-        o: ['Kodun doğru yazıldığına', 'O dallanmanın her sınıfın kendi metodunda olması gerektiğine', 'ABC kullanılması gerektiğine', 'Kompozisyonun yanlış kullanıldığına, sınıfların birleştirilmesi gerektiğine'],
+        o: ['Bu denetimin soyut sınıfın __init__ metoduna taşınması gerektiğine', 'Bu davranışın her sınıfın kendi metoduna taşınması gerektiğine', 'Sınıfların tek sınıfta birleştirilmesi gerektiğine', 'Zincire son olarak bir else dalı eklenmesi gerektiğine'],
         a: 1, why: 'Tür bazlı dallanma, polimorfizmin yapması gereken işi elle yapmaktır; davranışı ilgili sınıfların metoduna taşıyınca yeni tür eklemek zinciri değiştirmeyi gerektirmez.' }
     ],
     faq: [
@@ -1902,7 +1902,7 @@ print(tahsil_et(KrediKarti(), 149.9))</pre>
         hints: ['kalemler: list[float] = field(default_factory=list)', '@dataclass(frozen=True, order=True) class Para'],
         why: 'default_factory her örneğe ayrı liste verir; frozen değiştirilemez ve hashlenebilir yapar, order karşılaştırma metotlarını üretir.' },
       { t: 'mc', q: '<code>def bul(no: str) -> str | None</code> imzası çağıran tarafa ne söyler?',
-        o: ['Fonksiyon her zaman str döndürür, None yalnız belge amaçlı yazılmıştır', 'Sonuç None olabilir, kullanmadan önce kontrol gerekir', 'Parametre isteğe bağlıdır', 'Fonksiyon hata yükseltebilir'],
+        o: ['Parametre None olabilir, vermek isteğe bağlı', 'Sonuç None olabilir, kullanmadan önce bakılmalı', 'Sonuç hep str olur, None yalnız belge için', 'Fonksiyon hata fırlatabilir, try ile sarılmalı'],
         a: 1, why: '| None dönüş tipi "bulunamayabilir" anlamına gelir; mypy, None kontrolü yapılmadan .upper() gibi kullanımları hata olarak raporlar.' },
       { t: 'code', id: 'dataclass-typing-3',
         q: '<p>Tip ipuçlarıyla iki fonksiyon yaz. <code>sehir_toplam(kayitlar: list[dict[str, object]], sehir: str) -> float</code>: her kayıt <code>"sehir"</code> ve <code>"tutar"</code> anahtarlı sözlük; verilen şehrin tutar toplamını döndürsün. <code>musteri_bul(musteriler: dict[str, str], no: str) -> str | None</code>: anahtar yoksa <code>None</code> döndürsün. Her iki fonksiyonun dönüş tipi ipucu (<code>__annotations__["return"]</code>) tanımlı olmalı.</p>',
@@ -1919,7 +1919,7 @@ print(tahsil_et(KrediKarti(), 149.9))</pre>
         hints: ['Protocol gövdesinde metot imzasını yazıp gövdeye ... koy', 'Sınıflar sadece aynı imzalı ode metodunu tanımlar; kalıtım yok'],
         why: 'Protocol yapısal tipleme sağlar: uygun metodu olan her nesne kabul edilir, kalıtım gerekmez. Bu ördek tiplemenin tip denetleyicideki karşılığıdır.' },
       { t: 'mc', q: 'Tip ipucu olan <code>def kare(x: int) -> int</code> fonksiyonuna <code>kare("3")</code> ile dize verilirse Python ne yapar?',
-        o: ['TypeError yükseltir', 'Dizeyi int\'e çevirir', 'Tip ipucunu dikkate almaz, fonksiyonu çalıştırır', 'Çalışma zamanında uyarı yazdırıp dizeyi int\'e çevirmeden devam eder'],
+        o: ['İpucuna bakar, TypeError yükseltir', 'İpucuna bakar, dizeyi int\'e çevirir', 'İpucuna bakmaz, fonksiyonu çalıştırır', 'İpucuna bakar, uyarı yazıp devam eder'],
         a: 2, why: 'Tip ipuçları çalışma zamanında zorlanmaz; yalnızca mypy gibi statik araçlar ve editörler denetler. Fonksiyon gövdesi "3" * "3" gibi bir işlemde ancak kendi hatasıyla durur.' }
     ],
     faq: [
@@ -2129,7 +2129,7 @@ except AssertionError as e:
 `,
     ex: [
       { t: 'mc', q: '<code>raise VeriHatasi("bozuk") from e</code> yazımının amacı nedir?',
-        o: ['e istisnasını bastırmak', 'Yeni istisnayı yükseltirken asıl nedeni (e) zincire eklemek', 'İki istisnayı aynı anda yükseltmek, önce e, sonra yeni istisna fırlatılır', 'e istisnasını yeniden denemek'],
+        o: ['Yeni istisnayı yükseltip nedenini (e) gizlemek', 'Yeni istisnayı yükseltip nedenini (e) zincire eklemek', 'İki istisnayı sırayla yükseltmek, önce e', 'e istisnasını aynı mesajla yeniden yükseltmek'],
         a: 1, why: 'from, yeni istisnanın __cause__ alanına eskisini koyar; iz kaydında her iki hata da görünür. from None ise zinciri keser.' },
       { t: 'code', id: 'hata-tasarim-1',
         q: '<p>İstisna hiyerarşisi kur: <code>BankaHatasi(Exception)</code>, ondan türeyen <code>HesapBulunamadi</code> ve <code>YetersizBakiye</code>. <code>YetersizBakiye</code> kurucusu <code>(istenen, mevcut)</code> alsın, mesajı <code>f"{istenen} istendi, {mevcut} var"</code> olsun ve <code>eksik</code> niteliğinde farkı tutsun. <code>cek(hesaplar, no, tutar)</code> fonksiyonu: hesap yoksa <code>HesapBulunamadi(no)</code>, bakiye yetmezse <code>YetersizBakiye</code> yükseltsin; başarılıysa bakiyeyi düşüp yeni bakiyeyi döndürsün.</p>',
@@ -2164,10 +2164,10 @@ except AssertionError as e:
         hints: ['Tek try: musteriler[no]["eposta"]; KeyError her iki eksikliği de kapsar', 'İç içe try: önce int, except ValueError içinde float'],
         why: 'EAFP dener ve hatayı yakalar; iki anahtarı tek except KeyError ile ele almak LBYL\'deki çift kontrolden kısa.' },
       { t: 'mc', q: 'Aşağıdaki except sıralamasında ne sorun vardır?<br><code>except BankaHatasi: ...<br>except YetersizBakiye: ...</code> (YetersizBakiye, BankaHatasi\'ndan türer)',
-        o: ['İkinci blok hiç çalışmaz, çünkü ilk blok onu da yakalar', 'SyntaxError oluşur', 'Her iki blok da sırayla çalışır, çünkü ikisi de aynı hatayı yakalar', 'Sorun yok'],
+        o: ['İkinci blok hiç çalışmaz, çünkü ilk blok onu da yakalar', 'İlk blok hiç çalışmaz, çünkü ikinci blok daha özeldir', 'İki blok da çalışır, çünkü ikisi de aynı hatayı yakalar', 'Kod başlamaz, çünkü blokların sırası SyntaxError verir'],
         a: 0, why: 'except blokları sırayla denenir ve isinstance mantığıyla eşleşir; alt sınıf üst sınıf bloğuna takılır. Özel sınıflar önce, genel olanlar sonra yazılmalıdır.' },
       { t: 'mc', q: '<code>log.info("bakiye %s", bakiye)</code> yerine <code>log.info(f"bakiye {bakiye}")</code> yazmanın sakıncası nedir?',
-        o: ['f-string logging içinde çalışmaz', 'Seviye kapalı olsa bile dize biçimlenir ve log araçları mesajı gruplayamaz', 'Mesaj hem log dosyasına hem ekrana iki kez yazılır ve dosyanın boyutu hızla büyür', 'Sadece DEBUG seviyesinde çalışır'],
+        o: ['Seviye kapalıyken mesaj yine dosyaya yazılır', 'Seviye kapalıyken de dize biçimlenir, mesaj gruplanamaz', 'Dize biçimlenmez, süslü parantezler olduğu gibi yazılır', 'Yalnız DEBUG seviyesinde biçimlenir, INFO\'da boş çıkar'],
         a: 1, why: 'Şablon ve argüman ayrı verilince logging dizeyi yalnızca gerektiğinde biçimler; log toplayıcılar aynı şablonu tek olay olarak gruplar. f-string çalışır ama bu avantajları kaybeder.' }
     ],
     faq: [
@@ -2370,7 +2370,7 @@ print("Kümülatif:", list(accumulate(gunluk.values())))</pre>
         o: ['KeyError fırlatır', '0', 'None', '[]'], a: 1,
         why: 'Counter olmayan anahtar için 0 döndürür; sözlük gibi KeyError vermez. None ya da boş liste döndürmez.' },
       { t: 'mc', q: '<code>groupby</code> kullanmadan önce veriyi neden sıralamak gerekir?',
-        o: ['Daha hızlı çalışması için', 'Yalnızca ardışık eşit anahtarları grupladığından', 'Anahtar fonksiyonu sıralı veri bekler', 'Sıralanmazsa <code>ValueError</code> fırlatır, çünkü anahtarları karşılaştıramaz'], a: 1,
+        o: ['Yalnız ilk görülen anahtarı grupladığı için', 'Yalnız ardışık eşit anahtarları grupladığı için', 'Anahtarları küçükten büyüğe beklediği için', 'Sırasız veride ValueError fırlattığı için'], a: 1,
         why: 'groupby ardışık (yan yana) eşit anahtarları tek grup yapar; sırasız veride aynı anahtar birden çok gruba bölünür. Hata fırlatmaz, sessizce yanlış sonuç verir.' },
       { t: 'code', id: 'collections-itertools-1',
         q: '<p>Anadolu Market sipariş listesinden şehir bazlı sayım yapan <code>en_cok_sehirler(siparisler, n)</code> fonksiyonunu yaz. <code>siparisler</code>, her biri <code>{"sehir": ..., "tutar": ...}</code> olan sözlük listesidir. Fonksiyon en çok sipariş gelen <code>n</code> şehri <code>[(sehir, adet), ...]</code> biçiminde, adede göre azalan sırada döndürsün. <code>Counter</code> kullan.</p>',
@@ -3483,7 +3483,7 @@ print("5000 havale:", havale("TR01", "TR02", 5000.0), bakiyeler())</pre>
       why: 'Bağlantı bağlam yöneticisi olarak kullanılınca hatasız çıkışta commit, istisnada rollback yapar; CHECK kısıtı eksi bakiyeyi veritabanı seviyesinde engeller.' },
 
     { t: 'mc', q: '<code>with con:</code> bloğu bittiğinde sqlite3 bağlantısına ne olur?',
-      o: ['Bağlantı kapanır', 'Transaction commit edilir, bağlantı açık kalır', 'Tablolar silinir', 'İkisi de olmaz, with yalnızca dosyalar içindir'],
+      o: ['Transaction commit edilir, bağlantı kapanır', 'Transaction commit edilir, bağlantı açık kalır', 'Transaction geri alınır, bağlantı açık kalır', 'Transaction açık kalır, bağlantı kapanır'],
       a: 1,
       why: 'sqlite3.Connection\'ın bağlam yöneticisi transaction\'ı yönetir: hatasız çıkışta commit, istisnada rollback. Bağlantıyı kapatmak için ayrıca close() gerekir.' },
 
@@ -3727,7 +3727,7 @@ print("gerçek saat şu an gece mi?", IslemKurali().gece_mi())</pre>
       why: 'Testler arayüzü önceden belirledi; sınıf yalnızca onları geçecek kadar yazıldı. setUp her testte yeni sepet kurduğu için testler birbirini etkilemez.' },
 
     { t: 'mc', q: '<code>suite = loadTestsFromTestCase(T)</code> yükledin ve <code>run(suite)</code> çağırdın. Sonra <code>[t.id() for t in suite]</code> boş liste döndü. Neden?',
-      o: ['Testler başarısız olduğu için suite temizlendi', 'id() yalnızca pytest\'te vardır', 'TextTestRunner suite\'i çalıştırdıktan sonra içini boşaltır', 'loadTestsFromTestCase tembel (lazy) çalışır, testler ancak ilk gezinmede yüklenir ve biter'],
+      o: ['TextTestRunner başarısız testleri suite\'ten çıkarır', 'loadTestsFromTestCase testleri ilk gezinmede yükler', 'TextTestRunner çalıştırdıktan sonra suite\'in içini boşaltır', 'loadTestsFromTestCase yalnız test adlarını döndürür'],
       a: 2,
       why: 'unittest, çalıştırılan testleri bellekten düşürmek için suite\'i run sonrasında boşaltır. Test adlarını ya da sayısını kaydetmek istiyorsan run çağrısından önce topla.' },
 
@@ -4148,11 +4148,11 @@ except RuntimeError as e:
       a: 2,
       why: 'Push edilen içerik Git geçmişinde ve uzak sunucuda kalır; silmek geçmişi temizlemez. Sızan anahtar artık sızmış sayılır ve iptal edilir. .gitignore tekrarını önler ama olanı geri almaz.' },
     { t: 'mc', q: 'Kod incelemesinde (code review) aşağıdaki yorumlardan hangisi iyi örnektir?',
-      o: ['Bu nasıl çalışıyor anlamadım, baştan yaz.', 'Burada iç içe döngü O(n²); şehir sözlüğüyle tek geçişte olur, ister misin örnek yazayım?', 'Bence olmuş, onaylıyorum.', 'Burada performans sorunu var, bu yaklaşım olmamış; bana göre hepsini baştan yazman gerekir.'],
+      o: ['"Performans sorunu var, bu yaklaşım olmamış. Baştan yazar mısın?"', '"İç içe döngü O(n²), şehir sözlüğüyle tek geçişte olur. Örnek yazayım mı?"', '"Okudum, bir sorun görmedim. İstersen performansına da bakarız."', '"Ben olsam şehir sözlüğü kullanırdım, zevk meselesi. Sen bilirsin."'],
       a: 1,
       why: 'İyi yorum kodu konuşur, somut sorun ve çözüm önerir, yardım teklif eder. "Baştan yaz" kişiselleştirir ve yol göstermez; girinti tartışması biçimlendiriciye bırakılır; içeriksiz onay inceleme sayılmaz.' },
     { t: 'mc', q: 'src yerleşiminin (src layout) temel avantajı nedir?',
-      o: ['Daha az klasör gerektirir', 'Testler kurulu paketi test eder, yanlışlıkla yerel kodu değil', 'pip install gerekmez', 'Modüller tek klasörde toplandığı için Git çakışmalarını azaltır'],
+      o: ['Testler kurulu paketi değil yerel kodu dener', 'Testler yerel kodu değil kurulu paketi dener', 'Paket kurulmadan içe aktarılabilir', 'Modüller tek klasörde kalır, içe aktarma kısalır'],
       a: 1,
       why: 'Paket src/ altında olunca proje kökünden çalışan testler onu doğrudan içe aktaramaz; pip install -e . ile kurulu paket kullanılır. Böylece "bende çalışıyor, kurulumda bozuk" hataları yakalanır.' }],
   faq: [
@@ -4462,7 +4462,7 @@ print("başarılı:", sonuc.wasSuccessful())</pre>
       why: 'Her kural için pozitif, negatif ve sınır testi yazılır; fabrika fonksiyonu test verisini kısa tutar. Bozulmuş kurala karşı testin düşmesi, testin gerçekten çalıştığını gösterir.' },
 
     { t: 'mc', q: 'Raporda tutarları JSON\'a <code>"8500.00"</code> metni olarak yazdık, <code>8500.0</code> sayısı olarak değil. Bunun nedeni nedir?',
-      o: ['JSON sayı tipini desteklemez', 'Metin daha az yer kaplar', 'Alıcı taraf metni kayıpsız Decimal\'e çevirebilir, float yuvarlama hatası taşıyabilir', 'json.dumps Decimal\'i metne çevirir, başka bir biçimde yazmak mümkün olmaz'],
+      o: ['Alıcı metni daha hızlı okur, float yer kaplar', 'JSON sayı tipini desteklemez, yalnız metin taşır', 'Alıcı metni kayıpsız Decimal\'e çevirebilir, float yuvarlayabilir', 'JSON sayıları float\'a çevirir, virgülü bozar'],
       a: 2,
       why: 'JSON sayıları çoğu dilde float olarak okunur ve para hassasiyeti kaybolabilir; metin ise Decimal("8500.00") ile birebir geri döner. json.dumps Decimal\'i tanımaz, default ile biz çeviririz.' }
   ],

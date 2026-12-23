@@ -271,7 +271,7 @@ for yeni in ["Biraz geç geldi", "Ambalaj yırtıktı", "Kurye kapıyı çarptı
         stage: 'Kodu oku',
         q: 'Bu kod ne yazdırır?',
         code: 'import numpy as np\n\ndef cos(a, b):\n    return float(a @ b / (np.linalg.norm(a) * np.linalg.norm(b)))\n\nprint(round(cos(np.array([3, 4]), np.array([6, 8])), 2), round(cos(np.array([1, 0]), np.array([0, 5])), 2))\n',
-        o: ['1.0 0.0', '2.0 0.0', '0.5 1.0', '1.0 5.0'],
+        o: ['1.0 0.0', '2.0 0.0', '2.0 5.0', '1.0 5.0'],
         a: 0,
         why: '[6, 8] = 2·[3, 4]: aynı yön, kosinüs 1. [1, 0] ile [0, 5] dik: nokta çarpımı 0, kosinüs 0. Uzunluk (2 kat, 5 kat) sonucu etkilemez.' },
       {

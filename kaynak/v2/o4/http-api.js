@@ -207,7 +207,7 @@ print("Retry-After ile:", bekleme(0, retry_after="7"))</pre>
   ex: [
     { t: 'mc', stage: 'Isınma',
       q: 'Zaman aşımına uğrayan bir isteği, ek önlem almadan güvenle tekrar deneyebileceğin metot grubu hangisi?',
-      o: ['POST ve PATCH', 'GET, PUT ve DELETE', 'Yalnızca POST', 'Hiçbiri, HTTP\'de tekrar deneme yapılmaz'], a: 1,
+      o: ['POST ve PATCH', 'GET, PUT ve DELETE', 'GET, POST ve PATCH', 'Yalnız POST'], a: 1,
       why: 'GET, PUT ve DELETE idempotenttir: tekrar çağrılınca sunucudaki son durum değişmez. POST ve çoğu PATCH idempotent değildir; tekrar denemek çift kayıt ya da çift ödeme yaratabilir, bu yüzden Idempotency-Key gibi bir önlem gerekir.' },
     { t: 'mc', stage: 'Isınma',
       q: 'API geçerli token\'la geldiğin halde "bu raporu görme yetkin yok" diyor. Hangi durum kodunu beklersin?',
@@ -230,7 +230,7 @@ print("Retry-After ile:", bekleme(0, retry_after="7"))</pre>
     { t: 'predict', stage: 'Kodu oku',
       q: 'Üstel geri çekilme bekleme süreleri. Bu kod ne yazdırır?',
       code: 'taban, tavan = 1, 8\nprint([min(tavan, taban * 2 ** i) for i in range(6)])\n',
-      o: ['[1, 2, 4, 8, 16, 32]', '[2, 4, 8, 8, 8, 8]', '[1, 2, 4, 8, 8, 8]', '[0, 1, 2, 4, 8, 8]'], a: 2,
+      o: ['[1, 2, 4, 8, 16, 32]', '[2, 4, 8, 8, 8, 8]', '[1, 2, 4, 8, 8, 8]', '[2, 4, 8, 8, 16, 32]'], a: 2,
       why: '2**0=1, 2**1=2, 2**2=4, 2**3=8; sonrası tavan ile 8\'de kalır. Tavan olmasa bekleme süreleri hızla dakikalara çıkar; üretimde bir de rastgelelik (jitter) eklenir.' },
     { t: 'order', stage: 'Kodu oku',
       q: '<p>Sahte taşıyıcıyla çalışan httpx istemcisini kurup bir siparişi sorgulayan kodu sırala. Çıktı <code>AM-7 kargoda</code> olmalı.</p>',

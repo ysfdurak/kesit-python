@@ -243,7 +243,7 @@ print("tam jitter :", bekleme_plani(8, jitter=True))</pre>
       t: 'mc',
       stage: 'Isınma',
       q: 'Celery görevi <code>acks_late=True</code> ile çalışıyor ve işçiler arada çöküyor. Görevi yazarken en önemli özellik hangisi olmalı?',
-      o: ['Görev olabildiğince hızlı bitmeli ki çökme penceresi daralsın', 'Görev idempotent olmalı', 'Görev istisna fırlatmamalı, hataları yutmalı', 'Görev sonucu mutlaka sonuç deposuna (backend) yazılmalı'],
+      o: ['Görev kısa sürmeli', 'Görev idempotent olmalı', 'Görev hataları yakalayıp yutmalı', 'Görev sonucunu backend\'e yazmalı'],
       a: 1,
       why: 'acks_late ile mesaj iş bitince onaylanır; işçi onaydan önce çökerse mesaj başka işçiye tekrar teslim edilir (en az bir kez teslim). Görev idempotent değilse müşteri iki SMS alır ya da iki kez iade yapılır. Hız ve sonuç deposu bu sorunu çözmez; istisna fırlatmak ise yeniden deneme için gereklidir.'
     },
@@ -278,7 +278,7 @@ print("tam jitter :", bekleme_plani(8, jitter=True))</pre>
       stage: 'Kodu oku',
       q: 'Cache-aside isabet oranı: bu kod ne yazdırır?',
       code: 'onbellek, db = {}, 0\n\ndef getir(k):\n    global db\n    if k in onbellek:\n        return onbellek[k]\n    db += 1\n    onbellek[k] = k * 10\n    return onbellek[k]\n\nfor k in [5, 5, 7, 5, 7, 9]:\n    getir(k)\nonbellek.pop(5)\ngetir(5)\nprint(db, len(onbellek))\n',
-      o: ['3 3', '4 3', '4 2', '7 3'],
+      o: ['3 3', '4 3', '4 2', '3 2'],
       a: 1,
       why: 'İlk geçişte 5, 7 ve 9 birer kez ıskalar (3 veritabanı çağrısı), diğer okumalar isabettir. 5 silinince (geçersizleştirme) bir sonraki okuma yine veritabanına gider: toplam 4. Önbellekte 5, 7 ve 9 vardır: 3 anahtar.'
     },

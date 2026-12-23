@@ -130,7 +130,7 @@ python -m json.tool --json-lines log.jsonl  # her satırı ayrı doğrula</pre>
       stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'import json\nfrom decimal import Decimal\nd = json.loads(\'{"a": 0.1, "b": 0.2, "n": 3}\', parse_float=Decimal)\nprint(d["a"] + d["b"], type(d["n"]).__name__)\n',
-      o: ['0.30000000000000004 int', '0.3 Decimal', '0.3 int', 'TypeError'],
+      o: ['0.30000000000000004 int', '0.3 Decimal', '0.3 int', '0.30000000000000004 Decimal'],
       a: 2,
       why: 'parse_float yalnızca ondalık noktası olan sayılara uygulanır; 0.1 ve 0.2 Decimal olarak gelir ve toplam tam 0.3 olur. 3 tam sayıdır, parse_int verilmediği için int kalır.'
     },

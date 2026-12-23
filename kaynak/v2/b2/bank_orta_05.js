@@ -154,7 +154,7 @@ B.push(
     title: 'Counter ile stok aritmetiği',
     q: '<p>Dünkü ve bugünkü satış adetleri <code>Counter</code> ile tutuluyor. Bu kod ne yazdırır?</p>',
     code: 'from collections import Counter\n\ndun = Counter(kalem=5, defter=2)\nbugun = Counter(kalem=3, silgi=4)\nprint(dun + bugun)\nprint(dun - bugun)\n',
-    o: ['Counter({\'kalem\': 8, \'silgi\': 4, \'defter\': 2})\nCounter({\'kalem\': 2, \'defter\': 2, \'silgi\': -4})', 'Counter({\'kalem\': 8, \'silgi\': 4, \'defter\': 2})\nCounter({\'kalem\': 2, \'defter\': 2})', 'Counter({\'kalem\': 8, \'defter\': 2, \'silgi\': 4})\nCounter({\'kalem\': 2})', 'Counter({\'kalem\': 15, \'silgi\': 4, \'defter\': 2})\nCounter({\'kalem\': 2, \'defter\': 2})'],
+    o: ['Counter({\'kalem\': 8, \'silgi\': 4, \'defter\': 2})\nCounter({\'kalem\': 2, \'defter\': 4})', 'Counter({\'kalem\': 8, \'silgi\': 4, \'defter\': 2})\nCounter({\'kalem\': 2, \'defter\': 2})', 'Counter({\'kalem\': 15, \'silgi\': 4, \'defter\': 2})\nCounter({\'kalem\': 2, \'defter\': 4})', 'Counter({\'kalem\': 15, \'silgi\': 4, \'defter\': 2})\nCounter({\'kalem\': 2, \'defter\': 2})'],
     a: 1,
     hints: ['<code>+</code> ortak anahtarları toplar; <code>Counter</code>\'ın repr\'i sayıları büyükten küçüğe gösterir.', '<code>-</code> işlemi sonucu sıfır ya da negatif olan anahtarları atar.'],
     why: '<code>Counter</code> toplaması anahtar bazında toplar; repr <code>most_common()</code> sırasıyla (büyükten küçüğe) yazdırır. Çıkarma ise yalnızca <b>pozitif</b> sonuçları tutar: silgi 0 - 4 = -4 olduğu için atılır. Negatifleri korumak istersen <code>dun.subtract(bugun)</code> metodunu kullanırsın; o yerinde çalışır ve negatif değerleri bırakır.',

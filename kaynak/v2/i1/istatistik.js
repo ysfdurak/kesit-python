@@ -229,7 +229,7 @@ print("tahmin:", model.predict(pd.DataFrame({"reklam": [30], "indirim": [10]})).
         stage: 'Kodu oku',
         q: 'Bu kod ne yazdırır?',
         code: 'from scipy import stats\nprint(round(stats.norm.cdf(1.96), 3), round(stats.norm.ppf(0.975), 2))\n',
-        o: ['0.95 1.96', '0.975 1.96', '0.025 -1.96', '0.975 0.83'],
+        o: ['0.95 1.96', '0.975 1.96', '0.95 0.83', '0.975 0.83'],
         a: 1,
         why: 'cdf(1.96), standart normalde 1.96\'nın altında kalan alandır: 0.975. ppf bunun tersidir: 0.975 yüzdelik dilim 1.96. İki yanlı %95 güven aralığındaki 1.96 buradan gelir (her kuyrukta %2.5).' },
       { t: 'predict',

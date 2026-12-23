@@ -122,7 +122,7 @@ with closing(sqlite3.connect("anadolu.db", timeout=10)) as con:
       stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'import sqlite3\ncon = sqlite3.connect(":memory:")\ncon.execute("CREATE TABLE h (no TEXT, sube TEXT)")\ncon.executemany("INSERT INTO h VALUES (?, ?)", [("1", "A"), ("2", "B"), ("3", "A")])\ncur = con.execute("UPDATE h SET sube = \'C\' WHERE sube = \'A\'")\nprint(cur.rowcount, con.execute("SELECT COUNT(*) FROM h WHERE sube = \'C\'").fetchone())\n',
-      o: ['2 2', '2 (2,)', '1 (2,)', '-1 (2,)'],
+      o: ['2 2', '2 (2,)', '-1 2', '-1 (2,)'],
       a: 1,
       why: 'rowcount UPDATE\'in etkilediği satır sayısıdır (2). fetchone ise her zaman bir demet döndürür; tek sütunlu sonuçta bile (2,) gelir, değeri almak için [0] gerekir.'
     },

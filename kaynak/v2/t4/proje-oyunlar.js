@@ -243,10 +243,10 @@ print(atm(1000, lambda istem: next(cevaplar)))</pre>
       stage: 'Isınma',
       q: 'Sayı tahmin oyununu test ederken programın başında <code>random.seed(42)</code> çağırmanın amacı nedir?',
       o: [
-        'Üretilen sayıların daha rastgele ve tahmin edilemez olması',
-        'Her çalıştırmada aynı rastgele dizinin üretilmesi',
-        'Üretilecek sayıları 0 ile 42 arasında sınırlamak',
-        'Rastgele sayı üretimini hızlandırıp bellek kazanmak'
+        'Her çalıştırmada farklı sayıların üretilmesi',
+        'Her çalıştırmada aynı sayıların üretilmesi',
+        'Üretilen sayıların 0 ile 42 arasında kalması',
+        'Üretilen sayıların birbirini tekrar etmemesi'
       ],
       a: 1,
       why: 'seed, sözde rastgele üretecin başlangıç noktasını sabitler: aynı tohum her seferinde aynı diziyi verir. Böylece "hedef 37 iken şu girdilerle oyun nasıl biter?" sorusunu tekrar tekrar test edebilirsin.' },
@@ -272,7 +272,7 @@ print(atm(1000, lambda istem: next(cevaplar)))</pre>
       stage: 'Kodu oku',
       q: 'Adam asmaca durumu: bu kod ne yazdırır?',
       code: 'kelime = "ankara"\ntahminler = {"a", "k", "e"}\nprint(" ".join(h if h in tahminler else "_" for h in kelime))\nprint(len(set(kelime) - tahminler))\n',
-      o: ['a _ k a _ a\n3', 'a _ k a _ a\n2', 'a n k a r a\n2', 'a _ k _ _ _\n2'],
+      o: ['a _ k a _ a\n3', 'a _ k a _ a\n2', 'a n k a r a\n2', 'a n k a r a\n3'],
       a: 1,
       why: 'Maske her harfi tahmin edilmişse kendisiyle, değilse _ ile gösterir; "a" üç yerde de açılır. set("ankara") = {a, n, k, r}; tahminleri çıkarınca {n, r} kalır: 2 harf. "e" kelimede olmadığı için fark kümesini etkilemez.' },
     { t: 'predict',

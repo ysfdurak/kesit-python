@@ -288,7 +288,7 @@ for anahtar, deger in ayar.items():
         '5 30 3',
         '5 30 2',
         '30 30 2',
-        'NoOptionError hatası verir'
+        '30 30 3'
       ],
       a: 1,
       why: 'odeme bölümü kendi değerini (5) kullanır; sms bölümünde anahtar olmadığı için [DEFAULT]\'tan 30 miras alır. DEFAULT bölümü sections() listesinde sayılmaz, bu yüzden 2.'

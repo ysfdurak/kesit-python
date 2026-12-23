@@ -296,9 +296,9 @@ print("Bursa-İzmir yolu var mı?", "İzmir" in graf["Bursa"])</pre>
       code: 'from collections import deque\nd = deque(maxlen=3)\nd.extend([1, 2, 3, 4, 5])\nd.appendleft(0)\nprint(d)\n',
       o: [
         'deque([0, 1, 2], maxlen=3)',
-        'deque([0, 3, 4, 5], maxlen=3)',
+        'deque([0, 3, 4], maxlen=1)',
         'deque([0, 3, 4], maxlen=3)',
-        'deque([3, 4, 5], maxlen=3)'
+        'deque([0, 1, 2], maxlen=1)'
       ],
       a: 2,
       why: 'maxlen=3 dolunca her yeni eleman öbür uçtan bir eleman düşürür. extend sonrası [3, 4, 5] kalır. appendleft(0) soldan ekler, bu yüzden SAĞdaki 5 düşer: [0, 3, 4]. deque hiçbir zaman maxlen\'den uzun olmaz.'
@@ -309,7 +309,7 @@ print("Bursa-İzmir yolu var mı?", "İzmir" in graf["Bursa"])</pre>
       q: 'Bu kod ne yazdırır?',
       code: 'stok = {1: "elma", 1.0: "armut", True: "kiraz"}\nprint(stok, len(stok))\n',
       o: [
-        '{1: \'elma\', 1.0: \'armut\', True: \'kiraz\'} 3',
+        '{True: \'elma\'} 1',
         '{1: \'kiraz\'} 1',
         '{True: \'kiraz\'} 1',
         '{1: \'elma\'} 1'

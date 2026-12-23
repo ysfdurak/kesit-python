@@ -121,7 +121,7 @@ print(pv.div(pv.sum(axis=1), axis=0).mul(100).round(1))
         needs: ['pandas'],
         q: 'Şehri boş olan bir sipariş var. Ne yazdırır?',
         code: 'import pandas as pd\ndf = pd.DataFrame({"sehir": ["Bursa", None, "Bursa"], "tutar": [10, 20, 30]})\nprint(df.groupby("sehir")["tutar"].sum().tolist(), df["tutar"].sum())\n',
-        o: ['[40, 20] 60', '[40] 60', '[60] 60', '[40] 40'],
+        o: ['[60] 40', '[40] 60', '[60] 60', '[40] 40'],
         a: 1,
         why: 'groupby anahtarı eksik olan satırı varsayılan olarak atar; grupların toplamı 40, tablo toplamı 60 olur. dropna=False ya da önceden fillna("Bilinmiyor") ile bu satır korunur.' },
       { t: 'predict',

@@ -295,10 +295,10 @@ print(con.execute(sql).fetchall())</pre>
         stage: 'Isınma',
         q: '<code>customers LEFT JOIN orders</code> yazdın ve <code>WHERE o.order_date &gt;= \'2024-01-01\'</code> ekledin. 2024\'te hiç siparişi olmayan müşterilere ne olur?',
         o: [
-          'Listede kalırlar, sipariş sayıları 0, tarihleri NULL olarak görünür',
+          'Listede kalırlar, sipariş sayıları 0 görünür',
           'Sonuçtan düşerler, LEFT JOIN fiilen INNER JOIN olur',
-          'Sorgu hata verir',
-          'Tarihleri NULL, sayıları 1 görünür'
+          'Listede kalırlar, tarihleri NULL görünür',
+          'Sonuçtan düşerler, sorgu CROSS JOIN olur'
         ],
         a: 1,
         why: 'Eşleşmeyen satırlarda <code>o.order_date</code> NULL\'dır; <code>NULL &gt;= \'2024-01-01\'</code> doğru olmadığı için WHERE onları eler. Sağ tabloya ait koşulu <code>ON</code> içine taşırsan müşteriler kalır ve sayıları 0 olur.'
@@ -317,7 +317,7 @@ print(con.execute(sql).fetchall())</pre>
         stage: 'Kodu oku',
         q: 'Pencere fonksiyonu ile WHERE aynı SELECT içinde. Bu kod ne yazdırır?',
         code: 'import sqlite3\ncon = sqlite3.connect(":memory:")\ncon.execute("CREATE TABLE t (ay INT, ciro INT)")\ncon.executemany("INSERT INTO t VALUES (?, ?)", [(1, 10), (2, 20), (3, 30), (4, 40)])\nsql = "SELECT ay, LAG(ciro) OVER (ORDER BY ay) FROM t WHERE ay >= 3"\nprint(con.execute(sql).fetchall())\n',
-        o: ['[(3, 20), (4, 30)]', '[(3, None), (4, 30)]', '[(3, None), (4, None)]', '[(1, None), (2, 10), (3, 20), (4, 30)]'],
+        o: ['[(3, 20), (4, 30)]', '[(3, None), (4, 30)]', '[(3, None), (4, None)]', '[(3, 20), (4, None)]'],
         a: 1,
         why: 'WHERE, pencere fonksiyonundan önce çalışır: pencere yalnız ay 3 ve 4\'ü görür, ay 3\'ün öncesi yoktur, LAG NULL (None) verir. Önceki ayı görmek için LAG\'ı bir CTE\'de hesapla, filtreyi dışarıda uygula.'
       },

@@ -113,7 +113,7 @@ class Musteri(HttpUser):
         id: 'test-ileri-y3',
         stage: 'Kodu oku',
         q: 'Savepoint ve dış transaction: bu kod ne yazdırır?',
-        o: ['2 0', '3 0', '2 2', '1 0'],
+        o: ['2 0', '1 2', '2 2', '1 0'],
         a: 0,
         code: 'import sqlite3\nc = sqlite3.connect(":memory:", isolation_level=None)\nc.execute("CREATE TABLE t (x INTEGER)")\nc.execute("BEGIN")\nc.execute("INSERT INTO t VALUES (1)")\nc.execute("SAVEPOINT s")\nc.execute("INSERT INTO t VALUES (2)")\nc.execute("ROLLBACK TO s")\nc.execute("INSERT INTO t VALUES (3)")\nara = c.execute("SELECT COUNT(*) FROM t").fetchone()[0]\nc.execute("ROLLBACK")\nprint(ara, c.execute("SELECT COUNT(*) FROM t").fetchone()[0])\n',
         why: 'ROLLBACK TO s yalnız savepoint\'ten sonraki 2\'yi geri alır; ara noktada tabloda 1 ve 3 vardır. Dış ROLLBACK ise transaction içindeki her şeyi siler. Test fixture\'ı bu ikinci adımla her testi temiz bırakır.'

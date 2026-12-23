@@ -96,7 +96,7 @@ B.push(
     title: 'Liste kalıpları',
     q: '<p>Müşteri hizmetleri komut yorumlayıcısı üç komut alıyor. Çıktı nedir?</p>',
     code: 'def yorumla(komut):\n    match komut.split():\n        case ["iptal", no]:\n            return f"{no} iptal"\n        case ["iade", no, *neden]:\n            return f"{no} iade ({len(neden)})"\n        case [tek]:\n            return f"tek: {tek}"\n        case _:\n            return "?"\n\nprint(yorumla("iade 42 kırık kutu"))\nprint(yorumla("iptal"))\nprint(yorumla("iptal 7"))\n',
-    o: ['42 iade (2)\ntek: iptal\n7 iptal', '42 iade (1)\ntek: iptal\n7 iptal', '42 iade (2)\n?\n7 iptal', '42 iade (2)\niptal iptal\n7 iptal'],
+    o: ['42 iade (2)\ntek: iptal\n7 iptal', '42 iade (1)\ntek: iptal\n7 iptal', '42 iade (1)\niptal iptal\n7 iptal', '42 iade (2)\niptal iptal\n7 iptal'],
     a: 0,
     hints: ['Liste kalıbı eleman SAYISIYLA birlikte eşleşir.', '*neden kalan tüm elemanları bir listede toplar.'],
     why: '"iade 42 kırık kutu".split() dört elemanlıdır: "iade", no = "42", neden = ["kırık", "kutu"] → len 2. "iptal" tek elemanlı liste olduğu için ["iptal", no] kalıbına uymaz (iki eleman ister) ve [tek] kalıbına düşer. "iptal 7" iki elemanlıdır, ilk case ile eşleşir. Kalıplar yukarıdan aşağı denenir; case _ her şeyi yakalayan joker (wildcard) daldır.',

@@ -223,10 +223,10 @@ print("IsolationForest anomaliler:", tutarlar[tahmin == -1].tolist())</pre>
         stage: 'Isınma',
         q: 'Bir arkadaşın "k=2\'den k=10\'a kadar denedim, inertia en küçük k=10\'da çıktı, o hâlde k=10 en iyisi" diyor. Sorun ne?',
         o: [
-          'Inertia küme sayısı arttıkça hep azalır, en küçüğü seçmek her zaman en büyük k\'yi seçmek olur',
-          'Inertia büyüdükçe kümeler sıkılaşır, bu yüzden tablodaki en büyük inertia değeri seçilmeliydi',
-          'Inertia yalnızca DBSCAN için anlamlıdır',
-          'Sorun yok, en küçük inertia her zaman en iyi küme sayısını gösteren doğru ölçüttür'
+          'Inertia k arttıkça zaten azalır, en küçüğü hep en büyük k\'yi seçtirir',
+          'Inertia k arttıkça zaten artar, en büyüğü seçmek gerekirdi',
+          'Inertia yalnız DBSCAN\'de anlamlıdır, k-means\'te silhouette olmaz',
+          'Inertia veri sırasına bağlıdır, k = 10 başka sırada değişir'
         ],
         a: 0,
         why: 'Her yeni merkez noktaları merkeze yaklaştırır; k = nokta sayısı olduğunda inertia 0 olur. Bu yüzden dirsek noktasına ya da silhouette skoruna bakılır.' },
@@ -234,10 +234,10 @@ print("IsolationForest anomaliler:", tutarlar[tahmin == -1].tolist())</pre>
         stage: 'Isınma',
         q: 'Hangi ifade DBSCAN için doğrudur?',
         o: [
-          'Küme sayısını k-means gibi parametre olarak ister ve her noktayı bir kümeye atar',
-          'Yalnızca yuvarlak kümeleri bulur',
+          'Hiçbir yoğun bölgeye girmeyen noktaları en yakın kümeye atar',
+          'Küme sayısını k-means gibi baştan ister',
           'Hiçbir yoğun bölgeye girmeyen noktalara -1 (gürültü) etiketi verir',
-          'Yoğunluğa baktığı için sütunların ölçeğine ve birimine hiç duyarlı değildir'
+          'Yalnız yuvarlak kümeleri bulur, uzun kümeleri böler'
         ],
         a: 2,
         why: 'DBSCAN eps ve min_samples ile yoğunluk tanımlar, k istemez, her şekli bulabilir ve gürültüyü -1 ile ayırır. Uzaklık kullandığı için ölçeklemeye duyarlıdır.' },
@@ -252,7 +252,7 @@ print("IsolationForest anomaliler:", tutarlar[tahmin == -1].tolist())</pre>
         stage: 'Kodu oku',
         q: 'Bu kod ne yazdırır?',
         code: 'import numpy as np\n\ntutar = np.array([100, 100, 100, 100, 100, 100, 100, 100, 100, 1000])\nz = (tutar - tutar.mean()) / tutar.std()\nprint(int((np.abs(z) > 2).sum()), round(float(z[-1]), 1))\n',
-        o: ['1 3.0', '0 3.0', '1 9.0', '10 3.0'],
+        o: ['1 3.0', '0 3.0', '1 9.0', '0 9.0'],
         a: 0,
         why: 'Ortalama 190, std 270; 1000 için z = 810 / 270 = 3.0. Yalnızca o değer |z| > 2 koşulunu sağlar. Aykırı değer std\'yi de büyüttüğü için z beklenenden küçük çıkar.' },
       { t: 'predict',

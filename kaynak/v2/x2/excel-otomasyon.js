@@ -46,7 +46,7 @@ print(olgu[["TarihKey", "tutar"]].head(3))</pre><div class="tbl-wrap"><table><tr
       { t: 'mc',
         stage: 'Isınma',
         q: 'Power BI\'da "Python betiği" veri kaynağına şu betiği yazdın: <code>import pandas as pd</code>, <code>yol = "satis.csv"</code>, <code>df = pd.read_csv(yol)</code>, <code>toplam = df["Tutar"].sum()</code>, <code>ozet = df.groupby("Kanal").sum()</code>. Gezgin penceresinde hangi tablolar listelenir?',
-        o: ['df, ozet, toplam ve yol değişkenlerinin hepsi ayrı tablolar olarak listelenir', 'Yalnız df ve ozet, yalnız DataFrame\'ler tablo olur', 'Yalnız betikteki son satırın sonucu olan ozet tablosu listelenir', 'Hiçbiri, tabloyu return ile açıkça döndürmen gerekir'],
+        o: ['df, ozet, toplam ve yol, betikteki bütün değişkenler', 'Yalnız df ve ozet, yalnız DataFrame\'ler tablo olur', 'Yalnız ozet, betiğin son satırındaki değişken', 'Yalnız df, dosyadan okunan ilk DataFrame'],
         a: 1,
         why: 'Power BI betik bittikten sonra ad alanındaki DataFrame\'leri arar. Sayı (toplam) ve metin (yol) tablo olmaz; return gerekmez, son satır da özel değildir.' },
       { t: 'mc',

@@ -80,7 +80,7 @@ print(pd.crosstab(r["kume"], r.join(seg)["segment"]))
         q: 'Gerçek RFM tablosu kuruluyor (<code>rfm_tablosu</code> dersteki gibi). Bu kod ne yazdırır?',
         needs: ['pandas'],
         code: 'import veri\nimport pandas as pd\n\ndef rfm_tablosu(bugun="2025-01-01"):\n    o = veri.oku("anadolu_market", "orders", parse_dates=["order_date"])\n    oi = veri.oku("anadolu_market", "order_items")\n    oi["ciro"] = oi["quantity"] * oi["unit_price"] * (1 - oi["discount"])\n    tutar = oi.groupby("order_id")["ciro"].sum()\n    o = o[o["status"] == "delivered"].join(tutar, on="order_id")\n    r = o.groupby("customer_id").agg(son=("order_date", "max"), frequency=("order_id", "size"),\n                                     monetary=("ciro", "sum"))\n    r["recency"] = (pd.Timestamp(bugun) - r["son"]).dt.days\n    return r[["recency", "frequency", "monetary"]]\n\nr = rfm_tablosu()\nmusteri = veri.oku("anadolu_market", "customers")\nprint(len(r), len(musteri) - len(r), int(r["frequency"].max()))\n',
-        o: ['135 15 23', '150 0 23', '135 15 9', '910 15 23'],
+        o: ['135 15 23', '910 15 9', '135 15 9', '910 15 23'],
         a: 0,
         why: 'Yalnızca teslim edilmiş siparişi olan 135 müşteri RFM tablosuna girer; 15 müşterinin hiç teslim edilmiş siparişi yok. En sadık müşteri 23 teslim edilmiş sipariş vermiş.'
       },

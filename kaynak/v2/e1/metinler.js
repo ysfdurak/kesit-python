@@ -56,7 +56,7 @@ print(mesaj)</pre><div class="note"><b>Gerçek işte</b>KVKK ve bankacılık dü
         stage: 'Kodu oku',
         q: 'Bu kod ne yazdırır?',
         code: 'kod = "AM-00417"\nprint(kod.lstrip("AM-0"), kod.removeprefix("AM-"))\n',
-        o: ['417 00417', '00417 00417', '417 417', '0417 00417'],
+        o: ['417 00417', '00417 00417', '417 417', '00417 417'],
         a: 0,
         why: 'lstrip("AM-0") A, M, - ve 0 karakterlerini, başka bir karakter gelene kadar soldan siler; sıfırlar da gider. removeprefix ise yalnızca "AM-" önekini bir kez siler.'
       },

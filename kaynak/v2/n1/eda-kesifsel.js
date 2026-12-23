@@ -214,7 +214,7 @@ ProfileReport(df, title="Uçuşlar", minimal=True).to_file("profil.html")</pre>
         t: 'mc',
         stage: 'Isınma',
         q: 'İki sayısal değişken arasındaki ilişki doğrusal değil ama tekdüze (biri artınca diğeri de genelde artıyor) ve veride birkaç uç değer var. Hangi ölçü daha uygun?',
-        o: ['Pearson korelasyonu', 'Spearman sıra korelasyonu', 'Kovaryans', 'İki değişkenin ortalamalarının oranı'],
+        o: ['Pearson korelasyonu', 'Spearman sıra korelasyonu', 'Kovaryans', 'Ki-kare istatistiği'],
         a: 1,
         why: 'Spearman değerlerin sıralarıyla çalışır: tekdüze (monotonic) ilişkileri yakalar ve uç değerlerden az etkilenir. Pearson yalnız doğrusal ilişkiyi ölçer ve tek bir uç değerle büyük ölçüde değişebilir.'
       },
@@ -245,7 +245,7 @@ ProfileReport(df, title="Uçuşlar", minimal=True).to_file("profil.html")</pre>
         stage: 'Kodu oku',
         q: 'Kanat Havayolları verisinde 62 iptal ve 9 yönlendirilmiş (diverted) uçuş var. Bu kod ne yazdırır?',
         code: 'import veri\nf = veri.oku("kanat_havayollari", "hv_flights")\nprint(f[["actual_dep", "actual_arr"]].isna().sum().tolist())\n',
-        o: ['[62, 62]', '[62, 71]', '[71, 71]', '[0, 0]'],
+        o: ['[62, 62]', '[62, 71]', '[71, 71]', '[71, 62]'],
         a: 1,
         why: 'İptal uçuşun ne kalkışı ne varışı vardır (62 + 62). Yönlendirilen uçuş kalkmıştır ama planlanan meydana varmamıştır: varış eksiği 62 + 9 = 71 olur. Eksikliğin nedenini bilmek, onu nasıl ele alacağını belirler.'
       },

@@ -351,7 +351,7 @@ for kotu in ["__import__('os').getcwd()", "open('x.txt', 'w')"]:
       stage: 'Kodu oku',
       q: 'type() ile üretilen bu sınıf ne yazdırır?',
       code: 'def fiyatla(self, tutar):\n    return tutar * (1 + self.kdv)\n\nUrun = type("Urun", (), {"kdv": 0.2, "fiyatla": fiyatla})\nu = Urun()\nu.kdv = 0.1\nprint(Urun.__name__, Urun.kdv, u.fiyatla(100))\n',
-      o: ['Urun 0.2 120.0', 'Urun 0.1 110.00000000000001', 'Urun 0.2 110.00000000000001', 'TypeError'],
+      o: ['Urun 0.2 120.0', 'Urun 0.1 110.00000000000001', 'Urun 0.2 110.00000000000001', 'Urun 0.1 120.0'],
       a: 2,
       why: 'kdv sınıf özniteliğidir (0.2); u.kdv = 0.1 yalnız örneğe yeni bir öznitelik ekler ve sınıfınkini değiştirmez. fiyatla self.kdv\'yi okurken önce örneğe bakar ve 0.1 bulur: 100 * 1.1 kayan noktada 110.00000000000001 verir.' },
     { t: 'predict',

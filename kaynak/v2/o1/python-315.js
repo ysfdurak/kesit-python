@@ -176,10 +176,10 @@ print({k: v for d in ayarlar for k, v in d.items()})</pre>
         stage: 'Teşhis',
         q: '<code>guncelle(kayit, telefon=None)</code> fonksiyonu telefon verilmezse eski numarayı korur. Müşteri "numaramı silin" deyince <code>guncelle(kayit, telefon=None)</code> çağrılıyor ama numara silinmiyor. Neden, ve Python 3.15\'teki temiz çözüm hangisi?',
         o: [
-          'None hem "verilmedi" hem "boşalt" anlamında kullanılıyor; EKSIK = sentinel("EKSIK") varsayılanı ve "telefon is not EKSIK" denetimi iki durumu ayırır',
-          'None karşılaştırması is ile değil == ile yapılmalı',
-          'Varsayılan değer çağrılar arasında paylaşıldığı için; telefon=[] yazılmalı',
-          'Kayıt frozendict olmadığı için değişiklik kaybolur'
+          'None hem "verilmedi" hem "sil" demek. Varsayılanı sentinel yap',
+          'None ile karşılaştırma == ile yapılıyor. is kullan',
+          'Varsayılan değer çağrılar arasında paylaşılıyor. telefon=[] yaz',
+          'Sözlük değişmiyor. kayit\'i kopyalayıp döndür'
         ],
         a: 0,
         why: 'Varsayılan None olunca fonksiyon "hiç verilmedi" ile "None verildi"yi ayıramaz. Ayrı, tekil bir işaret nesnesi gerekir. 3.15\'te sentinel("EKSIK") hem okunur görünür hem kopyalanınca kimliğini korur; 3.12\'de EKSIK = object() aynı mantıkla çalışır. Karşılaştırma her zaman is ile yapılır.' },

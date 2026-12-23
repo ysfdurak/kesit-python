@@ -66,7 +66,7 @@ print(dogru[0] is dogru[1])</pre><p>İkinci yazımdaki <code>for _ in range(2)</
         stage: 'Kodu oku',
         q: 'Bu kod ne yazdırır?',
         code: 'ilk, *orta, son = [10, 20, 30, 40]\nprint(ilk, orta, son)\n',
-        o: ['10 [20, 30] 40', '10 20 30 40', '10 (20, 30) 40', '10 [20, 30, 40] 40'],
+        o: ['10 [20, 30] 40', '10 20 30 40', '11 [20, 30] 40', '11 20 30 40'],
         a: 0,
         why: 'Yıldızlı ad, ilk ve son atandıktan sonra kalan elemanları her zaman bir LİSTE olarak toplar; demet değil.'
       },

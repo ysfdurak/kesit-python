@@ -127,7 +127,7 @@ print(shlex.quote("dosya adı; rm -rf /"))   # kabuğa güvenli metin</pre>
       stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'import copy\na = [[1], [2]]\nb = copy.copy(a)\nb[0].append(9)\nb.append([3])\nprint(a, len(b))\n',
-      o: ['[[1], [2]] 3', '[[1, 9], [2], [3]] 3', '[[1, 9], [2]] 3', '[[1, 9], [2]] 2'],
+      o: ['[[1, 8], [2]] 3', '[[1, 8], [2]] 2', '[[1, 9], [2]] 3', '[[1, 9], [2]] 2'],
       a: 2,
       why: 'Yüzeysel kopyada dış liste yenidir (b.append a\'yı etkilemez) ama iç listeler paylaşılır; b[0].append(9) a[0]\'ı da değiştirir.'
     },

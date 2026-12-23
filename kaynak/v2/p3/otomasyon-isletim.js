@@ -66,10 +66,10 @@ L.push(Object.assign({ id: 'otomasyon-isletim', lv: 'ileri' }, {
    "stage": "Isınma",
    "q": "1000 satırın 600'ü hatalı geliyor. Doğrusu hangisi?",
    "o": [
-    "Hepsini karantinaya yazıp bitir",
+    "Hatalıları karantinaya yaz, 400'ü yükle",
     "İşi durdur, kaynağa bak",
-    "Hatalıları at, kalanı yükle",
-    "Satırları tahminle düzelt"
+    "Hatalıları at, 400'ü yükle",
+    "Hatalıları ortalamayla doldur, 1000'i yükle"
    ],
    "a": 1,
    "why": "Bu oran kaynağın bozulduğunu gösterir. Eşik aşılınca durmak doğrudur."

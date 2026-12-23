@@ -392,7 +392,7 @@ PATCH /siparisler/{id}/durum      200  durum değiştir
       stage: 'Kodu oku',
       q: 'Fiyatlar kuruş cinsinden. Bu kod ne yazdırır?',
       code: 'KUPONLAR = {"HOSGELDIN10": ("yuzde", 10), "SEPET50": ("tutar", 5000)}\n\ndef indirim(ara, kupon):\n    tur, deger = KUPONLAR[kupon]\n    return ara * deger // 100 if tur == "yuzde" else min(deger, ara)\n\nprint(indirim(18995, "HOSGELDIN10"), indirim(3000, "SEPET50"))\n',
-      o: ['1899.5 3000', '1899 5000', '1900 3000', '1899 3000'],
+      o: ['1900 5000', '1899 5000', '1900 3000', '1899 3000'],
       a: 3,
       why: '18995 * 10 // 100 = 189950 // 100 = 1899 (tam bölme aşağı yuvarlar, kuruş tamsayı kalır). SEPET50 indirimi ara toplamı geçemez: min(5000, 3000) = 3000.' },
     { t: 'order',

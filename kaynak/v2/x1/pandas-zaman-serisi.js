@@ -52,7 +52,7 @@ print(matris.loc[:, [8, 12, 18, 23]])
         q: 'Yolculuklar günlük seriye çevriliyor. Bu kod ne yazdırır?',
         needs: ['pandas'],
         code: 'import veri\nt = veri.oku("pedal_izmir", "bk_trips", usecols=["started_at"], parse_dates=["started_at"])\ngunluk = t.set_index("started_at").resample("D").size()\nprint(len(gunluk), gunluk.idxmax().strftime("%d.%m"), gunluk.max())\n',
-        o: ['92 03.06 1436', '91 03.06 1436', '92 11.08 557', '116517 03.06 1436'],
+        o: ['92 03.06 1436', '116517 11.08 557', '92 11.08 557', '116517 03.06 1436'],
         a: 0,
         why: 'Haziran (30) + Temmuz (31) + Ağustos (31) = 92 gün. idxmax en yoğun günün tarihini (3 Haziran), max ise o günün sayısını verir. 11 Ağustos en sakin gündür.'
       },
@@ -62,7 +62,7 @@ print(matris.loc[:, [8, 12, 18, 23]])
         q: 'Yolculuk süreleri hesaplanıyor; bazı yolculuklar kapanmamış. Bu kod ne yazdırır?',
         needs: ['pandas'],
         code: 'import veri\nt = veri.oku("pedal_izmir", "bk_trips", usecols=["started_at", "ended_at"], parse_dates=["started_at", "ended_at"])\nsure = (t["ended_at"] - t["started_at"]).dt.total_seconds() / 60\nprint(int(sure.isna().sum()), sure.median())\n',
-        o: ['316 20.0', '0 20.0', '316 29.27', '316 nan'],
+        o: ['316 20.0', '0 20.0', '316 29.27', '0 29.27'],
         a: 0,
         why: 'ended_at boş olan 316 yolculukta fark NaT, dakikası NaN olur. median NaN\'ları atlar ve 20 dakika verir. 29.27 ortalamadır: uzun yolculuklar ortalamayı yukarı çeker.'
       },

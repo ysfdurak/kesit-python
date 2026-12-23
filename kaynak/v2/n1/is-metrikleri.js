@@ -235,7 +235,7 @@ bgf = BetaGeoFitter(penalizer_coef=0.01).fit(ozet["frequency"], ozet["recency"],
         stage: 'Kodu oku',
         q: 'Huni: ziyaret 600, ürün görüntüleme 453, sepete ekleme 183. Bu kod ne yazdırır?',
         code: 'import pandas as pd\nu = pd.Series([600, 453, 183], index=["visit", "product_view", "add_to_cart"])\nprint((u / u.shift(1)).round(3).tolist(), round(u.iloc[-1] / u.iloc[0], 3))\n',
-        o: ['[0.755, 0.404] 0.305', '[nan, 0.755, 0.404] 0.305', '[nan, 0.755, 0.404] 0.405', '[1.0, 0.755, 0.304] 0.305'],
+        o: ['[1.0, 0.755, 0.304] 0.405', '[nan, 0.755, 0.404] 0.305', '[nan, 0.755, 0.404] 0.405', '[1.0, 0.755, 0.304] 0.305'],
         a: 1,
         why: '<code>shift(1)</code> ilk elemana önceki değer bulamaz, NaN üretir; adım dönüşümleri 453/600 = 0.755 ve 183/453 = 0.404. Toplam dönüşüm ilk adıma göredir: 183/600 = 0.305.'
       },

@@ -339,7 +339,12 @@ async function boot() {
   if (S.py) return S.py;
   state('yukleniyor');
   importScripts(PYODIDE_URL);
-  const py = await self.loadPyodide({ indexURL: INDEX_URL });
+  /* İndirme yarıda kesilirse Pyodide hatayı içinde yutar ve hiç dönmez: öğrenci "yükleniyor" yazısında kalıyordu (hoyrat testi,
+     22 Aralık 2026). Kesilen ilk indirme yüklemenin hatası sayılır; sayfa bu işçiyi kapatır, sonraki Çalıştır baştan dener. */
+  const indir = self.fetch; let koptu; const kopus = new Promise((_, no) => { koptu = no; });
+  self.fetch = (...a) => indir.apply(self, a).catch(e => { koptu(e); return new Promise(() => {}); });
+  const py = await Promise.race([self.loadPyodide({ indexURL: INDEX_URL }), kopus]);
+  self.fetch = indir;
   py.FS.mkdirTree('/pp_lib'); py.FS.mkdirTree('/data'); py.FS.writeFile('/pp_lib/veri.py', VERI_SRC);
   await py.runPythonAsync('import os, sys\nos.environ["MPLBACKEND"] = "Agg"\nsys.path.insert(0, "/pp_lib")');
   await py.runPythonAsync(PRELUDE);

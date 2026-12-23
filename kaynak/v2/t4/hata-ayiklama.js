@@ -195,7 +195,7 @@ for i, k in enumerate(kayitlar):
     { t: 'mc',
       stage: 'Isınma',
       q: 'Uzun bir traceback ile karşılaştın. Hatayı anlamak için <b>ilk</b> hangi satırı okumalısın?',
-      o: ['En üstteki "Traceback (most recent call last):" satırını', 'En alttaki hata türü ve mesajı satırını', 'İlk "File ..." satırını', 'En uzun kod satırını'],
+      o: ['En üstteki "Traceback" satırını', 'En alttaki hata türü ve mesajını', 'En üstteki "File" satırını', 'En alttan ikinci "File" satırını'],
       a: 1,
       why: 'En son çağrı en alttadır: hata türü ve mesajı oradadır, hemen üstündeki File satırı hatanın gerçekleştiği yeri gösterir. Üst satırlar oraya nasıl gelindiğinin hikâyesidir.' },
     { t: 'mc',

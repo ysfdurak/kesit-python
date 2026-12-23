@@ -135,7 +135,7 @@ python -m unittest discover -s tests</pre>
       stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'from datetime import datetime\na = datetime(2024, 3, 15, 23, 58)\nb = datetime(2024, 3, 17, 0, 1)\nfark = b - a\nprint(fark.seconds, int(fark.total_seconds()))\n',
-      o: ['180 86580', '86580 86580', '180 180', '3 86580'],
+      o: ['180 86580', '3 180', '180 180', '3 86580'],
       a: 0,
       why: 'timedelta.seconds yalnızca gün dışında kalan saniyeleri verir (0–86399); 1 gün 3 dakikalık farkta 180 olur. Toplam süre için total_seconds() gerekir. Pencere kurallarında .seconds kullanmak günler arası işlemleri "3 dakika arayla" sanmaya yol açar.'
     },

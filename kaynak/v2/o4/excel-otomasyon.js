@@ -237,7 +237,7 @@ print(date(2026, 10, 28).strftime("%d.%m.%Y"))</pre>
   ex: [
     { t: 'mc', stage: 'Isınma',
       q: 'Python ile oluşturulmuş ve hiç Excel\'de açılmamış bir dosyada <code>B6 = "=SUM(B2:B5)"</code> var. <code>load_workbook(yol, data_only=True)</code> ile okursan <code>ws["B6"].value</code> ne olur?',
-      o: ['Toplamın sayısal değeri', 'None', '"=SUM(B2:B5)" metni', 'openpyxl formülü hesaplayıp float verir'], a: 1,
+      o: ['Toplamın sayısal değeri', 'None', '"=SUM(B2:B5)"', '0'], a: 1,
       why: 'openpyxl formül hesaplamaz. data_only=True, Excel\'in en son kaydettiği hesaplanmış değeri okur; dosya hiç Excel\'de açılıp kaydedilmediyse bu değer yoktur ve None gelir. data_only=False olsaydı formül metni gelirdi.' },
     { t: 'mc', stage: 'Isınma',
       q: '<code>pd.read_excel("rapor.xlsx", sheet_name=None)</code> ne döndürür?',
@@ -250,7 +250,7 @@ print(date(2026, 10, 28).strftime("%d.%m.%Y"))</pre>
     { t: 'predict', stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'import re\nm = re.fullmatch(r"([A-Z]+)(\\d+)", "AB12")\nprint(m.group(1), int(m.group(2)) + 1)\n',
-      o: ['AB 13', 'AB12 13', 'A 13', 'AB 121'], a: 0,
+      o: ['AB 13', 'A 121', 'A 13', 'AB 121'], a: 0,
       why: 'İlk grup bir ya da daha çok büyük harfi (AB), ikinci grup rakamları (12) yakalar. int("12") + 1 = 13. Hücre adresini harf ve satır numarası olarak ayırmanın en temiz yolu budur.' },
     { t: 'predict', stage: 'Kodu oku',
       q: 'openpyxl <code>iter_rows(values_only=True)</code> boş hücreler için None verir. Bu taklit kod ne yazdırır?',

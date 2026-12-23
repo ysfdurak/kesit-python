@@ -236,7 +236,7 @@ print("fark GA:", round(pb - pa - 1.96 * se, 4), "–", round(pb - pa + 1.96 * s
         stage: 'Kodu oku',
         q: 'Maaşlar 100, 90, 90, 80. "İkinci en yüksek maaş" için bu kod ne yazdırır?',
         code: 'import sqlite3\ncon = sqlite3.connect(":memory:")\ncon.execute("CREATE TABLE e (maas INT)")\ncon.executemany("INSERT INTO e VALUES (?)", [(100,), (90,), (90,), (80,)])\nr = "SELECT maas FROM (SELECT maas, ROW_NUMBER() OVER (ORDER BY maas DESC) n FROM e) WHERE n = 3"\nd = "SELECT DISTINCT maas FROM (SELECT maas, DENSE_RANK() OVER (ORDER BY maas DESC) n FROM e) WHERE n = 3"\nprint(con.execute(r).fetchall(), con.execute(d).fetchall())\n',
-        o: ['[(90,)] [(80,)]', '[(80,)] [(80,)]', '[(90,)] [(90,)]', '[(80,)] []'],
+        o: ['[(90,)] [(80,)]', '[(80,)] [(80,)]', '[(90,)] [(90,)]', '[(80,)] [(90,)]'],
         a: 0,
         why: 'ROW_NUMBER eşitlikte de numara ilerletir: 100→1, 90→2, 90→3, yani 3. satır 90. DENSE_RANK eşitlere aynı sırayı verir: 100→1, 90→2, 80→3. "n\'inci farklı en yüksek değer" sorusu DENSE_RANK ister.'
       },

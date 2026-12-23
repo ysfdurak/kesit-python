@@ -138,7 +138,7 @@ pytest --cov=src --cov-report=term-missing       # kapsam: hangi satırlar test 
       stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'from unittest.mock import Mock\nm = Mock(side_effect=[1, ValueError("ağ"), 3])\nprint(m())\ntry:\n    m()\nexcept ValueError as e:\n    print("hata", e)\nprint(m(), m.call_count)\n',
-      o: ['1\nhata ağ\n3 3', '1\nhata ağ\n3 2', '1\n3 3', '1\nhata ağ\nStopIteration'],
+      o: ['1\nhata ağ\n3 3', '1\nhata ağ\n3 2', '1\nhata ağ\n1 3', '1\nhata ağ\n1 2'],
       a: 0,
       why: 'side_effect listesi sırayla tüketilir; istisna nesnesine gelindiğinde fırlatılır. Hata veren çağrı da sayılır, bu yüzden call_count 3\'tür.'
     },

@@ -124,7 +124,7 @@ for c in dep["spec"]["template"]["spec"]["containers"]:
         id: 'docker-deploy-y1',
         stage: 'Isınma',
         q: 'Bir podun <b>readinessProbe</b>\'u başarısız olmaya başladı, livenessProbe ise geçiyor. Kubernetes ne yapar?',
-        o: ['Podu yeniden başlatır', 'Podu Service\'in trafik listesinden çıkarır, yeniden başlatmaz', 'Deployment\'ı bir önceki sürüme geri alır', 'Bir şey yapmaz, readiness yalnız ilk açılışta denetlenir'],
+        o: ['Yeniden başlatır, trafik listesinde tutar', 'Service\'in trafik listesinden çıkarır, yeniden başlatmaz', 'Service\'in trafik listesinden çıkarır, yeniden başlatır', 'Bir önceki sürüme döner, trafik listesinde tutar'],
         a: 1,
         why: 'Readiness "trafik almaya hazır mısın?" sorusudur; başarısızsa pod Service uç noktalarından çıkarılır ama çalışmaya devam eder (ör. veritabanı geçici olarak yok). Yeniden başlatma liveness başarısız olduğunda yapılır. Geri alma otomatik değildir, kubectl rollout undo ile sen yaparsın.'
       },

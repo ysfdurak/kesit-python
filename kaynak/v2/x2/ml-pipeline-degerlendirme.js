@@ -94,7 +94,7 @@ print(calisma.best_params)</pre><p><b>Erken durdurma</b> (early stopping) ise te
         stage: 'Kodu oku',
         q: 'İki grup için FPR ve FNR. Bu kod ne yazdırır?',
         code: 'y     = [1, 0, 0, 1, 0, 1, 0, 0]\ntahm  = [1, 1, 0, 0, 0, 1, 1, 0]\ngrup  = ["A", "A", "A", "A", "B", "B", "B", "B"]\nfor g in ("A", "B"):\n    s = [(a, t) for a, t, k in zip(y, tahm, grup) if k == g]\n    fp = sum(1 for a, t in s if a == 0 and t == 1)\n    neg = sum(1 for a, t in s if a == 0)\n    fn = sum(1 for a, t in s if a == 1 and t == 0)\n    poz = sum(1 for a, t in s if a == 1)\n    print(g, fp / neg, fn / poz)\n',
-        o: ['A 0.5 0.5\nB 0.3333333333333333 0.0', 'A 0.5 0.5\nB 0.5 0.0', 'A 0.25 0.25\nB 0.25 0.0', 'A 1.0 0.5\nB 0.3333333333333333 0.0'],
+        o: ['A 0.5 0.5\nB 0.3333333333333333 0.0', 'A 0.5 0.5\nB 0.5 0.0', 'A 1.0 0.5\nB 0.5 0.0', 'A 1.0 0.5\nB 0.3333333333333333 0.0'],
         a: 0,
         why: 'A: negatifler (y=0) 2 tane, biri yanlış alarm → FPR 0.5; pozitifler 2, biri kaçmış → FNR 0.5. B: 3 negatiften 1 alarm → 1/3; tek pozitif yakalanmış → 0.0.' },
       { t: 'code',

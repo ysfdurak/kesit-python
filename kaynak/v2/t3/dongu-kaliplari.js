@@ -248,7 +248,7 @@ print(butce_ikilisi([10, 20], 100))</pre>
       stage: 'Kodu oku',
       q: 'Komşu karşılaştırma: bu kod ne yazdırır?',
       code: 's = [5, 7, 7, 3, 8, 9]\nartis = azalis = 0\nfor onceki, simdi in zip(s, s[1:]):\n    if simdi > onceki:\n        artis += 1\n    elif simdi < onceki:\n        azalis += 1\nprint(artis, azalis)\n',
-      o: ['3 1', '4 1', '3 2', '3 1 1'],
+      o: ['3 1', '4 1', '3 2', '4 2'],
       a: 0,
       why: 'Çiftler: (5,7) artış, (7,7) eşit, (7,3) azalış, (3,8) artış, (8,9) artış. 6 elemandan 5 çift çıkar; eşit çift hiçbir sayaca girmez: 3 artış, 1 azalış.' },
     { t: 'predict',

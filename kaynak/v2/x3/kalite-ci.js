@@ -119,7 +119,7 @@ print(f"temel AUC={auc_t:.3f}  aday AUC={auc_a:.3f}  kapı: {'GEÇTİ' if gecti 
         id: 'kalite-ci-y4',
         stage: 'Kodu oku',
         q: 'Sürüm karşılaştırması: bu kod ne yazdırır?',
-        o: ['1.9.3 1.10.0', '1.10.0 1.10.0', '1.9.3 1.9.3', '1.2.11 1.10.0'],
+        o: ['1.9.3 1.10.0', '1.2.11 1.9.3', '1.9.3 1.9.3', '1.2.11 1.10.0'],
         a: 0,
         code: 'surumler = ["1.10.0", "1.9.3", "1.2.11"]\nprint(max(surumler), max(surumler, key=lambda s: tuple(map(int, s.split(".")))))\n',
         why: 'Metin karşılaştırması karakter karakter yapılır: "1.9" > "1.1" olduğu için 1.9.3 en büyük görünür. Sayı demetine çevirince (1, 10, 0) > (1, 9, 3) doğru sonucu verir. "Son sürüme geri al" kodunda bu hata yanlış imajı seçtirir.'

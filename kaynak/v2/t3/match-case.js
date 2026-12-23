@@ -251,7 +251,7 @@ print(mesaj(Durum("onay")), "|", mesaj(Durum.BEKLIYOR))</pre>
       stage: 'Kodu oku',
       q: 'Dizi desenleri: bu kod ne yazdırır?',
       code: 'def ayir(parcalar):\n    match parcalar:\n        case [ilk]:\n            return f"tek:{ilk}"\n        case [ilk, *orta, son]:\n            return f"{ilk}|{len(orta)}|{son}"\n        case _:\n            return "boş"\n\nprint(ayir(["a", "b", "c", "d"]), ayir([]), ayir(["x", "y"]))\n',
-      o: ['a|2|d boş x|0|y', 'a|3|d boş x|1|y', 'a|2|d boş tek:x', 'a|2|d tek: x|0|y'],
+      o: ['a|2|d boş x|0|y', 'a|3|d boş x|1|y', 'a|3|d tek: x|1|y', 'a|2|d tek: x|0|y'],
       a: 0,
       why: '[ilk, *orta, son] en az iki elemanla eşleşir; dört elemanda orta ["b", "c"] olur, iki elemanda orta boş liste olur. Boş liste ne [ilk] ne de en az iki elemanlı desenle eşleşir, joker dala düşer.' },
     { t: 'order',

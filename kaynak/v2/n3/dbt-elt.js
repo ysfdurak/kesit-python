@@ -226,10 +226,10 @@ select * from {{ source('kanat', 'hv_passengers') }}
       stage: 'Isınma',
       q: 'Artımlı (incremental) bir modelde <code>where olay_zamani &gt; (select max(olay_zamani) from {{ this }})</code> filtresi kullanılıyor. Hangi kayıtlar <b>kaçırılabilir</b>?',
       o: [
-        'İlk çalıştırmada kaynaktan gelen tüm kayıtlar',
+        'Watermark\'tan yeni zaman damgasıyla erken gelenler',
         'Watermark\'tan eski zaman damgasıyla geç gelenler',
         'Kaynakta zaman damgası en büyük olan son kayıt',
-        'Hiçbiri, watermark filtresi her zaman tam sonuç verir'
+        'İlk çalıştırmada kaynaktan gelen bütün kayıtlar'
       ],
       a: 1,
       why: 'Kaynağa geç ulaşan (late-arriving) bir kayıt, watermark\'tan küçük bir zaman damgası taşıyorsa filtre onu sonsuza dek atlar. Çözüm: geri bakma payı (ör. son 3 gün) + unique_key ile upsert ve periyodik full-refresh.' },

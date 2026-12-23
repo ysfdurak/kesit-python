@@ -71,7 +71,7 @@ L.push(Object.assign({ id: 'karar-mimarisi', lv: 'ileri' }, {
     "Yanlış sayılır",
     "Doğru sayılır",
     "Paydaya girmez",
-    "Rastgele etiketlenir"
+    "Paydaya yarım girer"
    ],
    "a": 2,
    "why": "Bilinmeyeni sayıya katmak raporu iki yönde de bozar. Etiket oranı rakamın ne kadar güvenilir olduğunu söyler."

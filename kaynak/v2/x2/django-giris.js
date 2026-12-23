@@ -88,7 +88,7 @@ def kategoriler(request):
         stage: 'Kodu oku',
         q: 'Django Paginator\'ı taklit eden hesap: 40 ürün, sayfa başına 12. Bu kod ne yazdırır?',
         code: 'import math\ntoplam, boyut = 40, 12\nsayfa_sayisi = math.ceil(toplam / boyut)\nfor n in (1, 4):\n    bas = (n - 1) * boyut\n    son = min(bas + boyut, toplam)\n    print(n, son - bas, n < sayfa_sayisi)\n',
-        o: ['1 12 True\n4 4 False', '1 12 True\n4 12 False', '1 12 True\n4 4 True', '1 12 False\n4 4 False'],
+        o: ['1 12 True\n4 4 False', '1 12 True\n4 12 False', '1 12 True\n4 4 True', '1 12 True\n4 12 True'],
         a: 0,
         why: '40 / 12 = 3.33 → 4 sayfa. 4. sayfa 36. elemandan başlar ve 40\'ta biter: 4 ürün. Son sayfa olduğu için has_next False.' },
       { t: 'code',

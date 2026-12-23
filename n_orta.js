@@ -297,7 +297,7 @@ for yazilan in ["Eskisehir", "Kayseeri", "Ankra", "İzmir"]:
         stage: 'Kodu oku',
         q: 'Kernighan bit sayma yöntemi. Bu kod ne yazdırır?',
         code: 'x = 13\nadim = 0\nwhile x:\n    x &= x - 1\n    adim += 1\nprint(adim, bin(13), (13).bit_count())\n',
-        o: ['3 0b1101 3', '4 0b1101 3', '13 0b1101 3', '3 0b1011 3'],
+        o: ['3 0b1101 3', '13 0b1011 3', '13 0b1101 3', '3 0b1011 3'],
         a: 0,
         why: '13 = 0b1101; x &= x - 1 her turda en sağdaki 1 bitini siler: 1101 → 1100 → 1000 → 0, yani 3 tur. Döngü bit uzunluğu kadar değil, 1 biti kadar döner.' },
       {
@@ -836,7 +836,7 @@ async def odeme(request: Request, x_imza: str = Header(...)):
       stage: 'Kodu oku',
       q: 'İki gövdenin imzası karşılaştırılıyor. Çıktı nedir?',
       code: 'import hashlib\nimport hmac\n\nk = b"gizli"\na = hmac.new(k, b\'{"a":1}\', hashlib.sha256).hexdigest()\nb = hmac.new(k, b\'{"a": 1}\', hashlib.sha256).hexdigest()\nprint(len(a), a == b)\n',
-      o: ['64 False', '32 False', '64 True', '256 False'],
+      o: ['64 False', '256 True', '64 True', '256 False'],
       a: 0,
       why: 'SHA-256 32 baytlık özet üretir; hexdigest her baytı iki onaltılık karakterle yazar: 64 karakter. Tek bir boşluk farkı bile bambaşka bir imza verir; bu yüzden imza ham gövde baytları üzerinden doğrulanır.'
     },
@@ -1330,7 +1330,7 @@ print(kvkk_maskele("İletişim: irem.celik@ornek.com, 0532 123 45 67, IBAN TR33 
       stage: 'Kodu oku',
       q: 'Ekstre satırından tutarlar ayıklanıyor. Çıktı nedir?',
       code: 'import re\n\nsatir = "Tutar: 1.250,50 TL, iade -80,00 TL, adet 3"\nprint(re.findall(r"-?[\\d.]+,\\d{2}", satir))\n',
-      o: ['[\'1.250,50\', \'-80,00\']', '[\'1.250,50\', \'80,00\']', '[\'1.250,50\', \'-80,00\', \'3\']', '[\'250,50\', \'-80,00\']'],
+      o: ['[\'1.250,50\', \'-80,00\']', '[\'1.250,50\', \'80,00\']', '[\'250,50\', \'80,00\']', '[\'250,50\', \'-80,00\']'],
       a: 0,
       why: 'Kalıp isteğe bağlı eksi, ardından rakam ve nokta dizisi, virgül ve iki rakam ister. \'3\' virgül içermediği için eşleşmez; eksi işareti kalıba dahil olduğu için \'-80,00\' bütün olarak gelir.'
     },
@@ -2847,15 +2847,15 @@ for kategori, paketler in sorted(rapor.items()):
       why: 'Bakımı bırakılmış paket yeni Python sürümlerinde kırılır ve güvenlik açıkları kapanmaz. Düzenli changelog, saf Python ve izin veren lisans olumlu işaretlerdir.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?',
       code: 'import inspect\n\ndef kdv(tutar, oran=0.2, *, yuvarla=True):\n    return tutar * (1 + oran)\n\nimza = inspect.signature(kdv)\nprint(imza)\nprint([p.kind.name for p in imza.parameters.values()])\n',
-      o: ["(tutar, oran=0.2, *, yuvarla=True)\n['POSITIONAL_OR_KEYWORD', 'POSITIONAL_OR_KEYWORD', 'KEYWORD_ONLY']", "(tutar, oran=0.2, yuvarla=True)\n['POSITIONAL_OR_KEYWORD', 'POSITIONAL_OR_KEYWORD', 'POSITIONAL_OR_KEYWORD']", "(tutar, oran=0.2, *, yuvarla=True)\n['POSITIONAL_ONLY', 'KEYWORD_ONLY', 'KEYWORD_ONLY']", "<Signature kdv>\n['tutar', 'oran', 'yuvarla']"], a: 0,
+      o: ["(tutar, oran=0.2, *, yuvarla=True)\n['POSITIONAL_OR_KEYWORD', 'POSITIONAL_OR_KEYWORD', 'KEYWORD_ONLY']", "(tutar, oran=0.2, *, yuvarla=False)\n['POSITIONAL_OR_KEYWORD', 'POSITIONAL_OR_KEYWORD', 'KEYWORD_ONLY']", "(tutar, oran=0.2, *, yuvarla=True)\n['POSITIONAL_ONLY', 'KEYWORD_ONLY', 'KEYWORD_ONLY']", "(tutar, oran=0.2, *, yuvarla=False)\n['POSITIONAL_ONLY', 'KEYWORD_ONLY', 'KEYWORD_ONLY']"], a: 0,
       why: 'Signature nesnesi yazdırılınca parantezli imza metni çıkar ve * işareti korunur. * öncesi parametreler hem konumla hem adla verilebilir (POSITIONAL_OR_KEYWORD); sonrası yalnızca adla (KEYWORD_ONLY).' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?',
       code: 'surumler = ["2.9.1", "2.10.0", "2.2.3"]\nprint(max(surumler))\nprint(max(surumler, key=lambda s: tuple(map(int, s.split(".")))))\n',
-      o: ['2.10.0\n2.10.0', '2.9.1\n2.10.0', '2.9.1\n2.9.1', '2.2.3\n2.10.0'], a: 1,
+      o: ['2.10.0\n2.10.0', '2.9.1\n2.10.0', '2.9.1\n2.9.1', '2.10.0\n2.9.1'], a: 1,
       why: 'Metinler karakter karakter karşılaştırılır: "2.9" ile "2.1" karşılaştırmasında "9" > "1" olduğundan metin olarak en büyük "2.9.1" çıkar. Sayı demetine çevirince (2, 10, 0) en büyüktür.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?',
       code: 'import importlib.util, sys\n\nprint(importlib.util.find_spec("json") is not None)\nprint(importlib.util.find_spec("olmayan_paket_xyz"))\nprint("olmayan_paket_xyz" in sys.modules)\n',
-      o: ['True\nNone\nFalse', 'True\nModuleNotFoundError\nFalse', 'True\nNone\nTrue', 'True\nFalse\nFalse'], a: 0,
+      o: ['True\nNone\nFalse', 'True\nFalse\nTrue', 'True\nNone\nTrue', 'True\nFalse\nFalse'], a: 0,
       why: 'find_spec bulamadığı üst düzey modül için hata fırlatmaz, None döndürür. Modülü yüklemediği için sys.modules\'e de bir şey eklemez. (Noktalı adda üst paket yoksa ModuleNotFoundError fırlatır.)' },
     { t: 'order', stage: 'Kodu oku',
       q: '<p>Bir requirements satırından paket adını çıkaran kodu sırala. Çıktı <code>fastapi</code> olmalı.</p>',
@@ -3193,7 +3193,7 @@ print(musteriler)                          # orijinal aynı</pre>
   ex: [
     { t: 'mc', stage: 'Isınma',
       q: '<code>am_kampanya</code> modülünde <code>__all__ = ["uygula"]</code> tanımlı; modülde ayrıca <code>ORAN</code> ve <code>_log</code> adları var. <code>from am_kampanya import *</code> sonrası ad alanına hangileri girer?',
-      o: ['uygula, ORAN ve _log', 'Yalnızca uygula', 'uygula ve ORAN', 'Hiçbiri, __all__ yalnızca belgelemedir'], a: 1,
+      o: ['uygula ve ORAN', 'Yalnızca uygula', 'uygula, ORAN ve _log', 'ORAN ve _log'], a: 1,
       why: '__all__ tanımlıysa yıldızlı import YALNIZCA o listeyi getirir. __all__ olmasaydı alt çizgisiz adlar (uygula, ORAN) gelirdi; _log her iki durumda da gelmez.' },
     { t: 'mc', stage: 'Isınma',
       q: 'Bir modülün en üstünde <code>print("yüklendi")</code> var. Aynı programda <code>import am_rapor</code> satırı üç farklı yerde çalışıyor. Ekranda kaç kez "yüklendi" görünür?',
@@ -3609,11 +3609,11 @@ except ConnectionError:
       why: 'Pahalı ve salt okunur veri bir kez yüklenip paylaşılabilir. Veriyi değiştiren testler olsaydı paylaşım testleri birbirine bağımlı yapardı; o zaman function scope doğru olurdu.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?',
       code: 'import pytest\n\ndef bol(a, b):\n    if b == 0:\n        raise ZeroDivisionError("bölen sıfır olamaz")\n    return a / b\n\nwith pytest.raises(ZeroDivisionError, match="sıfır") as hata:\n    bol(10, 0)\n    print("bu satır")\nprint(hata.type.__name__, "|", hata.value)\n',
-      o: ['bu satır\nZeroDivisionError | bölen sıfır olamaz', 'ZeroDivisionError | bölen sıfır olamaz', 'ZeroDivisionError | sıfır', 'Failed hatası verir'], a: 1,
+      o: ['ZeroDivisionError | sıfır', 'ZeroDivisionError | bölen sıfır olamaz', 'bölen sıfır olamaz | ZeroDivisionError', 'AssertionError | bölen sıfır olamaz'], a: 1,
       why: 'Hata fırlatan satırdan sonra with bloğundaki kod çalışmaz; pytest.raises hatayı yakalar ve bilgi nesnesine koyar. type hatanın sınıfı, value hata nesnesidir; yazdırılınca mesajı verir. match yalnızca mesajda aranan kalıptır.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?',
       code: 'import pytest\n\nprint(0.1 + 0.2 == 0.3, 0.1 + 0.2 == pytest.approx(0.3))\ntry:\n    with pytest.raises(ValueError):\n        int("42")\nexcept BaseException as h:\n    print(type(h).__name__)\n',
-      o: ['False True\nValueError', 'True True\nFailed', 'False True\nFailed', 'False False\nAssertionError'], a: 2,
+      o: ['True False\nAssertionError', 'True True\nFailed', 'False True\nFailed', 'False False\nAssertionError'], a: 2,
       why: '0.1 + 0.2 kayan nokta hatasıyla 0.30000000000000004 olur; approx küçük farkı tolere eder. int("42") hata fırlatmadığı için pytest.raises testi düşürür: pytest\'in Failed istisnası ("DID NOT RAISE") fırlar.' },
     { t: 'predict', stage: 'Kodu oku', q: 'Bu kod ne yazdırır?',
       code: 'def indirim(tutar, oran):\n    return tutar * oran        # hatalı: indirim yerine indirim miktarı\n\ndef test_indirim():\n    assert indirim(1000, 0.25), 750\n\ntest_indirim()\nprint("geçti", indirim(1000, 0.25))\n',
@@ -3912,10 +3912,10 @@ print({k: v for d in ayarlar for k, v in d.items()})</pre>
         stage: 'Teşhis',
         q: '<code>guncelle(kayit, telefon=None)</code> fonksiyonu telefon verilmezse eski numarayı korur. Müşteri "numaramı silin" deyince <code>guncelle(kayit, telefon=None)</code> çağrılıyor ama numara silinmiyor. Neden, ve Python 3.15\'teki temiz çözüm hangisi?',
         o: [
-          'None hem "verilmedi" hem "boşalt" anlamında kullanılıyor; EKSIK = sentinel("EKSIK") varsayılanı ve "telefon is not EKSIK" denetimi iki durumu ayırır',
-          'None karşılaştırması is ile değil == ile yapılmalı',
-          'Varsayılan değer çağrılar arasında paylaşıldığı için; telefon=[] yazılmalı',
-          'Kayıt frozendict olmadığı için değişiklik kaybolur'
+          'None hem "verilmedi" hem "sil" demek. Varsayılanı sentinel yap',
+          'None ile karşılaştırma == ile yapılıyor. is kullan',
+          'Varsayılan değer çağrılar arasında paylaşılıyor. telefon=[] yaz',
+          'Sözlük değişmiyor. kayit\'i kopyalayıp döndür'
         ],
         a: 0,
         why: 'Varsayılan None olunca fonksiyon "hiç verilmedi" ile "None verildi"yi ayıramaz. Ayrı, tekil bir işaret nesnesi gerekir. 3.15\'te sentinel("EKSIK") hem okunur görünür hem kopyalanınca kimliğini korur; 3.12\'de EKSIK = object() aynı mantıkla çalışır. Karşılaştırma her zaman is ile yapılır.' },
@@ -4249,7 +4249,7 @@ print("Toplam ek ücret:", toplam)</pre>
       t: 'mc',
       stage: 'Isınma',
       q: '<code>class C(A, B): pass</code> tanımında A ve B\'nin ikisi de <code>rapor()</code> metodu tanımlıyor (ortak atası object). <code>C().rapor()</code> hangisini çalıştırır?',
-      o: ['B\'ninkini, çünkü sonra yazılan üst sınıf öncekini ezer', 'A\'nınkini, çünkü MRO soldan sağa ilerler', 'İkisini de yazılış sırasıyla çalıştırır', 'Hiçbirini, TypeError: belirsiz metot adı'],
+      o: ['B\'ninkini, çünkü sonra yazılan öncekini ezer', 'A\'nınkini, çünkü MRO soldan sağa ilerler', 'İkisini de, yazılış sırasıyla', 'A\'nınkini, çünkü alfabetik olarak öndedir'],
       a: 1,
       why: 'MRO C, A, B, object sırasıdır; arama ilk bulduğu yerde durur. Python ikisini birden çalıştırmaz; zincirleme ancak metotlar super() çağırırsa olur.'
     },
@@ -5392,7 +5392,7 @@ print(Hesap._sayac)</pre>
       stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'class Kur:\n    oran = 30\n\nk1 = Kur()\nk2 = Kur()\nk1.oran = 35\nKur.oran = 40\nprint(k1.oran, k2.oran, Kur.oran)\n',
-      o: ['35 35 40', '40 40 40', '35 40 40', '35 30 40'],
+      o: ['40 30 40', '40 40 40', '35 40 40', '35 30 40'],
       a: 2,
       why: 'k1.oran = 35 k1\'e özel gölge nitelik yaratır. Kur.oran = 40 sınıfı değiştirir; gölgesi olmayan k2 bunu görür, k1 kendi 35\'ini görür.'
     },
@@ -7066,7 +7066,7 @@ with tempfile.TemporaryDirectory() as d:
         '3\nb\'LU\'',
         '3\nb\'DOLU\'',
         '2\nb\'LU\'',
-        '3\nLU'
+        '2\nb\'DOLU\''
       ],
       a: 0,
       why: 'read(3) imleci 3. bayta taşır, tell() 3 verir. seek(-2, 2) sondan 2 bayt geri gider; read() kalan b\'LU\' baytlarını döndürür. İkili modda sonuç bytes olduğu için çıktıda b\'...\' görünür.'
@@ -7603,9 +7603,9 @@ print("Bursa-İzmir yolu var mı?", "İzmir" in graf["Bursa"])</pre>
       code: 'from collections import deque\nd = deque(maxlen=3)\nd.extend([1, 2, 3, 4, 5])\nd.appendleft(0)\nprint(d)\n',
       o: [
         'deque([0, 1, 2], maxlen=3)',
-        'deque([0, 3, 4, 5], maxlen=3)',
+        'deque([0, 3, 4], maxlen=1)',
         'deque([0, 3, 4], maxlen=3)',
-        'deque([3, 4, 5], maxlen=3)'
+        'deque([0, 1, 2], maxlen=1)'
       ],
       a: 2,
       why: 'maxlen=3 dolunca her yeni eleman öbür uçtan bir eleman düşürür. extend sonrası [3, 4, 5] kalır. appendleft(0) soldan ekler, bu yüzden SAĞdaki 5 düşer: [0, 3, 4]. deque hiçbir zaman maxlen\'den uzun olmaz.'
@@ -7616,7 +7616,7 @@ print("Bursa-İzmir yolu var mı?", "İzmir" in graf["Bursa"])</pre>
       q: 'Bu kod ne yazdırır?',
       code: 'stok = {1: "elma", 1.0: "armut", True: "kiraz"}\nprint(stok, len(stok))\n',
       o: [
-        '{1: \'elma\', 1.0: \'armut\', True: \'kiraz\'} 3',
+        '{True: \'elma\'} 1',
         '{1: \'kiraz\'} 1',
         '{True: \'kiraz\'} 1',
         '{1: \'elma\'} 1'
@@ -8120,7 +8120,7 @@ for anahtar, deger in ayar.items():
         '5 30 3',
         '5 30 2',
         '30 30 2',
-        'NoOptionError hatası verir'
+        '30 30 3'
       ],
       a: 1,
       why: 'odeme bölümü kendi değerini (5) kullanır; sms bölümünde anahtar olmadığı için [DEFAULT]\'tan 30 miras alır. DEFAULT bölümü sections() listesinde sayılmaz, bu yüzden 2.'
@@ -8642,7 +8642,7 @@ for dosya in track(["ocak.csv", "subat.csv", "mart.csv"], description="İşleniy
     { t: 'predict', stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'import argparse\np = argparse.ArgumentParser()\np.add_argument("dosya")\np.add_argument("--limit", type=int, default=10)\np.add_argument("--ozet", action="store_true")\na = p.parse_args(["satis.csv", "--limit", "5"])\nprint(a.dosya, a.limit * 2, a.ozet)\n',
-      o: ['satis.csv 55 False', 'satis.csv 10 None', 'satis.csv 20 False', 'satis.csv 10 False'], a: 3,
+      o: ['satis.csv 20 None', 'satis.csv 10 None', 'satis.csv 20 False', 'satis.csv 10 False'], a: 3,
       why: 'type=int sayesinde "5" sayıya döner; 5 * 2 = 10 (type olmasaydı "55" olurdu). store_true bayrağı verilmediğinde varsayılan olarak False\'tur, None değil.' },
     { t: 'predict', stage: 'Kodu oku', raises: true,
       q: 'Bu kod çalışınca ne olur?',
@@ -8998,7 +8998,7 @@ print(date(2026, 10, 28).strftime("%d.%m.%Y"))</pre>
   ex: [
     { t: 'mc', stage: 'Isınma',
       q: 'Python ile oluşturulmuş ve hiç Excel\'de açılmamış bir dosyada <code>B6 = "=SUM(B2:B5)"</code> var. <code>load_workbook(yol, data_only=True)</code> ile okursan <code>ws["B6"].value</code> ne olur?',
-      o: ['Toplamın sayısal değeri', 'None', '"=SUM(B2:B5)" metni', 'openpyxl formülü hesaplayıp float verir'], a: 1,
+      o: ['Toplamın sayısal değeri', 'None', '"=SUM(B2:B5)"', '0'], a: 1,
       why: 'openpyxl formül hesaplamaz. data_only=True, Excel\'in en son kaydettiği hesaplanmış değeri okur; dosya hiç Excel\'de açılıp kaydedilmediyse bu değer yoktur ve None gelir. data_only=False olsaydı formül metni gelirdi.' },
     { t: 'mc', stage: 'Isınma',
       q: '<code>pd.read_excel("rapor.xlsx", sheet_name=None)</code> ne döndürür?',
@@ -9011,7 +9011,7 @@ print(date(2026, 10, 28).strftime("%d.%m.%Y"))</pre>
     { t: 'predict', stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'import re\nm = re.fullmatch(r"([A-Z]+)(\\d+)", "AB12")\nprint(m.group(1), int(m.group(2)) + 1)\n',
-      o: ['AB 13', 'AB12 13', 'A 13', 'AB 121'], a: 0,
+      o: ['AB 13', 'A 121', 'A 13', 'AB 121'], a: 0,
       why: 'İlk grup bir ya da daha çok büyük harfi (AB), ikinci grup rakamları (12) yakalar. int("12") + 1 = 13. Hücre adresini harf ve satır numarası olarak ayırmanın en temiz yolu budur.' },
     { t: 'predict', stage: 'Kodu oku',
       q: 'openpyxl <code>iter_rows(values_only=True)</code> boş hücreler için None verir. Bu taklit kod ne yazdırır?',
@@ -9338,7 +9338,7 @@ print("Retry-After ile:", bekleme(0, retry_after="7"))</pre>
   ex: [
     { t: 'mc', stage: 'Isınma',
       q: 'Zaman aşımına uğrayan bir isteği, ek önlem almadan güvenle tekrar deneyebileceğin metot grubu hangisi?',
-      o: ['POST ve PATCH', 'GET, PUT ve DELETE', 'Yalnızca POST', 'Hiçbiri, HTTP\'de tekrar deneme yapılmaz'], a: 1,
+      o: ['POST ve PATCH', 'GET, PUT ve DELETE', 'GET, POST ve PATCH', 'Yalnız POST'], a: 1,
       why: 'GET, PUT ve DELETE idempotenttir: tekrar çağrılınca sunucudaki son durum değişmez. POST ve çoğu PATCH idempotent değildir; tekrar denemek çift kayıt ya da çift ödeme yaratabilir, bu yüzden Idempotency-Key gibi bir önlem gerekir.' },
     { t: 'mc', stage: 'Isınma',
       q: 'API geçerli token\'la geldiğin halde "bu raporu görme yetkin yok" diyor. Hangi durum kodunu beklersin?',
@@ -9361,7 +9361,7 @@ print("Retry-After ile:", bekleme(0, retry_after="7"))</pre>
     { t: 'predict', stage: 'Kodu oku',
       q: 'Üstel geri çekilme bekleme süreleri. Bu kod ne yazdırır?',
       code: 'taban, tavan = 1, 8\nprint([min(tavan, taban * 2 ** i) for i in range(6)])\n',
-      o: ['[1, 2, 4, 8, 16, 32]', '[2, 4, 8, 8, 8, 8]', '[1, 2, 4, 8, 8, 8]', '[0, 1, 2, 4, 8, 8]'], a: 2,
+      o: ['[1, 2, 4, 8, 16, 32]', '[2, 4, 8, 8, 8, 8]', '[1, 2, 4, 8, 8, 8]', '[2, 4, 8, 8, 16, 32]'], a: 2,
       why: '2**0=1, 2**1=2, 2**2=4, 2**3=8; sonrası tavan ile 8\'de kalır. Tavan olmasa bekleme süreleri hızla dakikalara çıkar; üretimde bir de rastgelelik (jitter) eklenir.' },
     { t: 'order', stage: 'Kodu oku',
       q: '<p>Sahte taşıyıcıyla çalışan httpx istemcisini kurup bir siparişi sorgulayan kodu sırala. Çıktı <code>AM-7 kargoda</code> olmalı.</p>',
@@ -9694,7 +9694,7 @@ with sync_playwright() as p:
     { t: 'predict', stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'from bs4 import BeautifulSoup\nhtml = \'<ul><li class="urun stok">A</li><li class="urun">B</li><li class="stok urun yeni">C</li></ul>\'\nsoup = BeautifulSoup(html, "html.parser")\nprint(len(soup.select("li.stok")), soup.select_one("li.urun.yeni").text)\n',
-      o: ['1 C', '2 B', '0 C', '2 C'], a: 3,
+      o: ['0 B', '2 B', '0 C', '2 C'], a: 3,
       why: 'class çok değerlidir: "urun stok" ve "stok urun yeni" ikisi de stok sınıfını içerir, sıra önemsizdir. li.urun.yeni her iki sınıfı birden isteyen seçicidir ve yalnız C\'ye uyar.' },
     { t: 'order', stage: 'Kodu oku',
       q: '<p>Stok tablosunu kazıyıp her şehrin stokunu iki katına çıkararak yazdıran kodu sırala.</p>',
@@ -10104,7 +10104,7 @@ print("eklenen:", eklenen, "| silinen:", silinen, "| değişen:", degisen)</pre>
       stage: 'Kodu oku',
       q: 'E-postaya ek eklendiğinde içerik türü nasıl değişir?',
       code: 'from email.message import EmailMessage\nmsg = EmailMessage()\nmsg["Subject"] = "Haftalık rapor"\nmsg.set_content("Rapor ektedir.")\nprint(msg.get_content_type())\nmsg.add_attachment("ad,tutar\\nÇay,45\\n", subtype="csv", filename="satis.csv")\nprint(msg.get_content_type())\nprint([p.get_filename() for p in msg.iter_attachments()])\n',
-      o: ['text/plain\ntext/plain\n[\'satis.csv\']', 'text/plain\nmultipart/mixed\n[\'satis.csv\']', 'multipart/mixed\nmultipart/mixed\n[\'satis.csv\']', 'text/plain\ntext/csv\n[\'satis.csv\']'],
+      o: ['text/plain\ntext/plain\n[\'satis.csv\']', 'text/plain\nmultipart/mixed\n[\'satis.csv\']', 'multipart/mixed\nmultipart/mixed\n[\'satis.csv\']', 'multipart/mixed\ntext/plain\n[\'satis.csv\']'],
       a: 1,
       why: 'Yalnızca set_content ile mesaj tek parçalı text/plain\'dir. add_attachment mesajı otomatik olarak multipart/mixed\'e çevirir: gövde bir parça, ek ayrı bir parça olur. iter_attachments yalnız ekleri gezer.' },
     { t: 'order',
@@ -10803,7 +10803,7 @@ schtasks /create /sc weekly /d MON /st 07:45 /tn HaftalikRapor /tr "C:\\rapor\\.
     { t: 'mc',
       stage: 'Isınma',
       q: '<code>p.add_argument("--alici", action="append", default=[], dest="alicilar")</code> tanımıyla <code>--alici a@x.com --alici b@x.com</code> verildiğinde <code>args.alicilar</code> nedir?',
-      o: ['"b@x.com"', '["a@x.com", "b@x.com"]', '"a@x.com b@x.com"', 'argparse hata verir: aynı bayrak iki kez kullanılamaz'],
+      o: ['"b@x.com"', '["a@x.com", "b@x.com"]', '["b@x.com"]', '"a@x.com b@x.com"'],
       a: 1,
       why: 'action="append" her kullanımda değeri listeye ekler. Varsayılan "store" olsaydı son değer (b@x.com) kalırdı.' },
     { t: 'predict',
@@ -11326,7 +11326,7 @@ print(ayar.smtp_port, ayar.dry_run, ayar.smtp_sifre)</pre>
       stage: 'Kodu oku',
       q: 'Üç alanı da hatalı veride pydantic ne raporlar?',
       code: 'from pydantic import BaseModel, Field, ValidationError\n\nclass Urun(BaseModel):\n    ad: str = Field(min_length=2)\n    fiyat: float = Field(gt=0)\n    stok: int = 0\n\ntry:\n    Urun(ad="X", fiyat=-5, stok="çok")\nexcept ValidationError as e:\n    print(e.error_count())\n    for h in e.errors():\n        print(h["loc"][0], h["type"])\n',
-      o: ['1\nad string_too_short', '3\nad string_too_short\nfiyat greater_than\nstok int_parsing', '2\nad string_too_short\nfiyat greater_than', '3\nad value_error\nfiyat value_error\nstok value_error'],
+      o: ['5\nad string_too_short\nfiyat greater_than\nstok int_parsing', '3\nad string_too_short\nfiyat greater_than\nstok int_parsing', '5\nad value_error\nfiyat value_error\nstok value_error', '3\nad value_error\nfiyat value_error\nstok value_error'],
       a: 1,
       why: 'pydantic ilk hatada durmaz, tüm alanları dener ve her hatayı kendi tipiyle listeler. value_error yalnızca senin validator\'ın ValueError fırlattığında görülür.' },
     { t: 'predict',
@@ -12072,9 +12072,9 @@ L.push(Object.assign({ id: 'proje-analist', lv: 'orta' }, {
    "q": "Yöneticiye \"akşam tamponu geç kalkışı düşürür\" diyeceksin. En dürüst cümle hangisi?",
    "o": [
     "Varsayımla bu kadar düşerdi, küçük bir deneme öneririm",
-    "Tampon koyarsak geç kalkış kesinlikle bu kadar düşer",
-    "Veri bunu kanıtladı, ayrıca denemeye hiç gerek yok",
-    "Sonuç belirsiz olduğu için öneri yapamam"
+    "Tampon koyarsak geç kalkış bu kadar düşer, hemen uygulayalım",
+    "Tampon koyan günlerde geç kalkış azdı, nedeni tampondur",
+    "Varsayımla bu kadar düşerdi, denemeye gerek yok"
    ],
    "a": 0,
    "why": "Hesap bir senaryodur, ölçüm değildir. Varsayımı söyleyip küçük denemeyle ölçmeyi önermek hem karar verdirir hem güveni korur."

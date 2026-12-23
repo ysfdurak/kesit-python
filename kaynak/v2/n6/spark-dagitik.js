@@ -238,7 +238,7 @@ trips.select(F.col("fare") * 1.2)      # en hızlı: hazır ifade, UDF yok</pre>
       stage: 'Kodu oku',
       q: 'İstasyon kimlikleri 3 partition\'a hash bölümleme ile dağıtılıyor. Çıktı nedir?',
       code: 'istasyonlar = [41, 51, 7, 12, 9]\nbolumler = {0: [], 1: [], 2: []}\nfor s in istasyonlar:\n    bolumler[s % 3].append(s)\nprint(bolumler[0], len(bolumler[1]))\n',
-      o: ['[51, 12, 9] 1', '[51, 12, 9] 2', '[12, 9] 1', '[41, 51, 7] 2'],
+      o: ['[51, 12, 9] 1', '[51, 12, 9] 2', '[51, 10, 9] 1', '[51, 10, 9] 2'],
       a: 0,
       why: '41 % 3 = 2, 51 % 3 = 0, 7 % 3 = 1, 12 % 3 = 0, 9 % 3 = 0. Partition 0\'da 51, 12, 9 vardır; partition 1\'de yalnız 7.'
     },

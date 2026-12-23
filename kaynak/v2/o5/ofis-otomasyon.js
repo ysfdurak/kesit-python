@@ -301,7 +301,7 @@ print("eklenen:", eklenen, "| silinen:", silinen, "| değişen:", degisen)</pre>
       stage: 'Kodu oku',
       q: 'E-postaya ek eklendiğinde içerik türü nasıl değişir?',
       code: 'from email.message import EmailMessage\nmsg = EmailMessage()\nmsg["Subject"] = "Haftalık rapor"\nmsg.set_content("Rapor ektedir.")\nprint(msg.get_content_type())\nmsg.add_attachment("ad,tutar\\nÇay,45\\n", subtype="csv", filename="satis.csv")\nprint(msg.get_content_type())\nprint([p.get_filename() for p in msg.iter_attachments()])\n',
-      o: ['text/plain\ntext/plain\n[\'satis.csv\']', 'text/plain\nmultipart/mixed\n[\'satis.csv\']', 'multipart/mixed\nmultipart/mixed\n[\'satis.csv\']', 'text/plain\ntext/csv\n[\'satis.csv\']'],
+      o: ['text/plain\ntext/plain\n[\'satis.csv\']', 'text/plain\nmultipart/mixed\n[\'satis.csv\']', 'multipart/mixed\nmultipart/mixed\n[\'satis.csv\']', 'multipart/mixed\ntext/plain\n[\'satis.csv\']'],
       a: 1,
       why: 'Yalnızca set_content ile mesaj tek parçalı text/plain\'dir. add_attachment mesajı otomatik olarak multipart/mixed\'e çevirir: gövde bir parça, ek ayrı bir parça olur. iter_attachments yalnız ekleri gezer.' },
     { t: 'order',

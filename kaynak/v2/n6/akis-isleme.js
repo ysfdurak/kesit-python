@@ -250,7 +250,7 @@ for zaman, ad in olaylar:
       stage: 'Kodu oku',
       q: 'Tüketici gecikmesi (lag) hesaplanıyor. Çıktı nedir?',
       code: 'son_offset = {0: 1200, 1: 980, 2: 1500}        # her partition\'a yazılacak sıradaki offset\ncommitli = {0: 1200, 1: 700, 2: 1450}\nlag = {p: son_offset[p] - commitli.get(p, 0) for p in son_offset}\nprint(lag, sum(lag.values()), max(lag, key=lag.get))\n',
-      o: ['{0: 0, 1: 280, 2: 50} 330 1', '{0: 0, 1: 280, 2: 50} 330 2', '{0: 1200, 1: 280, 2: 50} 1530 0', '{0: 0, 1: 280, 2: 50} 280 1'],
+      o: ['{0: 0, 1: 280, 2: 50} 330 1', '{0: 0, 1: 280, 2: 50} 330 2', '{0: 0, 1: 280, 2: 50} 280 2', '{0: 0, 1: 280, 2: 50} 280 1'],
       a: 0,
       why: 'Lag = son offset − commit edilen offset: 0, 280 ve 50; toplam 330. <code>max(lag, key=lag.get)</code> en yüksek değere sahip anahtarı, yani en çok geride kalan partition\'ı (1) döndürür.'
     },

@@ -211,7 +211,7 @@ print(siniflandirici("Kargo çok geç geldi, hiç memnun değilim"))</pre>
       { t: 'mc',
         stage: 'Isınma',
         q: 'TF-IDF\'te bir kelimenin ağırlığı ne zaman <b>düşük</b> olur?',
-        o: ['Kelime çok uzunsa', 'Kelime yalnızca bir belgede geçiyorsa', 'Kelime neredeyse tüm belgelerde geçiyorsa', 'Kelime Türkçe karakter içeriyorsa'],
+        o: ['Kelime tek bir belgede geçiyorsa', 'Kelime bir belgede çok kez geçiyorsa', 'Kelime belgelerin çoğunda geçiyorsa', 'Kelime uzun belgelerde hiç geçmiyorsa'],
         a: 2,
         why: 'IDF, kelimenin geçtiği belge sayısı arttıkça küçülür; her yerde geçen kelime belgeleri ayırt etmez. Yalnızca bir belgede geçen kelime en yüksek IDF\'i alır.' },
       { t: 'mc',

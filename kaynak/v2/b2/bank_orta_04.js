@@ -136,7 +136,7 @@ B.push(
     title: 'Karşılaştırmaya katılmayan alan',
     q: '<p>Ürün kodları aynıysa ürünler aynı sayılsın diye <code>ad</code> alanı karşılaştırmadan çıkarılmış. Bu kod ne yazdırır?</p>',
     code: 'from dataclasses import dataclass, field\n\n@dataclass\nclass Urun:\n    kod: str\n    ad: str = field(compare=False)\n    fiyat: float = 0\n\nprint(Urun("K1", "Kalem", 10) == Urun("K1", "KALEM", 10))\nprint(Urun("K1", "Kalem", 10) == Urun("K1", "Kalem", 12))\nprint(Urun("K2", "Silgi"))\n',
-    o: ['True\nTrue\nUrun(kod=\'K2\', ad=\'Silgi\', fiyat=0)', 'False\nFalse\nUrun(kod=\'K2\', ad=\'Silgi\', fiyat=0)', 'True\nFalse\nUrun(kod=\'K2\', fiyat=0)', 'True\nFalse\nUrun(kod=\'K2\', ad=\'Silgi\', fiyat=0)'],
+    o: ['True\nTrue\nUrun(kod=\'K2\', ad=\'Silgi\', fiyat=0)', 'False\nFalse\nUrun(kod=\'K2\', ad=\'Silgi\', fiyat=0)', 'False\nTrue\nUrun(kod=\'K2\', ad=\'Silgi\', fiyat=0)', 'True\nFalse\nUrun(kod=\'K2\', ad=\'Silgi\', fiyat=0)'],
     a: 3,
     hints: ['<code>compare=False</code> yalnızca <code>__eq__</code>\'i etkiler; <code>repr</code> için ayrı bir parametre (<code>repr=False</code>) vardır.', 'fiyat karşılaştırmaya katılıyor mu?'],
     why: '<code>field(compare=False)</code> alanı üretilen <code>__eq__</code> (ve order varsa sıralama) metotlarından çıkarır; ad farklı olsa da kod ve fiyat aynıysa nesneler eşittir. Fiyat hâlâ karşılaştırmada olduğu için 10 ile 12 eşit değildir. <code>repr</code> etkilenmez; alanı repr\'den de çıkarmak için <code>repr=False</code> gerekir.',

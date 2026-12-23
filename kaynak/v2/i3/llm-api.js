@@ -357,7 +357,7 @@ print(f"isabet: {basarili}/{len(TEST_SETI)}")</pre>
         stage: 'Kodu oku',
         q: 'Üstel geri çekilme (exponential backoff) beklemeleri. Bu kod ne yazdırır?',
         code: 'taban, ust = 1, 8\nprint([min(taban * 2 ** i, ust) for i in range(6)])\n',
-        o: ['[1, 2, 4, 8, 16, 32]', '[1, 2, 4, 8, 8, 8]', '[2, 4, 8, 8, 8, 8]', '[0, 1, 2, 4, 8, 8]'],
+        o: ['[1, 2, 4, 8, 16, 32]', '[1, 2, 4, 8, 8, 8]', '[2, 4, 8, 8, 8, 8]', '[2, 4, 8, 8, 16, 32]'],
         a: 1,
         why: '2**0 = 1\'den başlar ve her adımda ikiye katlanır; min(..., 8) üst sınırı uygular. Üst sınır olmasa beklemeler dakikalara çıkardı.' },
       { t: 'order',

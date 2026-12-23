@@ -83,7 +83,7 @@ B.push(
     title: 'bisect ile vergi dilimi',
     q: '<p>Gelir vergisi dilimi <code>bisect</code> ile bulunuyor (sınırdaki gelir bir üst dilime mi girer?). Bu kod ne yazdırır?</p>',
     code: 'import bisect\n\nsinirlar = [110000, 230000, 870000]\noranlar = [15, 20, 27, 35]\nfor gelir in [50000, 110000, 500000, 900000]:\n    print(oranlar[bisect.bisect_right(sinirlar, gelir)], end=" ")\n',
-    o: ['15 15 27 35', '15 20 27 35', '15 20 20 35', '20 20 27 35'],
+    o: ['20 20 20 35', '15 20 27 35', '15 20 20 35', '20 20 27 35'],
     a: 1,
     hints: ['<code>bisect_right</code>, eşit değer varsa onun <b>sağındaki</b> konumu döndürür.', '110000 listede var: sağına eklenirse indeks kaç olur?'],
     why: '<code>bisect_right(sinirlar, x)</code>, x\'in sıralı listede kaç sınırdan büyük ya da eşit olduğunu verir: 50000 → 0, 110000 → 1 (eşit olduğu için sağına), 500000 → 2, 900000 → 3. Bu indeks oran listesine doğrudan karşılık gelir. <code>bisect_left</code> kullanılsaydı tam sınırdaki 110000 alt dilimde (15) kalırdı; hangi fonksiyonun seçileceği iş kuralına ("sınır dahil mi?") bağlıdır. Arama O(log n) olduğundan uzun if/elif zincirlerinin yerini alır.',

@@ -72,7 +72,7 @@ print("gruplu bölme:", round(balanced_accuracy_score(y[te], model.predict(X.ilo
         q: 'Değerlendirme tablosunda yorumlar sayılıyor. Bu kod ne yazdırır?',
         needs: ['pandas'],
         code: 'import veri\nr = veri.oku("lezzet_kurye", "lk_ratings")\nprint(len(r), int(r["comment"].notna().sum()), r["comment"].nunique())\n',
-        o: ['3979 2366 275', '3979 3979 275', '3979 2366 2366', '2366 2366 275'],
+        o: ['3979 2366 275', '3979 3979 275', '3979 2366 2366', '3979 3979 2366'],
         a: 0,
         why: '3.979 değerlendirmenin 2.366\'sında yorum var; nunique boşları saymaz ve 275 farklı metin bulur.'
       },
@@ -82,7 +82,7 @@ print("gruplu bölme:", round(balanced_accuracy_score(y[te], model.predict(X.ilo
         q: '"geç" geçen yorumlar seçiliyor. Bu kod ne yazdırır?',
         needs: ['pandas'],
         code: 'import veri\nr = veri.oku("lezzet_kurye", "lk_ratings")\nmaske = r["comment"].str.contains("geç", na=False)\nprint(int(maske.sum()), round(r.loc[maske, "courier_score"].mean(), 2))\n',
-        o: ['34 2.85', '57 2.85', '34 4.12', 'ValueError hatası verir'],
+        o: ['34 2.85', '57 2.85', '34 4.12', '57 4.12'],
         a: 0,
         why: '"geç" 34 yorumda geçer; "gec" diye yazan 23 yorum kaçar, gerçek metinde yazım farkına dikkat. na=False sayesinde boş yorumlar False olur ve hata çıkmaz. Kurye puanı ortalaması 2,85, gecikme yorumu olmayanlardan (4,12) belirgin düşük.'
       },

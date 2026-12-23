@@ -125,7 +125,7 @@ B.push(
     title: 'agg mı transform mu?',
     q: '<p>Şehir toplamını iki farklı yolla hesaplayan bu kod ne yazdırır?</p>',
     code: 'import pandas as pd\n\ndf = pd.DataFrame({"sehir": ["Ankara", "İzmir", "Ankara", "Bursa", "İzmir"],\n                   "tutar": [100, 50, 300, 80, 150]})\na = df.groupby("sehir")["tutar"].sum()\nb = df.groupby("sehir")["tutar"].transform("sum")\nprint(len(a), len(b))\nprint(b.tolist())\n',
-    o: ['3 3\n[400, 80, 200]', '5 5\n[400, 200, 400, 80, 200]', '3 5\n[100, 50, 300, 80, 150]', '3 5\n[400, 200, 400, 80, 200]'],
+    o: ['3 7\n[400, 200, 400, 80, 200]', '5 5\n[400, 200, 400, 80, 200]', '5 7\n[400, 200, 400, 80, 200]', '3 5\n[400, 200, 400, 80, 200]'],
     a: 3,
     hints: ['sum() grup başına bir satır döndürür.', 'transform sonucu orijinal satırlara geri yayar; uzunluk df ile aynıdır.'],
     why: 'groupby().sum() grup sayısı kadar (3) satır üretir. transform("sum") aynı toplamı her satıra, kendi grubunun değeri olarak geri yazar; sonuç 5 uzunluklu ve df ile hizalıdır. Bu, "siparişin şehir cirosundaki payı" gibi satır bazlı oranlar için ideal: df["pay"] = df.tutar / b. Alternatif: agg sonucunu merge ile geri birleştirmek, ama transform tek adımda ve indeks hizalı.',

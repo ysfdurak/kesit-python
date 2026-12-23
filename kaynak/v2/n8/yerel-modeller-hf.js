@@ -310,7 +310,7 @@ print(model.named_steps["tfidfvectorizer"].transform(yeni).nnz, "bilinen kelime"
         needs: ['numpy'],
         q: 'Simetrik int8 nicemleme. Bu kod ne yazdırır?',
         code: 'import numpy as np\nw = np.array([0.5, -1.27, 0.004, 1.0])\nolcek = np.abs(w).max() / 127\nq = np.round(w / olcek).astype(np.int8)\nprint(q.tolist(), round(float(np.abs(w - q * olcek).max()), 4))\n',
-        o: ['[50, -127, 0, 100] 0.004', '[50, -127, 1, 100] 0.0', '[50, 129, 0, 100] 0.004', '[0, -1, 0, 1] 0.5'],
+        o: ['[50, -127, 0, 100] 0.004', '[50, -127, 1, 100] 0.0', '[50, 129, 0, 100] 0.004', '[50, 129, 1, 100] 0.0'],
         a: 0,
         why: 'Ölçek 1.27 / 127 = 0.01. 0.004 / 0.01 = 0.4 sıfıra yuvarlanır; geri dönüşte 0 olur ve hata 0.004\'tür. En büyük mutlak değer (-1.27) tam -127\'ye eşlenir, taşma olmaz.' },
       {

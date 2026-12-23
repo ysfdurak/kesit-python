@@ -304,7 +304,7 @@ print("şema farkı:", set(siparisler[0]) ^ beklenen or "yok")</pre>
       stage: 'Kodu oku',
       q: 'En yakın sıra yöntemiyle yüzdelik: bu kod ne yazdırır?',
       code: 'import math\n\ndef yuzdelik(v, p):\n    s = sorted(v)\n    return s[max(1, math.ceil(p / 100 * len(s))) - 1]\n\nsureler = [31, 22, 95, 40, 28, 35, 44, 38, 29, 50]\nprint(yuzdelik(sureler, 50), yuzdelik(sureler, 90), yuzdelik(sureler, 95), sum(sureler) / len(sureler))\n',
-      o: ['35 50 95 41.2', '36.5 50 95 41.2', '35 95 95 41.2', '38 50 95 41.2'],
+      o: ['35 50 95 41.2', '38 95 95 41.2', '35 95 95 41.2', '38 50 95 41.2'],
       a: 0,
       why: 'Sıralı liste: 22, 28, 29, 31, 35, 38, 40, 44, 50, 95. p50: ceil(5) = 5. eleman 35; p90: ceil(9) = 9. eleman 50; p95: ceil(9.5) = 10. eleman 95. Tek bir 95 dakikalık teslimat ortalamayı medyanın üstüne (41.2) çekiyor. 36.5 doğrusal ara değer yöntemiyle bulunurdu.'
     },
@@ -313,7 +313,7 @@ print("şema farkı:", set(siparisler[0]) ^ beklenen or "yok")</pre>
       stage: 'Kodu oku',
       q: 'Hata bütçesi hesabı: bu kod ne yazdırır?',
       code: 'toplam, kotu, hedef = 2537, 96, 0.95\nbutce = round((1 - hedef) * toplam)\nprint(butce, f"%{100 * kotu / butce:.0f}", "dondur" if kotu > butce else "devam")\nyanma = (kotu / toplam) / (1 - hedef)\nprint(round(yanma, 2))\n',
-      o: ['127 %76 devam\n0.76', '127 %76 devam\n0.04', '96 %100 dondur\n1.0', '127 %24 devam\n0.76'],
+      o: ['127 %76 devam\n0.76', '127 %76 devam\n0.04', '127 %24 devam\n0.04', '127 %24 devam\n0.76'],
       a: 0,
       why: '%5 bütçe 2537 olayın 126.85 ≈ 127\'sidir. 96 kötü olay bütçenin %76\'sı; bütçe bitmediği için yeni özellik çıkarmaya devam edilebilir. Yanma hızı gözlenen hata oranının (96/2537 ≈ %3.78) izin verilen orana (%5) bölümüdür: 0.76, yani bütçe dönem bitmeden tükenmeyecek.'
     },

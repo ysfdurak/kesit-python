@@ -199,7 +199,7 @@ for paket, liste in isteyenler.items():
       t: 'mc',
       stage: 'Isınma',
       q: 'Ubuntu 24.04\'te <code>pip install pandas</code> yazınca <code>error: externally-managed-environment</code> alıyorsun. Proje için doğru yaklaşım hangisidir?',
-      o: ['pip install --break-system-packages pandas', 'sudo pip install pandas', 'python3 -m venv .venv ile ortam kurup içine kurmak', 'pip.conf dosyasını silip pip install --user pandas ile yeniden denemek'],
+      o: ['sudo pip install pandas ile kurmak', 'pip install --user pandas ile kurmak', 'python3 -m venv .venv ile ortam kurup içine kurmak', '--break-system-packages ekleyip kurmak'],
       a: 2,
       why: 'PEP 668, işletim sisteminin Python\'ını sistem paket yöneticisine ayırır. Proje bağımlılıkları sanal ortama kurulur; komut satırı araçları için pipx kullanılır. --break-system-packages ve sudo pip sistem araçlarını bozabilir.'
     },
@@ -208,7 +208,7 @@ for paket, liste in isteyenler.items():
       stage: 'Kodu oku',
       q: 'Bu kod ne yazdırır?',
       code: 'import shlex\nkomut = \'python -m pip install "pandas>=2.2,<3" -c constraints.txt\'\nparcalar = shlex.split(komut)\nprint(len(parcalar), parcalar[4])\n',
-      o: ['7 pandas>=2.2,<3', '7 "pandas>=2.2,<3"', '6 pandas>=2.2,<3', '8 pandas>=2.2,'],
+      o: ['7 pandas>=2.2,<3', '7 "pandas>=2.2,<3"', '6 pandas>=2.2,<3', '6 "pandas>=2.2,<3"'],
       a: 0,
       why: 'shlex.split kabuk kurallarıyla böler: tırnak içindeki metin tek parça olur ve tırnaklar atılır. Parçalar: python, -m, pip, install, pandas>=2.2,&lt;3, -c, constraints.txt (7 adet). Tırnak olmasaydı kabuk &lt; işaretini dosya yönlendirmesi sanardı.'
     },
