@@ -38,7 +38,9 @@ python3 tools/gen_exams.py
 python3 tools/build.py
 ```
 
-Yeni alıştırma türleri: `t: 'local'` (kendi bilgisayarında görevi: `steps`, `file`, `fname`, `cmd`, `expect`), `t: 'order', plain: true` (kod olmayan adım sıralama). `erken: true` etiketi: henüz görülmemiş yapı kullanan görev; "Erken meydan okuma" olarak görünür, dersi bitirmek için gerekmez. Testlerde `__source__` yorumsuz kaynaktır, `__kod__` yorum ve metin içleri ayıklanmış koddur; yasak yapı denetimlerinde `__kod__` kullan.
+Yeni alıştırma türleri: `t: 'local'` (kendi bilgisayarında görevi: `steps`, `file`, `fname`, `cmd`, `expect`), `t: 'order', plain: true` (kod olmayan adım sıralama). `erken: true` etiketi: henüz görülmemiş yapı kullanan görev; "Erken meydan okuma" olarak görünür, dersi bitirmek için gerekmez. Testlerde `__source__` yorumsuz kaynaktır, `__kod__` yorum ve metin içleri ayıklanmış koddur; yasak yapı denetimlerinde `__kod__` kullan. `__cikti__` öğrencinin ekrana yazdığı her şeydir: "yazdır" diyen görevde yazılış serbestse `expect` yerine onunla sına (`print(toplam)` da `print("Toplam:", toplam)` da doğrudur).
+
+**Hazır import (24 Aralık 2026, KPY-02):** Test, hazır koddaki import'un adını kullanabilir. Öğrenci o satırı silip başka yoldan çözerse eksik ad test başlamadan tamamlanır (`kaynak/pyworker.js` › `_pp_hazir_import`; `tools/verify.py` aynı bölümü okur). Öğrenci adı kodunda kullanıp import etmediyse tamamlanmaz, `NameError` alır. Sayfa hazır kodu `E.run({ start })` ile gönderir. Denetim: `python3 tests/hazir_import.py` (CI), bütün görevler için `TAM=1`.
 
 ## Doğrulama
 
