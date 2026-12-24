@@ -1,10 +1,10 @@
 # Pyodide 0.27.8 → 314 geçiş planı
 
-Hazırlayan: Güncellik Radarı, 30 Kasım 2026 (madde 2). Durum: **uygulanmadı**; 24 Aralık 2026'da denendi, 10 görev geçmedi (aşağıda).
+Hazırlayan: Güncellik Radarı, 30 Kasım 2026 (madde 2). Durum: **uygulanmadı**; 24 Aralık 2026'da denendi, 11 görev geçmedi (aşağıda).
 
 ## Deneme (24 Aralık 2026, Pyodide 314.0.8, KPY-05)
 
-Bütün içerik `tools/pyodide_verify.mjs` ile Node içinde iki motorda koştu. Yalnız 314'te düşen 10 görev, dört nedenle:
+Bütün içerik `tools/pyodide_verify.mjs` ile Node içinde iki motorda koştu. Yalnız 314'te düşen 11 görev; 10'u dört nedenle:
 
 | Neden | Görevler | Ne gerekir |
 |---|---|---|
@@ -13,7 +13,7 @@ Bütün içerik `tools/pyodide_verify.mjs` ile Node içinde iki motorda koştu. 
 | pandas 3 saat dilimi için `tzdata` istiyor; motor bunu yalnız kodda `zoneinfo` geçerse yüklüyor | `pandas-zaman-serisi-13` | `tz_convert` / `tz_localize` görülünce de yüklemek |
 | polars Parquet yazarken iş parçacığı açmaya çalışıyor | `spark-dagitik-3` | `_pp_polars_patch` kapsamını genişletmek |
 
-Bunların önünde iki sabit değişiklik gerekti: `BaseDefaultEventLoopPolicy` 3.14'te `_BaseDefaultEventLoopPolicy` oldu; JavaScript `null` artık `None` değil `JsNull` geliyor (`raw` için `undefined` verilmeli). Arena'da `a-159` ile `a-163` arasındaki dosya (`arena_02.js`) motoru "Maximum call stack size exceeded" ile kapattı; Node yığını mı motor mu olduğu ayrıştırılmadı. Tarayıcıda (module worker, service worker, kurum paketi) hiç denenmedi.
+Bunların önünde iki sabit değişiklik gerekti: `BaseDefaultEventLoopPolicy` 3.14'te `_BaseDefaultEventLoopPolicy` oldu; JavaScript `null` artık `None` değil `JsNull` geliyor (`raw` için `undefined` verilmeli). Ayrıca arena'da `a-154` motoru "Maximum call stack size exceeded" ile kapattı; 0.27.8'de geçiyor. Node'a özgü olup olmadığı ayrıştırılmadı. Tarayıcıda (module worker, service worker, kurum paketi) hiç denenmedi.
 
 ## Neden
 

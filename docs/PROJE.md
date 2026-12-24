@@ -299,4 +299,4 @@ Sol üstte "‹ Kesit", her dersin sonunda Önceki/Sonraki. Kaldığın ders `ke
 | 2026-12-24 | Ortak gezinme |
 | 2026-12-24 | Hazır import tamamlama, "yazdır" diyen üç görevde çıktı denetimi, sekmede ders adı; bu belge `PROJE_REHBERI.md` yerine `PROJE.md` oldu ve baştan yazıldı |
 | 2026-12-24 | Sınır denetimi: 186 göreve sınır testi, `tools/sinir.py`; bütün içerik CI'da; yan menüde Ctrl+K ders araması; telefonda Dersler ve Pratik katlanıyor (60 → 4, 70 → 9 ekran boyu) |
-| 2026-12-24 | Arena: büyük girdili gizli testin girdisi 2 milyon karakterde kesiliyordu, 21 problemde doğru çözüm kabul edilmiyordu; düzeldi. Pyodide 314 denendi, 10 görev geçmediği için yükseltilmedi (`belgeler/PYODIDE-314-GECIS.md`) |
+| 2026-12-24 | Arena: büyük girdili gizli testin girdisi 2 milyon karakterde kesiliyordu, 21 problemde doğru çözüm kabul edilmiyordu; düzeldi. Pyodide 314 denendi, 11 görev geçmediği için yükseltilmedi (`belgeler/PYODIDE-314-GECIS.md`) |

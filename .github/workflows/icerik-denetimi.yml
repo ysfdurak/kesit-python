@@ -60,6 +60,6 @@ jobs:
       - run: npm ci
       - run: |
           set -o pipefail
-          ls kaynak/v3/a*/*.js | xargs -P 3 -I{} sh -c 'node --max-old-space-size=3000 tools/pyodide_verify.mjs {} > log-$(basename {}).txt 2>&1'
+          ls kaynak/v3/a*/*.js | xargs -P 3 -I{} sh -c 'node --max-old-space-size=3000 tools/pyodide_verify.mjs {} > log-$(echo {} | tr / _).txt 2>&1'  # klasörlerde aynı adlı dosyalar var
           cat log-*.txt | grep -a "^FAIL\|^pyodide:" | cut -c1-300
           test "$(cat log-*.txt | grep -ac 'FAIL=0 ')" = "$(ls kaynak/v3/a*/*.js | wc -l)"
