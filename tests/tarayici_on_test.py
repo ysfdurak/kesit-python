@@ -50,6 +50,10 @@ def main():
             sorun.append('B sekmesinin kendi taslağı kaydedilmedi (test B tarafında kayıt tetikleyemedi)')
         if (son.get('xp') or 0) < 15:
             sorun.append(f"XP düştü: {son.get('xp')}")
+        # Sekme adı: ders açıkken ders adı yazar (24 Aralık 2026; sekmede hep "Kesit Python" yazıyordu)
+        ad = b.evaluate("() => (window.PY_CORE.LMAP[location.hash.split('/')[2]] || {}).title || '?'")
+        if ad not in b.title():
+            sorun.append(f'sekmede ders adı yok: {b.title()!r} (ders: {ad!r})')
         # Sıfırla geri alınabilir mi
         yazilan = 'print("uzun emek")'
         ta_yaz(b, sec, yazilan); b.wait_for_timeout(200)
