@@ -64,7 +64,7 @@ const running = () => !!S.cur;
 async function resetNs(key) { if (S.state !== 'hazir') return; try { await call('resetNs', { key }); } catch (e) {} }
 async function ensurePkgs(list) { if (!list || !list.length) return; await boot(); await call('ensurePkgs', { list }); }
 
-/* run({code, tests, stdin, needs, ns, raw, limit}) → {ok, out, stderr, images, err:{type,msg,line,where,phase}|null, ms, stopped} */
+/* run({code, tests, start (hazır kod: testlerin andığı import'lar için), stdin, needs, ns, raw, limit}) → {ok, out, stderr, images, err:{type,msg,line,where,phase}|null, ms, stopped} */
 async function run(opt) {
   const t0 = performance.now();
   if (S.cur) halt('kullanici');
@@ -73,7 +73,7 @@ async function run(opt) {
     const limit = opt.limit || LIMIT_MS; let settled = false;
     const finish = r => { if (settled) return; settled = true; clearTimeout(S.timer); if (S.cur === cur) S.cur = null; emit(); res(r); };
     S.partial = '';
-    const payload = { code: opt.code, tests: opt.tests, stdin: opt.stdin, needs: opt.needs, ns: opt.ns, raw: opt.raw };
+    const payload = { code: opt.code, tests: opt.tests, stdin: opt.stdin, needs: opt.needs, ns: opt.ns, raw: opt.raw, start: opt.start };
     const id = S.seq + 1; const cur = { id, t0, limit, finish };
     S.cur = cur; emit();
     call('run', { opt: payload }).then(r => { r.ms = Math.round(performance.now() - t0); r.ok = !r.err; finish(r); }, e => { if (e && e.halted) return; if (S.cur === cur) S.cur = null; clearTimeout(S.timer); emit(); settled = true; rej(e); });
