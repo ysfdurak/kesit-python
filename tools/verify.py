@@ -79,12 +79,15 @@ def _pp_kod(code):
         return code
     except Exception:
         return code
+__HAZIR_IMPORT__
 buf = io.StringIO(); sys.stdout = buf
 ns = {"__name__": "__main__", "__source__": _pp_kaynak(cfg["code"]), "__kod__": _pp_kod(cfg["code"])}
 err = None; etype = None
 try:
     exec(compile(cfg["code"], "<cozum>", "exec"), ns)
     if cfg.get("tests"):
+        _pp_hazir_import(cfg.get("start"), cfg["code"], cfg["tests"], ns)
+        ns["__cikti__"] = buf.getvalue()
         exec(compile(cfg["tests"], "<test>", "exec"), ns)
 except BaseException as e:
     import traceback
@@ -94,13 +97,15 @@ print(json.dumps({"out": buf.getvalue(), "err": err, "etype": etype}))
 '''
 KOK = __import__('os').path.dirname(__import__('os').path.dirname(__import__('os').path.abspath(__file__)))
 RUNNER = RUNNER.replace('__KOK__', KOK.replace('\\', '/'))
+# Hazır import kuralı tek yerde yazılı: tarayıcı motorundaki bölüm aynen kullanılır
+RUNNER = RUNNER.replace('__HAZIR_IMPORT__', re.search(r'# --- hazir import[^\n]*\n(.*?)# --- /hazir import', open(KOK + '/kaynak/pyworker.js', encoding='utf-8').read(), re.S).group(1))
 
 
-def py(code, tests='', stdin=None, raw=None, timeout=60):
+def py(code, tests='', stdin=None, raw=None, timeout=60, start=None):
     timeout = timeout * int(os.environ.get("VT","1"))
     import tempfile
     with tempfile.TemporaryDirectory() as td:
-        p = subprocess.run([sys.executable, '-I', '-c', RUNNER], input=json.dumps({'code': code, 'tests': tests, 'stdin': stdin, 'raw': raw}), capture_output=True, text=True, timeout=timeout, cwd=td)
+        p = subprocess.run([sys.executable, '-I', '-c', RUNNER], input=json.dumps({'code': code, 'tests': tests, 'stdin': stdin, 'raw': raw, 'start': start}), capture_output=True, text=True, timeout=timeout, cwd=td)
     if p.returncode != 0: return {'out': '', 'err': 'runner: ' + p.stderr[-800:], 'etype': 'Runner'}
     return json.loads(p.stdout.strip().splitlines()[-1])
 
@@ -109,7 +114,7 @@ def norm(s): return '\n'.join(l.rstrip() for l in str(s).replace('\r\n', '\n').s
 def check_code(e):
     if not e.get('sol'): return False, 'sol yok'
     if not e.get('tests') and e.get('expect') is None: return False, 'tests/expect yok'
-    r = py(e['sol'], e.get('tests') or '', e.get('stdin'))
+    r = py(e['sol'], e.get('tests') or '', e.get('stdin'), start=e.get('start'))
     if r['err']: return False, r['err'][-900:]
     if e.get('expect') is not None and norm(r['out']) != norm(e['expect']):
         return False, f"çıktı farklı:\n--- beklenen ---\n{norm(e['expect'])}\n--- gelen ---\n{norm(r['out'])}"

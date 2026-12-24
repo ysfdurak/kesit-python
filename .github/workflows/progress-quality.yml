@@ -29,6 +29,7 @@ jobs:
           python-version: '3.12'
       - run: pip install pandas
       - run: python tests/vaka_depo.py
+      - run: python tests/hazir_import.py # hazır import'u değiştiren doğru çözüm geçer; "yazdır" diyen görev yazdırmadan geçmez (KPY-02, KPY-04)
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'

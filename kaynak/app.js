@@ -347,7 +347,7 @@ function mountCodeEx(wrap, e, key, opt = {}) {
     if (act === 'ex-undo') { if (wrap._eski != null) { ta.value = wrap._eski; wrap._eski = null; ta.dispatchEvent(new Event('input')); } out.hidden = true; }
     if (act === 'ex-run' || act === 'ex-check') {
       const check = act === 'ex-check'; out.hidden = false; out.innerHTML = busyHTML();
-      let res; try { res = await E.run({ code: ta.value, tests: check ? (e.tests || '') : '', stdin: e.stdin, needs: (e.needs || []).concat(needsOf(ta.value)) }); } catch (x) { out.innerHTML = engineFail(); return; }
+      let res; try { res = await E.run({ code: ta.value, tests: check ? (e.tests || '') : '', start: e.start, stdin: e.stdin, needs: (e.needs || []).concat(needsOf(ta.value)) }); } catch (x) { out.innerHTML = engineFail(); return; }
       let pass = check && !res.err; let expectMsg = '';
       if (check && pass && e.expect != null && !E.sameOut(res.out, e.expect)) { pass = false; expectMsg = '<div class="errbox"><b>Çıktı beklenenden farklı</b><div class="cmp2"><div><span class="eyebrow">Beklenen</span><pre>' + esc(String(e.expect).trim()) + '</pre></div><div><span class="eyebrow">Senin çıktın</span><pre>' + esc(String(res.out).trim()) + '</pre></div></div></div>'; }
       out.innerHTML = (check ? (pass ? '<div class="okbox"><b>Tüm testler geçti ✓</b>' + (st(key) ? 'Zaten çözmüştün; iyi tekrar.' : 'Harika iş.') + '</div>' : (res.err && res.err.phase === 'test' ? '<div class="errbox"><b>Test başarısız' + (res.err.type !== 'AssertionError' ? ' (' + esc(res.err.type) + ')' : '') + '</b>' + esc(res.err.msg || 'Sonuç beklenenle uyuşmuyor.') + '<small>' + (/^\s*(def|class)\s/m.test(e.sol || '') ? 'Testler kodun çalıştıktan sonra senin tanımladığın adları çağırır; fonksiyon adını ve dönüş değerini kontrol et.' : 'Testler kodun çalıştıktan sonra değişkenleri ve çıktıyı denetler; adları görevdeki gibi yaz.') + '</small></div>' : '')) : '') + expectMsg + outHTML({ out: res.out, images: res.images, stderr: res.stderr, err: res.err && (res.err.phase !== 'test' || !check) ? res.err : null }, { ms: res.ms });
@@ -443,7 +443,7 @@ function bekleyenGovde() {
   return [];
 }
 function render() { const bk = bekleyenGovde(); if (bk.length) { renderNav(); renderStats(); const mm = $('#main'); const ad = V.name; mm.innerHTML = '<div class="wrap"><div class="panel" role="status" style="padding:24px"><p class="muted" style="margin:0">Ders yükleniyor…</p></div></div>'; govdeYukle(bk).then(() => { if (V.name === ad) render(); }, () => { mm.innerHTML = '<div class="wrap"><div class="panel" role="alert" style="padding:24px"><p style="margin:0">Ders yüklenemedi. Bağlantını kontrol edip sayfayı yenile.</p></div></div>'; }); return; }
-  renderNav(); renderStats(); const m0 = $('#main'); const m = m0.cloneNode(false); m0.replaceWith(m); /* görünümlerin mount'ta eklediği dinleyiciler birikmesin */ m.innerHTML = '<div class="wrap">' + (VIEWS[V.name] || VIEWS.home).html() + '</div>'; enhance(m); if (VIEWS[V.name] && VIEWS[V.name].mount) VIEWS[V.name].mount(m); const tt = (NAV.find(x => x[0] === V.name) || [, ''])[1]; document.title = 'Kesit Python' + (V.name !== 'home' && tt ? ' · ' + tt : ''); }
+  renderNav(); renderStats(); const m0 = $('#main'); const m = m0.cloneNode(false); m0.replaceWith(m); /* görünümlerin mount'ta eklediği dinleyiciler birikmesin */ m.innerHTML = '<div class="wrap">' + (VIEWS[V.name] || VIEWS.home).html() + '</div>'; enhance(m); if (VIEWS[V.name] && VIEWS[V.name].mount) VIEWS[V.name].mount(m); const tt = ((V.name === 'lesson' ? LMAP : V.name === 'path' ? PMAP : V.name === 'task' ? BMAP : {})[V.id] || {}).title || (V.name === 'path' && PMAP[V.id] || {}).name || (NAV.find(x => x[0] === V.name) || [, ''])[1]; /* sekmede ders adı (KSQ-05 türdeşi) */ document.title = 'Kesit Python' + (V.name !== 'home' && tt ? ' · ' + tt : ''); }
 
 /* Ana sayfa */
 VIEWS.home = { html() {
@@ -619,7 +619,7 @@ VIEWS.exam = { html() {
     for (let i = 0; i < QS.length; i++) {
       const q = QS[i]; const pts = q.t === 'code' ? (q.pts || 5) : 1; tot += pts; let ok = false, info = '';
       if (q.t === 'mc' || q.t === 'predict') ok = XS.ans[i] === q.a;
-      else { const code = XS.ans[i]; if (code && code.trim()) { try { const r = await E.run({ code, tests: q.tests || '', stdin: q.stdin, needs: (q.needs || []).concat(needsOf(code)), limit: 25000 }); ok = !r.err && (q.expect == null || E.sameOut(r.out, q.expect)); info = r.err ? r.err.type + ': ' + r.err.msg : (ok ? '' : 'çıktı beklenenden farklı'); } catch (e) { info = 'motor yok'; } } else info = 'boş bırakıldı'; }
+      else { const code = XS.ans[i]; if (code && code.trim()) { try { const r = await E.run({ code, tests: q.tests || '', start: q.start, stdin: q.stdin, needs: (q.needs || []).concat(needsOf(code)), limit: 25000 }); ok = !r.err && (q.expect == null || E.sameOut(r.out, q.expect)); info = r.err ? r.err.type + ': ' + r.err.msg : (ok ? '' : 'çıktı beklenenden farklı'); } catch (e) { info = 'motor yok'; } } else info = 'boş bırakıldı'; }
       if (ok) got += pts; const tp = q.topic || 'Genel'; topics[tp] = topics[tp] || { ok: 0, n: 0, lv: q.lv }; topics[tp].n++; if (ok) topics[tp].ok++;
       rows.push({ i, ok, info, q }); const key = 'exam:' + x.id + '#' + i; if (x.id !== 'seviye-tespit') { if (!ok) noteWrong(key, q.t); else noteRight(key); }
     }

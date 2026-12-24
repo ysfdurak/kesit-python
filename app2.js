@@ -85,7 +85,7 @@ async function caseList(a, withHidden) {
 }
 async function judge(a, code, withHidden, onStep) {
   if (a.mode === 'func') {
-    const r = await E.run({ code, tests: a.tests || '', needs: a.needs, limit: 30000 });
+    const r = await E.run({ code, tests: a.tests || '', start: a.start, needs: a.needs, limit: 30000 });
     return { total: 1, passed: r.err ? 0 : 1, rows: [{ kind: 'Testler', ok: !r.err, ms: r.ms, err: r.err, out: r.out, stderr: r.stderr }], func: true };
   }
   const cs = await caseList(a, withHidden); const rows = []; let passed = 0;

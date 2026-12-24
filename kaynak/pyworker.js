@@ -298,7 +298,33 @@ def _pp_dosya_fark(once):
             with open(y, "rb") as f:
                 out.append({"ad": y[2:], "b64": base64.b64encode(f.read()).decode()})
     return out
-def _pp_run(code, tests, inputs, filename="<kodun>", nskey="", raw=None, grafik=False):
+# --- hazir import (tools/verify.py bu bölümü okur)
+def _pp_hazir_import(start, code, tests, ns):
+    """Testler hazır koddaki import'un adını kullanabilir (ör. Path). Öğrenci o satırı silip aynı işi başka yoldan (os.path)
+    çözdüyse test "NameError" ile düşüyor, hata onun kodundaymış gibi görünüyordu (KPY-02). Hazır kodun import'larından yalnız
+    eksik olan, testin andığı ve öğrencinin kodunda geçmeyen adlar eklenir: import'suz Path kullanan kod yine NameError alır."""
+    import ast
+    if not start or not tests: return
+    try: istenen = {n.id for n in ast.walk(ast.parse(tests)) if isinstance(n, ast.Name)}
+    except SyntaxError: return
+    try: kullanilan = {n.id for n in ast.walk(ast.parse(code)) if isinstance(n, ast.Name)}
+    except SyntaxError: return
+    try: dugumler = [n for n in ast.parse(start).body if isinstance(n, (ast.Import, ast.ImportFrom))]
+    except SyntaxError:
+        dugumler = []
+        for s in start.splitlines():
+            if s.startswith(("import ", "from ")):
+                try: dugumler += ast.parse(s).body
+                except SyntaxError: pass
+    for n in dugumler:
+        for a in n.names:
+            ad = (a.asname or a.name).split(".")[0]
+            if a.name == "*" or ad in ns or ad not in istenen or ad in kullanilan: continue
+            tek = ast.Import([a]) if isinstance(n, ast.Import) else ast.ImportFrom(n.module, [a], n.level)
+            try: exec(compile(ast.fix_missing_locations(ast.Module([tek], [])), "<hazir>", "exec"), ns)
+            except Exception: pass
+# --- /hazir import
+def _pp_run(code, tests, inputs, filename="<kodun>", nskey="", raw=None, grafik=False, start=""):
     _once = _pp_dosya_durum() if grafik else {}
     try: _pp_fix_lazy()
     except Exception: pass
@@ -320,6 +346,8 @@ def _pp_run(code, tests, inputs, filename="<kodun>", nskey="", raw=None, grafik=
         _pp_flush_threads()
         if tests:
             phase = "test"
+            _pp_hazir_import(start, code, tests, ns)
+            ns["__cikti__"] = buf.getvalue()
             exec(compile(tests, "<test>", "exec"), ns)
     except SystemExit as e:
         if e.code not in (0, None):
@@ -442,10 +470,11 @@ async function run(opt) {
     if (/\bhashlib\b/.test(src) && !S.pkgs.has('hashlib')) {
       try { await py.loadPackage(['hashlib']); S.pkgs.add('hashlib'); await py.runPythonAsync('import sys\nfor _m in ("hashlib", "_hashlib", "hmac", "secrets"): sys.modules.pop(_m, None)'); } catch (e) {}
     }
-    if (/^\s*(import|from)\s/m.test(src)) {
+    if (/^\s*(import|from)\s/m.test(src + '\n' + (opt.tests ? opt.start || '' : ''))) {
       state('paket');
       await py.loadPackagesFromImports(src);
       if (/matplotlib/.test(src)) await mplReady(py);
+      if (opt.tests && opt.start) await py.loadPackagesFromImports(String(opt.start)); // silinen hazır import'un paketi (KPY-02)
       if (/\bpolars\b/.test(src)) {
         if (/parquet|duckdb|to_arrow|to_pandas|pyarrow/.test(src) && !S.pkgs.has('pyarrow')) { try { await py.loadPackage(['pyarrow']); S.pkgs.add('pyarrow'); } catch (e) {} }
         await py.runPythonAsync('_pp_polars_patch()');
@@ -456,7 +485,7 @@ async function run(opt) {
   postMessage({ started: opt.__id });
   let res;
   try {
-    const raw = fn(String(opt.code || ''), String(opt.tests || ''), (opt.stdin || []).map(String), '<kodun>', String(opt.ns || ''), opt.raw == null ? null : String(opt.raw), true);
+    const raw = fn(String(opt.code || ''), String(opt.tests || ''), (opt.stdin || []).map(String), '<kodun>', String(opt.ns || ''), opt.raw == null ? null : String(opt.raw), true, String(opt.start || ''));
     res = JSON.parse(raw);
   } finally { fn.destroy && fn.destroy(); }
   return res;
