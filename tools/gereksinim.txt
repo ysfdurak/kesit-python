@@ -8,7 +8,6 @@ matplotlib==3.11.2
 numpy==2.5.3
 openpyxl==3.1.5
 pandas==3.0.5
-pillow==13.0.0.post1
 plotly==7.3.0
 polars==2.2.0
 pyarrow==27.0.0
