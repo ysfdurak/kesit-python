@@ -152,7 +152,7 @@ Görev "500 ve üzeri" derken `> 500` yazan kod bütün testleri geçiyordu, ç�
 assert stok_dus({"U-9": {"ad": "Su", "stok": 6}}, ...) == [], "Sınır: stok tam 5 ise listeye girmez ('5'in altına düşen')"
 ```
 
-**Neden kalan 463 işaret açık?** 235'i öğrencinin yazmadığı hazır kodda. 228'inde ya metin sınırı söylemiyor ya sonuç değişmiyor (ör. en büyüğü ararken `>` da `>=` de aynı değeri verir) ya da sınır gerçek veride hiç oluşmuyor. Metnin söylemediği sınırı sınamak doğru cevabı reddetmek olurdu. Liste `tools/sinir_acik.json` içinde; listede olmayan yeni bir delik CI'yı kırmızı yapar.
+**Neden kalanlar açık?** 1.473 kaydırmanın 986'sı yakalanıyor; listede 463 kayıt duruyor (aynı karşılaştırma birden çok yerde geçince tek kayıttır). 235'i öğrencinin yazmadığı hazır kodda. 228'inde ya metin sınırı söylemiyor ya sonuç değişmiyor (ör. en büyüğü ararken `>` da `>=` de aynı değeri verir) ya da sınır gerçek veride hiç oluşmuyor. Metnin söylemediği sınırı sınamak doğru cevabı reddetmek olurdu. Liste `tools/sinir_acik.json` içinde; listede olmayan yeni bir delik CI'yı kırmızı yapar.
 
 ### Akış 4: Ders açılınca ne iner?
 
@@ -211,7 +211,8 @@ assert stok_dus({"U-9": {"ad": "Su", "stok": 6}}, ...) == [], "Sınır: stok tam
 | Açılışta inen dosya | 12,1 MB → 2,1 MB (gzip 3,5 → 0,6 MB) | `NASIL.md`, Kasım 2026 |
 | Gerçek Python denetimi, bütün içerik | 4.866 geçti, 0 kaldı | `NASIL.md`, 22 Kasım 2026 |
 | Aynı çözüm, hazır import'un adı olmadan (24 Aralık 2026) | 376 görev denendi: 24'ü bu makinede kurulu olmayan paketleri (sqlalchemy, duckdb, polars, plotly) istediği için sınanamadı, kalanı geçti | `TAM=1 python3 tests/hazir_import.py` |
-| Temel dersler (`c_temel.js`) | 123 alıştırma, hepsi geçti | `tools/verify.py`, 24 Aralık 2026 |
+| Bütün içerik (ders, pratik, sınav, arena, mülakat, sık hata) | 4.913 öğe | CI `icerik-denetimi.yml`, 24 Aralık 2026 |
+| Sınır kaydırmaları | 1.473'ün 986'sı yakalanıyor (önce 733) | `tools/sinir.py` |
 | Konuyu bilmeyen çözücü | %28 (şans %25) | `DURUM.md`, 23 Aralık 2026 |
 | Telefonda mobil veriyle ilk açılış | Ölçülmedi | **[doğrulanacak]** |
 
