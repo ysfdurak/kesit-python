@@ -63,7 +63,7 @@ if (!LV_OK(P.level || '')) P.level = '';
 P.pilot = pilotNorm(P.pilot);
 /* Eski kayıtlar: seviye testi yanlışları tekrar kuyruğuna girmez */
 Object.keys(P.rv || {}).forEach(k => { if (k.startsWith('exam:seviye-tespit#')) delete P.rv[k]; });
-let saveT = null, saveWarned = false;
+let saveT = null;
 function solvedEx() { return Object.keys(P.ex || {}).filter(k => LMAP[k.split('#')[0]]).length; }
 /* İlerleme var mı: "Başla" ya da "Devam et" kararı buna bakar. Yalnız ders açmak ilerleme sayılmaz. */
 function hasProgress() { return validDone() > 0 || solvedEx() > 0 || Object.keys(P.read || {}).some(id => LMAP[id]); }
@@ -71,23 +71,25 @@ function validDone() { return Object.keys(P.done || {}).filter(id => LMAP[id]).l
 /* Tur 2 (19 Aralık 2026): MB'larca yapıştırılan taslak depolamayı doldurup sonraki bütün kayıtları düşürüyordu. TASLAK_SINIR'ı aşan
    taslak (P.pg, P.drafts) kayda yazılmaz, ekranda durur; hata iletisi gerçek nedeni söyler. */
 const TASLAK_SINIR = 100000; let taslakUyarildi = false;
-function kayitMetni() { return JSON.stringify(P, (k, v) => { if ((k !== 'pg' && k !== 'drafts') || !v || typeof v !== 'object') return v; const o = {}; for (const x in v) { if (typeof v[x] === 'string' && v[x].length > TASLAK_SINIR) { if (!taslakUyarildi) { taslakUyarildi = true; try { toast('Bu taslak çok uzun (' + v[x].length.toLocaleString('tr-TR') + ' karakter), kaydedilmiyor. İlerlemen kaydedilmeye devam ediyor.'); } catch (er) { /* */ } } continue; } o[x] = v[x]; } return o; }); }
-function writeNow() { if (KESIT_STORAGE.isBlocked()) return; try { KESIT_STORAGE.setItem(KEY, kayitMetni()); KESIT_STORAGE.setItem('kesit.ozet.python', JSON.stringify({ bitti: validDone(), toplam: ORDERED.length, alistirma: solvedEx() })); } catch (e) { if (!saveWarned) { saveWarned = true; const dolu = e && (e.name === 'QuotaExceededError' || e.code === 22); toast(dolu ? 'İlerleme bu tarayıcıya kaydedilemedi: depolama dolu ya da kapalı (gizli pencere). Kaybetmemek için İlerlemem sayfasından yedeği indir.' : 'İlerleme kaydedilemedi: kayıtta okunamayan bir alan var (' + String(e && e.message || e).slice(0, 60) + '). İlerlemem sayfasından yedeği indir.'); } } window.dispatchEvent(new CustomEvent('py-saved')); }
+function kayitMetni(p) { return JSON.stringify(p, (k, v) => { if ((k !== 'pg' && k !== 'drafts') || !v || typeof v !== 'object') return v; const o = {}; for (const x in v) { if (typeof v[x] === 'string' && v[x].length > TASLAK_SINIR) { if (!taslakUyarildi) { taslakUyarildi = true; try { toast('Bu taslak çok uzun (' + v[x].length.toLocaleString('tr-TR') + ' karakter), kaydedilmiyor. İlerlemen kaydedilmeye devam ediyor.'); } catch (er) { /* */ } } continue; } o[x] = v[x]; } return o; }); }
+/* Yazma, "kaydedilemedi" uyarısı, yer dolunca önce taslakların bırakılması, kalıcı saklama ve yedek hatırlatması beş Kesit'in ortak
+   parçasındadır (kesit-kayit.js, KGH-01). Burada kalan: bekletme süresi, kurtarma katmanı (KESIT_STORAGE), birleştirme (mergeProgress). */
+const KAYIT = KESIT_KAYIT.kur({ uygulama: 'python', anahtar: KEY, depo: KESIT_STORAGE, uyar: m => toast(m) });
+function writeNow() { if (KESIT_STORAGE.isBlocked()) return; KAYIT.yaz(() => kayitMetni(P), () => kayitMetni(Object.assign({}, P, { drafts: {}, pg: '' }))); try { KESIT_STORAGE.setItem('kesit.ozet.python', JSON.stringify({ bitti: validDone(), toplam: ORDERED.length, alistirma: solvedEx() })); } catch (e) { /* özet yazılamazsa ilerleme etkilenmez */ } window.dispatchEvent(new CustomEvent('py-saved')); }
 function save() { if (KESIT_STORAGE.isBlocked()) return; P._ts = Date.now(); clearTimeout(saveT); saveT = setTimeout(writeNow, 150); }
 window.addEventListener('pagehide', () => { if (saveT) { clearTimeout(saveT); writeNow(); } });
 /* Aynı tarayıcıda iki sekme: öbür sekmenin kaydı bu sekmenin belleğine birleştirilir (mergeProgress, hiçbir şey silinmez).
    Yoksa son yazan sekme öbüründe çözülen alıştırmaları silerdi. Birleştirme kendi başına yazmaz (sekmeler arası döngü olmasın);
    bekleyen bir kayıt varsa o, birleşmiş hâli yazar. Öbür sekmede ilerleme sıfırlandıysa sıfırlama benimsenir. */
-window.addEventListener('storage', ev => {
-  if (ev.key !== KEY || !ev.newValue || KESIT_STORAGE.isBlocked()) return;
-  let o; try { o = JSON.parse(ev.newValue); } catch (x) { return; } if (!o || typeof o !== 'object' || Array.isArray(o)) return;
+KAYIT.dinle(o => {
+  if (KESIT_STORAGE.isBlocked()) return;
   const bekliyor = !!saveT;
   if ((+o.sifirlandi || 0) > (+P.sifirlandi || 0)) { replaceProgress(o); return; }
   mergeProgress(o); if ((+o.sifirlandi || 0) > 0) P.sifirlandi = Math.max(+P.sifirlandi || 0, +o.sifirlandi);
   if (!bekliyor) { clearTimeout(saveT); saveT = null; }
   try { renderStats(); } catch (x) { /* yan çubuk yoksa geç */ }
 });
-function replaceProgress(o) { Object.keys(P).forEach(k => delete P[k]); Object.assign(P, FRESH(), o); P.pilot = pilotNorm(P.pilot); save(); render(); }
+function replaceProgress(o) { Object.keys(P).forEach(k => delete P[k]); Object.assign(P, FRESH(), o); P.pilot = pilotNorm(P.pilot); tekrarHazirla(); save(); render(); }
 /* Yedek: birleştirme. Yerel ilerleme asla kaybolmaz; aynı kayıtta ileride olan kazanır. */
 function mergeProgress(o) {
   const keep = (dst, src, better) => { Object.entries(src || {}).forEach(([k, v]) => { dst[k] = k in dst && better ? better(dst[k], v) : (k in dst ? dst[k] : v); }); };
@@ -96,7 +98,8 @@ function mergeProgress(o) {
   keep(P.ex, o.ex, (a, b) => a < b ? a : b); keep(P.bank, o.bank); keep(P.skip, o.skip); keep(P.read, o.read); keep(P.base, o.base);
   keep(P.days, o.days, (a, b) => Math.max(a, b));
   keep(P.exams, o.exams, (a, b) => { const hist = (a.hist || []).concat(b.hist || []); const seen = new Set(); const h = hist.filter(x => { const k = x.d + '|' + x.pct; if (seen.has(k)) return false; seen.add(k); return true; }).slice(-20); return { best: Math.max(a.best || 0, b.best || 0), hist: h }; });
-  keep(P.rv, o.rv);
+  const rv0 = eskiTekrar(P.rv), rv1 = eskiTekrar(o.rv); P.rv = TK.birlestir(rv0, rv1);
+  Object.keys(P.rv).forEach(k => { const n = Math.max((rv0[k] || {}).n || 0, (rv1[k] || {}).n || 0); if (n) P.rv[k].n = n; });
   keep(P.ar, o.ar, (a, b) => { const subs = (a.subs || []).concat(b.subs || []); const seen = new Set(); return Object.assign({}, b, a, { best: Math.max(a.best || 0, b.best || 0), peek: a.peek || b.peek, subs: subs.filter(x => { const k = x.d + x.code; if (seen.has(k)) return false; seen.add(k); return true; }).slice(-20) }); });
   keep(P.iv, o.iv, (a, b) => (a.d || '') >= (b.d || '') ? a : b);
   ['conts', 'sims'].forEach(k => { const seen = new Set(); P[k] = (P[k] || []).concat(o[k] || []).filter(x => { const s = JSON.stringify(x); if (seen.has(s)) return false; seen.add(s); return true; }).slice(-30); });
@@ -105,8 +108,9 @@ function mergeProgress(o) {
   if (!LV_OK(P.level || '')) P.level = '';
   if (o.pg && typeof o.pg === 'object') { P.pg = P.pg && typeof P.pg === 'object' ? P.pg : {}; keep(P.pg, o.pg); }
   keep(P.drafts, o.drafts); if (!P.welcomed && o.welcomed) P.welcomed = true; P.pilot = pilotBirlestir(P.pilot, o.pilot); if (!P.last && o.last) P.last = o.last;
-  save(); return added;
+  tekrarHazirla(); save(); return added;
 }
+function yedekIndir() { KAYIT.indir('kesit-python-ilerleme-' + today() + '.json', JSON.stringify({ app: 'kesit-python', v: 1, date: today(), data: P }, null, 1)); P.bkDone = validDone(); save(); }
 /* Yedek dosyasını doğrular: { app, v, date, data } ya da kimliksiz eski biçim. Geçersizse neden döner, hiçbir şey değişmez. */
 function checkBackup(o) {
   if (!o || typeof o !== 'object') return { err: 'Bu dosya bir Kesit Python ilerleme dosyası değil.' };
@@ -218,9 +222,23 @@ function repoUrl() { const c = window.KESIT_CONFIG || {}; return (c.author && c.
 /* Geri bildirim: form adresi yoksa önceden doldurulmuş GitHub Issue */
 function issueUrl(title, body) { const c = window.KESIT_CONFIG || {}; const f = String(c.feedbackFormUrl || '').trim(); if (f) return f.indexOf('{ders}') >= 0 ? f.replace('{ders}', encodeURIComponent(title)) : f; return repoUrl() + '/issues/new?title=' + encodeURIComponent(title) + '&body=' + encodeURIComponent(body || ''); }
 const issueLink = (title, body, label) => '<a class="lk" style="font-size:.78rem" href="' + esc(issueUrl(title, body)) + '" target="_blank" rel="noopener">' + (label || 'Sorun bildir') + '</a>';
-function noteWrong(key, kind) { P.rv[key] = { due: Date.now() + 864e5, iv: 1, k: kind, n: ((P.rv[key] || {}).n || 0) + 1 }; save(); }
-function noteRight(key) { const r = P.rv[key]; if (!r) return; const iv = Math.min((r.iv || 1) * 2.5, 60); r.iv = iv; r.due = Date.now() + iv * 864e5; r.ok = (r.ok || 0) + 1; if (r.ok >= 3) delete P.rv[key]; save(); }
-function dueReviews() { const now = Date.now(); return Object.entries(P.rv).filter(([k, r]) => r.due <= now).map(([k]) => k); }
+/* Tekrar (KPY-03): beş Kesit'in ortak kuralı (kesit-tekrar.js). Çözülen her görev 1, 3, 7, 16, 35 gün sonra yeniden gelir, yanlış
+   yapılan başa döner. Eskiden yalnız yanlışlar geliyor, üç doğrudan sonra siliniyordu. Kayıt { b, d, s } + n (yanlış sayısı) + k (tür).
+   Sınav soruları yalnız yanlış yapılınca girer; "kendi bilgisayarında yap" görevleri denetlenemediği için girmez. */
+const TK = KESIT_TEKRAR, TEKRAR_ADET = 10;
+function tekrarGecerli(k) { const r = resolveKey(k); return !!r && r.e.t !== 'local'; }
+/* Eski biçim { due: ms, iv: gün, n, k, ok }: gelecek günü aynı kalır, aralık sırası bugüne kadarki aralıktan bulunur */
+function eskiTekrar(rv) {
+  const o = {}; if (!rv || typeof rv !== 'object' || Array.isArray(rv)) return o;
+  Object.entries(rv).forEach(([k, r]) => { if (!r || typeof r !== 'object') return; if (r.d) { o[k] = r; return; } if (typeof r.due !== 'number' || !isFinite(new Date(r.due))) return;
+    const iv = +r.iv || 1; o[k] = { b: iv < 2 ? 0 : iv < 5 ? 1 : iv < 11 ? 2 : iv < 25 ? 3 : 4, d: TK.gun(new Date(r.due)) }; if (r.n) o[k].n = r.n; if (r.k) o[k].k = r.k; });
+  return o;
+}
+function tekrarHazirla() { P.rv = eskiTekrar(P.rv); return TK.dagit(P.rv, Object.keys(P.ex || {}).filter(k => !k.startsWith('exam:') && tekrarGecerli(k)), TEKRAR_ADET); }
+function noteWrong(key, kind) { const n = ((P.rv[key] || {}).n || 0) + 1; TK.isaretle(P.rv, key, false); P.rv[key].n = n; P.rv[key].k = kind; if (V.name === 'review') toast('Yarın yeniden sorulacak.'); save(); }
+/* Yalnız günü gelen tekrar ilerler: dersi aynı gün yeniden çözmek aralığı uzatmaz */
+function noteRight(key) { const r = P.rv[key]; if (!r) { if (!key.startsWith('exam:')) TK.ilk(P.rv, key); } else if (r.d <= today()) { const g = TK.isaretle(P.rv, key, true); if (V.name === 'review') toast('Sonraki tekrar ' + g + ' gün sonra.'); } save(); }
+function dueReviews() { return TK.bekleyen(P.rv, tekrarGecerli); }
 
 /* ---------- Ortak parçalar ---------- */
 /* Alıştırmanın nasıl çalıştığı (dış inceleme, Kasım 2026): gerçek Python mı, dış sistemin benzetimi mi?
@@ -325,17 +343,17 @@ function bindEditor(ta) {
 
 /* Alıştırma (code) görünümü: ders, pratik ve sınav aynı parçayı kullanır */
 function codeExView(e, key, opt = {}) {
-  const st = P.ex[key]; const draft = P.pg && P.pg[key] != null ? P.pg[key] : null;
+  const st = P.ex[key]; const draft = !(opt.tekrar && st) && P.pg && P.pg[key] != null ? P.pg[key] : null;
   const code = draft != null ? draft : (e.start || '# kodunu buraya yaz\n');
-  return '<div class="ex-grid" data-exwrap="' + esc(key) + '"><div class="panel brief"><div class="row" style="justify-content:space-between"><span class="eyebrow">' + esc(opt.label || 'Kod görevi') + (e.kind === 'bug' ? ' · hatayı bul' : e.kind === 'tamamla' ? ' · tamamla' : '') + '</span>' + (st ? '<span class="chip on">Çözüldü</span>' : '') + '</div><div class="q">' + e.q + '</div>' + (e.guide && e.guide.length ? '<div class="guide"><span class="eyebrow">Yol haritası</span><ol>' + e.guide.map(g => '<li><label><input type="checkbox"> <span>' + g + '</span></label></li>').join('') + '</ol></div>' : '') + (e.example ? '<details class="exmpl"><summary>Benzer bir örnek gör</summary>' + codebox(e.example, { label: 'örnek' }) + '</details>' : '') + (e.stdin && e.stdin.length ? '<p class="muted" style="font-size:.84rem;margin:0">input() çağrılarına sırayla verilecek girdiler: <code>' + e.stdin.map(esc).join('</code>, <code>') + '</code></p>' : '') + (e.expect != null ? '<details><summary>Beklenen çıktı</summary><pre class="outbox">' + esc(e.expect) + '</pre></details>' : '') + '<div class="row" style="gap:8px"><button class="btn sm" data-act="ex-hint">İpucu</button>' + (opt.noSol ? '' : '<button class="btn sm ghost" data-act="ex-sol">Çözümü göster</button><button class="btn sm ghost" data-act="ex-ai" title="Görevi, kodunu ve hatanı bir isteme kopyalar. Hiçbir yere gönderilmez.">Yapay zekâ için kopyala</button>') + '<button class="btn sm ghost" data-act="ex-reset">Sıfırla</button></div><div class="hints" hidden></div><div class="solbox" hidden></div></div><div class="work">' + editor('ta-' + key.replace(/[^\w-]/g, '_'), code, { h: opt.h || 260 }) + '<div class="row"><button class="btn pri" data-act="ex-check">' + (opt.checkLabel || 'Kontrol et') + '</button><button class="btn" data-act="ex-run">Sadece çalıştır</button><span class="muted engine-note" style="font-size:.8rem"></span></div><div class="out exout" aria-live="polite" hidden></div></div></div>';
+  return '<div class="ex-grid" data-exwrap="' + esc(key) + '"><div class="panel brief"><div class="row" style="justify-content:space-between"><span class="eyebrow">' + esc(opt.label || 'Kod görevi') + (e.kind === 'bug' ? ' · hatayı bul' : e.kind === 'tamamla' ? ' · tamamla' : '') + '</span>' + (st && !opt.tekrar ? '<span class="chip on">Çözüldü</span>' : '') + '</div><div class="q">' + e.q + '</div>' + (e.guide && e.guide.length ? '<div class="guide"><span class="eyebrow">Yol haritası</span><ol>' + e.guide.map(g => '<li><label><input type="checkbox"> <span>' + g + '</span></label></li>').join('') + '</ol></div>' : '') + (e.example ? '<details class="exmpl"><summary>Benzer bir örnek gör</summary>' + codebox(e.example, { label: 'örnek' }) + '</details>' : '') + (e.stdin && e.stdin.length ? '<p class="muted" style="font-size:.84rem;margin:0">input() çağrılarına sırayla verilecek girdiler: <code>' + e.stdin.map(esc).join('</code>, <code>') + '</code></p>' : '') + (e.expect != null ? '<details><summary>Beklenen çıktı</summary><pre class="outbox">' + esc(e.expect) + '</pre></details>' : '') + '<div class="row" style="gap:8px"><button class="btn sm" data-act="ex-hint">İpucu</button>' + (opt.noSol ? '' : '<button class="btn sm ghost" data-act="ex-sol">Çözümü göster</button><button class="btn sm ghost" data-act="ex-ai" title="Görevi, kodunu ve hatanı bir isteme kopyalar. Hiçbir yere gönderilmez.">Yapay zekâ için kopyala</button>') + '<button class="btn sm ghost" data-act="ex-reset">Sıfırla</button></div><div class="hints" hidden></div><div class="solbox" hidden></div></div><div class="work">' + editor('ta-' + key.replace(/[^\w-]/g, '_'), code, { h: opt.h || 260 }) + '<div class="row"><button class="btn pri" data-act="ex-check">' + (opt.checkLabel || 'Kontrol et') + '</button><button class="btn" data-act="ex-run">Sadece çalıştır</button><span class="muted engine-note" style="font-size:.8rem"></span></div><div class="out exout" aria-live="polite" hidden></div></div></div>';
 }
 function copyText(t){ const ok=()=>toast('Kopyalandı. İstediğin yapay zekâ aracına yapıştır.'), fb=()=>{ const a=document.createElement('textarea'); a.value=t; a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select(); let r=false; try{ r=document.execCommand('copy'); }catch(er){} a.remove(); r?ok():toast('Kopyalanamadı. Tarayıcın panoya yazmaya izin vermiyor.'); }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(t).then(ok,fb); else fb(); }
 function htmlText(h){ const d=new DOMParser().parseFromString(String(h||''),'text/html').body; return (d.textContent||'').replace(/\s+\n/g,'\n').trim(); }
 function aiPrompt(o){ return o.dil+' öğreniyorum. Aşağıdaki görevde takıldım.\n\nÇözümü doğrudan yazma. Önce yanlışımı bulmama yardım edecek kısa bir ipucu ver, sonra beni düşündürecek tek bir soru sor. Ben istemedikçe tam çözümü verme. Türkçe cevap ver.\n\nGörev:\n'+htmlText(o.gorev)+(o.ek?'\n\n'+o.ek:'')+'\n\nŞu ana kadar yazdığım kod:\n'+(String(o.kod||'').trim()||'(Henüz kod yazmadım.)')+'\n\nSon sonuç veya hata:\n'+(htmlText(o.sonuc).slice(0,1500)||'(Henüz çalıştırmadım.)'); }
 function mountCodeEx(wrap, e, key, opt = {}) {
   const ta = $('textarea.ta', wrap); bindEditor(ta);
-  let hintN = 0;
-  const saveDraft = () => { P.pg = P.pg && typeof P.pg === 'object' ? P.pg : {}; if (ta.value !== (e.start || '')) P.pg[key] = ta.value; else delete P.pg[key]; save(); };
+  let hintN = 0; const tazeTekrar = opt.tekrar && !!P.ex[key];   // tekrarda çözülmüş görev boş başlar, dersteki çözüm yerinde kalır
+  const saveDraft = () => { if (tazeTekrar) return; P.pg = P.pg && typeof P.pg === 'object' ? P.pg : {}; if (ta.value !== (e.start || '')) P.pg[key] = ta.value; else delete P.pg[key]; save(); };
   ta.addEventListener('input', () => { clearTimeout(ta._d); ta._d = setTimeout(saveDraft, 600); });
   wrap.addEventListener('click', async ev => {
     const b = ev.target.closest('button'); if (!b) return; const act = b.dataset.act; const out = $('.exout', wrap);
@@ -383,7 +401,7 @@ function localView(e, key, opt = {}) {
 function mountLocal(el, e, key, opt = {}) { el.addEventListener('click', ev => { const b = ev.target.closest('[data-act="local-done"]'); if (!b) return; if (!P.ex[key]) { P.ex[key] = today(); addXP(10); } if (opt.onPass) opt.onPass(); save(); renderStats(); b.textContent = 'Yaptım ✓'; if (!$('.chip.on', el)) $('.row', el).insertAdjacentHTML('beforeend', '<span class="chip on">Yaptım</span>'); }); }
 function orderView(e, key, opt = {}) {
   const st = P.ex[key]; const ord = shuffled(e.lines.length, key); const cell = t => e.plain ? esc(t) : hl(t);
-  return '<div class="panel brief ord" data-ord="' + esc(key) + '"><div class="row" style="justify-content:space-between"><span class="eyebrow">' + esc(opt.label || 'Satırları sırala') + '</span>' + (st ? '<span class="chip on">Çözüldü</span>' : '') + '</div><div class="q">' + e.q + '</div><p class="muted" style="margin:0;font-size:.84rem">' + (e.plain ? 'Adımları ↑ ↓ düğmeleriyle doğru sıraya koy.' : 'Satırları ↑ ↓ düğmeleriyle doğru sıraya koy. Girintiler hazır; sadece sıra önemli.') + '</p><ol class="olines">' + ord.map(i => '<li data-i="' + i + '"><code>' + cell(e.lines[i]) + '</code><span class="mv"><button type="button" data-mv="-1" aria-label="Yukarı">↑</button><button type="button" data-mv="1" aria-label="Aşağı">↓</button></span></li>').join('') + '</ol><div class="row"><button class="btn pri sm" data-act="ord-check">Kontrol et</button>' + (e.plain ? '' : '<button class="btn sm ghost" data-act="ord-run">Bu sırayla çalıştır</button>') + (opt.noSol ? '' : '<button class="btn sm ghost" data-act="ord-sol">Doğru sırayı göster</button>') + '</div><div class="out ordout" hidden></div></div>';
+  return '<div class="panel brief ord" data-ord="' + esc(key) + '"><div class="row" style="justify-content:space-between"><span class="eyebrow">' + esc(opt.label || 'Satırları sırala') + '</span>' + (st && !opt.tekrar ? '<span class="chip on">Çözüldü</span>' : '') + '</div><div class="q">' + e.q + '</div><p class="muted" style="margin:0;font-size:.84rem">' + (e.plain ? 'Adımları ↑ ↓ düğmeleriyle doğru sıraya koy.' : 'Satırları ↑ ↓ düğmeleriyle doğru sıraya koy. Girintiler hazır; sadece sıra önemli.') + '</p><ol class="olines">' + ord.map(i => '<li data-i="' + i + '"><code>' + cell(e.lines[i]) + '</code><span class="mv"><button type="button" data-mv="-1" aria-label="Yukarı">↑</button><button type="button" data-mv="1" aria-label="Aşağı">↓</button></span></li>').join('') + '</ol><div class="row"><button class="btn pri sm" data-act="ord-check">Kontrol et</button>' + (e.plain ? '' : '<button class="btn sm ghost" data-act="ord-run">Bu sırayla çalıştır</button>') + (opt.noSol ? '' : '<button class="btn sm ghost" data-act="ord-sol">Doğru sırayı göster</button>') + '</div><div class="out ordout" hidden></div></div>';
 }
 function mountOrder(el, e, key, opt = {}) {
   const ol = $('.olines', el); const cur = () => $$('li', ol).map(li => +li.dataset.i); const code = () => cur().map(i => e.lines[i]).join('\n') + '\n';
@@ -403,7 +421,7 @@ function mountOrder(el, e, key, opt = {}) {
 }
 function mcView(e, key, opt = {}) {
   const st = P.ex[key];
-  return '<div class="panel brief mc" data-mc="' + esc(key) + '"><div class="row" style="justify-content:space-between"><span class="eyebrow">' + esc(opt.label || 'Soru') + '</span>' + (st ? '<span class="chip on">Doğru</span>' : '') + '</div><div class="q">' + e.q + '</div>' + (opt.code ? codebox(opt.code, { run: false, label: 'Önce tahmin et, sonra çalıştır' }) : '') + '<div class="opts">' + optOrder(e.o, key).map(i => { const o = e.o[i]; return '<button type="button" class="opt" data-i="' + i + '">' + (opt.code ? '<pre class="optpre">' + esc(o) + '</pre>' : o) + '</button>'; }).join('') + '</div><div class="why" hidden></div></div>';
+  return '<div class="panel brief mc" data-mc="' + esc(key) + '"><div class="row" style="justify-content:space-between"><span class="eyebrow">' + esc(opt.label || 'Soru') + '</span>' + (st && !opt.tekrar ? '<span class="chip on">Doğru</span>' : '') + '</div><div class="q">' + e.q + '</div>' + (opt.code ? codebox(opt.code, { run: false, label: 'Önce tahmin et, sonra çalıştır' }) : '') + '<div class="opts">' + optOrder(e.o, key).map(i => { const o = e.o[i]; return '<button type="button" class="opt" data-i="' + i + '">' + (opt.code ? '<pre class="optpre">' + esc(o) + '</pre>' : o) + '</button>'; }).join('') + '</div><div class="why" hidden></div></div>';
 }
 function mountMc(el, e, key, opt = {}) {
   el.addEventListener('click', ev => {
@@ -455,7 +473,7 @@ function govdeYukle(gs) { return Promise.all(gs.map(g => GOVDE[g] ? null : (GOVD
 const gEksik = l => l && l._g && !GOVDE[l._g] ? l._g : null;
 function bekleyenGovde() {
   if (V.name === 'lesson') { const g = gEksik(LMAP[V.id]); return g ? [g] : []; }
-  if (V.name === 'review') return Array.from(new Set(dueReviews().map(k => { const mm = k.match(/^(.+?)#/); return mm ? gEksik(LMAP[mm[1]]) : null; }).filter(Boolean)));
+  if (V.name === 'review') return Array.from(new Set(dueReviews().slice(0, TEKRAR_ADET).map(k => { const mm = k.match(/^(.+?)#/); return mm ? gEksik(LMAP[mm[1]]) : null; }).filter(Boolean)));
   return [];
 }
 function render() { const bk = bekleyenGovde(); if (bk.length) { renderNav(); renderStats(); const mm = $('#main'); const ad = V.name; mm.innerHTML = '<div class="wrap"><div class="panel" role="status" style="padding:24px"><p class="muted" style="margin:0">Ders yükleniyor…</p></div></div>'; govdeYukle(bk).then(() => { if (V.name === ad) render(); }, () => { mm.innerHTML = '<div class="wrap"><div class="panel" role="alert" style="padding:24px"><p style="margin:0">Ders yüklenemedi. Bağlantını kontrol edip sayfayı yenile.</p></div></div>'; }); return; }
@@ -605,7 +623,7 @@ VIEWS.exams = { html() {
   return '<div class="sec-head"><div><h1>Sınavlar</h1></div></div><p class="muted" style="margin:0;max-width:70ch">Zamanlı, özgün sorular. Bitirme sınavları seviyeyi, kodlama sınavları gerçek yazma becerisini ölçer. Sorular gerçek sertifika sorusu değildir; formatı ve zorluğu yansıtır.</p><div class="exams">' + EXAMS.map(x => { const r = P.exams[x.id]; const nq = (x.qs || []).length; const live = P.xs && P.xs.id === x.id; const lab = x.id === 'seviye-tespit' ? '<span class="chip">karma seviye</span>' : x.id === 'pcep-pcap-deneme' ? '<span class="chip">deneme</span>' : lvBadge(x.lv); return '<div class="panel xcard"><div class="row" style="justify-content:space-between"><div>' + lab + ' <span class="chip">' + (x.kind === 'kod' ? 'kodlama' : 'test') + '</span>' + (live ? ' <span class="chip on">devam ediyor</span>' : '') + '</div><span class="muted">' + nq + ' soru · ' + x.min + ' dk' + (x.pass ? ' · geçme %' + x.pass : '') + '</span></div><h3>' + esc(x.title) + '</h3><p class="muted">' + esc(x.desc || '') + '</p><div class="row" style="justify-content:space-between">' + (r ? '<span class="chip ' + (r.best >= (x.pass || 0) ? 'on' : '') + '">En iyi %' + r.best + ' · ' + (r.hist || []).length + ' deneme</span>' : '<span></span>') + '<button class="btn pri sm" data-go="exam" data-id="' + x.id + '">' + (live ? 'Devam et' : r ? 'Tekrar gir' : 'Başla') + '</button></div></div>'; }).join('') + '</div>';
 } };
 /* Mobilde alt menüde yer almayan tüm bölümler */
-const NAV_DESC = { home: 'Günlük hedef ve kaldığın yer', paths: 'Role göre ders sırası, sınav, mülakat, proje', lessons: 'Seviyelere göre tüm dersler', review: 'Yanlışların aralıklı tekrarı', placement: 'Nereden başlayacağını bul', ai: 'Python ile LLM, RAG, ajanlar ve ML', practice: 'Konuya göre kısa görevler', arena: 'Girdi-çıktı problemleri, gizli testler, puan', exams: 'Seviye, yol ve deneme sınavları', play: 'Serbest Python çalıştır', interview: 'Role göre Python mülakat soruları', projects: 'Bitirme dersleri ve portföy önerileri', data: 'Python ile analiz edeceğin 8 veri seti', mistakes: 'Hatalı kod → doğru kod', cheat: 'Tek bakışta sözdizimi', glossary: 'Terimler ve İngilizceleri', profile: 'İlerleme, rozetler, yedek', hakkinda: 'Proje, gizlilik, lisans, müfredat' };VIEWS.menu = { html() {
+const NAV_DESC = { home: 'Günlük hedef ve kaldığın yer', paths: 'Role göre ders sırası, sınav, mülakat, proje', lessons: 'Seviyelere göre tüm dersler', review: 'Çözdüklerin aralıklı olarak yeniden gelir', placement: 'Nereden başlayacağını bul', ai: 'Python ile LLM, RAG, ajanlar ve ML', practice: 'Konuya göre kısa görevler', arena: 'Girdi-çıktı problemleri, gizli testler, puan', exams: 'Seviye, yol ve deneme sınavları', play: 'Serbest Python çalıştır', interview: 'Role göre Python mülakat soruları', projects: 'Bitirme dersleri ve portföy önerileri', data: 'Python ile analiz edeceğin 8 veri seti', mistakes: 'Hatalı kod → doğru kod', cheat: 'Tek bakışta sözdizimi', glossary: 'Terimler ve İngilizceleri', profile: 'İlerleme, rozetler, yedek', hakkinda: 'Proje, gizlilik, lisans, müfredat' };VIEWS.menu = { html() {
   return '<div class="sec-head"><div><h1>Menü</h1></div></div>' + NAVG.map(([g, items]) => (g ? '<div class="mod-head" style="padding:4px 0">' + g + '</div>' : '') + '<div class="paths menugrid">' + items.map(([k, t, gv, gid]) => '<button type="button" class="panel pcard" data-go="' + (gv || k) + '"' + (gid ? ' data-id="' + gid + '"' : '') + '><div class="row"><span class="ic navic">' + (ICON[k] || '') + '</span><b>' + esc(t) + '</b></div><p>' + esc(NAV_DESC[k] || '') + '</p></button>').join('') + '</div>').join('') + familyHTML();
 } };
 const XS = { id: null, i: 0, ans: {}, t0: 0, timer: null, done: false, res: null, seed: 0 };
@@ -674,7 +692,7 @@ function examResult(x) {
 document.addEventListener('click', ev => { const b = ev.target.closest('[data-act="x-retry"]'); if (b) { XS.id = null; delete P.xs; V.sub = null; history.replaceState(null, '', hashFor(V)); render(); } });
 
 /* Pilot özeti: İlerlemem kutusu, kopyalama, etkin dakika sayacı */
-function pilotOzet() { const tak = Object.entries(P.rv || {}).filter(([k]) => !k.startsWith('exam:seviye-tespit#')).sort((a, b) => (b[1].n || 0) - (a[1].n || 0)).slice(0, 3).map(([yer, r]) => ({ yer, yanlis: r.n || 0 })); return { uygulama: 'kesit-python', surum: APP_SURUM, tests: P.pilot.tests, aktifDk: P.pilot.aktifDk, tamamlananDers: validDone(), cozulenAlistirma: solvedEx(), sonDers: P.last || null, enCokTakilinan: tak }; }
+function pilotOzet() { const tak = Object.entries(P.rv || {}).filter(([k, r]) => r.n && !k.startsWith('exam:seviye-tespit#')).sort((a, b) => (b[1].n || 0) - (a[1].n || 0)).slice(0, 3).map(([yer, r]) => ({ yer, yanlis: r.n || 0 })); return { uygulama: 'kesit-python', surum: APP_SURUM, tests: P.pilot.tests, aktifDk: P.pilot.aktifDk, tamamlananDers: validDone(), cozulenAlistirma: solvedEx(), sonDers: P.last || null, enCokTakilinan: tak }; }
 function pilotHTML() { return '<section class="lvl-block"><div class="sec-head"><h2>Pilot özeti</h2></div><div class="panel" style="padding:16px;display:flex;flex-direction:column;gap:10px"><p class="muted" style="margin:0">Yalnız bu tarayıcıda durur, hiçbir yere gönderilmez. Adın ya da yazdığın kod yoktur. İstersen kopyalayıp kendin paylaşırsın. Etkin süre, sayfa açık ve son bir dakikada işlem yapılmışken sayılır.</p><textarea class="input pilotbox" readonly aria-label="Pilot özeti" data-pilot>' + esc(JSON.stringify(pilotOzet(), null, 1)) + '</textarea><div class="row"><button class="btn" data-act="pilot-copy">Özeti kopyala</button></div></div></section>'; }
 document.addEventListener('click', async ev => { const b = ev.target.closest('[data-act="pilot-copy"]'); if (!b) return; const ta = $('[data-pilot]'); const metin = JSON.stringify(pilotOzet(), null, 1); if (ta) ta.value = metin; try { await navigator.clipboard.writeText(metin); toast('Özet kopyalandı.'); } catch (e) { let ok = false; if (ta) { ta.focus(); ta.select(); try { ok = document.execCommand('copy'); } catch (x) {} } toast(ok ? 'Özet kopyalandı.' : 'Kopyalanamadı: metni seçili bıraktım, elle kopyala.'); } });
 (function () { let son = Date.now(), tik = son, top = 0; ['pointerdown', 'keydown', 'input', 'scroll', 'touchstart'].forEach(t => window.addEventListener(t, () => { son = Date.now(); }, { passive: true, capture: true })); setInterval(() => { const now = Date.now(), d = Math.min(now - tik, 15000); tik = now; if (document.visibilityState !== 'visible' || now - son > 60000) return; top += d; if (top >= 60000) { top -= 60000; P.pilot.aktifDk += 1; save(); } }, 5000); })();
@@ -684,13 +702,15 @@ window.addEventListener('offline', netbar); window.addEventListener('online', ne
 
 /* Tekrar (aralıklı tekrar) */
 VIEWS.review = { html() {
-  const due = dueReviews(); const all = Object.keys(P.rv);
-  const items = due.map(k => resolveKey(k)).filter(Boolean);
-  let h = '<div class="sec-head"><div><h1>Tekrar</h1></div><span class="chip">' + all.length + ' kayıt · ' + due.length + ' bugün</span></div><p class="muted" style="margin:0;max-width:70ch">Yanlış cevapladığın sorular ve çözemediğin görevler burada toplanır. Doğru cevapladıkça aralık uzar (1 → 2,5 → 6 gün…), üç doğrudan sonra listeden düşer.</p>';
-  if (!items.length) return h + '<div class="panel" style="padding:22px"><b>Bugün tekrar yok.</b><p class="muted" style="margin:6px 0 0">' + (all.length ? 'Sıradaki tekrar: ' + new Date(Math.min(...all.map(k => P.rv[k].due))).toLocaleDateString('tr-TR') + '.' : 'Dersleri ve pratikleri çözdükçe yanlışların buraya gelir.') + '</p></div>';
-  items.forEach((it, i) => { h += '<div class="exblock" data-k="' + i + '"><div class="exhead"><span class="eyebrow">' + esc(it.src) + '</span><button class="btn sm ghost" data-go="' + it.go + '" data-id="' + esc(it.goId) + '">Kaynağa git</button></div>' + exView(it.e, it.key, { label: 'Tekrar' }) + '</div>'; });
+  const due = dueReviews(); const all = Object.keys(P.rv).filter(tekrarGecerli); const up = TK.yaklasan(P.rv, tekrarGecerli, 1)[0];
+  const items = due.slice(0, TEKRAR_ADET).map(k => resolveKey(k));
+  let h = '<div class="sec-head"><div><h1>Tekrar</h1></div><span class="chip">' + all.length + ' kayıt · ' + due.length + ' bugün</span></div><p class="muted" style="margin:0;max-width:70ch">Çözdüğün her ders ve pratik görevi 1, 3, 7, 16 ve 35 gün sonra yeniden gelir. Doğru çözersen aralık uzar, yanlış yaparsan ertesi gün yeniden sorulur. Sınav soruları yalnız yanlış yaptığında gelir.</p>';
+  if (!items.length) return h + '<div class="panel" style="padding:22px"><b>Bugün tekrar yok.</b><p class="muted" style="margin:6px 0 0">' + (up ? 'Sıradaki tekrar: ' + P.rv[up].d.split('-').reverse().join('.') + '.' : 'Bir dersin alıştırmasını çözdüğünde ertesi gün burada karşına çıkar.') + '</p></div>';
+  items.forEach((it, i) => { h += '<div class="exblock" data-k="' + i + '"><div class="exhead"><span class="eyebrow">' + esc(it.src) + '</span><button class="btn sm ghost" data-go="' + it.go + '" data-id="' + esc(it.goId) + '">Kaynağa git</button></div>' + exView(it.e, it.key, { label: 'Tekrar', tekrar: true }) + '</div>'; });
+  if (due.length > items.length) h += '<div class="row"><button class="btn" data-act="rv-next">Sonraki tekrarlar (' + (due.length - items.length) + ' tane daha)</button></div>';
   return h;
-}, mount(m) { const due = dueReviews(); const items = due.map(k => resolveKey(k)).filter(Boolean); $$('.exblock', m).forEach(w => { const it = items[+w.dataset.k]; exMount(w, it.e, it.key, { onPass: () => renderNav() }); }); } };
+}, mount(m) { const items = dueReviews().slice(0, TEKRAR_ADET).map(k => resolveKey(k)); $$('.exblock', m).forEach(w => { const it = items[+w.dataset.k]; exMount(w, it.e, it.key, { tekrar: true, onPass: () => renderNav() }); });
+  const n = $('[data-act="rv-next"]', m); if (n) n.addEventListener('click', () => { const kalan = dueReviews().slice(0, TEKRAR_ADET); if (items.every((it, i) => it.key === kalan[i])) { toast('Önce bu sayfadakilerden birkaçını çöz; çözülenler listeden çıkar.'); return; } render(); window.scrollTo(0, 0); }); } };
 function resolveKey(key) {
   if (key.startsWith('bank#')) { const t = BMAP[key.slice(5)]; return t ? { key, e: t, src: 'Pratik: ' + t.title, go: 'task', goId: t.id } : null; }
   if (key.startsWith('exam:')) { const m = key.match(/^exam:(.+)#(\d+)$/); const x = m && XMAP[m[1]]; const q = x && x.qs[+m[2]]; return q ? { key, e: q, src: 'Sınav: ' + x.title, go: 'exam', goId: x.id } : null; }
@@ -744,7 +764,7 @@ VIEWS.profile = { html() {
   $('[data-theme]', m).addEventListener('change', ev => { P.theme = ev.target.value; applyTheme(); save(); });
   $('[data-level]', m).addEventListener('change', ev => { P.level = ev.target.value; save(); render(); });
   $('[data-goal]', m).addEventListener('change', ev => { P.goal = ev.target.value; save(); render(); });
-  m.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.act === 'prog-export') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([JSON.stringify({ app: 'kesit-python', v: 1, date: today(), data: P }, null, 1)], { type: 'application/json' })); a.download = 'kesit-python-ilerleme-' + today() + '.json'; a.click(); P.bkDone = validDone(); save(); } if (b.dataset.act === 'prog-reset') { if (confirm('Tüm ilerleme silinsin mi? Bu geri alınamaz.')) { replaceProgress({ welcomed: true, sifirlandi: Date.now() }); toast('İlerleme silindi.'); } } });
+  m.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.act === 'prog-export') yedekIndir(); if (b.dataset.act === 'prog-reset') { if (confirm('Tüm ilerleme silinsin mi? Bu geri alınamaz.')) { replaceProgress({ welcomed: true, sifirlandi: Date.now() }); toast('İlerleme silindi.'); } } });
   m.addEventListener('change', ev => { const el = ev.target; if (el.dataset.act === 'prog-import' && el.files[0]) { const r = new FileReader(); r.onload = () => { let o; try { o = JSON.parse(r.result); } catch (e) { toast('Bu dosya okunamadı: geçerli bir JSON değil. Hiçbir şey değiştirilmedi.'); el.value = ''; return; } const c = checkBackup(o); if (c.err) { toast(c.err); el.value = ''; return; } const added = mergeProgress(c.data); render(); toast('Yedek bu cihazdakiyle birleştirildi' + (added ? ': ' + added + ' ders eklendi.' : '.')); }; r.readAsText(el.files[0]); } });
 } };
 
@@ -762,11 +782,12 @@ document.addEventListener('click', ev => {
 });
 E.onState(() => renderStats());
 if (window.KESIT_GEZINME) KESIT_GEZINME.kur('python', () => { if (!P.last && !hasProgress()) return null; const l = devamDersi(); return l && { ad: l.title, adres: '#/lesson/' + l.id, sira: l.id !== P.last }; });
-window.PY_CORE = { hasProgress, C_LINKS, busyHTML, optOrder, validDone, issueLink, issueUrl, curriculumHTML, fmtN, familyHTML, pathStat, lessonRow, P, save, esc, go, render, renderNav, renderStats, toast, codebox, hl, editor, bindEditor, outHTML, engineFail, lvBadge, lvName, addXP, noteWrong, noteRight, needsOf, exView, exMount, codeExView, mountCodeEx, VIEWS, NAV, ICON, V, LESSONS: ORDERED, LMAP, PATHS, PMAP, BANK, BMAP, EXAMS, lessonState, today, replaceProgress, storeOk, streak, DAILY_GOAL, $, $$ };
+window.PY_CORE = { KAYIT, hasProgress, C_LINKS, busyHTML, optOrder, validDone, issueLink, issueUrl, curriculumHTML, fmtN, familyHTML, pathStat, lessonRow, P, save, esc, go, render, renderNav, renderStats, toast, codebox, hl, editor, bindEditor, outHTML, engineFail, lvBadge, lvName, addXP, noteWrong, noteRight, needsOf, exView, exMount, codeExView, mountCodeEx, VIEWS, NAV, ICON, V, LESSONS: ORDERED, LMAP, PATHS, PMAP, BANK, BMAP, EXAMS, lessonState, today, replaceProgress, storeOk, streak, DAILY_GOAL, $, $$ };
 /* Diğer modüller (arena, mülakat, veri setleri) kendi görünümlerini kaydettikten sonra ilk çizim yapılır */
 /* İlk çizim: tüm betikler (app2.js'teki Arena, Mülakat, Sık hatalar, Yapay Zekâ görünümleri dahil) yüklendikten sonra.
    setTimeout(0) yavaş ağda sonraki betik inmeden çalışabiliyor ve #/mistakes gibi adresler ana sayfaya düşüyordu. */
-const _init = () => { applyTheme(); fromHash(); render();
+const _init = () => { if (!KESIT_STORAGE.isBlocked() && tekrarHazirla()) save(); applyTheme(); fromHash(); render();
+  if (!KESIT_STORAGE.isBlocked()) KAYIT.hatirlat({ ilerlemeVar: () => !window.claude && hasProgress(), indir: yedekIndir });
   /* Boşta: son açılan dersin ve sıradakinin modülünü önceden indir (yayın paketinde) */
   setTimeout(() => { try { const l = LMAP[P.last] || ORDERED[0]; const n = l ? ORDERED[l._i + 1] : null; govdeYukle([gEksik(l), gEksik(n)].filter(Boolean)).catch(() => {}); } catch (e) {} }, 1500); };
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', _init); else setTimeout(_init, 0);
