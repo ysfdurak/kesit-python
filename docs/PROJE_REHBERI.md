@@ -100,3 +100,13 @@ Sunucu yok. `python3 tools/ghpack.py` → `gh/kesit-python/` → `main` dalına 
 | 2026-12-10 | Yeni ders `llm-async-arac` (Claude async tools: running sonucu, wait aracı, Models API desteği, async/senkron kararı, riskli araç kilidi), 5 kod görevi; `llm-api` dersinden bağlantı |
 | 2026-12-21 | Güncellik: yeni ders `python-315` (Python 3.15: lazy import, frozendict, sentinel, comprehension içinde yıldız; 5 seçmeli, 3 kod görevi 3.12 karşılığıyla); `polars-duckdb` dersine Polars 2 (akış motoru, satır sırası, diske taşma, Map, collect_schema) ve DuckDB 2.0 LTS (VARIANT, 1.4 desteğinin sonu) bölümleri, 3 seçmeli ve 2 kod görevi |
 | 2026-12-22 | Seri ve sertifika tarihi cihazın gününe göre: gece 00.00–03.00 arası çalışma bir önceki güne yazılıyordu. |
+
+## Ortak gezinme (24 Aralık 2026)
+
+Ortak gezinme (kullanıcı kararı, 24 Aralık 2026): sol üstte "‹ Kesit", alt menünün ilk adı uygulamanın adı, her dersin sonunda Önceki/Sonraki (ders bitmese de), kaldığın ders `kesit.son.*` anahtarına yazılır ve Kesit ana sayfasındaki kart doğrudan o dersi açar. Uygulamanın ana sayfası da aynı dersi önerir.
+
+- **Neden ortak dosya?** `ortak-gezinme.js` beş depoda aynıdır. Çıkışta (`pagehide` ve ekran gizlenince) son ders yazılır; her tıklamada yazmak gereksiz iş olurdu, yalnız kapanışa güvenmek telefonda kayıp yaratırdı.
+- **Neden ayrı anahtar?** İlerleme kaydına karışmaz: yedeğe girmez, bozulursa yalnız kart sadeleşir. Kart adresi `#` ile başlamıyorsa kullanılmaz.
+- **Kurum kurulumu:** uygulama başka adresteyse "‹ Kesit" gizlenir; kullanıcı kurum ağının dışına götürülmez.
+- **Çakışma neden yok?** Ana sayfanın service worker'ı kök kapsamdadır, uygulamalarınki daha dardır; tarayıcı dar olanı seçer. Herkes yalnız kendi adlı önbelleği siler.
+- **Mülakat sorusu:** "Beş ayrı uygulamayı tek uygulama gibi nasıl gösterdin?" Tek alan adı, tek manifest, ortak küçük bir sözleşme (`kesit.son.*`, `kesit.ozet.*`); kodlar ayrı depolarda kaldı.
