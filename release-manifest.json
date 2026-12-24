@@ -23,20 +23,20 @@
   "files": {
     "exams.js": "91d935f2a7b4cd2fa517a36a5a93f5a3729d0930efc36c7f20e5696e99c1d34d",
     "icon-512-maskable.png": "7d6362bf905215994073ec8c641638a0362d32b5ac2231f2abe5f26407b7c091",
-    "sw.js": "7a301dd91b73291d275365fb28ceb77afe67feca5f370064bb7bbefff14e213a",
+    "sw.js": "7514769f70ed30b0d84cf1dbe422942e266be26888219551084b3247a0fa1ba4",
     "interview.js": "97ad7aab971d315d46947984f3a9884a4945aa0683963fd7899e690209509e2e",
     "recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "icon-192.png": "c331edf7ac8249ec9e521bf2ed55e59b2b13fb8a20838db4cbceefd4e85d2f06",
     "levels.js": "1f4f2d702cf87b84f3fb5de781b233abf5e25992563956088f5d2ae9c465a854",
-    "app2.js": "4da2ddca702da85e9327672ce747f40f6a79374a11971f8fd1489227ae22de81",
+    "app2.js": "2ec382af94c684923ca0ed373c0acc9dfdcd8484fb683d563e144764a3fd96d5",
     "LICENSE.md": "eb182f21b6afad27726556b57c249818b7e5bc57037e8dacc06e4754e939cc2d",
     "README.md": "deb9445bd82daed36c39e5ca08801f0b8b71c223aa92d8d7717238a8d4d628cb",
     "arena.js": "158ba1b5d487b54c247ab1a19f06ad992198988fdcd9282783e4d6b15d044662",
     "apple-touch-icon.png": "41a89750bb1b70b3d71b49fc4b45f9b10c9d49c0be3dfbcc47c7c3c4a538749c",
-    "engine.js": "cd16feb5abd35e3453f6c036b6e70747222347f5c60c6fac6e4ed90ed7c2b5ee",
+    "engine.js": "2c5b8b39eca8d7175c9855017fb227e1999b190bb191fc9a27d8d35987b132d2",
     "mistakes.js": "c436584013010d2f61423984514b1de5467ffa760814feb2043be25d4309ca8e",
     "icon-512.png": "b19908a8d28be7aef125fa3c3caacdbbddb85ab86a777e0db26490b650e18ee2",
-    "pyworker.js": "6f1eb7030eec49710dbee1e9ab9440184220481d0e11000a8b443ba7d954040e",
+    "pyworker.js": "6770f21c52019e4f7e9fa08cc52fdc74fb99318228fe67a38c209b7b162109e5",
     "app.js": "a4cbf065ac8d5363c11af1b360116e70f61cb40e4c064c31b254a597cb8ac781",
     "og.png": "ca1574fb61d18b12862ec6c392a61ca04d4c93f7029f093537586e83b675e83f",
     "LICENSE-ICERIK.md": "2e6e1bf83e923626d3b42a2fce6b25741e418d608ffc89c43adbc34f38f8a349",
@@ -327,6 +327,16 @@
         "govde/*"
       ],
       "note": "Yan menüde Ctrl+K ders araması (KPY-06); telefonda Dersler ve Pratik listesi katlanır (KSQ-04 türdeşi); 186 görevde sınır testi (KPY-01)."
+    },
+    {
+      "date": "2026-12-24",
+      "files": [
+        "app2.js",
+        "engine.js",
+        "pyworker.js",
+        "sw.js"
+      ],
+      "note": "Arena: gizli test üretecinin çıktısı kesilmez; 21 problemde doğru çözüm reddediliyordu."
     }
   ]
 }
