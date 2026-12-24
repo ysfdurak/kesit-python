@@ -1,5 +1,5 @@
 /* Kesit Python — portföy sürümü: karşılama kapıları, Hakkında, geri bildirim formu, ders yorumları (Giscus),
-   ziyaret sayacı (GoatCounter, çerezsiz), kalıcı depolama isteği ve yedekleme hatırlatması.
+   ziyaret sayacı (GoatCounter, çerezsiz) ve yedekleme hatırlatması.
    Ayarlar config.js (window.KESIT_CONFIG) içinde; boş bırakılan özellik görünmez. */
 (function () {
 'use strict';
@@ -33,10 +33,6 @@ function gcInit() {
 function gcSend(v) { if (!GC.code) return; if (GC.ready && window.goatcounter && window.goatcounter.count) { try { window.goatcounter.count(v); } catch (e) {} } else if (GC.q.length < 50) GC.q.push(v); }
 function gcPage() { if (!GC.code) return; const path = location.pathname + (location.hash || ''); if (path === GC.last) return; GC.last = path; gcSend({ path, title: document.title }); }
 
-/* Kalıcı depolama */
-let persistAsked = false;
-window.addEventListener('py-saved', () => { if (persistAsked) return; persistAsked = true; try { if (navigator.storage && navigator.storage.persist) navigator.storage.persisted().then(ok => ok || navigator.storage.persist()).catch(() => {}); } catch (e) {} });
-
 /* Ana sayfa: karşılama kapıları ve yedekleme hatırlatması */
 const doneCount = () => C.validDone();
 function welcomeHTML() {
@@ -48,7 +44,7 @@ function welcomeHTML() {
     '</div></section>';
 }
 function backupHTML() {
-  const d = doneCount(); if (window.PY_SYNC || d < 10 || d - (P.bkDone || 0) < 10) return '';
+  const d = doneCount(); if (C.KAYIT.gecikme() || window.PY_SYNC || d < 10 || d - (P.bkDone || 0) < 10) return '';
   return '<section class="panel bkcard"><div class="grow"><b>İlerlemeni yedekle</b><span class="muted" style="font-size:.88rem">' + d + ' ders bitirdin. İlerlemen bu tarayıcıda saklanıyor; İlerlemem sayfasından yedeği indirirsen kaybolmaz, başka cihazda da devam edersin.</span></div><button type="button" class="btn sm pri" data-kbk="1">İlerlemem’e git</button></section>';
 }
 const homeBase = VIEWS.home.html;

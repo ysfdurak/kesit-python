@@ -9,20 +9,22 @@
     "Chromium ilk görev / ilk ekran axe kontrolü"
   ],
   "files": {
-    ".github/workflows/progress-quality.yml": "b0c7092fcee25c7281086b1841db6d7a33b3c155985389cae6fbd6f78d715d12",
+    ".github/workflows/progress-quality.yml": "41a18bd094cbdf278f1f651a13476516d7f9cd64894eb8b0cbabeb35e260f188",
     "kaynak/recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "tests/artifact.cjs": "1ab82740817f37d2934e90f25997c4a6e7d07d50138d538c70de82f27fa0ddfc",
     "tests/recovery.cjs": "9990ef25ded436773fef0d4659d287bdbb3a3caa94817eb768a0b4ac129a31f8",
     "belgeler/AUDIT.md": "f336741624ad00d157d3208781fa4f9f5b58dcb8bf02a9d973a0a5ecbc43819e",
-    "kaynak/app.js": "a4cbf065ac8d5363c11af1b360116e70f61cb40e4c064c31b254a597cb8ac781",
-    "kaynak/index.html": "79e4737e78ce649607a757b641aa464c1755ab634f12c70ad32f64e0ca9e50fb",
+    "kaynak/app.js": "fc59a7a93e5e2d717a64696efeb8638c41317ca7de135bc75c9c49d941e41dba",
+    "kaynak/index.html": "8b5026d9ca86635544ef479a3edc4a128361a9ccb432f3b3aaf97c1803c06311",
     "kaynak/sync.js": "ddb04af7b67ed2a3f3f126002742f94c7d2ff44583df6760b7b3b91be8588f4b",
-    "tools/build.py": "dc35ec8787a2742c0de4a06ddb19aec6db03f8723ce8a6cd4e515ad492e46fcd",
+    "tools/build.py": "60f0da6444de87b6869ab8d1459d163d1166535da51fe7f3c223a8dd838a9bdc",
     "vaka/depo/index.html": "5ebe73303844bcf60641bca07aaa94bf77852a6b065f03935715c23538141a51",
     "vaka/depo/beklenen.json": "491c33107a7dc22aaa897c1b219a012510b2e224e889e257b2be7a6342a426f3",
     "tests/vaka_depo.py": "0f92c75629101d2b0900776e83742c0a5bc5d0dca438bbf26a8c5fe182d9421d",
     "kaynak/v2/i1/pandas-3.js": "75ce9a9375fb57e1ed014b3f0b03b4d52afc6c949e03b2d2c8b8018585f93664",
-    "kaynak/ortak-gezinme.js": "0f51430964d2d4c3db9a02a06dc3404f5f255e8bf95490d99d79e2fa0b10b78b"
+    "kaynak/ortak-gezinme.js": "0f51430964d2d4c3db9a02a06dc3404f5f255e8bf95490d99d79e2fa0b10b78b",
+    "kaynak/kesit-kayit.js": "62e162059f150e58dcc00d368dcb213154bf22839359857ab97091a2edb4b69e",
+    "kaynak/kesit-tekrar.js": "031505e2761ef068e932445e583ba7deee41cfaf192ab83c47037197502988f6"
   },
   "patches": [
     {
@@ -119,6 +121,18 @@
         "pyworker.js"
       ],
       "note": "Arena: gizli test üretecinin çıktısı kesilmez; 21 problemde doğru çözüm reddediliyordu."
+    },
+    {
+      "date": "2026-12-24",
+      "files": [
+        "kaynak/app.js",
+        "kaynak/portfolio.js",
+        "kaynak/index.html",
+        "kaynak/kesit-kayit.js",
+        "kaynak/kesit-tekrar.js",
+        "tools/build.py"
+      ],
+      "note": "Tekrar ortak kurala geçti (KPY-03); ortak kayıt parçası ve 30 günlük yedek hatırlatması (KGH-01, KGH-05). Önceki yayının dolu kaydı, yanlış listesi ve yedeği alan alan aynı açılıyor."
     }
   ]
 }

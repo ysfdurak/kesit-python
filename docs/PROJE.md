@@ -81,6 +81,15 @@ Kod görevinin alanları: `start` (editörde hazır gelen kod), `sol` (örnek ç
 
 **İlerleme anahtarı:** Çözülen görev, kimliğiyle (`ilk-program-2` gibi) kaydedilir. Kimlik değişirse öğrencinin kaydı boşa düşer; bu yüzden var olan kimliğe dokunulmaz.
 
+**İlerlemeyi kim yazıyor?** `kaynak/kesit-kayit.js`. Bu dosya beş Kesit'te aynıdır, kaynağı ysfdurak.com deposunda `sablonlar/kesit-cekirdek/`. Beş mağazanın aynı kasayı kullanması gibi: kasa bir yerde onarılır, hepsinde düzelir. Kopyayı elle değiştirirsen `tests/kesit-cekirdek.cjs` durdurur. Tarayıcının yeri dolarsa önce yarım taslaklar kayıttan çıkar, ilerleme yazılır ve ekranda söylenir. 30 gündür yedek almayan kişiye sayfanın üstünde şerit çıkar.
+
+**Tekrar (24 Aralık 2026):** Çözülen her ders ve pratik görevi 1, 3, 7, 16 ve 35 gün sonra yeniden gelir (`kaynak/kesit-tekrar.js`). Yanlış yapılan ertesi güne döner.
+
+- **Yanlış yol:** yalnız yanlış yapılanı sormak. Python öyleydi; ilk seferde doğru çözülen görev bir daha hiç gelmiyor, yanlış da üç doğrudan sonra siliniyordu. Oysa üç hafta sonra unutulan şey çoğu zaman bir kez doğru yapılmış olandır. Depo sayımı gibi: yalnız eksik çıkan rafı değil, her rafı aralıklı sayarsın.
+- **Eski kayıt:** `{due, iv, n, ok}` biçimindeki yanlış listesi açılışta yeni biçime çevrilir. Gelecek gün ve yanlış sayısı aynı kalır. Daha önce çözülmüş görevler günde 10'ar dağıtılır.
+- **Girmeyenler:** Sınav sorusu yalnız yanlış yapılınca girer. "Kendi bilgisayarında yap" görevi denetlenemediği için girmez.
+- **Çözülmüş kod görevi boş açılır:** Eski çözüm ekranda dursaydı tekrar değil kopya olurdu. Derste yazdığın çözüm yerinde kalır.
+
 ## 5. Teknoloji seçimleri
 
 | Seçim | Neden | Elenen ve nedeni |
@@ -197,6 +206,8 @@ assert stok_dus({"U-9": {"ad": "Su", "stok": 6}}, ...) == [], "Sınır: stok tam
 | `tests/soru-denetimi.cjs` | Konuyu bilmeyen biri şıkların biçiminden cevabı bulamaz | `kaynak` CI |
 | `tests/vaka_depo.py` | Depo vakasının çözümü | İki dalda da |
 | `tests/tarayici_on_test.py` | İki sekme, geri alma, bozuk yedek (gerçek tarayıcı) | İki dalda da |
+| `tests/kayit_test.py` | Önceki yayının dolu kaydı (2.028 alıştırma, 155 yanlış) ve yedeği eksiksiz açılır, tekrar kuralı, dolu depo, iki sekme, yedek hatırlatması | İki dalda da |
+| `tests/kesit-cekirdek.cjs` | Ortak kayıt ve tekrar dosyaları kaynakla aynı | İki dalda da |
 | `tests/motor_paketi.py` | Kurum paketi internet kesikken çalışır | `main` CI |
 | `tests/ekran/` | Ekranlar telefonda ve bilgisayarda; taşma, sayı eşitliği, dil | İki dalda da |
 | `tools/verify.py` | Bütün çözümler geçer, hazır kod tek başına geçmez | CI, dört paralel iş (`icerik-denetimi.yml`, kaynak dalı) |
@@ -300,3 +311,4 @@ Sol üstte "‹ Kesit", her dersin sonunda Önceki/Sonraki. Kaldığın ders `ke
 | 2026-12-24 | Hazır import tamamlama, "yazdır" diyen üç görevde çıktı denetimi, sekmede ders adı; bu belge `PROJE_REHBERI.md` yerine `PROJE.md` oldu ve baştan yazıldı |
 | 2026-12-24 | Sınır denetimi: 186 göreve sınır testi, `tools/sinir.py`; bütün içerik CI'da; yan menüde Ctrl+K ders araması; telefonda Dersler ve Pratik katlanıyor (60 → 4, 70 → 9 ekran boyu) |
 | 2026-12-24 | Arena: büyük girdili gizli testin girdisi 2 milyon karakterde kesiliyordu, 21 problemde doğru çözüm kabul edilmiyordu; düzeldi. Pyodide 314 denendi, 11 görev geçmediği için yükseltilmedi (`belgeler/PYODIDE-314-GECIS.md`) |
+| 2026-12-24 | Tekrar beş Kesit'in ortak kuralına geçti: çözülen her görev gelir, yalnız yanlışlar değil. Ortak kayıt parçası, 30 günlük yedek hatırlatması. Ders: kayıt biçimi değişmeden önce yayındaki sürümün kendi koduyla dolu bir kayıt yazdırıldı ve yeni sürümde alan alan karşılaştırıldı |
