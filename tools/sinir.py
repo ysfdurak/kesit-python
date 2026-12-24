@@ -93,7 +93,7 @@ def main():
     for m in PAKET.split():
         try: __import__(m)
         except Exception as h: print('paket yok:', m, h)
-    t0 = time.time(); acik = {}; yeni = []; kapanan = []; red = []; n = nt = ng = 0
+    t0 = time.time(); acik = {}; yeni = []; kapanan = []; red = []; n = na = nt = ng = 0
     for ad, e in [g for j, g in enumerate(gorevler()) if j % kac == parca - 1]:
         if not e.get('sol') or (not e.get('tests') and e.get('expect') is None): continue
         L = list(karsilastirmalar(e['sol']))
@@ -105,14 +105,14 @@ def main():
         for satir, metin, deg, kod, ters in L:
             n += 1; k = (ad, metin, deg)
             if gecti(e, kod, sure)[0]:
-                acik.setdefault(ad, []); [metin, deg] in acik[ad] or acik[ad].append([metin, deg])
+                na += 1; acik.setdefault(ad, []); [metin, deg] in acik[ad] or acik[ad].append([metin, deg])
                 if k not in bilinen: yeni.append(f'{ad} satır {satir}: {metin}  {deg}')
             elif k in bilinen: kapanan.append(k)
             if ters:
                 nt += 1; ok, r = gecti(e, ters)
                 if not ok: red.append(f"{ad} satır {satir}: ters yazılmış doğru kod reddedildi: {metin}: {(r['err'] or 'çıktı farklı')[-300:]}")
     kapanan = [k for k in kapanan if list(k[1:]) not in acik.get(k[0], [])]
-    print(f'{ng} görev, {n} karşılaştırma: {n - sum(map(len, acik.values()))} kaydırma yakalanıyor, {sum(map(len, acik.values()))} açık; {nt} ters yazılmış doğru kod denendi ({time.time() - t0:.0f} sn)')
+    print(f'{ng} görev, {n} karşılaştırma: {n - na} kaydırma yakalanıyor, {na} açık ({sum(map(len, acik.values()))} kayıt); {nt} ters yazılmış doğru kod denendi ({time.time() - t0:.0f} sn)')
     if yaz:
         with open(LISTE, 'w', encoding='utf-8') as f: f.write('{\n' + ',\n'.join(json.dumps(a, ensure_ascii=False) + ': ' + json.dumps(L, ensure_ascii=False) for a, L in sorted(acik.items())) + '\n}\n')
         print('yazıldı:', LISTE); yeni = []
