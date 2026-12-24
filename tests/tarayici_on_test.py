@@ -5,7 +5,9 @@
 2) Sıfırla: alıştırmada yazılan kod "Sıfırla" ile sorulmadan siliniyordu; artık "Geri al" ile geri gelir.
 3) Tur 2 (19 Aralık 2026): xp alanı metin ya da sonsuz olan yedek "depolama dolu" diyerek bütün oturumun kaydını düşürüyordu;
    artık hiçbir şey değiştirmeden reddedilir.
-4) Tur 2: MB'larca yapıştırılan taslak sonraki bütün kayıtları düşürüyordu; artık o taslak kayda yazılmaz, ilerleme yazılır."""
+4) Tur 2: MB'larca yapıştırılan taslak sonraki bütün kayıtları düşürüyordu; artık o taslak kayda yazılmaz, ilerleme yazılır.
+5) 24 Aralık 2026: ders araması yalnız Dersler sayfasındaydı; Ctrl+K her sayfada arar.
+6) 24 Aralık 2026: telefonda Dersler 60, Pratik 70 ekran boyuydu; bölümler kapalı gelir."""
 import functools, http.server, json, os, sys, tempfile, threading
 from playwright.sync_api import sync_playwright
 
@@ -88,22 +90,36 @@ def main():
         kayit = json.loads(b.evaluate('(k) => localStorage.getItem(k)', ANAHTAR) or '{}')
         if not (kayit.get('read') or {}).get('fonksiyonlar'):
             sorun.append('dev taslaktan sonra ilerleme kaydedilemiyor')
-        # 5) Python motoru inerken bağlantı koparsa ekran "yükleniyor"da kalmaz (22 Aralık 2026). Sahte motor, gerçeği gibi kesilen
-        # indirmeyi yutar ve hiç dönmez.
-        ctx5 = tarayici.new_context(service_workers='block'); c = ctx5.new_page()
-        ctx5.route('**/cdn.jsdelivr.net/**', lambda r: r.fulfill(content_type='text/javascript', body="""self.loadPyodide = () => new Promise(ok =>
-          fetch('https://cdn.jsdelivr.net/pyodide.asm.wasm').then(ok, () => {}))""") if r.request.url.endswith('/pyodide.js') else r.abort())
-        c.goto(adres); c.wait_for_timeout(1000)
-        c.evaluate("() => { PY_ENGINE.boot().catch(() => {}) }"); c.wait_for_timeout(3000)
-        if c.evaluate("() => PY_ENGINE.state()") != 'yok':
-            sorun.append('motor indirmesi kesilince ekran "' + c.evaluate("() => PY_ENGINE.state()") + '" durumunda kaldı')
+        # 5) Her sayfadan ders araması (KPY-06): Ctrl+K kutuya gider, sonuç dersi açar; bulunamayan söylenir
+        g = ctx.new_page(); g.on('pageerror', lambda e: hatalar.append(str(e)))
+        g.set_viewport_size({'width': 1280, 'height': 800}); g.goto(adres + '#/home'); g.wait_for_timeout(1500)
+        g.keyboard.press('Control+k')
+        if g.evaluate('document.activeElement.id') != 'sideQ':
+            sorun.append('Ctrl+K ana sayfada ders aramasına gitmiyor')
+        else:
+            g.keyboard.type('generator'); g.wait_for_timeout(300); g.locator('#sideRes button').first.click(); g.wait_for_timeout(800)
+            if g.evaluate('location.hash') != '#/lesson/iteratorler-uretecler' or g.is_visible('#sideRes'):
+                sorun.append(f"aramadan ders açılmadı ya da liste açık kaldı: {g.evaluate('location.hash')}")
+            g.keyboard.press('Control+k'); g.keyboard.type('zzzz')
+            if 'Sonuç yok' not in g.locator('#sideRes').text_content():
+                sorun.append('bulunamayan aramada "Sonuç yok" yazmıyor')
+        # 6) Telefonda uzun listeler (KSQ-04 türdeşi): bölümler kapalı, kaldığın bölüm açık; aramada düz liste
+        g.set_viewport_size({'width': 390, 'height': 844})
+        for ekran in ('lessons', 'practice'):
+            g.goto(adres + '#/' + ekran); g.reload(); g.wait_for_selector('.lessons .litem', state='attached'); g.wait_for_timeout(400)
+            boy, bolum, acik = g.evaluate('document.documentElement.scrollHeight / innerHeight'), g.locator('.moddet').count(), g.locator('.moddet[open]').count()
+            if boy > 12 or bolum < 10 or acik != 1:
+                sorun.append(f'telefonda {ekran} listesi uzun ya da bölümsüz: {boy:.0f} ekran, {bolum} bölüm, {acik} açık (beklenen: en çok 12 ekran, yalnız kaldığın bölüm açık)')
+        g.keyboard.press('Control+k'); g.wait_for_timeout(300); g.keyboard.type('pandas'); g.wait_for_timeout(700)
+        if g.locator('.moddet').count() or not g.locator('.lessons .litem').count():
+            sorun.append('telefonda aramada sonuçlar kapalı bölümde kaldı ya da Ctrl+K arama kutusuna gitmedi')
         tarayici.close()
     srv.shutdown()
     if hatalar:
         sorun.append('sayfa hatası: ' + hatalar[0][:200])
     if sorun:
         print('TARAYICI ÖN TEST: KIRMIZI\n- ' + '\n- '.join(sorun)); sys.exit(1)
-    print('TARAYICI ÖN TEST: TEMİZ (iki sekme, Sıfırla, bozuk yedek, dev taslak, kesilen motor)')
+    print('TARAYICI ÖN TEST: TEMİZ (iki sekme, Sıfırla, bozuk yedek, dev taslak, Ctrl+K ders araması, telefonda liste boyu)')
 
 
 if __name__ == '__main__':

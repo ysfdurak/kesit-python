@@ -152,6 +152,19 @@ button.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink);
 .lvl-head{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
 .mod-head{padding:10px 14px 6px; font-size:.75rem; text-transform:uppercase; letter-spacing:.09em; font-weight:600; color:var(--muted); border-top:1px solid var(--line); background:var(--surface-2)}
 .mod-head:first-child{border-top:0; border-radius:var(--r) var(--r) 0 0}
+.moddet{border-top:1px solid var(--line)} .moddet:first-child{border-top:0}
+.moddet>summary{border-top:0; min-height:48px; padding:8px 14px; display:flex; align-items:center; gap:10px; cursor:pointer; list-style:none; color:var(--ink); font-size:.8rem; letter-spacing:.04em}
+.moddet>summary::-webkit-details-marker{display:none}
+.moddet>summary small{margin-left:auto; font-weight:400; letter-spacing:0; white-space:nowrap}
+.moddet>summary::after{content:"\25BE"; color:var(--muted)} .moddet:not([open])>summary::after{transform:rotate(-90deg)}
+.moddet+.moddet>summary, .lvhead+.moddet>summary{border-radius:0}
+.side-search{position:relative}
+.side-search input{width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); font:inherit; font-size:.88rem; color:var(--ink)}
+.sq-res{position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:40; background:var(--surface); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); max-height:60vh; overflow:auto; display:flex; flex-direction:column; padding:6px}
+.sq-res[hidden]{display:none}
+.sq-res button{display:block; width:100%; text-align:left; border:0; background:none; color:var(--ink); font:inherit; font-size:.86rem; padding:7px 8px; border-radius:7px; cursor:pointer}
+.sq-res button:hover{background:var(--surface-2)} .sq-res small{display:block; color:var(--muted); font-size:.75rem}
+.sq-res .sq-h{font-size:.75rem; text-transform:uppercase; letter-spacing:.09em; font-weight:700; color:var(--muted); padding:6px 8px 2px}
 .filters{display:flex; gap:8px; flex-wrap:wrap}
 .filters button{border:1px solid var(--line); background:var(--surface); padding:6px 12px; border-radius:99px; font-size:.84rem; font-weight:500; color:var(--muted)}
 .filters button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
