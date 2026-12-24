@@ -8,9 +8,10 @@ Tüm alıştırmaları gerçek CPython ile denetler:
   order   : plain: true ise kod değil adım listesidir, çalıştırılmaz
   local   : kendi bilgisayarında görevi: yönerge dolu olmalı; .py dosyası varsa sözdizimi denetlenir
 Ders uzantıları (window.PY_EXT = [{id, ex:[...]}]) ilgili derse eklenerek denetlenir.
-Kullanım: python3 verify.py dosya1.js [dosya2.js ...]   (-q: yalnız özet ve hatalar)
+Kullanım: python3 verify.py [dosya1.js ...]   (dosya yoksa kaynak/ içeriğinin tamamı)
+  PARCA=2/4: öğelerin yalnız dörtte biri (CI dört işte paralel koşar); VW: iş parçacığı, VT: süre çarpanı
 """
-import json, subprocess, sys, textwrap, os, re
+import glob, json, subprocess, sys, textwrap, os, re, time
 from concurrent.futures import ThreadPoolExecutor
 
 DUMP = r'''
@@ -101,8 +102,8 @@ RUNNER = RUNNER.replace('__KOK__', KOK.replace('\\', '/'))
 RUNNER = RUNNER.replace('__HAZIR_IMPORT__', re.search(r'# --- hazir import[^\n]*\n(.*?)# --- /hazir import', open(KOK + '/kaynak/pyworker.js', encoding='utf-8').read(), re.S).group(1))
 
 
-def py(code, tests='', stdin=None, raw=None, timeout=60, start=None):
-    timeout = timeout * int(os.environ.get("VT","1"))
+def py(code, tests='', stdin=None, raw=None, timeout=60, start=None, carpan=True):
+    if carpan: timeout = timeout * int(os.environ.get("VT","1"))
     import tempfile
     with tempfile.TemporaryDirectory() as td:
         p = subprocess.run([sys.executable, '-I', '-c', RUNNER], input=json.dumps({'code': code, 'tests': tests, 'stdin': stdin, 'raw': raw, 'start': start}), capture_output=True, text=True, timeout=timeout, cwd=td)
@@ -114,13 +115,16 @@ def norm(s): return '\n'.join(l.rstrip() for l in str(s).replace('\r\n', '\n').s
 def check_code(e):
     if not e.get('sol'): return False, 'sol yok'
     if not e.get('tests') and e.get('expect') is None: return False, 'tests/expect yok'
-    r = py(e['sol'], e.get('tests') or '', e.get('stdin'), start=e.get('start'))
+    t0 = time.time(); r = py(e['sol'], e.get('tests') or '', e.get('stdin'), start=e.get('start')); sure = time.time() - t0
     if r['err']: return False, r['err'][-900:]
     if e.get('expect') is not None and norm(r['out']) != norm(e['expect']):
         return False, f"çıktı farklı:\n--- beklenen ---\n{norm(e['expect'])}\n--- gelen ---\n{norm(r['out'])}"
     st = e.get('start')
     if st and st.strip():
-        r2 = py(st, e.get('tests') or '', e.get('stdin'))
+        # Hazır kod bilerek sonsuz döngüde olabilir (bank#b-030): listeye durmadan ekleyen döngü 3 dakikada CI makinesinin belleğini
+        # bitiriyordu. Çözümün süresinin birkaç katında bitmeyen hazır kod testi geçmemiş sayılır.
+        try: r2 = py(st, e.get('tests') or '', e.get('stdin'), timeout=max(10, 4 * sure), carpan=False)
+        except subprocess.TimeoutExpired: return True, ''
         passed = not r2['err'] and (e.get('expect') is None or norm(r2['out']) == norm(e['expect']))
         if passed: return False, 'start kodu testleri zaten geçiyor (görev öğrenciye iş bırakmıyor)'
     return True, ''
@@ -320,9 +324,16 @@ def run_item(it):
         return (name,) + {'mc': check_mc, 'local': check_local, 'code': check_code, 'predict': check_predict, 'order': check_order, 'arena': check_arena, 'interview': check_interview, 'mistake': check_mistake}[kind](e)
     except subprocess.TimeoutExpired: return name, False, 'zaman aşımı (60 sn)'
 
+def icerik():
+    """Yayımlanan içeriğin bütün kaynak dosyaları."""
+    k = KOK + '/kaynak/'
+    return [k + f for f in ('c_temel.js', 'c_orta.js', 'c_ileri.js', 'bank.js', 'exams.js')] + sorted(glob.glob(k + 'v2/*/*.js')) + sorted(glob.glob(k + 'v3/*/*.js'))
+
+
 def main():
     files = [f for f in sys.argv[1:] if not f.startswith('-')]
-    if not files and not os.environ.get('ITEMS'): print(__doc__); sys.exit(1)
+    if not files: files = icerik()
+    t0 = time.time()
     if os.environ.get('ITEMS'):  # önceden dökülmüş içerik (node'suz makinede, ör. Windows denemesi)
         data = json.load(open(os.environ['ITEMS'], encoding='utf-8'))
     else:
@@ -334,6 +345,7 @@ def main():
         data = json.loads(p.stdout)
         if os.environ.get('DUMPITEMS'): json.dump(data, open(os.environ['DUMPITEMS'], 'w', encoding='utf-8'), ensure_ascii=False)
     items = collect(data)
+    if os.environ.get('PARCA'): i, n = map(int, os.environ['PARCA'].split('/')); items = [x for j, x in enumerate(items) if j % n == i - 1]
     with ThreadPoolExecutor(max_workers=int(os.environ.get("VW","8"))) as tp: res = list(tp.map(run_item, items))
     ok = bad = 0
     for name, good, msg in res:
@@ -344,7 +356,7 @@ def main():
         for e in l.get('ex') or []: types[e.get('t')] = types.get(e.get('t'), 0) + 1
     real = [l for l in data['lessons'] if not l.get('_orphan')]
     print(f"dersler={len(real)} uzantı-yetim={len(data['lessons']) - len(real)} pratik={len(data['bank'])} sınav={len(data['exams'])} arena={len(data.get('arena', []))} mülakat={len(data.get('interview', []))} hatalar={len(data.get('mistakes', []))} ders-alıştırma-türleri={types}")
-    print(f"denetlenen: PASS={ok} FAIL={bad}")
+    print(f"denetlenen: PASS={ok} FAIL={bad} ({time.time() - t0:.0f} sn)")
     sys.exit(1 if bad else 0)
 
 if __name__ == '__main__': main()

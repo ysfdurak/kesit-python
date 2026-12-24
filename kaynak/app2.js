@@ -77,7 +77,7 @@ async function caseList(a, withHidden) {
   for (let i = 0; i < (a.hidden || []).length; i++) {
     const c = a.hidden[i], key = a.id + '#' + i;
     if (c.gen) {
-      if (!GEN[key]) { const g = await E.run({ code: c.gen }); if (g.err) throw new Error('Test üreteci çalışmadı'); const s = await E.run({ code: a.sol, raw: g.out, needs: a.needs }); GEN[key] = { in: g.out, out: s.out }; }
+      if (!GEN[key]) { const g = await E.run({ code: c.gen, tam: true }); if (g.err) throw new Error('Test üreteci çalışmadı'); const s = await E.run({ code: a.sol, raw: g.out, needs: a.needs }); GEN[key] = { in: g.out, out: s.out }; }
       cs.push({ kind: 'Gizli ' + (i + 1), in: GEN[key].in, out: c.out != null ? c.out : GEN[key].out, big: true });
     } else cs.push({ kind: 'Gizli ' + (i + 1), in: c.in, out: c.out });
   }

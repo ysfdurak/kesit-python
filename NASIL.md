@@ -16,7 +16,7 @@ Bu dal (`kaynak`), `main`'deki her şeye ek olarak içeriği üretmekte kullanı
 
 ## Gereksinimler
 
-- Python 3.12+; doğrulama için: `pip install pandas numpy scikit-learn scipy statsmodels polars duckdb pyarrow pydantic jinja2 pyyaml matplotlib seaborn` (alıştırmaların kullandığı paketler)
+- Python 3.13; doğrulama için: `pip install -r tools/gereksinim.txt` (alıştırmaların kullandığı paketler, CI ile aynı sürümler)
 - Node.js 18+ (`node --check` ve Pyodide araçları için)
 - `npm install` → `pyodide@0.27.8`
 - Arayüz testi için: `pip install playwright && playwright install chromium`
@@ -48,7 +48,12 @@ Hepsi FAIL=0 / hata=0 vermelidir. Testler geçici bir klasörde çalışır; bü
 
 ```bash
 # 1) CPython: her alıştırmanın çözümü testleri geçmeli, başlangıç kodu geçmemeli; predict/order çıktıları, arena (örnek + gizli + gen testleri), mülakat kod çıktıları, sık hata kayıtları
-VW=2 VT=4 python3 tools/verify.py kaynak/c_temel.js kaynak/c_orta.js kaynak/c_ileri.js kaynak/bank.js kaynak/exams.js kaynak/v2/*/*.js kaynak/v3/*/*.js
+#    Dosya verilmezse içeriğin tamamı; PARCA=1/4 dörtte biri. CI (icerik-denetimi.yml) kaynak dalına gelen her içerik değişikliğinde dört parçayı koşar.
+VW=2 VT=4 python3 tools/verify.py
+
+# 1b) Sınır denetimi (KPY-01): çözümde >= yerine > gibi kaydırılmış kod testleri geçmemeli, ters yazılmış doğru kod geçmeli (CI, iki parça)
+#     "YENİ AÇIK" çıkarsa: metin sınırı açıkça söylüyorsa göreve tam sınır değeriyle assert ekle; söylemiyorsa --yaz ile listeye al
+python3 tools/sinir.py            # açık listesi: tools/sinir_acik.json
 
 # 2) Ders gövdelerindeki <pre class="py"> örnekleri (ders başına ortak ad alanında, sırayla)
 python3 tools/examples.py c_temel.js c_orta.js c_ileri.js n_temel.js n_orta.js n_ileri.js x_1.js x_2.js

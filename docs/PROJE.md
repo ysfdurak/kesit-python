@@ -142,6 +142,18 @@ assert "1750" in __cikti__.replace(".", "").replace(",", ""), "toplam değerini 
 
 Sayı ekranda geçiyorsa yazılış serbesttir.
 
+### Akış 3b: Sınır hatası (24 Aralık 2026)
+
+Görev "500 ve üzeri" derken `> 500` yazan kod bütün testleri geçiyordu, çünkü testlerin hiçbiri tam 500'ü denemiyordu. Depoda "en az 10 koli" kuralını yalnız 3 ve 50 koliyle denemek gibi: tam 10 gelince ne olacağını bilmezsin.
+
+`tools/sinir.py` bunu makineye buldurur: her çözümde `>=` işaretini `>` yapar ve testleri koşar. Geçiyorsa testte delik vardır. Bulunan deliklerden metni sınırı **açıkça** söyleyen 186 göreve sınır değeriyle bir test yazıldı:
+
+```python
+assert stok_dus({"U-9": {"ad": "Su", "stok": 6}}, ...) == [], "Sınır: stok tam 5 ise listeye girmez ('5'in altına düşen')"
+```
+
+**Neden kalanlar açık?** 1.473 kaydırmanın 986'sı yakalanıyor; listede 463 kayıt duruyor (aynı karşılaştırma birden çok yerde geçince tek kayıttır). 235'i öğrencinin yazmadığı hazır kodda. 228'inde ya metin sınırı söylemiyor ya sonuç değişmiyor (ör. en büyüğü ararken `>` da `>=` de aynı değeri verir) ya da sınır gerçek veride hiç oluşmuyor. Metnin söylemediği sınırı sınamak doğru cevabı reddetmek olurdu. Liste `tools/sinir_acik.json` içinde; listede olmayan yeni bir delik CI'yı kırmızı yapar.
+
 ### Akış 4: Ders açılınca ne iner?
 
 `app.js` açılışta yalnız `dersler.js`'i (yaklaşık 260 KB) okur. Ders açılınca `govdeYukle` o modülün dosyasını ister, ekran bir an "Ders yükleniyor…" der, sonra yeniden çizilir. Boş kalınca son dersin ve sıradakinin modülü önceden iner.
@@ -187,9 +199,11 @@ Sayı ekranda geçiyorsa yazılış serbesttir.
 | `tests/tarayici_on_test.py` | İki sekme, geri alma, bozuk yedek (gerçek tarayıcı) | İki dalda da |
 | `tests/motor_paketi.py` | Kurum paketi internet kesikken çalışır | `main` CI |
 | `tests/ekran/` | Ekranlar telefonda ve bilgisayarda; taşma, sayı eşitliği, dil | İki dalda da |
-| `tools/verify.py` | Bütün çözümler geçer, hazır kod tek başına geçmez | **Elle** (`NASIL.md` › Doğrulama) |
+| `tools/verify.py` | Bütün çözümler geçer, hazır kod tek başına geçmez | CI, dört paralel iş (`icerik-denetimi.yml`, kaynak dalı) |
+| `tools/sinir.py` | İşareti kaydırılmış yanlış kod yakalanır, ters yazılmış doğru kod geçer | CI, iki paralel iş |
+| `tools/pyodide_verify.mjs` | Bütün arena tarayıcı motorunda (Pyodide) | CI, `icerik-denetimi.yml` › `motor`; öteki içerik elle |
 
-> **Şöyle daha iyi olur:** `tools/verify.py` CI'da koşmuyor; içerik değişince elle çalıştırmak hatırlamaya kalıyor. Değişen dosyayı denetleyen kısa bir CI adımı eklenebilir.
+> **Şöyle daha iyi olur:** CI tarayıcı motorunda (Pyodide) yalnız arenayı denetler; ders ve pratik görevleri orada elle koşuluyor (`tools/pyodide_verify.mjs`).
 
 ### Ölçülmüş sayılar
 
@@ -198,7 +212,8 @@ Sayı ekranda geçiyorsa yazılış serbesttir.
 | Açılışta inen dosya | 12,1 MB → 2,1 MB (gzip 3,5 → 0,6 MB) | `NASIL.md`, Kasım 2026 |
 | Gerçek Python denetimi, bütün içerik | 4.866 geçti, 0 kaldı | `NASIL.md`, 22 Kasım 2026 |
 | Aynı çözüm, hazır import'un adı olmadan (24 Aralık 2026) | 376 görev denendi: 24'ü bu makinede kurulu olmayan paketleri (sqlalchemy, duckdb, polars, plotly) istediği için sınanamadı, kalanı geçti | `TAM=1 python3 tests/hazir_import.py` |
-| Temel dersler (`c_temel.js`) | 123 alıştırma, hepsi geçti | `tools/verify.py`, 24 Aralık 2026 |
+| Bütün içerik (ders, pratik, sınav, arena, mülakat, sık hata) | 4.914 öğe | CI `icerik-denetimi.yml`, 24 Aralık 2026 |
+| Sınır kaydırmaları | 1.473'ün 986'sı yakalanıyor (önce 733) | `tools/sinir.py` |
 | Konuyu bilmeyen çözücü | %28 (şans %25) | `DURUM.md`, 23 Aralık 2026 |
 | Telefonda mobil veriyle ilk açılış | Ölçülmedi | **[doğrulanacak]** |
 
@@ -283,3 +298,5 @@ Sol üstte "‹ Kesit", her dersin sonunda Önceki/Sonraki. Kaldığın ders `ke
 | 2026-12-22 | Seri tarihi cihazın gününe göre |
 | 2026-12-24 | Ortak gezinme |
 | 2026-12-24 | Hazır import tamamlama, "yazdır" diyen üç görevde çıktı denetimi, sekmede ders adı; bu belge `PROJE_REHBERI.md` yerine `PROJE.md` oldu ve baştan yazıldı |
+| 2026-12-24 | Sınır denetimi: 186 göreve sınır testi, `tools/sinir.py`; bütün içerik CI'da; yan menüde Ctrl+K ders araması; telefonda Dersler ve Pratik katlanıyor (60 → 4, 70 → 9 ekran boyu) |
+| 2026-12-24 | Arena: büyük girdili gizli testin girdisi 2 milyon karakterde kesiliyordu, 21 problemde doğru çözüm kabul edilmiyordu; düzeldi. Pyodide 314 denendi, 11 görev geçmediği için yükseltilmedi (`belgeler/PYODIDE-314-GECIS.md`) |

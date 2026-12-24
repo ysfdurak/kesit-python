@@ -97,7 +97,7 @@ B.push(
     q: '<p>Kodda bir hata var, bul ve düzelt. <code>iptalleri_cikar(tutarlar)</code> negatif tutarlı (iptal edilmiş) işlemleri çıkarıp kalanları döndürmeli. Ama art arda gelen iki iptalden biri listede kalıyor.</p>',
     start: 'def iptalleri_cikar(tutarlar):\n    for t in tutarlar:\n        if t < 0:\n            tutarlar.remove(t)\n    return tutarlar\n',
     sol: 'def iptalleri_cikar(tutarlar):\n    return [t for t in tutarlar if t >= 0]\n',
-    tests: 'assert iptalleri_cikar([100, -5, -7, 40]) == [100, 40], "Art arda iki iptal (-5, -7) de çıkmalı"\nassert iptalleri_cikar([-1, -2, -3]) == [], "Hepsi iptalse boş liste"\nassert iptalleri_cikar([10, 20]) == [10, 20], "İptal yoksa liste aynı kalmalı"\n',
+    tests: 'assert iptalleri_cikar([100, -5, -7, 40]) == [100, 40], "Art arda iki iptal (-5, -7) de çıkmalı"\nassert iptalleri_cikar([-1, -2, -3]) == [], "Hepsi iptalse boş liste"\nassert iptalleri_cikar([10, 20]) == [10, 20], "İptal yoksa liste aynı kalmalı"\nassert iptalleri_cikar([0, -1, 5]) == [0, 5], "Sınır: 0 negatif değildir, listede kalmalı"\n',
     hints: ['Üzerinde dolaştığın listeyi döngü içinde küçültürsen ne olur? Python indeksle ilerler.', 'Yeni bir liste oluştur: koşulu sağlayanları topla.'],
     why: 'for döngüsü içte bir indeksle ilerler; -5 silinince -7 onun yerine kayar ve döngü bir sonraki indekse geçtiği için -7 atlanır. Üzerinde dolaşılan listeyi değiştirmek bu yüzden tehlikelidir. Çözüm yeni liste oluşturmak (comprehension) ya da kopya üzerinde dolaşmaktır: for t in tutarlar[:]. Comprehension ayrıca orijinal listeyi değiştirmediği için yan etkisizdir.',
     tags: ['remove', 'comprehension', 'döngüde değişiklik'],
