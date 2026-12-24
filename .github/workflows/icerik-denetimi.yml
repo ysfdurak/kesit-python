@@ -1,0 +1,47 @@
+# İçerik denetimi (24 Aralık 2026): her alıştırmanın çözümü testlerini geçer, hazır kodu geçmez; arena, mülakat ve sık hata çıktıları
+# yazılanla aynıdır (tools/verify.py). Sınır denetimi (tools/sinir.py): işareti kaydırılmış yanlış kod yeni bir görevde geçemez, doğru kod reddedilmez.
+# Bütün içerik tek işte uzun sürdüğü için parçalar paralel koşar. Yalnız içerik, motor ya da araç değişince çalışır.
+name: İçerik denetimi
+on:
+  pull_request:
+    branches: [kaynak]
+    paths: ['kaynak/**', 'data/**', 'tools/**', '.github/workflows/icerik-denetimi.yml']
+  push:
+    branches: [kaynak]
+    paths: ['kaynak/**', 'data/**', 'tools/**', '.github/workflows/icerik-denetimi.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+jobs:
+  denetim:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { is: verify, parca: 1/4 }
+          - { is: verify, parca: 2/4 }
+          - { is: verify, parca: 3/4 }
+          - { is: verify, parca: 4/4 }
+          - { is: sinir, parca: 1/2 }
+          - { is: sinir, parca: 2/2 }
+    name: ${{ matrix.is }} ${{ matrix.parca }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.13'
+          cache: pip
+          cache-dependency-path: tools/gereksinim.txt
+      - run: pip install -r tools/gereksinim.txt
+      - if: matrix.is == 'verify'
+        run: python3 tools/verify.py
+        env: { PARCA: '${{ matrix.parca }}', VW: '4', VT: '3' }
+      - if: matrix.is == 'sinir'
+        run: python3 -W ignore::DeprecationWarning tools/sinir.py --parca ${{ matrix.parca }}

@@ -66,7 +66,8 @@ Dört Kesit uygulaması tek bir iş sorusunda birleşir: Anadolu Market Gebze de
 
 ```bash
 python3 tools/build.py                 # kaynak/ parçalarını birleştirir → kök (site)
-python3 tools/verify.py <dosyalar>     # her alıştırmayı CPython'da çalıştırır (çözüm geçmeli, başlangıç kodu kalmalı)
+python3 tools/verify.py [dosyalar]     # her alıştırmayı CPython'da çalıştırır (çözüm geçmeli, başlangıç kodu kalmalı)
+python3 tools/sinir.py                 # sınır hatası olan kod (>= yerine >) testleri geçmemeli
 python3 tools/examples.py <dosyalar>   # ders gövdesindeki örnek kodları çalıştırır
 npm install                            # pyodide
 node tools/pyodide_verify.mjs <dosya>  # aynı denetimi gerçek tarayıcı motoruyla yapar

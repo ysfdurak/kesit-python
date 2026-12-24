@@ -14,8 +14,8 @@
     "tests/artifact.cjs": "1ab82740817f37d2934e90f25997c4a6e7d07d50138d538c70de82f27fa0ddfc",
     "tests/recovery.cjs": "9990ef25ded436773fef0d4659d287bdbb3a3caa94817eb768a0b4ac129a31f8",
     "belgeler/AUDIT.md": "f336741624ad00d157d3208781fa4f9f5b58dcb8bf02a9d973a0a5ecbc43819e",
-    "kaynak/app.js": "ecd846a5b4bff0957c5228bea8a8935d2062e1f36b19a9c8421481b37d8d1602",
-    "kaynak/index.html": "e82a5778b343cf852ab60b1743c6010b3fa6c4e054a97a0d28a7ae163b5cb600",
+    "kaynak/app.js": "a4cbf065ac8d5363c11af1b360116e70f61cb40e4c064c31b254a597cb8ac781",
+    "kaynak/index.html": "79e4737e78ce649607a757b641aa464c1755ab634f12c70ad32f64e0ca9e50fb",
     "kaynak/sync.js": "ddb04af7b67ed2a3f3f126002742f94c7d2ff44583df6760b7b3b91be8588f4b",
     "tools/build.py": "dc35ec8787a2742c0de4a06ddb19aec6db03f8723ce8a6cd4e515ad492e46fcd",
     "vaka/depo/index.html": "5ebe73303844bcf60641bca07aaa94bf77852a6b065f03935715c23538141a51",
@@ -102,6 +102,14 @@
         "tools/build.py"
       ],
       "note": "Ortak gezinme (kullanıcı kararı, 24 Aralık 2026): sol üstte \"‹ Kesit\", alt menünün ilk adı uygulamanın adı, her dersin sonunda Önceki/Sonraki (ders bitmese de), kaldığın ders `kesit.son.*` anahtarına yazılır ve Kesit ana sayfasındaki kart doğrudan o dersi açar. Uygulamanın ana sayfası da aynı dersi önerir."
+    },
+    {
+      "date": "2026-12-24",
+      "files": [
+        "app.js",
+        "index.html"
+      ],
+      "note": "Yan menüde Ctrl+K ders araması (KPY-06); telefonda Dersler ve Pratik listesi katlanır (KSQ-04 türdeşi); 186 görevde sınır testi (KPY-01)."
     }
   ]
 }

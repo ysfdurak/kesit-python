@@ -304,7 +304,7 @@ print(toplam_boyut_yigin(disk))</pre>
       example: 'def basamak_sayisi(n):\n    if n < 10:\n        return 1\n    return 1 + basamak_sayisi(n // 10)\n\nprint(basamak_sayisi(4071), basamak_sayisi(7))\n',
       start: 'def basamak_toplami(n):\n    # TODO: temel durum (tek basamak)\n    # TODO: son basamak + kalan sayının basamak toplamı\n    pass\n',
       sol: 'def basamak_toplami(n):\n    if n < 10:\n        return n\n    return n % 10 + basamak_toplami(n // 10)\n',
-      tests: 'assert basamak_toplami(4071) == 12, "4 + 0 + 7 + 1 = 12"\nassert basamak_toplami(7) == 7, "tek basamaklı sayı temel durumdur, kendisini döndürür"\nassert basamak_toplami(0) == 0, "0 için 0"\nassert basamak_toplami(99999) == 45, "99999 için 45"\nassert "for " not in __kod__ and "while " not in __kod__ and "str(" not in __kod__, "döngü ve str kullanmadan özyinelemeyle çöz"\n',
+      tests: 'assert basamak_toplami(4071) == 12, "4 + 0 + 7 + 1 = 12"\nassert basamak_toplami(7) == 7, "tek basamaklı sayı temel durumdur, kendisini döndürür"\nassert basamak_toplami(0) == 0, "0 için 0"\nassert basamak_toplami(99999) == 45, "99999 için 45"\nassert "for " not in __kod__ and "while " not in __kod__ and "str(" not in __kod__, "döngü ve str kullanmadan özyinelemeyle çöz"\nassert basamak_toplami(10) == 1, "Sınır: 10 iki basamaklıdır, 1 + 0 = 1"\n',
       hints: ['n % 10 son basamağı, n // 10 son basamağı atılmış sayıyı verir.', 'Temel durum: if n &lt; 10: return n', 'return n % 10 + basamak_toplami(n // 10)'],
       why: 'Her çağrı sayıdan bir basamak atar, böylece tek basamağa (temel duruma) mutlaka ulaşılır; dönüşte basamaklar toplanır.' },
     { id: 'ozyineleme-2',

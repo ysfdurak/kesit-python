@@ -142,6 +142,18 @@ assert "1750" in __cikti__.replace(".", "").replace(",", ""), "toplam değerini 
 
 Sayı ekranda geçiyorsa yazılış serbesttir.
 
+### Akış 3b: Sınır hatası (24 Aralık 2026)
+
+Görev "500 ve üzeri" derken `> 500` yazan kod bütün testleri geçiyordu, çünkü testlerin hiçbiri tam 500'ü denemiyordu. Depoda "en az 10 koli" kuralını yalnız 3 ve 50 koliyle denemek gibi: tam 10 gelince ne olacağını bilmezsin.
+
+`tools/sinir.py` bunu makineye buldurur: her çözümde `>=` işaretini `>` yapar ve testleri koşar. Geçiyorsa testte delik vardır. Bulunan deliklerden metni sınırı **açıkça** söyleyen 186 göreve sınır değeriyle bir test yazıldı:
+
+```python
+assert stok_dus({"U-9": {"ad": "Su", "stok": 6}}, ...) == [], "Sınır: stok tam 5 ise listeye girmez ('5'in altına düşen')"
+```
+
+**Neden kalan 463 işaret açık?** 235'i öğrencinin yazmadığı hazır kodda. 228'inde ya metin sınırı söylemiyor ya sonuç değişmiyor (ör. en büyüğü ararken `>` da `>=` de aynı değeri verir) ya da sınır gerçek veride hiç oluşmuyor. Metnin söylemediği sınırı sınamak doğru cevabı reddetmek olurdu. Liste `tools/sinir_acik.json` içinde; listede olmayan yeni bir delik CI'yı kırmızı yapar.
+
 ### Akış 4: Ders açılınca ne iner?
 
 `app.js` açılışta yalnız `dersler.js`'i (yaklaşık 260 KB) okur. Ders açılınca `govdeYukle` o modülün dosyasını ister, ekran bir an "Ders yükleniyor…" der, sonra yeniden çizilir. Boş kalınca son dersin ve sıradakinin modülü önceden iner.
@@ -187,9 +199,10 @@ Sayı ekranda geçiyorsa yazılış serbesttir.
 | `tests/tarayici_on_test.py` | İki sekme, geri alma, bozuk yedek (gerçek tarayıcı) | İki dalda da |
 | `tests/motor_paketi.py` | Kurum paketi internet kesikken çalışır | `main` CI |
 | `tests/ekran/` | Ekranlar telefonda ve bilgisayarda; taşma, sayı eşitliği, dil | İki dalda da |
-| `tools/verify.py` | Bütün çözümler geçer, hazır kod tek başına geçmez | **Elle** (`NASIL.md` › Doğrulama) |
+| `tools/verify.py` | Bütün çözümler geçer, hazır kod tek başına geçmez | CI, dört paralel iş (`icerik-denetimi.yml`, kaynak dalı) |
+| `tools/sinir.py` | İşareti kaydırılmış yanlış kod yakalanır, ters yazılmış doğru kod geçer | CI, iki paralel iş |
 
-> **Şöyle daha iyi olur:** `tools/verify.py` CI'da koşmuyor; içerik değişince elle çalıştırmak hatırlamaya kalıyor. Değişen dosyayı denetleyen kısa bir CI adımı eklenebilir.
+> **Şöyle daha iyi olur:** CI içeriği masaüstü Python'uyla denetler; tarayıcı motorunda (Pyodide) deneme hâlâ elle (`tools/pyodide_verify.mjs`).
 
 ### Ölçülmüş sayılar
 
@@ -283,3 +296,4 @@ Sol üstte "‹ Kesit", her dersin sonunda Önceki/Sonraki. Kaldığın ders `ke
 | 2026-12-22 | Seri tarihi cihazın gününe göre |
 | 2026-12-24 | Ortak gezinme |
 | 2026-12-24 | Hazır import tamamlama, "yazdır" diyen üç görevde çıktı denetimi, sekmede ders adı; bu belge `PROJE_REHBERI.md` yerine `PROJE.md` oldu ve baştan yazıldı |
+| 2026-12-24 | Sınır denetimi: 186 göreve sınır testi, `tools/sinir.py`; bütün içerik CI'da; yan menüde Ctrl+K ders araması; telefonda Dersler ve Pratik katlanıyor (60 → 4, 70 → 9 ekran boyu) |

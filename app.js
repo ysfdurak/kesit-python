@@ -426,6 +426,22 @@ function renderNav() {
   nav.innerHTML = NAVG.map(([g, items]) => (g ? '<span class="navgrp">' + g + '</span>' : '<span class="navsep"></span>') + items.map(it => navBtn(it, due)).join('')).join('') + familyHTML();
   $('#tabbar').innerHTML = TABNAV.map(k => '<button type="button" data-go="' + k + '" aria-current="' + (V.name === k || (k === 'lessons' && V.name === 'lesson') || (k === 'paths' && V.name === 'path') || (k === 'practice' && V.name === 'task') || (k === 'menu' && !TABNAV.includes(V.name) && !['lesson', 'path', 'task'].includes(V.name))) + '">' + ICON[k] + '<span>' + (k === 'menu' ? 'Menü' : TABLBL[k] || NAV.find(x => x[0] === k)[1]) + '</span></button>').join('');
 }
+/* Yan menüde ders araması (KPY-06): her sayfada Ctrl+K. Dar ekranda yan menü yoktur, kısayol Dersler aramasına gider. Kesit SQL'deki düzen. */
+function yanAra(q) {
+  const box = $('#sideRes'); q = q.trim().toLocaleLowerCase('tr'); if (q.length < 2) { box.hidden = true; box.innerHTML = ''; return; }
+  const ls = ORDERED.filter(l => dersMetni(l).includes(q)).slice(0, 8);
+  box.innerHTML = ls.length ? '<div class="sq-h">Dersler</div>' + ls.map(l => '<button type="button" data-go="lesson" data-id="' + l.id + '">' + esc(l.title) + '<small>' + esc(lvName(l.lv)) + ' · ' + esc(l.mod || '') + '</small></button>').join('') : '<div class="sq-h">Sonuç yok</div>';
+  box.hidden = false;
+}
+const yanTemizle = () => { const q = $('#sideQ'); if (q) { q.value = ''; yanAra(''); } };
+document.addEventListener('input', ev => { if (ev.target.id === 'sideQ') yanAra(ev.target.value); });
+document.addEventListener('click', ev => { if (!ev.target.closest || !ev.target.closest('.side-search') || ev.target.closest('#sideRes button')) yanTemizle(); });
+document.addEventListener('keydown', ev => {
+  if ((ev.ctrlKey || ev.metaKey) && !ev.shiftKey && !ev.altKey && String(ev.key).toLowerCase() === 'k') { ev.preventDefault(); const q = $('#sideQ'); if (q && q.offsetParent) { q.focus(); q.select(); } else { go('lessons'); const c = $('[data-lf="q"]'); if (c) c.focus(); } return; }
+  if (!ev.target || ev.target.id !== 'sideQ') return;
+  if (ev.key === 'Escape') yanTemizle();
+  if (ev.key === 'Enter' && ev.target.value.trim()) { LF.q = ev.target.value; yanTemizle(); go('lessons'); }
+});
 function renderStats() {
   const done = validDone(); const s = streak(); const st = E.state();
   const eng = '<div class="engine"><span class="dot ' + (st === 'hazir' ? 'ok' : st === 'yok' ? 'bad' : '') + '"></span>' + ({ bos: 'Python motoru: ilk çalıştırmada yüklenir', yukleniyor: 'Python motoru yükleniyor…', paket: 'Paket yükleniyor…', hazir: E.running() ? 'Kod çalışıyor…' : 'Python 3.12 hazır', yok: 'Motor yüklenemedi' })[st] + (E.running() ? ' <button type="button" class="btn sm ghost" data-act="engine-stop">Durdur</button>' : '') + '</div>';
@@ -458,14 +474,21 @@ function pathCard(p) { const st = pathStat(p), n = st.n, tot = st.req.length || 
 
 /* Dersler */
 const LF = { q: '' };
+const dersMetni = l => (l.title + ' ' + (l.sum || '') + ' ' + l.id + ' ' + ((window.PY_ALIAS || {})[l.id] || '')).toLocaleLowerCase('tr');
+/* Telefonda uzun listeler (KSQ-04 türdeşi): Dersler 60, Pratik 70 ekran boyuydu. Dar ekranda bölümler kapalı gelir, kaldığın bölüm açık olur;
+   arama ve konu seçimi varken liste düz açılır. Elle açılıp kapanan bölüm sayfada kalındığı sürece hatırlanır. Kesit SQL'deki düzen. */
+const darEkran = () => window.innerWidth <= 760, FOLD = {};
+function foldHTML(key, ad, n, dn, open, body) { const o = FOLD[key] === undefined ? open : FOLD[key]; return '<details class="moddet" data-fold="' + esc(key) + '"' + (o ? ' open' : '') + '><summary class="mod-head"><span>' + esc(ad) + '</span><small class="muted num">' + dn + '/' + n + '</small></summary>' + body + '</details>'; }
+document.addEventListener('click', ev => { const m = ev.target.closest && ev.target.closest('.moddet>summary'); if (m) FOLD[m.parentNode.dataset.fold] = !m.parentNode.open; });
 VIEWS.lessons = { html() {
   const lv = V.id && LEVELS.find(l => l.id === V.id) ? V.id : 'all';
-  const qq = LF.q.trim().toLocaleLowerCase('tr'); const hay = l => (l.title + ' ' + (l.sum || '') + ' ' + l.id + ' ' + ((window.PY_ALIAS || {})[l.id] || '')).toLocaleLowerCase('tr');
-  const list = (lv === 'all' ? ORDERED : levelLessons(lv)).filter(l => !qq || hay(l).includes(qq));
+  const qq = LF.q.trim().toLocaleLowerCase('tr');
+  const list = (lv === 'all' ? ORDERED : levelLessons(lv)).filter(l => !qq || dersMetni(l).includes(qq));
   let h = '<div class="sec-head"><div><h1>Dersler</h1></div><div class="filters">' + [['all', 'Tümü'], ['temel', 'Temel'], ['orta', 'Orta'], ['ileri', 'İleri']].map(([k, t]) => '<button type="button" data-go="lessons" data-id="' + (k === 'all' ? '' : k) + '" aria-pressed="' + (lv === k) + '">' + t + '</button>').join('') + '</div></div><input class="input" data-lf="q" placeholder="Ara: ders adı ya da İngilizce terim (generator, prompt, window function…)" aria-label="Derslerde ara" value="' + esc(LF.q) + '">' + (list.length ? '' : '<p class="muted">Bu aramayla ders bulunamadı.</p>');
   if (lv !== 'all') { const L = LEVELS.find(l => l.id === lv); h += '<div class="panel lvcard"><div class="row" style="justify-content:space-between"><div>' + lvBadge(lv) + ' <b>' + esc(L.tag) + '</b></div><span class="muted">' + esc(L.code) + '</span></div><p class="muted">' + esc(L.desc) + '</p><ul class="can">' + L.can.map(c => '<li>' + esc(c) + '</li>').join('') + '</ul><div class="row"><button class="btn sm" data-go="exam" data-id="' + lv + '-bitirme">' + esc(L.name) + ' bitirme sınavı</button></div></div>'; }
-  let curMod = null, curLv = null; h += '<div class="panel lessons">';
-  list.forEach(l => { const t = TIER(l.lv); if (lv === 'all' && t !== curLv) { curLv = t; h += '<div class="mod-head lvhead">' + lvBadge(t) + ' ' + esc(LEVELS.find(x => x.id === t).tag) + '</div>'; curMod = null; } if (l.mod !== curMod) { curMod = l.mod; h += '<div class="mod-head">' + esc(l.mod || '') + '</div>'; if (l.opt && l.mod === 'Bilgisayarına geç') h += osPick(); } h += lessonRow(l); });
+  const fold = !qq && darEkran(), nx = fold ? devamDersi() : null; const sira = []; let curMod = null, curLv = null; h += '<div class="panel lessons">';
+  list.forEach(l => { const t = TIER(l.lv); if (lv === 'all' && t !== curLv) { curLv = t; sira.push({ bas: '<div class="mod-head lvhead">' + lvBadge(t) + ' ' + esc(LEVELS.find(x => x.id === t).tag) + '</div>' }); curMod = null; } if (l.mod !== curMod) { curMod = l.mod; sira.push({ mod: l.mod || '', lv: t, os: l.opt && l.mod === 'Bilgisayarına geç', items: [] }); } sira[sira.length - 1].items.push(l); });
+  h += sira.map(g => { if (g.bas) return g.bas; const govde = (g.os ? osPick() : '') + g.items.map(lessonRow).join(''); return fold ? foldHTML('d:' + g.lv + ':' + g.mod, g.mod, g.items.length, g.items.filter(l => lessonState(l) === 'done').length, g.items.includes(nx), govde) : '<div class="mod-head">' + esc(g.mod) + '</div>' + govde; }).join('');
   return h + '</div>';
 }, mount(m) { const q = $('[data-lf="q"]', m); if (q) q.addEventListener('input', () => { LF.q = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const pos = q.selectionStart; render(); const nq = $('[data-lf="q"]'); if (nq) { nq.focus(); nq.setSelectionRange(pos, pos); } }, 300); }); } };
 const OS_LESSON = { windows: 'kurulum-windows', mac: 'kurulum-macos-linux' };
@@ -551,14 +574,22 @@ VIEWS.projects = { html() {
 const KINDS = { yaz: 'sıfırdan yaz', bug: 'hatayı bul', tamamla: 'tamamla', rehberli: 'rehberli', predict: 'çıktıyı tahmin et', order: 'satırları sırala' };
 const PF = { lv: 'all', topic: 'all', diff: 'all', kind: 'all', st: 'all', q: '' };
 window.PY_PF = topic => { PF.lv = 'all'; PF.topic = topic; PF.diff = 'all'; PF.kind = 'all'; PF.st = 'all'; PF.q = ''; };
+/* Dar ekranda seviye ve konuya göre katlanır; öteki durumlarda düz liste */
+function pratikListe(list, satir) {
+  if (!darEkran() || PF.q.trim() || PF.topic !== 'all') return list.map(satir).join('');
+  const bitti = t => !!P.ex['bank#' + t.id], nx = list.find(t => !bitti(t));
+  return LEVELS.map(L => { const m = new Map(); list.filter(t => TIER(t.lv) === L.id).forEach(t => { if (!m.has(t.topic)) m.set(t.topic, []); m.get(t.topic).push(t); });
+    return m.size ? '<div class="mod-head lvhead">' + lvBadge(L.id) + '</div>' + Array.from(m, ([k, it]) => foldHTML('p:' + L.id + ':' + k, k, it.length, it.filter(bitti).length, it.includes(nx), it.map(satir).join(''))).join('') : ''; }).join('');
+}
 VIEWS.practice = { html() {
   const topics = Array.from(new Set(BANK.filter(t => PF.lv === 'all' || TIER(t.lv) === PF.lv).map(t => t.topic)));
   const list = BANK.filter(t => (PF.lv === 'all' || TIER(t.lv) === PF.lv) && (PF.topic === 'all' || t.topic === PF.topic) && (PF.diff === 'all' || String(t.diff) === PF.diff) && (PF.kind === 'all' || (t.t === 'predict' || t.t === 'order' ? t.t : t.kind) === PF.kind) && (PF.st === 'all' || (PF.st === 'done') === !!P.ex['bank#' + t.id]) && (!PF.q || (t.title + ' ' + (t.tags || []).join(' ')).toLocaleLowerCase('tr').includes(PF.q.toLocaleLowerCase('tr'))));
   const solved = BANK.filter(t => P.ex['bank#' + t.id]).length;
+  const satir = t => '<button type="button" class="litem" data-go="task" data-id="' + t.id + '"><span class="check ' + (P.ex['bank#' + t.id] ? 'done' : 'new') + '">' + (P.ex['bank#' + t.id] ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>' : '') + '</span><div><b>' + esc(t.title) + '</b><small>' + esc(t.topic) + ' · ' + (KINDS[t.t === 'predict' ? 'predict' : t.t === 'order' ? 'order' : t.kind] || 'görev') + (t.tags ? ' · ' + t.tags.map(esc).join(', ') : '') + '</small></div><div class="meta">' + lvBadge(t.lv) + '<small class="muted">' + '★'.repeat(t.diff || 1) + ' · ' + (t.min || 8) + ' dk</small></div></button>';
   const fb = (name, opts, cur) => '<div class="filters" data-f="' + name + '">' + opts.map(([k, t]) => '<button type="button" data-v="' + esc(k) + '" aria-pressed="' + (cur === k) + '">' + esc(t) + '</button>').join('') + '</div>';
   return '<div class="sec-head"><div><h1>Pratik</h1></div><span class="chip on">' + solved + '/' + fmtN(BANK.length) + ' çözüldü</span></div><p class="muted" style="margin:0;max-width:72ch">Konuya göre kısa görevler: bir fonksiyon yaz, hatayı bul, eksik parçayı tamamla. İpuçları ve çözümü açık, testler anında denetler; çözemediklerin Tekrar\'a girer. Girdi okuyup çıktı yazdırdığın, gizli testli ve puanlı problemler için <button class="lk" data-go="arena">Python Arena</button>.</p>' +
     '<div class="panel" style="padding:14px;display:flex;flex-direction:column;gap:10px">' + fb('lv', [['all', 'Tüm seviyeler'], ['temel', 'Temel'], ['orta', 'Orta'], ['ileri', 'İleri']], PF.lv) + fb('topic', [['all', 'Tüm konular']].concat(topics.map(t => [t, t])), PF.topic) + '<div class="row">' + fb('diff', [['all', 'Her zorluk'], ['1', 'Kolay'], ['2', 'Orta'], ['3', 'Zor']], PF.diff) + fb('kind', [['all', 'Her tür'], ['rehberli', 'Rehberli'], ['yaz', 'Sıfırdan yaz'], ['bug', 'Hatayı bul'], ['tamamla', 'Tamamla'], ['predict', 'Tahmin et'], ['order', 'Sırala']], PF.kind) + fb('st', [['all', 'Hepsi'], ['new', 'Çözülmemiş'], ['done', 'Çözülmüş']], PF.st) + '</div><input class="input" data-f="q" placeholder="Ara: başlık ya da etiket" value="' + esc(PF.q) + '"></div>' +
-    '<div class="panel lessons">' + (list.length ? list.map(t => '<button type="button" class="litem" data-go="task" data-id="' + t.id + '"><span class="check ' + (P.ex['bank#' + t.id] ? 'done' : 'new') + '">' + (P.ex['bank#' + t.id] ? '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><path d="M5 12l5 5 9-10"/></svg>' : '') + '</span><div><b>' + esc(t.title) + '</b><small>' + esc(t.topic) + ' · ' + (KINDS[t.t === 'predict' ? 'predict' : t.t === 'order' ? 'order' : t.kind] || 'görev') + (t.tags ? ' · ' + t.tags.map(esc).join(', ') : '') + '</small></div><div class="meta">' + lvBadge(t.lv) + '<small class="muted">' + '★'.repeat(t.diff || 1) + ' · ' + (t.min || 8) + ' dk</small></div></button>').join('') : '<p class="muted" style="padding:16px">Bu filtrede görev yok.</p>') + '</div>';
+    '<div class="panel lessons">' + (list.length ? pratikListe(list, satir) : '<p class="muted" style="padding:16px">Bu filtrede görev yok.</p>') + '</div>';
 }, mount(m) {
   m.addEventListener('click', ev => { const b = ev.target.closest('.filters button'); if (!b) return; const f = b.closest('.filters').dataset.f; PF[f] = b.dataset.v; if (f === 'lv') PF.topic = 'all'; render(); });
   const q = $('[data-f="q"]', m); q.addEventListener('input', () => { PF.q = q.value; clearTimeout(q._t); q._t = setTimeout(() => { const pos = q.selectionStart; render(); const nq = $('[data-f="q"]'); if (nq) { nq.focus(); nq.setSelectionRange(pos, pos); } }, 350); });
