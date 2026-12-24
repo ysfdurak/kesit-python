@@ -1,6 +1,6 @@
 {
   "schema": 1,
-  "date": "2026-12-21",
+  "date": "2026-12-24",
   "sourceCommit": "0005bb0fef97f6c6abac23551036e70f87831dac",
   "scope": "Pages yayın paketi; eski ders/ ve sitemap.xml korunur. Tüm eğitim içeriği için uzman onayı değildir.",
   "counts": {
@@ -23,7 +23,7 @@
   "files": {
     "exams.js": "dce9d07c185280136a20006585e56ee6b8eb5aa6a228d7936d641a6d4f22377a",
     "icon-512-maskable.png": "7d6362bf905215994073ec8c641638a0362d32b5ac2231f2abe5f26407b7c091",
-    "sw.js": "3412c4117c6564d986941e2d4eb27ed61e36efb5c885df4d65728ba355dddf73",
+    "sw.js": "1c1a3b0265801f3989d701b904bb5e9c9b4948f5e01420bcc9aa313ddf6fd6ac",
     "interview.js": "97ad7aab971d315d46947984f3a9884a4945aa0683963fd7899e690209509e2e",
     "recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "icon-192.png": "c331edf7ac8249ec9e521bf2ed55e59b2b13fb8a20838db4cbceefd4e85d2f06",
@@ -37,7 +37,7 @@
     "mistakes.js": "c436584013010d2f61423984514b1de5467ffa760814feb2043be25d4309ca8e",
     "icon-512.png": "b19908a8d28be7aef125fa3c3caacdbbddb85ab86a777e0db26490b650e18ee2",
     "pyworker.js": "6bd782a0fa3b2b165672bfd879d3a3cc614f3a191656e768ddb7132d72896e88",
-    "app.js": "aa93c12e4d075b5726740668931cf638519e4170b9a58083043f3dbec3f34472",
+    "app.js": "f50617f1576f738dd7b9b7f84acc84b8e69140721e274d67101b12eb6384bc4c",
     "og.png": "ca1574fb61d18b12862ec6c392a61ca04d4c93f7029f093537586e83b675e83f",
     "LICENSE-ICERIK.md": "2e6e1bf83e923626d3b42a2fce6b25741e418d608ffc89c43adbc34f38f8a349",
     "config.js": "f46ce5004e44ed029955418dfe07ceb8f27621e0e645378acd00defdfea0f808",
@@ -46,7 +46,7 @@
     "bilinen-sinirlar.js": "23d04d62031625fcab817e6efb417485df982d02f559e83755b86bee26ad32d6",
     "favicon.svg": "f752530759152d5853cc10f5a91eeba4d50652e9f006b98ec26210b3d90fbf46",
     "portfolio.js": "017009b0572f8329a6c28f2e2e3051b77a83d02314fc128a347d45d8bff6aeb7",
-    "index.html": "2dbc6ea36b64c2dc3710bbaf5b84707f53c2c3f440176f22e5bd7a22de755d45",
+    "index.html": "7123ed0396f0dd43da64f9b589ad7989d65cee6f084743fe2e11fc7f0c245aac",
     ".nojekyll": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
     "manifest.webmanifest": "224f56be34d66da9132edc66837f559c084256dc65b0dcbdbd9c84d04c0e96c7",
     "vendor/fonts.css": "f300e5fb02e700983fc9ea4e092d3e9e7254848aec837ccef8ecf8edb5c6d32c",
@@ -195,7 +195,8 @@
     "govde/veritabani-giris.js": "5f3fa451bc8bcfaec8c27908860652c30c0fe336c64cb07244ba8049b8e7bc4e",
     "govde/veritabani.js": "5ea73bb4c722c74ac3e5fa5bff11ba0698013c962a5e9cc708b93c19ab838d90",
     "govde/web-ve-api.js": "2938cc4bdb1cce66c6810cf6784388b4cfa472e66f6c4782d02c13d1a45eb280",
-    "govde/yapay-zeka.js": "9fc0b0d920420915f390ab2cfa6ed8d6ccf65cb60fbd2142c7b3e98e7fa3dd17"
+    "govde/yapay-zeka.js": "9fc0b0d920420915f390ab2cfa6ed8d6ccf65cb60fbd2142c7b3e98e7fa3dd17",
+    "ortak-gezinme.js": "0f51430964d2d4c3db9a02a06dc3404f5f255e8bf95490d99d79e2fa0b10b78b"
   },
   "patches": [
     {
@@ -303,6 +304,16 @@
         ".github/workflows/progress-quality.yml"
       ],
       "note": "Kurum paketi kapalı ağda çalışır: yayın iş akışı Python motorunu ve kütüphaneleri pakete koyar (tools/motor-paketle.py), CI dış adresler kesikken dener (tests/motor_paketi.py). Site dosyaları değişmedi."
+    },
+    {
+      "date": "2026-12-24",
+      "files": [
+        "index.html",
+        "app.js",
+        "sw.js",
+        "ortak-gezinme.js"
+      ],
+      "note": "Ortak gezinme (kullanıcı kararı, 24 Aralık 2026): sol üstte \"‹ Kesit\", alt menünün ilk adı uygulamanın adı, her dersin sonunda Önceki/Sonraki (ders bitmese de), kaldığın ders `kesit.son.*` anahtarına yazılır ve Kesit ana sayfasındaki kart doğrudan o dersi açar. Uygulamanın ana sayfası da aynı dersi önerir."
     }
   ]
 }
