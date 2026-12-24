@@ -201,8 +201,9 @@ assert stok_dus({"U-9": {"ad": "Su", "stok": 6}}, ...) == [], "Sınır: stok tam
 | `tests/ekran/` | Ekranlar telefonda ve bilgisayarda; taşma, sayı eşitliği, dil | İki dalda da |
 | `tools/verify.py` | Bütün çözümler geçer, hazır kod tek başına geçmez | CI, dört paralel iş (`icerik-denetimi.yml`, kaynak dalı) |
 | `tools/sinir.py` | İşareti kaydırılmış yanlış kod yakalanır, ters yazılmış doğru kod geçer | CI, iki paralel iş |
+| `tools/pyodide_verify.mjs` | Bütün arena tarayıcı motorunda (Pyodide) | CI, `icerik-denetimi.yml` › `motor`; öteki içerik elle |
 
-> **Şöyle daha iyi olur:** CI içeriği masaüstü Python'uyla denetler; tarayıcı motorunda (Pyodide) deneme hâlâ elle (`tools/pyodide_verify.mjs`).
+> **Şöyle daha iyi olur:** CI tarayıcı motorunda (Pyodide) yalnız arenayı denetler; ders ve pratik görevleri orada elle koşuluyor (`tools/pyodide_verify.mjs`).
 
 ### Ölçülmüş sayılar
 
@@ -211,7 +212,7 @@ assert stok_dus({"U-9": {"ad": "Su", "stok": 6}}, ...) == [], "Sınır: stok tam
 | Açılışta inen dosya | 12,1 MB → 2,1 MB (gzip 3,5 → 0,6 MB) | `NASIL.md`, Kasım 2026 |
 | Gerçek Python denetimi, bütün içerik | 4.866 geçti, 0 kaldı | `NASIL.md`, 22 Kasım 2026 |
 | Aynı çözüm, hazır import'un adı olmadan (24 Aralık 2026) | 376 görev denendi: 24'ü bu makinede kurulu olmayan paketleri (sqlalchemy, duckdb, polars, plotly) istediği için sınanamadı, kalanı geçti | `TAM=1 python3 tests/hazir_import.py` |
-| Bütün içerik (ders, pratik, sınav, arena, mülakat, sık hata) | 4.913 öğe | CI `icerik-denetimi.yml`, 24 Aralık 2026 |
+| Bütün içerik (ders, pratik, sınav, arena, mülakat, sık hata) | 4.914 öğe | CI `icerik-denetimi.yml`, 24 Aralık 2026 |
 | Sınır kaydırmaları | 1.473'ün 986'sı yakalanıyor (önce 733) | `tools/sinir.py` |
 | Konuyu bilmeyen çözücü | %28 (şans %25) | `DURUM.md`, 23 Aralık 2026 |
 | Telefonda mobil veriyle ilk açılış | Ölçülmedi | **[doğrulanacak]** |
@@ -298,3 +299,4 @@ Sol üstte "‹ Kesit", her dersin sonunda Önceki/Sonraki. Kaldığın ders `ke
 | 2026-12-24 | Ortak gezinme |
 | 2026-12-24 | Hazır import tamamlama, "yazdır" diyen üç görevde çıktı denetimi, sekmede ders adı; bu belge `PROJE_REHBERI.md` yerine `PROJE.md` oldu ve baştan yazıldı |
 | 2026-12-24 | Sınır denetimi: 186 göreve sınır testi, `tools/sinir.py`; bütün içerik CI'da; yan menüde Ctrl+K ders araması; telefonda Dersler ve Pratik katlanıyor (60 → 4, 70 → 9 ekran boyu) |
+| 2026-12-24 | Arena: büyük girdili gizli testin girdisi 2 milyon karakterde kesiliyordu, 21 problemde doğru çözüm kabul edilmiyordu; düzeldi. Pyodide 314 denendi, 10 görev geçmediği için yükseltilmedi (`belgeler/PYODIDE-314-GECIS.md`) |

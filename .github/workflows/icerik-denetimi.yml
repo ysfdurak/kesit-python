@@ -45,3 +45,21 @@ jobs:
         env: { PARCA: '${{ matrix.parca }}', VW: '4', VT: '3' }
       - if: matrix.is == 'sinir'
         run: python3 -W ignore::DeprecationWarning tools/sinir.py --parca ${{ matrix.parca }}
+  motor:
+    # Arena tarayıcı motorunda: gizli testlerin girdisini üreteç motorda yazar, masaüstü Python denetimi bu yolu görmez.
+    # 24 Aralık 2026: üreteç çıktısı 2 milyon karakterde kesiliyor, 21 problemde doğru çözüm kabul edilmiyordu.
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26'
+      - run: npm ci
+      - run: |
+          set -o pipefail
+          ls kaynak/v3/a*/*.js | xargs -P 3 -I{} sh -c 'node --max-old-space-size=3000 tools/pyodide_verify.mjs {} > log-$(basename {}).txt 2>&1'
+          cat log-*.txt | grep -a "^FAIL\|^pyodide:" | cut -c1-300
+          test "$(cat log-*.txt | grep -ac 'FAIL=0 ')" = "$(ls kaynak/v3/a*/*.js | wc -l)"

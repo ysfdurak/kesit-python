@@ -324,7 +324,7 @@ def _pp_hazir_import(start, code, tests, ns):
             try: exec(compile(ast.fix_missing_locations(ast.Module([tek], [])), "<hazir>", "exec"), ns)
             except Exception: pass
 # --- /hazir import
-def _pp_run(code, tests, inputs, filename="<kodun>", nskey="", raw=None, grafik=False, start=""):
+def _pp_run(code, tests, inputs, filename="<kodun>", nskey="", raw=None, grafik=False, start="", tam=False):
     _once = _pp_dosya_durum() if grafik else {}
     try: _pp_fix_lazy()
     except Exception: pass
@@ -333,6 +333,9 @@ def _pp_run(code, tests, inputs, filename="<kodun>", nskey="", raw=None, grafik=
     old_in = sys.stdin
     sys.stdin = io.StringIO(raw if raw is not None else "\\n".join(str(x) for x in _PP.inputs) + "\\n")
     buf = _PPOut(); ebuf = io.StringIO()
+    # Arena'nın gizli test üreteci çıktısını girdi olarak verir. 2 milyon karakterde kesilince girdi bozuluyor, 21 problemde doğru çözüm
+    # "Kabul edildi" alamıyordu (24 Aralık 2026). Kesme yalnız ekrana yazılan çıktı içindir.
+    if tam: buf.LIMIT = float("inf")
     old_out, old_err = sys.stdout, sys.stderr
     sys.stdout = buf; sys.stderr = ebuf
     if nskey:
@@ -485,7 +488,7 @@ async function run(opt) {
   postMessage({ started: opt.__id });
   let res;
   try {
-    const raw = fn(String(opt.code || ''), String(opt.tests || ''), (opt.stdin || []).map(String), '<kodun>', String(opt.ns || ''), opt.raw == null ? null : String(opt.raw), true, String(opt.start || ''));
+    const raw = fn(String(opt.code || ''), String(opt.tests || ''), (opt.stdin || []).map(String), '<kodun>', String(opt.ns || ''), opt.raw == null ? null : String(opt.raw), true, String(opt.start || ''), !!opt.tam);
     res = JSON.parse(raw);
   } finally { fn.destroy && fn.destroy(); }
   return res;

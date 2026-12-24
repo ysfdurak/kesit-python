@@ -78,7 +78,7 @@ for (const [name, e] of items) {
     if (/matplotlib/.test(src) && !LOADED.has('agg')) { try { await py.runPythonAsync('import matplotlib\nmatplotlib.use("Agg")'); LOADED.add('agg'); } catch (x) {} }
   }
   let raw = null;
-  if (e.t === 'arena') { raw = e.inp; if (e.gen) { const g = JSON.parse(run(e.gen, '', [], '<gen>', '')); raw = g.out; } }
+  if (e.t === 'arena') { raw = e.inp; if (e.gen) { const g = JSON.parse(run(e.gen, '', [], '<gen>', '', null, false, '', true)); raw = g.out; } }
   let r; try { r = JSON.parse(run(code, tests, (e.stdin || []).map(String), '<kodun>', 'v:' + name, raw, false, e.start || '')); } catch (x) { r = { out: '', err: { type: 'JS', msg: String(x).slice(-300) } }; }
   await py.runPythonAsync('_PP_NS.clear()');
   let msg = '';

@@ -110,6 +110,15 @@
         "index.html"
       ],
       "note": "Yan menüde Ctrl+K ders araması (KPY-06); telefonda Dersler ve Pratik listesi katlanır (KSQ-04 türdeşi); 186 görevde sınır testi (KPY-01)."
+    },
+    {
+      "date": "2026-12-24",
+      "files": [
+        "app2.js",
+        "engine.js",
+        "pyworker.js"
+      ],
+      "note": "Arena: gizli test üretecinin çıktısı kesilmez; 21 problemde doğru çözüm reddediliyordu."
     }
   ]
 }
