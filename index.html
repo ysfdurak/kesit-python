@@ -175,6 +175,19 @@ button.chip[aria-pressed="true"]{background:var(--ink); border-color:var(--ink);
 .lvl-head{display:flex; gap:12px; align-items:center; flex-wrap:wrap}
 .mod-head{padding:10px 14px 6px; font-size:.75rem; text-transform:uppercase; letter-spacing:.09em; font-weight:600; color:var(--muted); border-top:1px solid var(--line); background:var(--surface-2)}
 .mod-head:first-child{border-top:0; border-radius:var(--r) var(--r) 0 0}
+.moddet{border-top:1px solid var(--line)} .moddet:first-child{border-top:0}
+.moddet>summary{border-top:0; min-height:48px; padding:8px 14px; display:flex; align-items:center; gap:10px; cursor:pointer; list-style:none; color:var(--ink); font-size:.8rem; letter-spacing:.04em}
+.moddet>summary::-webkit-details-marker{display:none}
+.moddet>summary small{margin-left:auto; font-weight:400; letter-spacing:0; white-space:nowrap}
+.moddet>summary::after{content:"\25BE"; color:var(--muted)} .moddet:not([open])>summary::after{transform:rotate(-90deg)}
+.moddet+.moddet>summary, .lvhead+.moddet>summary{border-radius:0}
+.side-search{position:relative}
+.side-search input{width:100%; padding:8px 10px; border:1px solid var(--line); border-radius:8px; background:var(--surface-2); font:inherit; font-size:.88rem; color:var(--ink)}
+.sq-res{position:absolute; left:0; right:0; top:calc(100% + 4px); z-index:40; background:var(--surface); border:1px solid var(--line); border-radius:10px; box-shadow:var(--shadow); max-height:60vh; overflow:auto; display:flex; flex-direction:column; padding:6px}
+.sq-res[hidden]{display:none}
+.sq-res button{display:block; width:100%; text-align:left; border:0; background:none; color:var(--ink); font:inherit; font-size:.86rem; padding:7px 8px; border-radius:7px; cursor:pointer}
+.sq-res button:hover{background:var(--surface-2)} .sq-res small{display:block; color:var(--muted); font-size:.75rem}
+.sq-res .sq-h{font-size:.75rem; text-transform:uppercase; letter-spacing:.09em; font-weight:700; color:var(--muted); padding:6px 8px 2px}
 .filters{display:flex; gap:8px; flex-wrap:wrap}
 .filters button{border:1px solid var(--line); background:var(--surface); padding:6px 12px; border-radius:99px; font-size:.84rem; font-weight:500; color:var(--muted)}
 .filters button[aria-pressed="true"]{background:var(--ink); color:var(--bg); border-color:var(--ink)}
@@ -706,6 +719,7 @@ body{margin:0} /* üst çubuk ekranın kenarına otursun */
 <div class="app">
   <aside class="side" aria-label="Ana menü">
     <a class="kesit-don" href="https://kesit.ysfdurak.com/" aria-label="Kesit ana sayfası">‹ Kesit</a><a class="brand" href="#" data-go="home"><span class="marker k" aria-hidden="true"><svg viewBox="0 0 26 26" width="26" height="26"><rect x="0.5" y="0.5" width="25" height="25" rx="7" fill="var(--accent)"/><path d="M0.5 15.5 L15.5 0.5 H20.5 L0.5 20.5 Z" fill="var(--bg)"/><path d="M12.6 12.6 L16.2 15.6 L12.6 18.6" fill="none" stroke="var(--accent-ink)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><rect x="17" y="17.6" width="5.2" height="2" rx="1" fill="var(--accent-ink)"/></svg></span><b>Kesit <span>Python</span></b></a>
+    <div class="side-search"><input id="sideQ" type="search" placeholder="Ders ara (Ctrl+K)" aria-label="Ders ara" autocomplete="off"><div class="sq-res" id="sideRes" hidden></div></div>
     <nav class="nav" id="nav"></nav>
     <div class="side-stats" id="sideStats"></div>
   </aside>
