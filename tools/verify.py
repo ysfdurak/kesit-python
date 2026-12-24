@@ -102,8 +102,8 @@ RUNNER = RUNNER.replace('__KOK__', KOK.replace('\\', '/'))
 RUNNER = RUNNER.replace('__HAZIR_IMPORT__', re.search(r'# --- hazir import[^\n]*\n(.*?)# --- /hazir import', open(KOK + '/kaynak/pyworker.js', encoding='utf-8').read(), re.S).group(1))
 
 
-def py(code, tests='', stdin=None, raw=None, timeout=60, start=None):
-    timeout = timeout * int(os.environ.get("VT","1"))
+def py(code, tests='', stdin=None, raw=None, timeout=60, start=None, carpan=True):
+    if carpan: timeout = timeout * int(os.environ.get("VT","1"))
     import tempfile
     with tempfile.TemporaryDirectory() as td:
         p = subprocess.run([sys.executable, '-I', '-c', RUNNER], input=json.dumps({'code': code, 'tests': tests, 'stdin': stdin, 'raw': raw, 'start': start}), capture_output=True, text=True, timeout=timeout, cwd=td)
@@ -115,13 +115,16 @@ def norm(s): return '\n'.join(l.rstrip() for l in str(s).replace('\r\n', '\n').s
 def check_code(e):
     if not e.get('sol'): return False, 'sol yok'
     if not e.get('tests') and e.get('expect') is None: return False, 'tests/expect yok'
-    r = py(e['sol'], e.get('tests') or '', e.get('stdin'), start=e.get('start'))
+    t0 = time.time(); r = py(e['sol'], e.get('tests') or '', e.get('stdin'), start=e.get('start')); sure = time.time() - t0
     if r['err']: return False, r['err'][-900:]
     if e.get('expect') is not None and norm(r['out']) != norm(e['expect']):
         return False, f"çıktı farklı:\n--- beklenen ---\n{norm(e['expect'])}\n--- gelen ---\n{norm(r['out'])}"
     st = e.get('start')
     if st and st.strip():
-        r2 = py(st, e.get('tests') or '', e.get('stdin'))
+        # Hazır kod bilerek sonsuz döngüde olabilir (bank#b-030): listeye durmadan ekleyen döngü 3 dakikada CI makinesinin belleğini
+        # bitiriyordu. Çözümün süresinin birkaç katında bitmeyen hazır kod testi geçmemiş sayılır.
+        try: r2 = py(st, e.get('tests') or '', e.get('stdin'), timeout=max(10, 4 * sure), carpan=False)
+        except subprocess.TimeoutExpired: return True, ''
         passed = not r2['err'] and (e.get('expect') is None or norm(r2['out']) == norm(e['expect']))
         if passed: return False, 'start kodu testleri zaten geçiyor (görev öğrenciye iş bırakmıyor)'
     return True, ''
