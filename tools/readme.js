@@ -42,7 +42,7 @@ Arayüz Türkçe kalır. İngilizce okuyan ziyaretçi için adresin sonuna \`?la
 - input() girdileri kod çalışmadan önce verilir.
 
 ## Kaynak kod ve kardeş projeler
-Uygulamanın düzenlenebilir kaynağı, derleme ve test araçları [\`kaynak\` dalındadır](https://github.com/ysfdurak/kesit-python/tree/kaynak). Aynı mantıkla hazırlanmış diğer eğitimler: **[Kesit SQL](https://kesit.ysfdurak.com/sql/)**, **[Kesit Power BI](https://kesit.ysfdurak.com/powerbi/)**, **[Kesit İstatistik](https://kesit.ysfdurak.com/istatistik/)** ve **[Kesit Excel](https://kesit.ysfdurak.com/excel/)**. Banka, İK, teslimat, havayolu ve bisiklet veri setleri üç uygulamada aynıdır; Anadolu Market'te aynı şirket ve siparişler kullanılır, Power BI modeli zenginleştirilmiştir.
+Uygulamanın düzenlenebilir kaynağı, derleme ve test araçları [\`kaynak\` dalındadır](https://github.com/ysfdurak/kesit-python/tree/kaynak). Aynı mantıkla hazırlanmış diğer eğitimler: **[Kesit SQL](https://kesit.ysfdurak.com/sql/)**, **[Kesit Power BI](https://kesit.ysfdurak.com/powerbi/)**, **[Kesit İstatistik](https://kesit.ysfdurak.com/istatistik/)** ve **[Kesit Excel](https://kesit.ysfdurak.com/excel/)**. Banka, İK, teslimat, havayolu ve bisiklet veri setleri SQL, Power BI ve Python uygulamalarında aynıdır; Anadolu Market'te aynı şirket ve siparişler kullanılır, Power BI modeli zenginleştirilmiştir.
 
 ## Yapay zekâ kullanımı
 Ürün kararlarını ve kapsamı Yusuf Durak belirledi; kod ve içerik yapay zekâ (Claude) ile geliştirildi.
