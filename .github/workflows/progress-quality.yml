@@ -15,6 +15,7 @@ concurrency:
 jobs:
   package:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - name: Sürüm bildirimi (release-manifest.json) özetleri doğru mu
@@ -38,6 +39,7 @@ jobs:
       - run: python tests/vaka_depo.py
   tarayici-on-test:
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - run: pip install playwright==1.* && python3 -m playwright install chromium
@@ -46,7 +48,7 @@ jobs:
   kapali-ag:
     # Kurum paketi dış adresler kesikken çalışıyor mu (22 Aralık 2026: motor CDN'den geliyordu, kapalı ağda ders çalışmıyordu)
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - uses: actions/cache@v5
@@ -68,7 +70,7 @@ jobs:
   ekran:
     # Ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri), karar 19 Aralık 2026
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
       - run: pip install playwright==1.* && python3 -m playwright install chromium
