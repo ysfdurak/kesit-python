@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      - run: pip install playwright==1.* && python3 -m playwright install --with-deps chromium
+      - run: pip install playwright==1.* && python3 -m playwright install chromium
       - run: python3 tests/kayit_test.py # önceki yayının dolu kaydı, yanlış listesi ve yedeği eksiksiz açılsın, tekrar kuralı (24 Aralık 2026)
       - run: python3 tests/tarayici_on_test.py # iki sekmede ilerleme kaybolmasın, Sıfırla geri alınabilsin (ön test 18 Aralık 2026)
   kapali-ag:
@@ -63,7 +63,7 @@ jobs:
               urllib.request.urlretrieve(f'https://github.com/pyodide/pyodide/releases/download/{s}/pyodide-{s}.tar.bz2', y)
           PY
       - run: python3 tools/motor-paketle.py --arsiv ~/pyodide.tar.bz2
-      - run: pip install playwright==1.* && python3 -m playwright install --with-deps chromium
+      - run: pip install playwright==1.* && python3 -m playwright install chromium
       - run: python3 tests/motor_paketi.py
   ekran:
     # Ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri), karar 19 Aralık 2026
@@ -71,7 +71,7 @@ jobs:
     timeout-minutes: 30
     steps:
       - uses: actions/checkout@v7
-      - run: pip install playwright==1.* && python3 -m playwright install --with-deps chromium
+      - run: pip install playwright==1.* && python3 -m playwright install chromium
       - run: |
           python3 -m http.server 8765 --bind 127.0.0.1 > /dev/null 2>&1 &
           sleep 1
