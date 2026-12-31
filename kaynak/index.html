@@ -374,6 +374,8 @@ details.more>summary{cursor:pointer; font-weight:600}
 .repform textarea{min-width:220px; max-width:100%}
 .repcopy{font-family:var(--f-mono); font-size:.8rem}
 @media (max-width: 900px){ .prstats{grid-template-columns:repeat(3,minmax(0,1fr))} .kpis4{grid-template-columns:repeat(2,minmax(0,1fr))} }
+/* Telefonda rozetler ders adının altına iner; yan yana dururken ada 123 px kalıyordu */
+@media (max-width: 560px){ .litem:has(>.meta){grid-template-columns:28px minmax(0,1fr)} .litem>.meta{grid-column:2; align-items:flex-start; justify-content:flex-start; text-align:left} }
 @media (max-width: 560px){ .litem.prof{grid-template-columns:auto minmax(0,1fr)} .litem.prof .bar{grid-column:1/-1; width:100%} .rcard{flex-direction:column; align-items:flex-start} }
 
 /* ---------- Sınavlar ---------- */
