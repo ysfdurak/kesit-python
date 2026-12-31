@@ -23,7 +23,7 @@
   "files": {
     "exams.js": "91d935f2a7b4cd2fa517a36a5a93f5a3729d0930efc36c7f20e5696e99c1d34d",
     "icon-512-maskable.png": "7d6362bf905215994073ec8c641638a0362d32b5ac2231f2abe5f26407b7c091",
-    "sw.js": "0e29fdad8e14dc670847fd777d3bd2c47f411edc33b441ce891ca4e0a3692d3d",
+    "sw.js": "8c10fb07b85b51ecf4e52f4cc3b5ec3a0e5f08930ec2948313d266deecaaec04",
     "interview.js": "97ad7aab971d315d46947984f3a9884a4945aa0683963fd7899e690209509e2e",
     "recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "icon-192.png": "c331edf7ac8249ec9e521bf2ed55e59b2b13fb8a20838db4cbceefd4e85d2f06",
@@ -196,7 +196,7 @@
     "govde/veritabani.js": "6b035ca2cc83a8a5ddd159fbe5ac73f5cbc40e1a0731e933dc302002f3aafd4d",
     "govde/web-ve-api.js": "de82687de6d05caa73492798da3cf2e9c045d72f02a8eeb5cf87330f296bf83e",
     "govde/yapay-zeka.js": "dfdd8f88a2b8eef97f3a05dfb29d4ec2f3982308c4c2c43e2768ca78a277e07e",
-    "ortak-gezinme.js": "0f51430964d2d4c3db9a02a06dc3404f5f255e8bf95490d99d79e2fa0b10b78b",
+    "ortak-gezinme.js": "6985402468b906fdcdca37b4008538c72375c927828f350bab706553f9ef4d25",
     "kesit-kayit.js": "62e162059f150e58dcc00d368dcb213154bf22839359857ab97091a2edb4b69e",
     "kesit-tekrar.js": "031505e2761ef068e932445e583ba7deee41cfaf192ab83c47037197502988f6"
   },
