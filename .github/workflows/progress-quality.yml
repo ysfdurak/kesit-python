@@ -20,6 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '26'
+      - name: Kökteki dosyalar kaynak/ derlemesiyle aynı   # yalnız kökte yapılan düzeltmeyi sonraki derleme sessizce geri alıyordu (1 Ocak 2027)
+        run: |
+          python3 tools/build.py
+          if [ -n "$(git status --porcelain)" ]; then git status --short; echo "::error::Kök dosyalar kaynak/ ile aynı değil: kaynak/ altında değiştir, python3 tools/build.py çalıştır, çıkanı commit'le"; exit 1; fi
       - run: node tests/recovery.cjs kaynak/recovery.js
       - run: node tests/artifact.cjs
       - run: node tests/kesit-cekirdek.cjs # ortak kayıt ve tekrar parçası kaynakla aynı (ysfdurak.com/sablonlar/kesit-cekirdek)
@@ -43,6 +47,7 @@ jobs:
       - run: pip install playwright==1.* && python3 -m playwright install --with-deps chromium
       - run: python3 tests/kayit_test.py # önceki yayının dolu kaydı, yanlış listesi ve yedeği eksiksiz açılsın, tekrar kuralı (24 Aralık 2026)
       - run: python3 tests/tarayici_on_test.py # iki sekmede ilerleme kaybolmasın, Sıfırla geri alınabilsin (ön test 18 Aralık 2026)
+      - run: python3 tests/iki_sekme_test.py # iki sekmede kod, tema, seviye, ad; açık sekmeler birbirini sürekli yazdırmaz (1 Ocak 2027)
   ekran:
     # Ortak ekran testi (ysfdurak.com/sablonlar/ekran-testleri), karar 19 Aralık 2026
     runs-on: ubuntu-latest
