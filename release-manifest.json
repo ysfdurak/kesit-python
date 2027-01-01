@@ -23,7 +23,7 @@
   "files": {
     "exams.js": "91d935f2a7b4cd2fa517a36a5a93f5a3729d0930efc36c7f20e5696e99c1d34d",
     "icon-512-maskable.png": "7d6362bf905215994073ec8c641638a0362d32b5ac2231f2abe5f26407b7c091",
-    "sw.js": "8c10fb07b85b51ecf4e52f4cc3b5ec3a0e5f08930ec2948313d266deecaaec04",
+    "sw.js": "31c6be7a29d75634e281448df3e330203ac57a1b99216cd82b2917c80cdb01f9",
     "interview.js": "97ad7aab971d315d46947984f3a9884a4945aa0683963fd7899e690209509e2e",
     "recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "icon-192.png": "c331edf7ac8249ec9e521bf2ed55e59b2b13fb8a20838db4cbceefd4e85d2f06",
@@ -37,7 +37,7 @@
     "mistakes.js": "c436584013010d2f61423984514b1de5467ffa760814feb2043be25d4309ca8e",
     "icon-512.png": "b19908a8d28be7aef125fa3c3caacdbbddb85ab86a777e0db26490b650e18ee2",
     "pyworker.js": "6770f21c52019e4f7e9fa08cc52fdc74fb99318228fe67a38c209b7b162109e5",
-    "app.js": "caa69c9a6a06c8553a3806ab7a1573bbc64ceb25876c71eadf5aeaf48f6b5046",
+    "app.js": "e62000a0b13f7d9ce0a7d6168ee58db2ab2655224ae923fc2d794df4ce859e78",
     "og.png": "ca1574fb61d18b12862ec6c392a61ca04d4c93f7029f093537586e83b675e83f",
     "LICENSE-ICERIK.md": "2e6e1bf83e923626d3b42a2fce6b25741e418d608ffc89c43adbc34f38f8a349",
     "config.js": "f46ce5004e44ed029955418dfe07ceb8f27621e0e645378acd00defdfea0f808",
@@ -165,7 +165,7 @@
     "vaka/depo/beklenen.json": "491c33107a7dc22aaa897c1b219a012510b2e224e889e257b2be7a6342a426f3",
     "tests/vaka_depo.py": "0f92c75629101d2b0900776e83742c0a5bc5d0dca438bbf26a8c5fe182d9421d",
     "sitemap.xml": "d6942efca5833036bba0db41359768df279695aa759155daf0774151aff17e37",
-    ".github/workflows/progress-quality.yml": "43cd7b659372640bc66e1b220cb81033677f28811f65ee227af611381949a75b",
+    ".github/workflows/progress-quality.yml": "558945e8ed080d1bb5e061d519e82da14c602f41619fdcff05132e382a3dc607",
     "dersler.js": "b7e53918832ad7b91e12a8df987a8ebb168ca52cedfcf993df2f8b8e9b128745",
     "govde/akis-kontrolu.js": "2d9073bf987013253567d045861b35da34c30f9066dce5fa2f1f4b8adc1757c3",
     "govde/baslangic.js": "b061e876a19c624749fedac116deabb3dee2ece2cd8dd63296cbc40f32054d84",
@@ -352,6 +352,16 @@
         "kesit-tekrar.js"
       ],
       "note": "Tekrar ortak kurala geçti (KPY-03); ortak kayıt parçası ve 30 günlük yedek hatırlatması (KGH-01, KGH-05). Önceki yayının dolu kaydı, yanlış listesi ve yedeği alan alan aynı açılıyor."
+    },
+    {
+      "date": "2027-01-01",
+      "files": [
+        ".github/workflows/progress-quality.yml",
+        "app.js",
+        "sw.js",
+        "tests/iki_sekme_test.py"
+      ],
+      "note": "İki sekmede kod, tema, seviye, hedef ve adda yenisi kazanır (P.damga: değişme zamanı; kayıt biçimi aynı). Açık duran iki sekme birbirini 150 ms'de bir yeniden yazdırmıyor. tests/iki_sekme_test.py CI'da."
     }
   ]
 }

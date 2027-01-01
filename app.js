@@ -75,8 +75,26 @@ function kayitMetni(p) { return JSON.stringify(p, (k, v) => { if ((k !== 'pg' &&
 /* Yazma, "kaydedilemedi" uyarısı, yer dolunca önce taslakların bırakılması, kalıcı saklama ve yedek hatırlatması beş Kesit'in ortak
    parçasındadır (kesit-kayit.js, KGH-01). Burada kalan: bekletme süresi, kurtarma katmanı (KESIT_STORAGE), birleştirme (mergeProgress). */
 const KAYIT = KESIT_KAYIT.kur({ uygulama: 'python', anahtar: KEY, depo: KESIT_STORAGE, uyar: m => toast(m) });
-function writeNow() { if (KESIT_STORAGE.isBlocked()) return; KAYIT.yaz(() => kayitMetni(P), () => kayitMetni(Object.assign({}, P, { drafts: {}, pg: '' }))); try { KESIT_STORAGE.setItem('kesit.ozet.python', JSON.stringify({ bitti: validDone(), toplam: ORDERED.length, alistirma: solvedEx() })); } catch (e) { /* özet yazılamazsa ilerleme etkilenmez */ } window.dispatchEvent(new CustomEvent('py-saved')); }
-function save() { if (KESIT_STORAGE.isBlocked()) return; P._ts = Date.now(); clearTimeout(saveT); saveT = setTimeout(writeNow, 150); }
+function writeNow() { saveT = null; if (KESIT_STORAGE.isBlocked()) return; KAYIT.yaz(() => kayitMetni(P), () => kayitMetni(Object.assign({}, P, { drafts: {}, pg: '' }))); try { KESIT_STORAGE.setItem('kesit.ozet.python', JSON.stringify({ bitti: validDone(), toplam: ORDERED.length, alistirma: solvedEx() })); } catch (e) { /* özet yazılamazsa ilerleme etkilenmez */ } window.dispatchEvent(new CustomEvent('py-saved')); }
+/* Değişme zamanı (1 Ocak 2027): taslak (pg, drafts), tema, hedef, seviye, ad, işletim sistemi ve bağlam ne zaman değişti (P.damga; silinende eksi).
+   İki sekmede yenisi kazanır: eskiden dokunulmamış sekmenin eski kodu, orada bir ayar değişince yenisinin yerine yazılıyordu.
+   Kayıt biçimi aynı; damgasız eski kayıt ve yedek okunur. */
+const AYAR = ['goal', 'level', 'name', 'theme', 'os', 'ctx'], nesne = x => x && typeof x === 'object' && !Array.isArray(x) ? x : {};
+function izAl(p) { const o = {}, pg = nesne(p.pg), dr = nesne(p.drafts); for (const k in pg) o['p:' + k] = pg[k]; for (const k in dr) o['d:' + k] = dr[k]; AYAR.forEach(k => { if (p[k]) o['a:' + k] = p[k]; }); return o; }
+let IZ = izAl(P);
+function damgala() { const y = izAl(P), z = P.damga = nesne(P.damga); for (const k of new Set(Object.keys(IZ).concat(Object.keys(y)))) if (y[k] !== IZ[k]) z[k] = (k in y ? 1 : -1) * Math.max(Date.now(), Math.abs(+z[k] || 0) + 1); IZ = y; }
+/* Öbür sekmenin kaydı: birleştir, sonra orada daha yeni değişen alanları al. Kayda sığmadığı için yazılmamış taslakta bu sekmedeki kalır. */
+function sekmedenAl(o) {
+  damgala(); const z = Object.assign({}, P.damga), b = nesne(o.damga), y = izAl(o); mergeProgress(o);
+  for (const k in b) {
+    if (!(Math.abs(+b[k] || 0) > Math.abs(+z[k] || 0))) continue; const ad = k.slice(2), t = k[0];
+    if (t === 'a') { if (!AYAR.includes(ad)) continue; P[ad] = y[k] || ''; if (!LV_OK(P.level || '')) P.level = ''; }
+    else { const kap = t === 'p' ? (P.pg = nesne(P.pg)) : t === 'd' ? P.drafts : null; if (!kap) continue; if (k in y) kap[ad] = y[k]; else if (b[k] < 0) delete kap[ad]; else continue; }
+    z[k] = b[k];
+  }
+  P.damga = z; IZ = izAl(P); applyTheme();
+}
+function save() { if (KESIT_STORAGE.isBlocked()) return; damgala(); P._ts = Date.now(); clearTimeout(saveT); saveT = setTimeout(writeNow, 150); }
 window.addEventListener('pagehide', () => { if (saveT) { clearTimeout(saveT); writeNow(); } });
 /* Aynı tarayıcıda iki sekme: öbür sekmenin kaydı bu sekmenin belleğine birleştirilir (mergeProgress, hiçbir şey silinmez).
    Yoksa son yazan sekme öbüründe çözülen alıştırmaları silerdi. Birleştirme kendi başına yazmaz (sekmeler arası döngü olmasın);
@@ -85,11 +103,11 @@ KAYIT.dinle(o => {
   if (KESIT_STORAGE.isBlocked()) return;
   const bekliyor = !!saveT;
   if ((+o.sifirlandi || 0) > (+P.sifirlandi || 0)) { replaceProgress(o); return; }
-  mergeProgress(o); if ((+o.sifirlandi || 0) > 0) P.sifirlandi = Math.max(+P.sifirlandi || 0, +o.sifirlandi);
+  sekmedenAl(o); if ((+o.sifirlandi || 0) > 0) P.sifirlandi = Math.max(+P.sifirlandi || 0, +o.sifirlandi);
   if (!bekliyor) { clearTimeout(saveT); saveT = null; }
   try { renderStats(); } catch (x) { /* yan çubuk yoksa geç */ }
 });
-function replaceProgress(o) { Object.keys(P).forEach(k => delete P[k]); Object.assign(P, FRESH(), o); P.pilot = pilotNorm(P.pilot); tekrarHazirla(); save(); render(); }
+function replaceProgress(o) { Object.keys(P).forEach(k => delete P[k]); Object.assign(P, FRESH(), o); P.pilot = pilotNorm(P.pilot); IZ = izAl(P); tekrarHazirla(); save(); render(); }
 /* Yedek: birleştirme. Yerel ilerleme asla kaybolmaz; aynı kayıtta ileride olan kazanır. */
 function mergeProgress(o) {
   const keep = (dst, src, better) => { Object.entries(src || {}).forEach(([k, v]) => { dst[k] = k in dst && better ? better(dst[k], v) : (k in dst ? dst[k] : v); }); };
