@@ -45,6 +45,7 @@ jobs:
       - run: pip install playwright==1.* && python3 -m playwright install chromium
       - run: python3 tests/kayit_test.py # önceki yayının dolu kaydı, yanlış listesi ve yedeği eksiksiz açılsın, tekrar kuralı (24 Aralık 2026)
       - run: python3 tests/tarayici_on_test.py # iki sekmede ilerleme kaybolmasın, Sıfırla geri alınabilsin (ön test 18 Aralık 2026)
+      - run: python3 tests/iki_sekme_test.py # iki sekmede kod, tema, seviye, ad; açık sekmeler birbirini sürekli yazdırmaz (1 Ocak 2027)
   kapali-ag:
     # Kurum paketi dış adresler kesikken çalışıyor mu (22 Aralık 2026: motor CDN'den geliyordu, kapalı ağda ders çalışmıyordu)
     runs-on: ubuntu-latest
