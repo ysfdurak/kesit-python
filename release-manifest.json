@@ -9,7 +9,7 @@
     "Chromium ilk görev / ilk ekran axe kontrolü"
   ],
   "files": {
-    ".github/workflows/progress-quality.yml": "ced5cacc785ea22af2e12aef08bfce88987ec2de256ea098c607c8e0ff8c2b80",
+    ".github/workflows/progress-quality.yml": "1432715d1ad7a8868afc7ea77c3f252f99886e23ae30480d2b35cf59496cf977",
     "kaynak/recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "tests/artifact.cjs": "1ab82740817f37d2934e90f25997c4a6e7d07d50138d538c70de82f27fa0ddfc",
     "tests/recovery.cjs": "9990ef25ded436773fef0d4659d287bdbb3a3caa94817eb768a0b4ac129a31f8",
@@ -133,6 +133,13 @@
         "tools/build.py"
       ],
       "note": "Tekrar ortak kurala geçti (KPY-03); ortak kayıt parçası ve 30 günlük yedek hatırlatması (KGH-01, KGH-05). Önceki yayının dolu kaydı, yanlış listesi ve yedeği alan alan aynı açılıyor."
+    },
+    {
+      "date": "2027-01-01",
+      "files": [
+        ".github/workflows/progress-quality.yml"
+      ],
+      "note": "İleri hoyrat bulguları (1 Ocak 2027): iki sekmede değişme zamanı (app.js main ile aynı)."
     }
   ]
 }
