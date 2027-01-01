@@ -1,6 +1,8 @@
 /* Kesit Python: arama motorları için statik ders sayfaları ve site haritası (tools/govde.cjs çağırır).
    Biçim Kesit SQL'in araclar/statik.js üretecindekiyle aynıdır; tarayıcı yerine derlemede normalleştirilmiş ders verisini kullanır. */
 const fs=require('fs');
+// Liste sayfasının girişi (konu arama, üç kısa giriş) ortak şablondan: ysfdurak.com/sablonlar/ders-listesi
+require('./ders-listesi.js');
 const SITE='https://kesit.ysfdurak.com';
 const yol=a=>a.dir.replace('kesit-',''); // yayın yolu: kesit.ysfdurak.com/sql/
 const app={dir:'kesit-python',ad:'Kesit Python',konu:'Python',hash:i=>'#/lesson/'+i,exHash:i=>'#/lesson/'+i+'/alistirma'};
@@ -66,7 +68,7 @@ module.exports=function(ST,L){
  const D=ST+'/ders';fs.rmSync(D,{recursive:true,force:true});fs.mkdirSync(D,{recursive:true});fs.writeFileSync(D+'/statik.css',css+CSS_EK);
  const idler=new Set(L.map(l=>l.id));
  L.forEach((l,i)=>{fs.mkdirSync(D+'/'+l.id,{recursive:true});fs.writeFileSync(D+'/'+l.id+'/index.html',sayfa(app,l,i,L,idler));});
- fs.writeFileSync(D+'/index.html',dizin(app,L));
+ fs.writeFileSync(D+'/index.html',globalThis.DERS_LISTESI.uygula(dizin(app,L),app.dir));fs.copyFileSync(require('path').join(__dirname,'ders-listesi.js'),D+'/ders-listesi.js');
  const urls=[SITE+'/'+yol(app)+'/',SITE+'/'+yol(app)+'/ders/',...L.map(l=>SITE+'/'+yol(app)+'/ders/'+l.id+'/'),...(fs.existsSync(ST+'/vaka/depo/index.html')?[SITE+'/'+yol(app)+'/vaka/depo/']:[])];
  fs.writeFileSync(ST+'/sitemap.xml','<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+urls.map(u=>'<url><loc>'+u+'</loc></url>').join('\n')+'\n</urlset>\n');
  return L.length;
