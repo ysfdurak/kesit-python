@@ -9,12 +9,12 @@
     "Chromium ilk görev / ilk ekran axe kontrolü"
   ],
   "files": {
-    ".github/workflows/progress-quality.yml": "1432715d1ad7a8868afc7ea77c3f252f99886e23ae30480d2b35cf59496cf977",
+    ".github/workflows/progress-quality.yml": "3697cdf10932bc25a415bd741e39d34caf2d5f98b4d8857918ba5ec08d029a2a",
     "kaynak/recovery.js": "91d44875843230ab79adc416398ac333fcfe1782b078fe07fd5c1bb8ae9906a2",
     "tests/artifact.cjs": "1ab82740817f37d2934e90f25997c4a6e7d07d50138d538c70de82f27fa0ddfc",
     "tests/recovery.cjs": "9990ef25ded436773fef0d4659d287bdbb3a3caa94817eb768a0b4ac129a31f8",
     "belgeler/AUDIT.md": "f336741624ad00d157d3208781fa4f9f5b58dcb8bf02a9d973a0a5ecbc43819e",
-    "kaynak/app.js": "caa69c9a6a06c8553a3806ab7a1573bbc64ceb25876c71eadf5aeaf48f6b5046",
+    "kaynak/app.js": "76e44bd594e4b178cfcb41e30d6f44b114fd93f4e85bb0ee3253118b3dd8ea16",
     "kaynak/index.html": "69bba557a4f68917d6a3758f25acb3a7ae0dc835393c56ae2796c3e5e4e48c5b",
     "kaynak/sync.js": "ddb04af7b67ed2a3f3f126002742f94c7d2ff44583df6760b7b3b91be8588f4b",
     "tools/build.py": "60f0da6444de87b6869ab8d1459d163d1166535da51fe7f3c223a8dd838a9bdc",

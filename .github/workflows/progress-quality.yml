@@ -20,6 +20,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '26'
+      - name: Kökteki dosyalar kaynak/ derlemesiyle aynı   # yalnız kökte yapılan düzeltmeyi sonraki derleme sessizce geri alıyordu (1 Ocak 2027)
+        run: |
+          python3 tools/build.py
+          if [ -n "$(git status --porcelain)" ]; then git status --short; echo "::error::Kök dosyalar kaynak/ ile aynı değil: kaynak/ altında değiştir, python3 tools/build.py çalıştır, çıkanı commit'le"; exit 1; fi
       - run: node tests/recovery.cjs kaynak/recovery.js
       - run: node tests/artifact.cjs
       - run: node tests/kesit-cekirdek.cjs # ortak kayıt ve tekrar parçası kaynakla aynı (ysfdurak.com/sablonlar/kesit-cekirdek)

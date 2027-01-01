@@ -1,6 +1,6 @@
 """İki sekmede değişme zamanı (ileri hoyrat bulguları, 1 Ocak 2027). Çalıştırma: python3 tests/iki_sekme_test.py (Playwright Chromium ister)
 Bir sekmede yazılan kod ile seçilen tema, seviye, hedef ve ad, öbür sekmede yalnız bir ayar değişince eski hâline dönmez; silinen taslak geri
-gelmez; damgasız eski kayıt okunur; açık duran iki sekme birbirini sürekli yeniden yazdırmaz."""
+gelmez; damgasız eski kayıt okunur; yedek yüklenirken de yenisi kazanır; açık duran iki sekme birbirini sürekli yeniden yazdırmaz."""
 import functools, http.server, json, os, sys, threading
 from playwright.sync_api import sync_playwright
 
@@ -57,6 +57,20 @@ def main():
         a.evaluate("k => localStorage.setItem(k, JSON.stringify({ done: {}, ex: {}, xp: 0, days: {}, pg: { __play: 'print(7)' }, drafts: {}, theme: 'dark', level: 'orta' }))", K)
         a.goto(U + '#/play'); a.wait_for_selector('#ta-play'); a.wait_for_timeout(500)
         bekle('damgasız eski kayıt', (a.input_value('#ta-play'), a.evaluate("document.documentElement.getAttribute('data-theme')")), ('print(7)', 'dark'))
+        c.close()
+        # Yedek: eski yedek yenisini ezmez, yedekteki daha yeni kod ve ayar alınır, yedekte olmayan silinmez, damgasız yedek yalnız eksik olanı ekler
+        al = lambda s: s.evaluate("() => JSON.parse(JSON.stringify(PY_CORE.P))")
+        def yukle(s, v):
+            s.evaluate("() => { location.hash = '#/profile'; }"); s.wait_for_selector('[data-act="prog-import"]', state='attached')
+            s.set_input_files('[data-act="prog-import"]', {'name': 'y.json', 'mimeType': 'application/json', 'buffer': json.dumps({'app': 'kesit-python', 'v': 1, 'data': v}).encode()}); s.wait_for_timeout(700)
+        kod = lambda s: (oku(s)['pg'].get('__play'), oku(s)['theme'], oku(s)['level'])
+        m = ac(ortam(), '#/play', '#ta-play'); yaz(m, 'print("ilk")'); m.evaluate("() => { PY_CORE.P.theme = 'dark'; PY_CORE.P.level = 'temel'; PY_CORE.save(); }"); m.wait_for_timeout(400); eski = al(m)
+        o2 = ac(ortam(), '#/profile', '[data-act="prog-import"]'); yukle(o2, eski); bekle('boş cihaza yedek', kod(o2), ('print("ilk")', 'dark', 'temel'))
+        yaz(m, 'print("sonraki")'); m.evaluate("() => { PY_CORE.P.theme = 'light'; PY_CORE.P.level = 'orta'; PY_CORE.P.pg['x#1'] = 'yalniz burada'; PY_CORE.save(); }"); m.wait_for_timeout(400); yeni = al(m); son = ('print("sonraki")', 'light', 'orta')
+        yukle(m, eski); bekle('eski yedek yenisini ezmez', kod(m), son)
+        yukle(o2, yeni); bekle('yedekteki daha yenisi alınır', kod(o2), son)
+        silik = json.loads(json.dumps(yeni)); silik['pg'].pop('x#1'); silik['damga']['p:x#1'] = -(abs(yeni['damga']['p:x#1']) + 9); yukle(m, silik); bekle('yedekte silinmiş taslak cihazdan silinmez', oku(m)['pg'].get('x#1'), 'yalniz burada')
+        yukle(m, dict({k: v for k, v in eski.items() if k != 'damga'}, pg={'__play': 'print("zamansiz")', 'y#1': 'eksikti'})); bekle('damgasız yedek', kod(m) + (oku(m)['pg'].get('y#1'),), son + ('eksikti',))
         t.close()
     srv.shutdown()
     if hatalar: sorun.append('sayfa hatası: ' + hatalar[0][:200])
