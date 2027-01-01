@@ -83,16 +83,17 @@ const AYAR = ['goal', 'level', 'name', 'theme', 'os', 'ctx'], nesne = x => x && 
 function izAl(p) { const o = {}, pg = nesne(p.pg), dr = nesne(p.drafts); for (const k in pg) o['p:' + k] = pg[k]; for (const k in dr) o['d:' + k] = dr[k]; AYAR.forEach(k => { if (p[k]) o['a:' + k] = p[k]; }); return o; }
 let IZ = izAl(P);
 function damgala() { const y = izAl(P), z = P.damga = nesne(P.damga); for (const k of new Set(Object.keys(IZ).concat(Object.keys(y)))) if (y[k] !== IZ[k]) z[k] = (k in y ? 1 : -1) * Math.max(Date.now(), Math.abs(+z[k] || 0) + 1); IZ = y; }
-/* Öbür sekmenin kaydı: birleştir, sonra orada daha yeni değişen alanları al. Kayda sığmadığı için yazılmamış taslakta bu sekmedeki kalır. */
-function sekmedenAl(o) {
-  damgala(); const z = Object.assign({}, P.damga), b = nesne(o.damga), y = izAl(o); mergeProgress(o);
+/* Öbür sekmenin kaydı: birleştir, sonra orada daha yeni değişen alanları al. Kayda sığmadığı için yazılmamış taslakta bu sekmedeki kalır.
+   Yedek yüklenirken de (yedek) yenisi kazanır, ama bu cihazdaki hiçbir şey silinmez ya da boşalmaz. Damgasız eski yedek yalnız eksik olanı ekler. */
+function sekmedenAl(o, yedek) {
+  damgala(); const z = Object.assign({}, P.damga), b = nesne(o.damga), y = izAl(o), added = mergeProgress(o);
   for (const k in b) {
-    if (!(Math.abs(+b[k] || 0) > Math.abs(+z[k] || 0))) continue; const ad = k.slice(2), t = k[0];
+    if (!(Math.abs(+b[k] || 0) > Math.abs(+z[k] || 0)) || (yedek && !(k in y))) continue; const ad = k.slice(2), t = k[0];
     if (t === 'a') { if (!AYAR.includes(ad)) continue; P[ad] = y[k] || ''; if (!LV_OK(P.level || '')) P.level = ''; }
     else { const kap = t === 'p' ? (P.pg = nesne(P.pg)) : t === 'd' ? P.drafts : null; if (!kap) continue; if (k in y) kap[ad] = y[k]; else if (b[k] < 0) delete kap[ad]; else continue; }
     z[k] = b[k];
   }
-  P.damga = z; IZ = izAl(P); applyTheme();
+  P.damga = z; IZ = izAl(P); applyTheme(); return added;
 }
 function save() { if (KESIT_STORAGE.isBlocked()) return; damgala(); P._ts = Date.now(); clearTimeout(saveT); saveT = setTimeout(writeNow, 150); }
 window.addEventListener('pagehide', () => { if (saveT) { clearTimeout(saveT); writeNow(); } });
@@ -783,7 +784,7 @@ VIEWS.profile = { html() {
   $('[data-level]', m).addEventListener('change', ev => { P.level = ev.target.value; save(); render(); });
   $('[data-goal]', m).addEventListener('change', ev => { P.goal = ev.target.value; save(); render(); });
   m.addEventListener('click', ev => { const b = ev.target.closest('button'); if (!b) return; if (b.dataset.act === 'prog-export') yedekIndir(); if (b.dataset.act === 'prog-reset') { if (confirm('Tüm ilerleme silinsin mi? Bu geri alınamaz.')) { replaceProgress({ welcomed: true, sifirlandi: Date.now() }); toast('İlerleme silindi.'); } } });
-  m.addEventListener('change', ev => { const el = ev.target; if (el.dataset.act === 'prog-import' && el.files[0]) { const r = new FileReader(); r.onload = () => { let o; try { o = JSON.parse(r.result); } catch (e) { toast('Bu dosya okunamadı: geçerli bir JSON değil. Hiçbir şey değiştirilmedi.'); el.value = ''; return; } const c = checkBackup(o); if (c.err) { toast(c.err); el.value = ''; return; } const added = mergeProgress(c.data); render(); toast('Yedek bu cihazdakiyle birleştirildi' + (added ? ': ' + added + ' ders eklendi.' : '.')); }; r.readAsText(el.files[0]); } });
+  m.addEventListener('change', ev => { const el = ev.target; if (el.dataset.act === 'prog-import' && el.files[0]) { const r = new FileReader(); r.onload = () => { let o; try { o = JSON.parse(r.result); } catch (e) { toast('Bu dosya okunamadı: geçerli bir JSON değil. Hiçbir şey değiştirilmedi.'); el.value = ''; return; } const c = checkBackup(o); if (c.err) { toast(c.err); el.value = ''; return; } const added = sekmedenAl(c.data, true); render(); toast('Yedek bu cihazdakiyle birleştirildi' + (added ? ': ' + added + ' ders eklendi.' : '.')); }; r.readAsText(el.files[0]); } });
 } };
 
 /* ---------- Genel olaylar ---------- */
