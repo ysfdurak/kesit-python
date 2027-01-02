@@ -4,7 +4,7 @@
 // Anlatım: https://github.com/ysfdurak/ysfdurak.com/blob/main/docs/SAYILAR.md
 const fs = require('node:fs'), path = require('node:path'), vm = require('node:vm');
 const kok = path.join(__dirname, '..'), oku = (f) => fs.readFileSync(path.join(kok, f), 'utf8');
-const tr = (n) => n.toLocaleString('tr-TR');
+const tr = (n) => n.toLocaleString('tr-TR'), en = (n) => n.toLocaleString('en-US');
 
 function say() {
   const w = { console }; w.window = w; vm.createContext(w);
@@ -13,7 +13,7 @@ function say() {
 }
 
 // Belgede yazan hâli: sayı değişince belge de değişsin
-const belge = (s) => ({ 'README.md': [`${tr(s.ders)} ders, ${tr(s.alistirma)} ders içi alıştırma, ${tr(s.pratik)} pratik görevi`] });
+const belge = (s) => ({ 'README.md': [`${tr(s.ders)} ders, ${tr(s.alistirma)} ders içi alıştırma, ${tr(s.pratik)} pratik görevi`], 'en-tour.js': [`${en(s.ders)} lessons, ${en(s.alistirma)} in-lesson exercises`, `${en(s.pratik)} practice tasks`] });
 
 (async () => {
   const s = await say(), metin = JSON.stringify(s, null, 2) + '\n';
