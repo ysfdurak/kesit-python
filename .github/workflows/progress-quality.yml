@@ -32,6 +32,7 @@ jobs:
       - run: node tests/artifact.cjs
       - run: node tests/kesit-cekirdek.cjs # ortak kayıt ve tekrar parçası kaynakla aynı (ysfdurak.com/sablonlar/kesit-cekirdek)
       - run: node tests/ortak-sozluk.cjs # beş Kesit'te aynı düğme ve ileti adları (karar 19 Aralık 2026)
+      - run: node tools/sayilar.cjs --kontrol # sitede yazan sayılar (sayilar.json) içerikten; gerideyse node tools/sayilar.cjs (2 Ocak 2027)
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'
